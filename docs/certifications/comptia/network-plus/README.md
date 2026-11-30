@@ -117,6 +117,10 @@ hub:hidden -->
 
 ### Direct Certification Practice
 
+- [Device Placement & Configuration PBQ](../../../practice/pbqs/network-plus/device-placement-configuration/README.md)
+
+    Connect two office buildings with wired and wireless devices, configure the corporate WLAN and repeater, and apply a stateful firewall policy.
+
 - [Network Cabling & Physical Installation PBQ](../../../practice/pbqs/network-plus/physical-cabling-installation/README.md)
 
     Install a building network, identify media and connectors, interpret termination tests, select tools, and resolve physical connectivity faults.

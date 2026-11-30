@@ -10,6 +10,10 @@ Performance-based practice for this certification.
 
 ## Direct Certification Practice
 
+- [Device Placement & Configuration PBQ](device-placement-configuration/README.md)
+
+    Connect two office buildings with wired and wireless devices, configure the corporate WLAN and repeater, and apply a stateful firewall policy.
+
 - [Network Cabling & Physical Installation PBQ](physical-cabling-installation/README.md)
 
     Install a building network, identify media and connectors, interpret termination tests, select tools, and resolve physical connectivity faults.
