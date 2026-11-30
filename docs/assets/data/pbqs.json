@@ -573,7 +573,7 @@
     {
       "id": "network-plus-device-placement-configuration",
       "title": "Device Placement & Configuration PBQ",
-      "description": "Connect two office buildings with wired and wireless devices, configure the corporate WLAN and repeater, and apply a stateful firewall policy.",
+      "description": "Interpret business requirements and equipment records to connect two offices, configure compatible network services, and evaluate a security policy.",
       "activityPath": "practice/pbqs/network-plus/device-placement-configuration/",
       "launchPath": "practice/pbqs/network-plus/device-placement-configuration/app/",
       "primaryCertification": "network-plus",

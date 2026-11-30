@@ -7,17 +7,26 @@
   const devices = {hub:'Hub', switch:'Switch', wap:'Wireless access point (WAP)', firewall:'Firewall', router:'Router', extender:'Wireless range extender'};
   const solution = {p1:'firewall', p2:'router', p3:'switch', p4:'wap', p5:'extender'};
   const locations = {
-    p1:'P1: Building A, provider entrance; wired to P2.',
-    p2:'P2: Building A; wired between P1 and P3.',
-    p3:'P3: Building A; wired to P2, desktops, and P4.',
-    p4:'P4: Building A; wired to P3, wireless to P5.',
-    p5:'P5: Building B, surveyed reception point; wireless to P4 and local clients.'
+    p1:'Building A', p2:'Building A', p3:'Building A', p4:'Building A', p5:'Building B'
   };
   const modes = ['802.11g','802.11n','802.11ac'];
   const securities = {'open':'Open', wep:'WEP', wpa:'WPA-Personal', wpa2:'WPA2-Personal (AES)', enterprise:'WPA2-Enterprise (AES)'};
   // Available 20 MHz primary channels for the simulated radios and site.
   const channels = {'2.4':['1','6','11'], '5':['36','40','44','48']};
   const bands = mode => mode === '802.11g' ? ['2.4'] : mode === '802.11ac' ? ['5'] : mode === '802.11n' ? ['2.4','5'] : [];
+  // The mode controls a maximum standard, with the documented mixed-mode support.
+  function radioModes(c) {
+    if (!c || !bands(c.mode).includes(c.band)) return [];
+    if (c.mode === '802.11ac') return ['802.11n','802.11ac'];
+    if (c.mode === '802.11n') return c.band === '2.4' ? ['802.11g','802.11n'] : ['802.11n'];
+    return ['802.11g'];
+  }
+  const radioValid = c => radioModes(c).length > 0;
+  const channelValid = c => radioValid(c) && channels[c.band].includes(c.channel);
+  const compatible = (a,b) => radioValid(a) && radioValid(b) && a.band === b.band && radioModes(a).some(mode => radioModes(b).includes(mode));
+  const personalKey = c => typeof c.passphrase === 'string' && /^[\x20-\x7e]{8,63}$/.test(c.passphrase);
+  // The installed client/radio fleet supports WPA2/AES, with no 802.1X service.
+  const secure = c => c.security === 'wpa2' && personalKey(c);
   const rules = [
     {id:'dns', name:'DNS', direction:'Outbound', source:'192.168.0.0/24', destination:'Internet', service:'TCP/UDP 53', expected:'PERMIT', why:'Internal clients need external DNS resolution. DNS uses UDP and can also require TCP port 53.'},
     {id:'https', name:'HTTPS', direction:'Outbound', source:'192.168.0.0/24', destination:'Internet', service:'TCP 443', expected:'PERMIT', why:'Internal users must be able to initiate secure web connections on TCP 443.'},
@@ -35,7 +44,7 @@
     const passphrase = pick(['Cedar!River82','Copper!Sky47','Maple!Trail63','Harbor!Cloud29'], random);
     const wap = randomWireless(random, passphrase);
     // Every attempt needs a real configuration change, even if the other draws are correct.
-    if (wap.mode === '802.11ac' && wap.channel === '36' && wap.security === 'wpa2') wap.channel = '40';
+    if (secure(wap)) wap.security = 'open';
     const extender = randomWireless(random, pick([passphrase,'NewOffice!84'], random));
     const firewall = Object.fromEntries(rules.map(r => [r.id, pick(['PERMIT','DENY'], random)]));
     if (rules.every(r => firewall[r.id] === r.expected)) firewall.dns = 'DENY';
@@ -52,8 +61,8 @@
     if (!bands(config.mode).includes(config.band)) return 'Choose a frequency band supported by the selected wireless standard.';
     if (!channels[config.band]?.includes(config.channel)) return 'Choose an available channel for the selected frequency band.';
     if (!Object.hasOwn(securities, config.security)) return 'Choose a security setting.';
-    if (['wpa','wpa2'].includes(config.security) && !/^[\x20-\x7e]{8,63}$/.test(config.passphrase)) return 'Personal authentication needs an 8–63 character ASCII passphrase.';
-    if (config.security === 'wep' && !/^(?:[0-9a-f]{10}|[0-9a-f]{26})$/i.test(config.passphrase)) return 'For this simulated WEP option, enter a 10- or 26-digit hexadecimal key.';
+    if (['wpa','wpa2'].includes(config.security) && !personalKey(config)) return 'Personal authentication needs an 8–63 character ASCII passphrase.';
+    if (config.security === 'wep' && !/^(?:[0-9a-f]{10}|[0-9a-f]{26})$/i.test(config.passphrase)) return 'WEP requires a provisioned 10- or 26-digit hexadecimal key.';
     if (config.mode !== '802.11g' && ['wep','wpa'].includes(config.security)) return 'This simulated 802.11n/ac radio does not support WEP or WPA/TKIP. Choose compatible security or a legacy wireless mode.';
     return '';
   }
@@ -72,27 +81,32 @@
   }
   function grade(state) {
     const decisions = [];
-    const add = (id, group, correct, answer, why, eligible = true) => decisions.push({id, group, correct:!!correct && eligible, answer, why, eligible});
+    const add = (id, group, correct, answer, why, eligible = true, actual) => decisions.push({id, group, correct:!!correct && eligible, answer, why, eligible, actual});
     const placementWhy = {
       firewall:'The perimeter firewall inspects traffic between the Internet and the internal router. Both buildings share this protected Internet path.',
       router:'The router provides the internal default gateway, 192.168.0.1, and the preconfigured route toward the upstream firewall.',
       switch:'A switch connects the wired desktops and the WAP. It forwards known-unicast frames using its MAC address table. A hub repeats incoming signals to its other ports.',
       wap:'The WAP needs Ethernet connectivity to the internal switch in Building A before it can provide the corporate wireless connection.',
-      extender:'At the surveyed point in Building B, the extender receives the WAP signal and repeats the corporate network to local wireless clients.'
+      extender:'The extender receives the upstream wireless network and serves nearby clients without an interbuilding cable. A usable signal is established by the environmental survey, not by distance alone.'
     };
     for (const [slot, device] of Object.entries(solution)) {
       add(slot,'Device placement',state.placements[slot] === device,`${slot.toUpperCase()}: ${devices[device]}`,placementWhy[device]);
       decisions[decisions.length - 1].actual = state.placements[slot] ? devices[state.placements[slot]] : 'Empty (device missing)';
     }
+    const wap = state.configs.wap;
     for (const [device, group] of [['wap','WAP configuration'],['extender','Extender configuration']]) {
       const c = state.configs[device], eligible = state.placements[device === 'wap' ? 'p4' : 'p5'] === device;
-      add(device+'-radio',group,c.mode === '802.11ac' && c.band === '5','802.11ac, 5 GHz','Wi-Fi 5 is 802.11ac and operates on 5 GHz. 802.11g uses 2.4 GHz; 802.11n can use either band.',eligible);
-      add(device+'-channel',group,c.band === '5' && c.channel === '36','5 GHz channel 36','The site survey specifies channel 36. The simulated repeater uses the same upstream channel as the corporate WAP.',eligible);
-      add(device+'-security',group,c.security === 'wpa2','WPA2-Personal with AES','The scenario requires a shared passphrase with WPA2 and AES. WPA2-Enterprise uses 802.1X-based authentication rather than a conventional shared Wi-Fi passphrase.',eligible);
-      if (device === 'extender') add('extender-passphrase',group,c.passphrase === state.configs.wap.passphrase && ['wpa','wpa2'].includes(c.security),'The corporate passphrase shown in WAP settings','A matching personal-authentication passphrase lets the extender authenticate to the corporate WLAN. Passphrases are case sensitive; Open and Enterprise modes do not use this shared credential.',eligible);
+      const extending = device === 'extender';
+      add(device+'-radio',group,extending ? compatible(wap,c) : radioValid(c),extending ? 'A shared standard on the same frequency band' : 'A supported standard and frequency band',extending ? 'The radios must share a band and at least one enabled standard. These mixed-mode radios can interoperate using g/n on 2.4 GHz or n/ac on 5 GHz; identical maximum-mode labels are unnecessary.' : 'The equipment and clients support the listed modes. Either surveyed band is usable: g on 2.4 GHz, n on either band, or ac on 5 GHz. No throughput requirement excludes a supported alternative.',eligible,`${c.mode}, ${c.band} GHz`);
+      add(device+'-channel',group,channelValid(c) && (!extending || (channelValid(wap) && c.band === wap.band && c.channel === wap.channel)),extending ? 'An available upstream channel compatible with the saved WAP' : 'Any listed channel for the selected band',extending ? 'This repeater uses its upstream radio on the WAP channel. That association requires the same band and channel. This is an upstream setting, not an independent downstream-radio channel.' : 'The installed regulatory profile supplies the listed 20 MHz channels. The survey gives no reason to prefer one listed channel, so each available channel on the selected band earns credit.',eligible,`${c.band} GHz, channel ${c.channel}`);
+      add(device+'-security',group,secure(c) && (!extending || (secure(wap) && c.security === wap.security)),'Supported secure authentication with available infrastructure','The installed equipment supports WPA2-Personal with AES and a provisioned shared credential. Open, WEP, and legacy WPA/TKIP do not meet the security requirement. Enterprise authentication needs the 802.1X infrastructure absent from this company. Both ends must use compatible authentication.',eligible,securities[c.security] || c.security);
+      if (extending) {
+        const matching = personalKey(c) && personalKey(wap) && c.passphrase === wap.passphrase && c.security === wap.security && ['wpa','wpa2'].includes(c.security);
+        add('extender-passphrase',group,matching,'A matching credential for the selected personal authentication method','Personal-authentication credentials are case sensitive. Open and Enterprise modes do not use this shared credential. Credential agreement is assessed separately from whether the security method is adequate.',eligible,matching ? 'Shared credential matches the record' : 'Shared credential does not match or is not used');
+      }
     }
-    for (const rule of rules) add('firewall-'+rule.id,'Firewall rules',state.configs.firewall[rule.id] === rule.expected,rule.name+': '+rule.expected,rule.why,state.placements.p1 === 'firewall');
+    for (const rule of rules) add('firewall-'+rule.id,'Firewall rules',state.configs.firewall[rule.id] === rule.expected,rule.name+': '+rule.expected,rule.why,state.placements.p1 === 'firewall',state.configs.firewall[rule.id]);
     return {score:decisions.filter(d => d.correct).length, total:17, decisions};
   }
-  return {devices, locations, modes, securities, channels, bands, rules, fresh, place, validation, saveConfig, grade};
+  return {devices, locations, modes, securities, channels, bands, radioModes, compatible, rules, fresh, place, validation, saveConfig, grade};
 });
