@@ -103,7 +103,8 @@ for (const security of ['open','wep','wpa','enterprise']) {
   insecure.configs.extender={...insecure.configs.wap};
   if(security==='wep')insecure.configs.wap.passphrase=insecure.configs.extender.passphrase='0123456789';
   assert.equal(M.validation(insecure.configs.wap),'');
-  assert.equal(M.grade(insecure).score,security==='wpa'?15:14,'Matching unsupported/insecure business authentication cannot earn full credit');
+  assert.equal(M.grade(insecure).score,14,'Matching unsupported/insecure business authentication earns no security or credential credit');
+  assert.equal(M.grade(insecure).decisions.find(d=>d.id==='extender-passphrase').correct,false,'Matching insecure credentials do not satisfy the credential criterion');
 }
 for(const passphrase of ['',undefined,null,4])assert.ok(M.validation({...radio,passphrase}));
 assert.deepEqual(M.locations,{p1:'Building A',p2:'Building A',p3:'Building A',p4:'Building A',p5:'Building B'},'Placement descriptions contain only neutral physical locations');
@@ -162,6 +163,7 @@ async function browserTests() {
       assert.equal(await page.locator('[data-connections] path').evaluateAll(nodes=>new Set(nodes.map(n=>getComputedStyle(n).stroke)).size),1,'All connection paths use the same neutral color');
       assert.equal(await page.locator('.slot').evaluateAll(nodes=>new Set(nodes.map(n=>{const s=getComputedStyle(n);return [s.width,s.height,s.backgroundColor,s.borderColor,s.borderRadius].join('|');})).size),1,'Every empty location has the same styling');
       for(const label of await page.locator('.slot button').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('aria-label'))))assert.match(label,/^P[1-5]: Empty placement location\. Place selected device\.$/);
+      assert.doesNotMatch(await page.locator('.instructions').textContent(),/\bWAP\b|\bextender\b|\bfirewall\b/i,'Interaction instructions do not name the assessed equipment');
       const scenario=await page.locator('#work-order-title').evaluate(n=>n.parentElement.textContent);
       assert.doesNotMatch(scenario,/802\.11|GHz|WPA2|channel 36|192\.168|\bPERMIT\b|\bDENY\b/,'Business requirements do not supply configuration answers');
       const lesson=await page.locator('#lesson').textContent();
