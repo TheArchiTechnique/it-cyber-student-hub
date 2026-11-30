@@ -10,6 +10,15 @@ const radio = {mode:'802.11ac',band:'5',channel:'36',security:'wpa2',passphrase:
 function solved() { return {placements:{...placements},configs:{wap:{...radio},extender:{...radio},firewall:{...firewall}}}; }
 assert.equal(M.grade(solved()).score,17);
 assert.equal(M.grade({...solved(),placements:{}}).score,0,'Unplaced devices earn no configuration points');
+const incorrect = solved();
+incorrect.placements = {p1:'router',p2:'switch',p3:'wap',p4:'extender',p5:'firewall'};
+assert.equal(M.grade(incorrect).score,0,'Incorrect placements with correct saved configurations earn zero');
+const wrongRadio = {mode:'802.11g',band:'2.4',channel:'6',security:'open',passphrase:''};
+incorrect.configs = {wap:{...wrongRadio},extender:{...wrongRadio},firewall:{dns:'DENY',https:'DENY',management:'DENY','inbound-https':'PERMIT','inbound-http':'PERMIT'}};
+assert.equal(M.grade(incorrect).score,0,'A completely incorrect attempt earns zero');
+incorrect.placements = {...placements};
+assert.equal(M.grade(incorrect).score,5,'Correct placements with all configuration criteria incorrect earn five');
+assert.deepEqual(Object.fromEntries([...new Set(M.grade(solved()).decisions.map(d=>d.group))].map(group=>[group,M.grade(solved()).decisions.filter(d=>d.group===group).length])),{'Device placement':5,'WAP configuration':3,'Extender configuration':4,'Firewall rules':5});
 const deductions = {p1:6,p2:1,p3:1,p4:4,p5:5};
 for (const [slot,lost] of Object.entries(deductions)) {
   const s = solved(); delete s.placements[slot];
@@ -125,6 +134,7 @@ async function browserTests() {
       await page.locator('#target-p1').dragTo(page.locator('#target-p3'));await conserved();
       await page.locator('#target-p3').dragTo(page.locator('#device-tray'));await conserved();
       assert.equal(await inventory.count(),6);
+      assert.equal(await page.locator('.drop-over').count(),0,'A completed inventory drop clears its highlight without relying on dragend bubbling');
       // Keyboard selection and placement, then dropdown alternatives.
       await page.locator('#inventory-firewall').focus();await page.keyboard.press('Enter');
       await page.locator('#target-p1').focus();await page.keyboard.press('Enter');
@@ -164,6 +174,15 @@ async function browserTests() {
       await save();await score(17);
       assert.equal(await page.locator('#results .review').count(),17);
       assert.equal(await page.locator('#results .mark.good').count(),17);
+      // Every firewall action is checked independently, including unsaved drafts.
+      await open('firewall');await page.locator('#firewall-dns').selectOption('DENY');
+      await page.getByRole('button',{name:'Cancel',exact:true}).click();await score(17);
+      await open('firewall');assert.equal(await page.locator('#firewall-dns').inputValue(),'PERMIT');
+      await page.locator('#firewall-dns').selectOption('DENY');await save();await score(16);
+      await open('firewall');await page.locator('#firewall-dns').selectOption('PERMIT');await save();await score(17);
+      for(const [slot,id] of Object.entries({p1:'router',p2:'switch',p3:'wap',p4:'extender',p5:'firewall'}))await page.locator('#select-'+slot).selectOption(id);
+      await score(0);assert.equal(await page.locator('#results .mark.good').count(),0,'Correct settings cannot earn credit on incorrectly placed devices');
+      await placeAll();await score(17);
       // Unsaved changes never reach scoring. Incorrect saved values earn partial credit.
       await open('extender');await page.locator('#extender-passphrase').fill('Wrong!Pass9');await page.keyboard.press('Escape');await score(17);
       await open('extender');await page.locator('#extender-passphrase').fill('Wrong!Pass9');await save();await score(16);
@@ -181,13 +200,17 @@ async function browserTests() {
       for(let n=0;n<15;n++){await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.querySelector('#config-dialog').contains(document.activeElement)),true);}
       await page.keyboard.press('Escape');
       assert.equal(await page.evaluate(()=>document.activeElement.id),'configure-p1');
-      await page.locator('#approach-tab').focus();await page.keyboard.press('Enter');assert.equal(await page.locator('#approach').isVisible(),true);
+      await page.locator('#approach-tab').focus();
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+      assert.equal(await page.evaluate(()=>document.activeElement.id),'approach-tab','A delayed dialog close event must not steal the next keyboard focus');
+      await page.keyboard.press('Enter');assert.equal(await page.locator('#approach').isVisible(),true);
       await page.keyboard.press('ArrowLeft');assert.equal(await page.locator('#activity').isVisible(),true);
       await page.locator('#reset').click();await page.locator('#keep-working').click();assert.equal(await page.locator('#select-p1').inputValue(),'firewall');
       for(let n=0;n<4;n++) {
         await page.locator('#inventory-hub').click();await page.locator('#reset').click();await page.locator('#confirm-reset').click();
         await conserved();assert.equal(await inventory.count(),6);assert.equal(await page.locator('#results').isVisible(),false);
         assert.equal(await page.locator('#cancel-selection').isDisabled(),true);assert.equal(await page.locator('dialog[open]').count(),0);
+        assert.equal(await page.locator('.drop-over').count(),0,'Reset clears drag feedback as well as placement state');
         await page.locator('#target-p1').click();assert.equal(await page.locator('#select-p1').inputValue(),'','No stale selected or dragged device');
         await openInventoryWap();
       }
@@ -211,9 +234,21 @@ async function browserTests() {
       assert.equal(await page.locator('[data-pbq-id="network-plus-device-placement-configuration"]').count(),1);
       assert.ok((await page.locator('[data-pbq-id="network-plus-device-placement-configuration"] a').evaluateAll(nodes=>nodes.map(n=>n.href))).includes(app));
     }
+    const touch=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+    await touch.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.fulfill({status:204,body:''}));
+    const touchPage=await touch.newPage();touchPage.on('pageerror',error=>errors.push(error.message));
+    await touchPage.goto(origin+prefix+'/practice/pbqs/network-plus/device-placement-configuration/app/');
+    await touchPage.tap('#inventory-switch');await touchPage.tap('#target-p3');
+    assert.equal(await touchPage.locator('#select-p3').inputValue(),'switch','Touch selection and placement work without dragging');
+    await touchPage.locator('#select-p4').selectOption('wap');await touchPage.tap('[data-config="wap"]');
+    assert.equal(await touchPage.locator('#config-dialog').evaluate(d=>d.open),true);
+    await touchPage.tap('#cancel-config');await touchPage.tap('#remove-p4');
+    assert.equal(await touchPage.locator('#inventory-wap').count(),1);
+    assert.equal(await touchPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    await touch.close();
     assert.deepEqual(errors,[],'No JavaScript page or console errors');
     await context.close();
-    console.log('PASS browser: root/subpath launch, real drag/drop, occupied replacement, removal, keyboard controls, Save/Cancel/Close/Escape, credential and band dependencies, 17/17 and partial credit, reset, responsive dialogs, focus containment, and catalog navigation.');
+    console.log('PASS browser: root/subpath launch, real drag/drop and cleanup, occupied replacement, removal, keyboard/touch controls, Save/Cancel/Close/Escape, credential and band dependencies, 0/17 and 17/17 with partial credit, firewall drafts, reset, responsive dialogs, focus containment, and catalog navigation.');
   } finally {if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
 }
 if(process.argv.includes('--browser'))browserTests().catch(error=>{console.error(error);process.exitCode=1;});

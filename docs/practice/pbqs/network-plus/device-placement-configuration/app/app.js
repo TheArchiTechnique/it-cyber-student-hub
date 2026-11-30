@@ -2,10 +2,14 @@
   'use strict';
   const M = window.DevicePlacementModel, $ = selector => document.querySelector(selector);
   const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  let state = M.fresh(), selected = null, dragged = null, editing = null, opener = null;
+  let state = M.fresh(), selected = null, dragged = null, editing = null;
   const say = message => { $('#status').textContent = message; };
   const options = (values, value) => values.map(([key, label]) => `<option value="${esc(key)}"${key === value ? ' selected' : ''}>${esc(label)}</option>`).join('');
   function clearResults() { $('#results').hidden = true; $('#results').replaceChildren(); }
+  function clearDrag() {
+    dragged = null;
+    document.querySelectorAll('.drop-over').forEach(node => node.classList.remove('drop-over'));
+  }
   function render(focusId) {
     const used = Object.values(state.placements);
     $('#device-tray').innerHTML = Object.entries(M.devices).filter(([id]) => !used.includes(id)).map(([id, name]) => `<button class="pick" id="inventory-${id}" data-device="${id}" draggable="true" aria-pressed="${selected === id}">${esc(name)}</button>`).join('');
@@ -25,7 +29,7 @@
   function move(device, slot, focusId) {
     const displaced = slot ? state.placements[slot] : null;
     if (!M.place(state, device, slot)) return;
-    selected = dragged = null;
+    selected = null; clearDrag();
     clearResults(); render(focusId);
     say(`${M.devices[device]} ${slot ? 'placed at '+slot.toUpperCase() : 'returned to inventory'}.${displaced && displaced !== device ? ' '+M.devices[displaced]+' returned to inventory.' : ''}`);
   }
@@ -47,7 +51,7 @@
     const remove = event.target.closest('[data-remove]');
     if (remove) return move(state.placements[remove.dataset.remove], null, 'select-'+remove.dataset.remove);
     const config = event.target.closest('[data-config]');
-    if (config) openConfig(config.dataset.config, config.id);
+    if (config) openConfig(config.dataset.config);
   });
   $('#location-controls').addEventListener('change', event => {
     const slot = event.target.dataset.locationSelect;
@@ -78,18 +82,15 @@
     if (event.dataTransfer.getData('text/plain') !== dragged) return;
     move(dragged, target.dataset.location || null, target.dataset.location ? 'target-'+target.dataset.location : null);
   });
-  document.addEventListener('dragend', () => {
-    dragged = null;
-    document.querySelectorAll('.drop-over').forEach(node => node.classList.remove('drop-over'));
-  });
-  $('#cancel-selection').onclick = () => { selected = dragged = null; render(); say('Selection canceled.'); };
+  document.addEventListener('dragend', clearDrag);
+  $('#cancel-selection').onclick = () => { selected = null; clearDrag(); render(); say('Selection canceled.'); };
   $('#return-device').onclick = () => { if (selected) move(selected,null); };
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !$('#config-dialog').open && !$('#reset-dialog').open) { selected = dragged = null; render(document.activeElement.id); say('Selection canceled.'); }
+    if (event.key === 'Escape' && !$('#config-dialog').open && !$('#reset-dialog').open) { selected = null; clearDrag(); render(document.activeElement.id); say('Selection canceled.'); }
   });
   function fixedField(id, label, value) { return `<label for="${id}">${label}<input id="${id}" value="${esc(value)}" readonly></label>`; }
-  function openConfig(device, focusId) {
-    editing = device; opener = focusId;
+  function openConfig(device) {
+    editing = device;
     const c = state.configs[device];
     $('#config-title').textContent = device === 'wap' ? 'Wireless access point settings' : device === 'extender' ? 'Wireless range extender settings' : 'Firewall policy';
     $('#config-error').textContent = '';
@@ -122,9 +123,11 @@
     if (event.target.id === editing+'-security') updateSecurity();
     $('#config-error').textContent = '';
   });
-  function closeConfig() { $('#config-dialog').close(); }
+  // Native dialog closing restores focus synchronously. A later close-event
+  // focus call would override a student's next keyboard navigation action.
+  function closeConfig() { editing = null; $('#config-dialog').close(); }
   $('#close-config').onclick = closeConfig; $('#cancel-config').onclick = closeConfig;
-  $('#config-dialog').addEventListener('close', () => { editing = null; if (opener) document.getElementById(opener)?.focus({preventScroll:true}); opener = null; });
+  $('#config-dialog').addEventListener('cancel', () => { editing = null; });
   document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('keydown', event => {
     if (event.key !== 'Tab') return;
     const controls = [...dialog.querySelectorAll('button:not([disabled]), select:not([disabled]), input:not([disabled]), [tabindex="0"]')].filter(node => node.getClientRects().length);
@@ -152,7 +155,7 @@
   $('#keep-working').onclick = () => $('#reset-dialog').close();
   $('#confirm-reset').onclick = () => {
     document.querySelectorAll('dialog[open]').forEach(dialog => dialog.close());
-    state = M.fresh(); selected = dragged = editing = opener = null;
+    state = M.fresh(); selected = editing = null; clearDrag();
     clearResults(); render(); say('New attempt ready. All devices restored; starting settings randomized.');
     $('#reset').focus();
   };
