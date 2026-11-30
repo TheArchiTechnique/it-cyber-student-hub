@@ -569,6 +569,28 @@
         "network-troubleshooting"
       ],
       "status": "published"
+    },
+    {
+      "id": "network-plus-device-placement-configuration",
+      "title": "Device Placement & Configuration PBQ",
+      "description": "Connect two office buildings with wired and wireless devices, configure the corporate WLAN and repeater, and apply a stateful firewall policy.",
+      "activityPath": "practice/pbqs/network-plus/device-placement-configuration/",
+      "launchPath": "practice/pbqs/network-plus/device-placement-configuration/app/",
+      "primaryCertification": "network-plus",
+      "certificationAssociations": [
+        {
+          "certification": "network-plus",
+          "relevance": "direct",
+          "reason": "Practices N10-009 network appliance roles, wireless device configuration, personal and enterprise authentication distinctions, and firewall traffic restrictions."
+        }
+      ],
+      "topics": [
+        "network-devices",
+        "wireless-networking",
+        "ports-and-protocols",
+        "traffic-flow"
+      ],
+      "status": "published"
     }
   ]
 }

@@ -119,10 +119,12 @@ class CatalogTests(unittest.TestCase):
                 content = render_listings(self.catalog, cert, metadata[field], field == 'overviewPath')
                 content = published_markdown(content)
                 with self.subTest(cert=cert, field=field):
-                    self.assertEqual(content.count('- ['), {'a-plus-core-1': 12, 'network-plus': 9, 'a-plus-core-2': 7}.get(cert, 0))
+                    self.assertEqual(content.count('- ['), {'a-plus-core-1': 12, 'network-plus': 10, 'a-plus-core-2': 7}.get(cert, 0))
                     if cert == 'network-plus':
                         self.assertIn('Direct Certification Practice', content)
                         self.assertIn('Foundational Practice', content)
+                        self.assertIn('Device Placement & Configuration PBQ', content.split('Foundational Practice')[0])
+                        self.assertNotIn('Device Placement & Configuration PBQ', content.split('Foundational Practice')[1])
                         self.assertIn('Network Cabling & Physical Installation PBQ', content.split('Foundational Practice')[0])
                         self.assertNotIn('Network Cabling & Physical Installation PBQ', content.split('Foundational Practice')[1])
                     elif cert == 'a-plus-core-2':
