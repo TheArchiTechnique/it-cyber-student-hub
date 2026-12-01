@@ -1,0 +1,146 @@
+[
+  {
+    "parent": "10.72.0.0/16",
+    "growthPercent": 20,
+    "companies": [
+      {
+        "name": "Northstar Systems",
+        "devices": 8900,
+        "projected": 10680,
+        "cidr": "10.72.0.0/18",
+        "mask": "255.255.192.0",
+        "hostBits": 14,
+        "size": 16384,
+        "usable": 16382,
+        "network": "10.72.0.0",
+        "first": "10.72.0.1",
+        "last": "10.72.63.254",
+        "broadcast": "10.72.63.255"
+      },
+      {
+        "name": "Meridian Field Services",
+        "devices": 470,
+        "projected": 564,
+        "cidr": "10.72.64.0/22",
+        "mask": "255.255.252.0",
+        "hostBits": 10,
+        "size": 1024,
+        "usable": 1022,
+        "network": "10.72.64.0",
+        "first": "10.72.64.1",
+        "last": "10.72.67.254",
+        "broadcast": "10.72.67.255"
+      },
+      {
+        "name": "Harbor Research Group",
+        "devices": 58,
+        "projected": 70,
+        "cidr": "10.72.68.0/25",
+        "mask": "255.255.255.128",
+        "hostBits": 7,
+        "size": 128,
+        "usable": 126,
+        "network": "10.72.68.0",
+        "first": "10.72.68.1",
+        "last": "10.72.68.126",
+        "broadcast": "10.72.68.127"
+      }
+    ]
+  },
+  {
+    "parent": "172.22.0.0/16",
+    "growthPercent": 90,
+    "companies": [
+      {
+        "name": "Summit Logistics Group",
+        "devices": 5200,
+        "projected": 9880,
+        "cidr": "172.22.0.0/18",
+        "mask": "255.255.192.0",
+        "hostBits": 14,
+        "size": 16384,
+        "usable": 16382,
+        "network": "172.22.0.0",
+        "first": "172.22.0.1",
+        "last": "172.22.63.254",
+        "broadcast": "172.22.63.255"
+      },
+      {
+        "name": "Alpine Dispatch",
+        "devices": 930,
+        "projected": 1767,
+        "cidr": "172.22.64.0/21",
+        "mask": "255.255.248.0",
+        "hostBits": 11,
+        "size": 2048,
+        "usable": 2046,
+        "network": "172.22.64.0",
+        "first": "172.22.64.1",
+        "last": "172.22.71.254",
+        "broadcast": "172.22.71.255"
+      },
+      {
+        "name": "Redstone Analytics",
+        "devices": 135,
+        "projected": 257,
+        "cidr": "172.22.72.0/23",
+        "mask": "255.255.254.0",
+        "hostBits": 9,
+        "size": 512,
+        "usable": 510,
+        "network": "172.22.72.0",
+        "first": "172.22.72.1",
+        "last": "172.22.73.254",
+        "broadcast": "172.22.73.255"
+      }
+    ]
+  },
+  {
+    "parent": "192.168.64.0/18",
+    "growthPercent": 75,
+    "companies": [
+      {
+        "name": "Crestview Health Technologies",
+        "devices": 2100,
+        "projected": 3675,
+        "cidr": "192.168.64.0/20",
+        "mask": "255.255.240.0",
+        "hostBits": 12,
+        "size": 4096,
+        "usable": 4094,
+        "network": "192.168.64.0",
+        "first": "192.168.64.1",
+        "last": "192.168.79.254",
+        "broadcast": "192.168.79.255"
+      },
+      {
+        "name": "Bluewater Clinical Services",
+        "devices": 620,
+        "projected": 1085,
+        "cidr": "192.168.80.0/21",
+        "mask": "255.255.248.0",
+        "hostBits": 11,
+        "size": 2048,
+        "usable": 2046,
+        "network": "192.168.80.0",
+        "first": "192.168.80.1",
+        "last": "192.168.87.254",
+        "broadcast": "192.168.87.255"
+      },
+      {
+        "name": "Juniper Records Management",
+        "devices": 180,
+        "projected": 315,
+        "cidr": "192.168.88.0/23",
+        "mask": "255.255.254.0",
+        "hostBits": 9,
+        "size": 512,
+        "usable": 510,
+        "network": "192.168.88.0",
+        "first": "192.168.88.1",
+        "last": "192.168.89.254",
+        "broadcast": "192.168.89.255"
+      }
+    ]
+  }
+]

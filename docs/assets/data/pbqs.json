@@ -591,6 +591,25 @@
         "traffic-flow"
       ],
       "status": "published"
+    },
+    {
+      "id": "network-plus-vlsm-merger-address-allocation",
+      "title": "VLSM Merger Address Allocation PBQ",
+      "description": "Allocate separate IPv4 subnets for three merging organizations while meeting growth, capacity, boundary, and address-efficiency requirements.",
+      "activityPath": "practice/pbqs/network-plus/vlsm-merger-address-allocation/",
+      "launchPath": "practice/pbqs/network-plus/vlsm-merger-address-allocation/app/",
+      "primaryCertification": "network-plus",
+      "certificationAssociations": [
+        {
+          "certification": "network-plus",
+          "relevance": "direct",
+          "reason": "Practices N10-009 IPv4 addressing, VLSM, and CIDR through projected host capacity, subnet sizing, network and broadcast boundaries, and non-overlapping allocation within private address space."
+        }
+      ],
+      "topics": [
+        "ip-addressing"
+      ],
+      "status": "published"
     }
   ]
 }

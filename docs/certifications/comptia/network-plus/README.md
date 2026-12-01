@@ -125,6 +125,10 @@ hub:hidden -->
 
     Install a building network, identify media and connectors, interpret termination tests, select tools, and resolve physical connectivity faults.
 
+- [VLSM Merger Address Allocation PBQ](../../../practice/pbqs/network-plus/vlsm-merger-address-allocation/README.md)
+
+    Allocate separate IPv4 subnets for three merging organizations while meeting growth, capacity, boundary, and address-efficiency requirements.
+
 ### Foundational Practice
 
 Related activities that build supporting skills for this certification.

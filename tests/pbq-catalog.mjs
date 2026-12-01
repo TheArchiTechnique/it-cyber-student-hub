@@ -28,8 +28,9 @@ assert.equal(selectPBQs(fixture).length, all.length - 2);
 assert.equal(selectPBQs(fixture, { status: 'draft' }).length, 1);
 assert.equal(selectPBQs(fixture, { status: null }).length, all.length);
 // Relevance must match the requested certification, not a different association.
-assert.deepEqual(selectPBQs(catalog, { certification: 'network-plus', relevance: 'direct' }).map(a => a.id), ['network-plus-physical-cabling-installation', 'network-plus-device-placement-configuration']);
-assert.ok(network.every(a => !['network-plus-physical-cabling-installation', 'network-plus-device-placement-configuration'].includes(a.id)), 'Direct practice does not leak into foundational results');
+const directNetwork = ['network-plus-physical-cabling-installation', 'network-plus-device-placement-configuration', 'network-plus-vlsm-merger-address-allocation'];
+assert.deepEqual(selectPBQs(catalog, { certification: 'network-plus', relevance: 'direct' }).map(a => a.id), directNetwork);
+assert.ok(network.every(a => !directNetwork.includes(a.id)), 'Direct practice does not leak into foundational results');
 // Search uses titles/descriptions, trims edges, and intersects every other filter.
 assert.deepEqual(selectPBQs(catalog, { keyword: '   ' }), all);
 assert.deepEqual(selectPBQs(catalog, { keyword: '  mOtHeRbOaRd AsSeMbLy  ' }).map(a => a.id), ['motherboard-assembly']);
