@@ -100,8 +100,8 @@ const server = http.createServer(async (request, response) => {
       await count(8);
       assert.ok((await cards.allTextContents()).every(text => text.includes('Network+: Foundational practice')));
       await control('relevance').selectOption('direct');
-      await count(2);
-      assert.deepEqual(await cards.evaluateAll(nodes => nodes.map(node => node.dataset.pbqId)), ['network-plus-device-placement-configuration', 'network-plus-physical-cabling-installation']);
+      await count(3);
+      assert.deepEqual(await cards.evaluateAll(nodes => nodes.map(node => node.dataset.pbqId)), ['network-plus-device-placement-configuration', 'network-plus-physical-cabling-installation', 'network-plus-vlsm-merger-address-allocation']);
       await control('relevance').selectOption('');
       await control('certification').selectOption('a-plus-core-2');
       const core2 = catalog.activities.filter(a => a.status === 'published' && a.certificationAssociations.some(c => c.certification === 'a-plus-core-2'));
@@ -252,7 +252,7 @@ const server = http.createServer(async (request, response) => {
     const touchPage = await mobile.newPage();
     await touchPage.goto(`${origin}${prefix}/practice/pbqs/`);
     await touchPage.locator('#pbq-certification').selectOption('network-plus');
-    assert.equal(await touchPage.locator('[data-pbq-id]').count(), 10);
+    assert.equal(await touchPage.locator('[data-pbq-id]').count(), 11);
     await touchPage.getByRole('button', { name: 'Clear Filters' }).tap();
     assert.equal(await touchPage.locator('[data-pbq-id]').count(), publishedCount);
     await mobile.close();

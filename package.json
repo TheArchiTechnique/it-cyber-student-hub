@@ -18,7 +18,8 @@
     "test:practice-tests": "node tests/practice-tests.mjs && node tests/certification-mode.mjs && node tests/practice-tests-browser.cjs --local && node tests/certification-mode-browser.cjs --local",
     "test:network-plus-physical-cabling": "node tests/network-plus-physical-cabling.cjs",
     "test:network-plus-subnetting": "node tests/network-plus-subnetting.mjs",
-    "test:network-plus-device-placement": "node tests/network-plus-device-placement.cjs"
+    "test:network-plus-device-placement": "node tests/network-plus-device-placement.cjs",
+    "test:network-plus-vlsm-merger": "node tests/network-plus-vlsm-merger.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1"
