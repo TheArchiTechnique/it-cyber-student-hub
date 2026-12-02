@@ -59,12 +59,29 @@ for (const [index, fixture] of fixtures.entries()) {
   assert.equal(partial.bonusScore,2); assert.equal(partial.bonusIncorrect,1); assert.equal(partial.bonusUnanswered,3);
   const wrong = M.grade(scenario,Array.from({length:3},()=>({subnet:'wrong',first:'wrong',last:'wrong'})));
   assert.equal(wrong.coreScore,0); assert.equal(wrong.coreUnanswered,0); assert.equal(wrong.bonusIncorrect,6);
+  for (let coreScore=0; coreScore<=3; coreScore++) for (let bonusScore=0; bonusScore<=6; bonusScore++) {
+    const answers=solved(scenario).map((answer,i)=>({subnet:i<coreScore ? answer.subnet : 'wrong',
+      first:2*i<bonusScore ? answer.first : '', last:2*i+1<bonusScore ? answer.last : ''}));
+    const result=M.grade(scenario,answers);
+    assert.equal(result.coreScore,coreScore); assert.equal(result.bonusScore,bonusScore);
+    assert.equal(result.coreComplete,coreScore===3,'Bonus performance cannot change core completion');
+    assert.equal(result.bonusUnanswered,6-bonusScore); assert.equal(result.bonusIncorrect,0);
+  }
   assert.deepEqual(M.grade(scenario,solved(scenario)),full,'Repeated grading is deterministic');
 }
 assert.equal(JSON.stringify(M.scenarios), original,'Building, option generation, and grading preserve approved scenario data');
 for (const indices of Object.values(positions)) assert.ok(indices.size > 5,'Correct answers occupy varied positions');
 for (const [devices,growth,expected] of [[100,10,110],[230,10,253],[58,20,70],[135,90,257],[100,27,127]]) assert.equal(M.projectedHosts(devices,growth),expected);
-for (const [hosts,prefix] of [[2,30],[62,26],[63,25],[126,25],[127,24],[254,24],[255,23]]) assert.equal(M.smallestPrefix(hosts),prefix);
+for (const [hosts,prefix] of [[2,30],[62,26],[63,25],[126,25],[127,24],[254,24],[255,23],[510,23],[511,22],
+  [1022,22],[1023,21],[2046,21],[2047,20],[4094,20],[4095,19],[8190,19],[8191,18]]) assert.equal(M.smallestPrefix(hosts),prefix);
+for (const [devices,growth,hosts,prefix] of [[248,25,310,23],[20,25,25,27],[840,25,1050,21],[101,25,127,24]]) {
+  assert.equal(M.projectedHosts(devices,growth),hosts);
+  assert.equal(M.smallestPrefix(M.projectedHosts(devices,growth)),prefix);
+}
+for (const capacity of [62,126,254,510,1022,2046,4094,8190]) {
+  const unchanged=M.projectedHosts(capacity/2,100);
+  assert.equal(unchanged,capacity); assert.equal(2**(32-M.smallestPrefix(unchanged))-2,capacity,'An exact capacity match does not increase subnet size');
+}
 for (const ip of ['0.0.0.0','10.72.63.255','172.22.73.255','192.168.89.255','255.255.255.255']) assert.equal(M.intToIp(M.ipToInt(ip)),ip);
 for (const ip of ['256.0.0.1','1.2.3','1.2.3.4.5','a.0.0.1','-1.0.0.1']) assert.throws(()=>M.ipToInt(ip));
 for (const cidr of ['10.72.1.0/16','10.0.0.0/33','10.0.0.0/','10.0.0.0/24x']) assert.throws(()=>M.parseCidr(cidr));
@@ -171,6 +188,11 @@ async function browserTests() {
         await field(0,'subnet').selectOption(fixture.companies[0].cidr);
         await field(1,'subnet').selectOption(await wrongValue(1,'subnet',fixture.companies[1].cidr));
         await check(1,0);assert.match(await page.locator('#summaryText').textContent(),/1 correct, 1 incorrect, and 1 unanswered/);
+        await field(2,'subnet').selectOption(fixture.companies[2].cidr);await check(2,0);
+        await selectBonus(fixture);await check(2,6);
+        assert.match(await page.locator('#summaryText').textContent(),/needs revision: 2 correct, 1 incorrect, and 0 unanswered/);
+        for(let i=0;i<3;i++)await field(i,'subnet').selectOption('');
+        await check(0,6);assert.match(await page.locator('#summaryText').textContent(),/incomplete: 0 correct, 0 incorrect, and 3 unanswered/);
         for(const [i,c]of fixture.companies.entries())for(const [key,answer]of [['subnet',c.cidr],['first',c.network],['last',c.broadcast]])await field(i,key).selectOption(await wrongValue(i,key,answer));
         await check(0,0); assert.match(await page.locator('#summaryText').textContent(),/needs revision/);
         assert.match(await page.locator('#bonusSummary').textContent(),/6 incorrect, and 0 unanswered/);

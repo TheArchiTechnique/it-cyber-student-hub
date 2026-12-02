@@ -252,7 +252,7 @@ const server = http.createServer(async (request, response) => {
     const touchPage = await mobile.newPage();
     await touchPage.goto(`${origin}${prefix}/practice/pbqs/`);
     await touchPage.locator('#pbq-certification').selectOption('network-plus');
-    assert.equal(await touchPage.locator('[data-pbq-id]').count(), 10);
+    assert.equal(await touchPage.locator('[data-pbq-id]').count(), 11);
     await touchPage.getByRole('button', { name: 'Clear Filters' }).tap();
     assert.equal(await touchPage.locator('[data-pbq-id]').count(), publishedCount);
     await mobile.close();
