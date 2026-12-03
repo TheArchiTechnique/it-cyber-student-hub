@@ -10,9 +10,13 @@ Choose **Practice Mode** for a focused review or **Certification Mode** for a ti
 
     Use the 104-question bank for focused practice or a 90-question, 90-minute MCQ-only certification simulation for CompTIA A+ Core 2 (220-1202).
 
+- [Network+ Practice Tests](network-plus.md)
+
+    Use the 120-question bank for focused practice or a 90-question, 90-minute MCQ-only certification simulation for CompTIA Network+ (N10-009).
+
 ## Practice Mode
 
-Select domains, individual objectives, and a question count. The bank covers all four Core 2 domains and all 36 objectives, with at least two questions per objective.
+Select domains, individual objectives, and a question count from your certification's question bank. The Core 2 bank covers four domains and 36 objectives. The Network+ bank covers five domains and 25 objectives.
 
 Choose whether to see correct answers and detailed explanations. Explanations identify the correct answer, so they require correct-answer feedback. You can receive feedback after completing the test or after explicitly checking each answer. Once feedback is revealed, that response is locked.
 
@@ -20,7 +24,7 @@ Choose whether to see correct answers and detailed explanations. Explanations id
 
 Start a fixed examination with **90 questions and 90 minutes**. The timer begins when you select **Start Exam** and continues during navigation, whiteboard use, tab changes, and browser closure or refresh. The original deadline applies when you return.
 
-The simulation selects 25 Operating Systems, 25 Security, 21 Software Troubleshooting, and 19 Operational Procedures questions, with broad objective coverage within each domain. The question count, domains, and feedback timing are fixed. Correct answers, explanations, and educational links are available after submission.
+The simulation uses the domain allocation for your certification and samples across its objectives. The question count, domains, and feedback timing are fixed. Correct answers, explanations, and available study links appear after submission.
 
 Skip questions, use **Flag for Review**, and return through the question navigator. You can change answers until submission. **Submit Exam** shows the answered, unanswered, and flagged totals and remaining time before asking for confirmation. At the deadline, the current responses are submitted automatically. Five-minute and one-minute notices do not interrupt your work.
 

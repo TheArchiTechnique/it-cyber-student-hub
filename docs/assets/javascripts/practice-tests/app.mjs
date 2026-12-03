@@ -1,7 +1,7 @@
 import { certifications } from './registry.mjs';
 import { mountWhiteboard } from './whiteboard.mjs';
 import { createExamClock, formatTime } from './exam-clock.mjs';
-import { validateBank, eligibleQuestions, validateConfig, certificationConfig, certificationAvailability, createSession, answer, finalizeAnswer, toggleFlag, submit, expireSession, remainingTime, timeUsed, timeWarning, feedbackPolicy, grade, loadSession, saveSession, resourceURL } from './engine.mjs';
+import { validateBank, eligibleQuestions, validateConfig, certificationConfig, certificationAvailability, createSession, answer, finalizeAnswer, toggleFlag, submit, expireSession, remainingTime, timeUsed, timeWarning, feedbackPolicy, grade, loadSession, saveSession, resourceURL, selectionCount } from './engine.mjs';
 
 const $ = id => document.getElementById(id);
 const docsBase = new URL('../../../', location.href);
@@ -28,7 +28,7 @@ function node(tag, attrs = {}, ...children) {
 }
 
 function persist() {
-  const saved = saveSession(storage, session);
+  const saved = saveSession(storage, session, exam);
   saveSucceeded = saved;
   $('save-status').textContent = saved
     ? 'Progress is saved in this browser.'
@@ -106,7 +106,7 @@ function buildCertificationIntroduction() {
   const available = certificationAvailability(exam, bank), policy = exam.certificationMode;
   $('mode-certification').disabled = !policy?.implemented;
   $('certification-facts').replaceChildren(...[
-    ['Certification', exam.title], ['Exam version', exam.examVersion],
+    ['Certification', exam.title], ['Exam version', [exam.examVersion, exam.examGeneration].filter(Boolean).join(' ')],
     ['Questions', `${policy?.questionCount ?? 'Unavailable'} MCQs`], ['Time limit', `${policy?.minutes ?? 'Unavailable'} minutes`]
   ].map(([label, value]) => node('div', {}, node('dt', {}, label), node('dd', {}, value))));
   $('certification-allocation').replaceChildren();
@@ -224,6 +224,19 @@ function navigate(index) {
   session.current = index; persist(); renderQuestion(); $('question-title').focus();
 }
 
+function renderExhibit(exhibit) {
+  const { title } = exhibit;
+  if (exhibit.type === 'text') return node('pre', { tabindex: '0', 'aria-label': title }, exhibit.text);
+  if (exhibit.type === 'image') {
+    return node('figure', { class: 'exam-exhibit' },
+      node('img', { src: new URL(exhibit.path, docsBase).href, alt: exhibit.alt }), node('figcaption', {}, title));
+  }
+  const table = node('table', {}, node('caption', {}, title),
+    node('thead', {}, node('tr', {}, ...exhibit.headers.map(label => node('th', { scope: 'col' }, label)))),
+    node('tbody', {}, ...exhibit.rows.map(row => node('tr', {}, ...row.map(cell => node('td', {}, cell))))));
+  return node('div', { class: 'table-scroll', tabindex: '0', 'aria-label': title }, table);
+}
+
 function renderQuestion() {
   const q = bank.questions.find(item => item.id === session.questionIds[session.current]);
   const locked = session.status === 'submitted' || session.finalized.includes(q.id);
@@ -231,7 +244,8 @@ function renderQuestion() {
   $('question-title').textContent = session.status === 'submitted' ? `Review question ${session.current + 1}` : `Question ${session.current + 1}`;
   $('question-body').replaceChildren(node('p', {}, q.stem));
   if (q.evidence) $('question-body').append(node('pre', { tabindex: '0', 'aria-label': 'Technical evidence' }, q.evidence));
-  $('answer-instructions').textContent = q.type === 'multiple' ? `Select ${q.correct.length} answers. All required choices must be correct for credit.` : 'Select one answer.';
+  for (const exhibit of q.exhibits ?? []) $('question-body').append(renderExhibit(exhibit));
+  $('answer-instructions').textContent = q.type === 'multiple' ? `Select ${selectionCount(q)} answers. All required choices must be correct for credit.` : 'Select one answer.';
   const options = session.choiceOrder[q.id].map((id, index) => {
     const choice = q.choices.find(c => c.id === id);
     const input = node('input', { type: q.type === 'single' ? 'radio' : 'checkbox', name: 'answer', value: id, id: `choice-${id}`, checked: session.answers[q.id]?.includes(id), disabled: locked });
@@ -241,7 +255,7 @@ function renderQuestion() {
       const selected = [...$('answer-options').querySelectorAll('input:checked')].map(item => item.value);
       if (!answer(session, bank, q.id, selected, at)) {
         input.checked = !input.checked;
-        $('answer-status').textContent = `Choose no more than ${q.correct.length} answers.`;
+        $('answer-status').textContent = `Choose no more than ${selectionCount(q)} answers.`;
         return;
       }
       persist(); renderNavigator(); updateAnswerStatus(q, locked);
@@ -258,8 +272,8 @@ function renderQuestion() {
 function updateAnswerStatus(q, locked) {
   const count = session.answers[q.id]?.length || 0;
   $('answer-status').textContent = locked ? (session.status === 'submitted' ? 'Submitted response. Answers can no longer be changed.' : 'Feedback revealed. This response is locked.')
-    : count ? `${saveSucceeded ? 'Answer saved' : 'Answer recorded in memory'}${q.type === 'multiple' ? ` · ${count} of ${q.correct.length} selected` : ''}. You can change it until ${timed() ? 'submission' : 'it is finalized'}.` : 'No answer selected.';
-  $('check-answer').disabled = count !== q.correct.length;
+    : count ? `${saveSucceeded ? 'Answer saved' : 'Answer recorded in memory'}${q.type === 'multiple' ? ` · ${count} of ${selectionCount(q)} selected` : ''}. You can change it until ${timed() ? 'submission' : 'it is finalized'}.` : 'No answer selected.';
+  $('check-answer').disabled = count !== selectionCount(q);
 }
 
 function renderFeedback(q) {
@@ -272,7 +286,10 @@ function renderFeedback(q) {
     const index = session.choiceOrder[q.id].indexOf(id); return `${String.fromCharCode(65 + index)}. ${q.choices.find(c => c.id === id).text}`;
   });
   $('feedback').append(node('p', {}, `Correct answer${correct.length > 1 ? 's' : ''}: ${correct.join('; ')}`));
-  if (session.status === 'submitted') $('feedback').append(node('p', { class: 'muted' }, `${q.domain} ${exam.domains.find(d => d.id === q.domain).name} · Objectives: ${q.objectives.join(', ')}`));
+  if (session.status === 'submitted') {
+    $('feedback').append(node('p', { class: 'muted' }, `${q.domain} ${exam.domains.find(d => d.id === q.domain).name} · Objectives: ${q.objectives.join(', ')}`));
+    if (q.secondaryObjectives?.length) $('feedback').append(node('p', { class: 'muted' }, `Related objectives: ${q.secondaryObjectives.join(', ')}`));
+  }
   if (!policy.explanations) return;
   $('feedback').append(node('h3', {}, 'Why this answer fits'), node('p', {}, q.explanation));
   for (const [index, id] of session.choiceOrder[q.id].entries()) {
@@ -375,32 +392,41 @@ window.addEventListener('focus', refreshTimer);
 window.addEventListener('pageshow', refreshTimer);
 window.addEventListener('pagehide', refreshTimer);
 
-async function loadCertification(id) {
-  const item = certifications.find(cert => cert.id === id && cert.metadata && cert.bank);
-  if (!item) throw new Error('This certification does not have a validated bank yet.');
-  const read = async file => { const response = await fetch(new URL(file, dataBase)); if (!response.ok) throw new Error('Practice data could not be loaded.'); return response.json(); };
+async function start() {
+  const available = certifications.filter(cert => cert.published && cert.metadata && cert.bank);
+  const url = new URL(location.href);
+  const requested = url.searchParams.get('certification');
+  const item = requested === null ? available[0] : available.find(cert => cert.id === requested);
+  if (!item) throw new Error('This certification does not have a published question bank.');
+  const read = async file => {
+    const response = await fetch(new URL(file, dataBase));
+    if (!response.ok) throw new Error('Practice data could not be loaded.');
+    return response.json();
+  };
   [exam, bank] = await Promise.all([read(item.metadata), read(item.bank)]);
-  const errors = validateBank(exam, bank);
-  if (errors.length) throw new Error('The question bank did not pass validation.');
+  if (exam?.id !== item.id || exam.examVersion !== item.examVersion || validateBank(exam, bank).length) {
+    throw new Error('The question bank did not pass validation.');
+  }
+  $('certification').replaceChildren(...available.map(cert => node('option', { value: cert.id }, `${cert.title} (${cert.examVersion})`)));
+  $('certification').value = item.id;
   $('certification-link').href = new URL(`certifications/comptia/${exam.id}/`, docsBase).href;
   $('certification-link').textContent = exam.title.replace('CompTIA ', '');
+  if (exam.id !== 'a-plus-core-2') {
+    const title = `${exam.title} Practice Tests`;
+    $('page-title').textContent = title;
+    document.title = `${title} | IT & Cybersecurity Student Hub`;
+    $('practice-description').textContent = `Use the ${bank.questions.length}-question bank to practice across ${exam.domains.length} domains. Select the areas you want to practice.`;
+  }
   buildConfiguration();
-}
-
-async function start() {
-  const available = certifications.filter(cert => cert.metadata && cert.bank);
-  $('certification').replaceChildren(...available.map(cert => node('option', { value: cert.id }, `${cert.title} (${cert.examVersion})`)));
-  // Only implemented banks are selectable; future registry entries have no launch UI.
-  await loadCertification(available[0].id);
   const saved = loadSession(storage, exam, bank, now());
   session = saved.session; $('notice').textContent = saved.notice;
   if (!saved.available) $('save-status').textContent = 'Saved progress is unavailable. Keep this tab open if browser storage is blocked.';
   $('setup').hidden = Boolean(session);
   if (session) { persist(); revealTest(); }
-  $('certification').addEventListener('change', async () => {
+  $('certification').addEventListener('change', () => {
     if (session) { $('certification').value = exam.id; return; }
-    try { await loadCertification($('certification').value); }
-    catch (error) { $('notice').textContent = error.message; $('start-test').disabled = true; $('start-exam').disabled = true; }
+    url.searchParams.set('certification', $('certification').value);
+    location.assign(url);
   });
 }
 
