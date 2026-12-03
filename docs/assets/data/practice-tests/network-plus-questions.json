@@ -1,7 +1,7 @@
 {
   "certification": "network-plus",
   "examVersion": "N10-009",
-  "version": "2026-12-03.4",
+  "version": "2026-12-03.5",
   "questions": [
     {
       "id": "net-001",
@@ -348,7 +348,7 @@
       "type": "single",
       "selectCount": 1,
       "difficulty": "applied",
-      "stem": "A virtual firewall permits an approved application through TCP port 443. A reverse proxy terminates TLS before sending the request to the application on a dedicated inspection segment. The team must automatically stop requests matching a known malicious payload signature without blocking ordinary requests to the service. Which deployment meets the requirement?",
+      "stem": "A virtual firewall permits an approved application through TCP port 443. A reverse proxy terminates TLS and forwards requests to the application as unencrypted HTTP on a dedicated inspection segment. The team must automatically stop requests matching a known malicious payload signature without blocking ordinary requests to the service. Which deployment meets the requirement?",
       "choices": [
         {
           "id": "a",
@@ -374,12 +374,12 @@
       "correct": [
         "b"
       ],
-      "explanation": "The proxy establishes where the signature is visible. An inline IPS on that segment can enforce a payload decision before traffic reaches the application, while a passive sensor on a mirror port can only observe its copy.",
+      "explanation": "The proxy-to-application segment carries HTTP in cleartext, so the signature is visible there. An inline IPS can block matching requests before they reach the application. A passive sensor on a mirror port observes only a copy.",
       "resources": [],
       "status": "validated",
       "validation": {
         "checkedOn": "2026-12-03",
-        "review": "Checked inline virtual network IPS versus passive detection against the objective, keyed set, and each distractor.",
+        "review": "Verified inline blocking on the HTTP segment and distinguished TLS termination from backend encryption.",
         "sources": [
           {
             "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
@@ -388,6 +388,10 @@
           {
             "title": "NIST SP 800-94: Guide to intrusion detection and prevention systems",
             "url": "https://csrc.nist.gov/pubs/sp/800/94/final"
+          },
+          {
+            "title": "AWS: Application Load Balancer target-group protocols",
+            "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html"
           }
         ]
       }
@@ -2912,7 +2916,7 @@
       "type": "single",
       "selectCount": 1,
       "difficulty": "applied",
-      "stem": "A campus must keep a single employee SSID. It serves both 5 GHz-only clients and Wi-Fi 6E clients. All clients support the selected enterprise authentication, and the survey confirms adequate 6 GHz coverage in the work area. Which configuration can encourage eligible clients onto 6 GHz while preserving access for 5 GHz-only clients?",
+      "stem": "A campus must keep a single employee SSID. It serves both 5 GHz-only clients and Wi-Fi 6E clients. Both groups support WPA3-Enterprise and protected management frames (PMF), and the survey confirms adequate 6 GHz coverage in the work area. Which configuration can encourage eligible clients onto 6 GHz while preserving access for 5 GHz-only clients?",
       "choices": [
         {
           "id": "a",
@@ -2938,12 +2942,12 @@
       "correct": [
         "a"
       ],
-      "explanation": "Wi-Fi 6E can operate on 6 GHz, but the older client group still needs 5 GHz. Advertise the same network on both and use a supported band preference to encourage 6 GHz associations. Clients and vendor support determine how steering behaves.",
+      "explanation": "Wi-Fi 6E can use 6 GHz, while the older client group still needs 5 GHz. The shared WPA3-Enterprise configuration with PMF meets the 6 GHz security requirements and is supported by both groups. Advertise one SSID on both bands and use a supported band preference to encourage eligible clients to choose 6 GHz. The client still makes the association decision.",
       "resources": [],
       "status": "validated",
       "validation": {
         "checkedOn": "2026-12-03",
-        "review": "Checked 6 GHz and 5 GHz coexistence with band preference against the objective, keyed set, and each distractor.",
+        "review": "Verified the 6 GHz security requirements, compatibility on both bands, and the limits of client steering.",
         "sources": [
           {
             "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
@@ -2956,6 +2960,10 @@
           {
             "title": "Cisco: 6 GHz client steering",
             "url": "https://www.cisco.com/c/en/us/td/docs/wireless/access_point/technical-reference/cat9136-series-ap-deployment-guide.html"
+          },
+          {
+            "title": "Cisco: 6 GHz security and protected management frames",
+            "url": "https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9164-series-access-points/catalyst-9166i-9164i-dg.html"
           }
         ]
       }
@@ -3268,38 +3276,38 @@
       "type": "single",
       "selectCount": 1,
       "difficulty": "analysis",
-      "stem": "A 120 V network rack draws 680 W at a power factor of 0.80. Its equipment must stay up for at least 15 minutes at that load. The exhibit shows compatible 120 V UPS candidates with manufacturer runtime data. Which UPS meets the watt, VA, and runtime requirements?",
+      "stem": "A 120 V network rack draws 680 W at a power factor of 0.80. Its equipment must stay up for at least 15 minutes at that load. The exhibit shows compatible 120 V UPS candidates with manufacturer runtime data. What is the rack’s apparent power, and which UPS meets the load and runtime requirements?",
       "choices": [
         {
           "id": "a",
-          "text": "UPS B",
-          "explanation": "Its 1000 VA rating is sufficient, but the 650 W rating is below the real load."
+          "text": "850 VA with UPS B.",
+          "explanation": "The apparent power is correct. UPS B can supply 1000 VA, but its 650 W rating is below the 680 W real load."
         },
         {
           "id": "b",
-          "text": "UPS A",
-          "explanation": "It can supply 680 W, but its 750 VA capacity is below the required 850 VA."
+          "text": "816 VA with UPS C.",
+          "explanation": "UPS C meets the power and runtime requirements. Adding 20% to the wattage gives 816, but apparent power is found by dividing 680 W by 0.80."
         },
         {
           "id": "c",
-          "text": "UPS C",
-          "explanation": "It supports both 680 W and 850 VA, and its stated 18-minute runtime meets the requirement."
+          "text": "850 VA with UPS C.",
+          "explanation": "The rack needs 850 VA and 680 W. UPS C supports both and provides 18 minutes at that load."
         },
         {
           "id": "d",
-          "text": "UPS D",
-          "explanation": "Both output ratings are sufficient, but the load-specific runtime is only nine minutes."
+          "text": "816 VA with UPS D.",
+          "explanation": "The rack needs 850 VA. UPS D meets the watt and VA requirements, but its nine-minute runtime also falls short."
         }
       ],
       "correct": [
         "c"
       ],
-      "explanation": "Calculate apparent power as real power divided by power factor, so 680 ÷ 0.80 = 850 VA. Eliminate units rated below either 680 W or 850 VA. Of the remaining units, only UPS C provides at least 15 minutes at the specified load.",
+      "explanation": "Apparent power equals real power divided by power factor, so 680 ÷ 0.80 = 850 VA. UPS A falls short on VA, and UPS B falls short on watts. UPS C and UPS D pass both power checks, but only UPS C provides at least 15 minutes at the specified load.",
       "resources": [],
       "status": "validated",
       "validation": {
         "checkedOn": "2026-12-03",
-        "review": "Checked uPS watts, apparent power, and load-specific runtime against the objective, keyed set, and each distractor.",
+        "review": "Independently recomputed 850 VA and checked both output limits and load-specific runtime. The exhibit does not disclose the calculation result.",
         "sources": [
           {
             "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
@@ -3308,6 +3316,10 @@
           {
             "title": "Schneider Electric: UPS sizing and battery runtime",
             "url": "https://www.se.com/us/en/work/support/product-support/ups-buying-guide-for-selecting-a-battery-backup-system/"
+          },
+          {
+            "title": "Schneider Electric: Understanding power factor",
+            "url": "https://ckm-content.se.com/ckmContent/sfc/servlet.shepherd/document/download/0691H00000FWbpSQAT"
           }
         ]
       },
@@ -3319,7 +3331,7 @@
             "Model",
             "Output rating",
             "Real power limit",
-            "Runtime at 680 W and 850 VA"
+            "Runtime at the specified rack load"
           ],
           "rows": [
             [
@@ -4547,11 +4559,11 @@
       "type": "single",
       "selectCount": 1,
       "difficulty": "applied",
-      "stem": "A new IPv6 VLAN needs hosts to form global addresses automatically without obtaining address leases. Hosts must also learn how to reach off-link IPv6 destinations. Which router behavior provides both?",
+      "stem": "A new IPv6 VLAN needs hosts to form globally routable unicast addresses automatically without obtaining address leases. Hosts must also learn how to reach off-link IPv6 destinations. Which router behavior provides both?",
       "choices": [
         {
           "id": "a",
-          "text": "Advertise an autonomous /64 prefix with a router lifetime of zero.",
+          "text": "Advertise the VLAN’s global unicast /64 with the autonomous flag and a router lifetime of zero.",
           "explanation": "Hosts can form addresses from the prefix, but the sender will not be learned as a default router."
         },
         {
@@ -4561,8 +4573,8 @@
         },
         {
           "id": "c",
-          "text": "Advertise a /64 with the autonomous flag and a nonzero router lifetime.",
-          "explanation": "The autonomous prefix allows SLAAC address formation, and the router lifetime makes the sender eligible as a default router."
+          "text": "Advertise the VLAN’s global unicast /64 with the autonomous flag and a nonzero router lifetime.",
+          "explanation": "The autonomous flag lets hosts form global addresses from the prefix. The nonzero lifetime makes the advertising router eligible as a default router."
         },
         {
           "id": "d",
@@ -4573,12 +4585,12 @@
       "correct": [
         "c"
       ],
-      "explanation": "A Router Advertisement carries two relevant pieces of information. An autonomous prefix enables the host to form its own address. The router lifetime lets the host install the advertising router as a default route. SLAAC does not require an address lease.",
+      "explanation": "The Prefix Information option and Router Lifetime field in a Router Advertisement serve different purposes. The autonomous flag on the VLAN’s global unicast /64 lets hosts form addresses without leases. A nonzero Router Lifetime lets hosts add the advertising router to their default-router list.",
       "resources": [],
       "status": "validated",
       "validation": {
         "checkedOn": "2026-12-03",
-        "review": "Checked sLAAC prefix and IPv6 default router learning against the objective, keyed set, and each distractor.",
+        "review": "Verified the advertised global prefix, autonomous flag, and the separate lifetime used for default-router discovery.",
         "sources": [
           {
             "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
@@ -5103,7 +5115,7 @@
         },
         {
           "id": "b",
-          "text": "Issue a certificate for the console name and deploy the private CA trust chain.",
+          "text": "A certificate for the console’s DNS name, with managed workstations configured to trust the private CA root.",
           "explanation": "Clients can validate the chain to an approved root and verify that the certificate identifies the console they contacted."
         },
         {
@@ -5120,12 +5132,12 @@
       "correct": [
         "b"
       ],
-      "explanation": "A successful certificate check needs both a trusted certification path and a matching service identity. Issue a certificate with the correct DNS name and distribute the approved trust chain. Encryption at rest serves a different purpose.",
+      "explanation": "The console presents a certificate for its DNS name and any required intermediate certificates. The workstations trust the private CA root and check that the server’s certificate chains to that root and matches the console name. This validates the server without a browser exception.",
       "resources": [],
       "status": "validated",
       "validation": {
         "checkedOn": "2026-12-03",
-        "review": "Checked private PKI and TLS service identity against the objective, keyed set, and each distractor.",
+        "review": "Verified the server identity, intermediate chain, and client trust anchor against the TLS identity and PKI specifications.",
         "sources": [
           {
             "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
@@ -5285,18 +5297,18 @@
       "choices": [
         {
           "id": "a",
-          "text": "Keep a restricted OT boundary and forward the reports to a collector outside the region.",
+          "text": "Allow only sensor reporting across the OT boundary and send it to a collector outside the region.",
           "explanation": "Network segmentation limits access, but the off-region collector violates the contract."
         },
         {
           "id": "b",
-          "text": "Use a regional collector and allow only sensor reporting across the OT boundary.",
-          "explanation": "Limited communication provides the readings without permitting arbitrary access to controllers or exporting the reports."
+          "text": "Place the collector and dashboard in the plant’s region and allow only sensor reporting across the OT boundary.",
+          "explanation": "The reports are collected and displayed in the required region. The boundary permits only reporting traffic, so dashboard users cannot send commands to controllers."
         },
         {
           "id": "c",
-          "text": "Place the dashboard and controllers on the same corporate VLAN and use a regional collector.",
-          "explanation": "The reports stay local, but shared network reachability does not enforce the required controller isolation."
+          "text": "Place the dashboard, collector, and controllers in the same regional corporate VLAN.",
+          "explanation": "The reports stay in the region, but placing the dashboard and controllers on the same unsegmented VLAN allows the access the plant needs to prevent."
         },
         {
           "id": "d",
@@ -5307,12 +5319,12 @@
       "correct": [
         "b"
       ],
-      "explanation": "Apply the two controls at their respective boundaries. Restrict what can cross between OT and enterprise systems to the telemetry flow, and place the collector within the contractually approved region. Encryption does not substitute for either decision.",
+      "explanation": "Keep both systems that receive the reports in the plant’s region. Limit traffic across the operational technology (OT) boundary to the sensor-to-collector reporting flow. This gives staff the readings without giving the dashboard a path to administer the controllers.",
       "resources": [],
       "status": "validated",
       "validation": {
         "checkedOn": "2026-12-03",
-        "review": "Checked oT segmentation, least privilege, and data locality against the objective, keyed set, and each distractor.",
+        "review": "Verified that the collector and dashboard meet the scenario’s locality requirement and that the permitted flow enforces the OT boundary.",
         "sources": [
           {
             "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
@@ -5495,17 +5507,17 @@
       "type": "single",
       "selectCount": 1,
       "difficulty": "applied",
-      "stem": "Some fresh connections on a visit-room VLAN lose access to company resources. The capture below shows both offers for the same request from one client. Only the central service is authorized to issue leases. What most likely caused the inconsistent client settings?",
+      "stem": "Some devices on a visitor-room VLAN lose access to company resources after joining the network. The capture shows two offers to an affected client and the lease it installed. Only the central service is authorized to issue leases. What most likely caused the inconsistent client settings?",
       "choices": [
         {
           "id": "a",
-          "text": "The gateway address was poisoned in the ARP cache.",
-          "explanation": "That could alter where frames go after configuration. The evidence here shows conflicting values delivered during DHCP."
+          "text": "An incorrect MAC address was learned for the default gateway IP.",
+          "explanation": "An incorrect ARP binding can misdirect frames. Here the DHCP exchange changes the default gateway IP itself."
         },
         {
           "id": "b",
-          "text": "An unauthorized DHCP server responded from the visit-room segment.",
-          "explanation": "An additional server offered competing settings and clients that accept its lease can lose expected reachability."
+          "text": "An unauthorized DHCP server responded from the visitor-room segment.",
+          "explanation": "The extra server offered and acknowledged a lease with the wrong router option. The client installed that value as its default gateway."
         },
         {
           "id": "c",
@@ -5521,12 +5533,12 @@
       "correct": [
         "b"
       ],
-      "explanation": "Identify which service supplied the differing settings. The authorized server offered the expected gateway, but an endpoint on an access port issued a competing offer. Receiving inconsistent addressing at lease time fits a rogue DHCP service.",
+      "explanation": "The client received offers from two sources. Its lease uses the router option from the DHCPACK that arrived through a visitor-room access port. That confirms the rogue DHCP service supplied the incorrect gateway configuration.",
       "resources": [],
       "status": "validated",
       "validation": {
         "checkedOn": "2026-12-03",
-        "review": "Checked rogue DHCP service inferred from competing offers against the objective, keyed set, and each distractor.",
+        "review": "Verified that the exchange distinguishes competing offers from the acknowledged configuration installed by the client.",
         "sources": [
           {
             "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
@@ -5545,8 +5557,8 @@
       "exhibits": [
         {
           "type": "text",
-          "title": "DHCP offers for one Discover",
-          "text": "Authorized server   offer gateway 192.0.2.1\nVisit-room access port 17   unexpected offer gateway 192.0.2.99\nAffected client   accepted offer with gateway 192.0.2.99"
+          "title": "DHCP exchange for one client",
+          "text": "Authorized server          DHCPOFFER   Router: 192.0.2.1\nVisitor-room access port 17 DHCPOFFER   Router: 192.0.2.99\nVisitor-room access port 17 DHCPACK     Router: 192.0.2.99\nClient lease after ACK     Default gateway: 192.0.2.99"
         }
       ]
     },
@@ -5841,12 +5853,12 @@
       "type": "single",
       "selectCount": 1,
       "difficulty": "applied",
-      "stem": "A lab requires wired desk ports to grant production VLAN access only after a managed laptop proves possession of a valid device certificate. The access switches and authentication server support enterprise network admission. Which control should the administrator configure?",
+      "stem": "A lab requires wired desk ports to grant production VLAN access only after a managed laptop presents a valid device certificate and proves it holds the matching private key. The access switches and authentication server support enterprise network admission. Which control should the administrator configure?",
       "choices": [
         {
           "id": "a",
           "text": "Use 802.1X with EAP-TLS for port admission.",
-          "explanation": "EAP-TLS can authenticate the managed endpoint with its certificate before the switch authorizes access."
+          "explanation": "EAP-TLS validates the device certificate and verifies possession of the matching private key before the switch grants access."
         },
         {
           "id": "b",
@@ -5861,18 +5873,18 @@
         {
           "id": "d",
           "text": "Switch port security based only on a saved MAC address.",
-          "explanation": "A saved hardware address is not proof that the endpoint holds a certificate or its private key."
+          "explanation": "A saved hardware address cannot prove the endpoint holds the private key for a valid device certificate."
         }
       ],
       "correct": [
         "a"
       ],
-      "explanation": "Network admission and traffic filtering answer different questions. An 802.1X authenticator gates the port using an authentication result. EAP-TLS supplies certificate-based identity proof, after which policy can grant the production VLAN.",
+      "explanation": "The switch uses 802.1X to control admission. EAP-TLS lets the authentication server validate the endpoint’s certificate and verify that it controls the matching private key. After successful authentication, policy can authorize the production VLAN.",
       "resources": [],
       "status": "validated",
       "validation": {
         "checkedOn": "2026-12-03",
-        "review": "Checked wired 802.1X with certificate-based network admission against the objective, keyed set, and each distractor.",
+        "review": "Verified the distinction between validating a certificate and proving possession of its matching private key.",
         "sources": [
           {
             "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
@@ -5885,6 +5897,10 @@
           {
             "title": "RFC 2865: Remote Authentication Dial In User Service",
             "url": "https://www.rfc-editor.org/rfc/rfc2865.html"
+          },
+          {
+            "title": "RFC 8446: TLS 1.3 CertificateVerify",
+            "url": "https://www.rfc-editor.org/rfc/rfc8446.html#section-4.4.3"
           }
         ]
       }
@@ -6270,7 +6286,7 @@
       "type": "single",
       "selectCount": 1,
       "difficulty": "applied",
-      "stem": "A distribution switch fault has been isolated. The technician has a verified replacement, but the shared switch carries several production VLANs and no repair window or rollback plan has been established. What should happen next?",
+      "stem": "A technician receives the handoff below for a failing production distribution switch. What should the technician do next?",
       "choices": [
         {
           "id": "a",
@@ -6444,12 +6460,12 @@
       "correct": [
         "a"
       ],
-      "explanation": "A simple pin continuity check cannot tell whether the two conductors assigned to one circuit actually twist around one another. Check the pair assignment and near-end crosstalk result together before accepting the termination.",
+      "explanation": "Pins 3 and 6 carry one Ethernet pair. The visual check shows conductors from two different twists: white/green and solid blue. Terminating both ends identically preserves pin continuity, but the split pair can fail near-end crosstalk testing.",
       "resources": [],
       "status": "validated",
       "validation": {
         "checkedOn": "2026-12-03",
-        "review": "Checked split pair diagnosis despite pin continuity against the objective, keyed set, and each distractor.",
+        "review": "Verified that end-to-end continuity, visible conductor colors, and failed near-end crosstalk distinguish a split pair from a reversal or open.",
         "sources": [
           {
             "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
@@ -6487,8 +6503,8 @@
               "Pass"
             ],
             [
-              "Pair composition at pins 3 and 6",
-              "Conductors are from two different physical pairs"
+              "Visual inspection at both jacks",
+              "Pin 3: white/green. Pin 6: solid blue."
             ],
             [
               "Near-end crosstalk",
@@ -6709,7 +6725,7 @@
       "status": "validated",
       "validation": {
         "checkedOn": "2026-12-03",
-        "review": "Checked directional optical attenuation and receiver sensitivity against the objective, keyed set, and each distractor.",
+        "review": "Recomputed directional attenuation from transmit and incoming fiber measurements and compared it with receiver sensitivity.",
         "sources": [
           {
             "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
@@ -6744,7 +6760,7 @@
               "−2.2 dBm"
             ],
             [
-              "Receive power",
+              "Receive power measured with optical meter at fiber input",
               "−9.2 dBm",
               "−17.7 dBm"
             ],
@@ -8246,7 +8262,7 @@
         {
           "id": "e",
           "text": "Connect both tap outputs to a capture system and use a protocol analyzer.",
-          "explanation": "Capture interfaces record the mirrored traffic, and the analyzer decodes the resulting frames and conversations."
+          "explanation": "The collector records the two tap feeds, which the analyzer can decode as frames and reassemble into conversations."
         }
       ],
       "correct": [
