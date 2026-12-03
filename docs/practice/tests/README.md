@@ -10,6 +10,13 @@ Choose **Practice Mode** for a focused review or **Certification Mode** for a ti
 
     Use the 104-question bank for focused practice or a 90-question, 90-minute MCQ-only certification simulation for CompTIA A+ Core 2 (220-1202).
 
+<!-- hub:hidden
+- [Network+ Practice Tests](network-plus.md)
+
+    Use focused Network+ practice or the 90-question, 90-minute N10-009 certification simulation.
+
+
+hub:hidden -->
 ## Practice Mode
 
 Select domains, individual objectives, and a question count. The bank covers all four Core 2 domains and all 36 objectives, with at least two questions per objective.

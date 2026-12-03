@@ -6,12 +6,15 @@ export function allocateDomains(domains, count) {
       || Math.abs(domains.reduce((sum, d) => sum + d.weight, 0) - 100) > 1e-8) {
     throw new Error('The examination question count or domain weights are invalid.');
   }
-  // Hamilton/largest-remainder allocation. Equal remainders use metadata order.
+  // Largest remainder, with higher weight first for equal remainders and metadata order for equal weights.
   const rows = domains.map((domain, index) => {
     const exact = count * domain.weight / 100;
     return { ...domain, count: Math.floor(exact), remainder: exact - Math.floor(exact), index };
   });
-  const ranked = [...rows].sort((a, b) => b.remainder - a.remainder || a.index - b.index);
+  const ranked = [...rows].sort((a, b) => {
+    const difference = b.remainder - a.remainder;
+    return Math.abs(difference) > 1e-8 ? difference : b.weight - a.weight || a.index - b.index;
+  });
   const remaining = count - rows.reduce((sum, row) => sum + row.count, 0);
   for (let i = 0; i < remaining; i++) ranked[i].count++;
   return rows.map(({ remainder, index, ...row }) => row);

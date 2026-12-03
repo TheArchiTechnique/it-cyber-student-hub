@@ -3,8 +3,11 @@ import { restoreWhiteboard } from './whiteboard-state.mjs';
 import { allocateDomains, sampleObjectives } from './exam-policy.mjs';
 export { allocateDomains } from './exam-policy.mjs';
 export const SESSION_VERSION = 2;
-// Keep the key so version-1 Practice Mode attempts can be migrated explicitly.
+// Keep the original Core 2 key so version-1 Practice Mode attempts can be migrated.
 export const STORAGE_KEY = 'student-hub.exam.session.v1';
+export function sessionStorageKey(certification, examVersion) {
+  return certification === 'a-plus-core-2' ? STORAGE_KEY : `student-hub.exam.session.${certification}.${examVersion}`;
+}
 export const questionTypes = ['single', 'multiple'];
 
 const unique = values => Array.isArray(values) && new Set(values).size === values.length;
@@ -15,7 +18,27 @@ const text = value => typeof value === 'string' && value.trim().length > 0;
 const time = value => Number.isSafeInteger(value) && value >= 0;
 const isCertification = session => session?.config?.mode === 'certification';
 
-export function validateBank(exam, bank) {
+export const selectionCount = question => question.selectCount ?? question.correct.length;
+
+function validExhibit(exhibit, assetExists) {
+  if (!object(exhibit) || !text(exhibit.title)) return false;
+  switch (exhibit.type) {
+    case 'text':
+      return text(exhibit.text);
+    case 'table':
+      return Array.isArray(exhibit.headers) && exhibit.headers.length > 0 && exhibit.headers.every(text)
+        && Array.isArray(exhibit.rows) && exhibit.rows.length > 0
+        && exhibit.rows.every(row => Array.isArray(row) && row.length === exhibit.headers.length && row.every(cell => typeof cell === 'string'));
+    case 'image':
+      return text(exhibit.alt) && typeof exhibit.path === 'string'
+        && /^assets\/images\/practice-tests\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.(?:png|jpe?g|webp|svg)$/.test(exhibit.path)
+        && (!assetExists || assetExists(exhibit.path));
+    default:
+      return false;
+  }
+}
+
+export function validateBank(exam, bank, { assetExists } = {}) {
   const errors = [];
   const fail = message => errors.push(message);
   if (!object(exam) || !object(bank)) return ['Missing examination metadata or bank'];
@@ -25,6 +48,7 @@ export function validateBank(exam, bank) {
   if (!unique(domains.map(d => d.id)) || !unique(objectives.map(o => o.id))) fail('Duplicate metadata identifiers');
   if (domains.reduce((n, d) => n + d.weight, 0) !== 100) fail('Invalid domain weights');
   for (const objective of objectives) if (!domains.some(d => d.id === objective.domain)) fail(`Invalid metadata domain ${objective.id}`);
+  const primarySecondary = exam.questionSchema === 'primary-secondary';
   const ids = new Set();
   for (const q of bank.questions) {
     if (!object(q)) { fail('Malformed question record'); continue; }
@@ -34,13 +58,19 @@ export function validateBank(exam, bank) {
     if (q.certification !== exam.id || q.examVersion !== exam.examVersion) fail(`Exam mismatch ${label}`);
     if (!domains.some(d => d.id === q.domain)) fail(`Invalid domain ${label}`);
     if (!Array.isArray(q.objectives) || !q.objectives.length || !unique(q.objectives) || q.objectives.some(id => !objectives.some(o => o.id === id && o.domain === q.domain))) fail(`Invalid objectives ${label}`);
+    if (primarySecondary && q.objectives?.length !== 1) fail(`Expected one primary objective ${label}`);
+    if (q.secondaryObjectives !== undefined && (!unique(q.secondaryObjectives)
+        || q.secondaryObjectives.some(id => !objectives.some(o => o.id === id) || (Array.isArray(q.objectives) && q.objectives.includes(id))))) fail(`Invalid secondary objectives ${label}`);
     if (!questionTypes.includes(q.type) || !text(q.stem) || !text(q.explanation)) fail(`Invalid content/type ${label}`);
+    if (q.evidence !== undefined && !text(q.evidence)) fail(`Invalid evidence ${label}`);
+    if (q.exhibits !== undefined && (!Array.isArray(q.exhibits) || q.exhibits.some(exhibit => !validExhibit(exhibit, assetExists)))) fail(`Invalid or missing exhibit ${label}`);
     if (!Array.isArray(q.choices) || q.choices.length < 4) { fail(`Missing choices ${label}`); continue; }
     if (q.choices.some(c => !object(c))) { fail(`Malformed choices ${label}`); continue; }
     if (!unique(q.choices.map(c => c.id)) || !unique(q.choices.map(c => c.text)) || q.choices.some(c => !text(c.id) || !text(c.text) || !text(c.explanation))) fail(`Invalid choices/rationales ${label}`);
     if (!unique(q.correct) || !q.correct.length || q.correct.some(id => !q.choices.some(c => c.id === id))) fail(`Invalid correct IDs ${label}`);
     if (q.type === 'single' && q.correct?.length !== 1) fail(`Invalid single-answer count ${label}`);
     if (q.type === 'multiple' && (!Array.isArray(q.correct) || q.correct.length < 2 || q.correct.length >= q.choices.length)) fail(`Invalid multiple-answer count ${label}`);
+    if ((primarySecondary || q.selectCount !== undefined) && (!Number.isInteger(q.selectCount) || q.selectCount !== q.correct?.length)) fail(`Invalid selection count ${label}`);
     if (!['foundation', 'applied', 'analysis'].includes(q.difficulty)) fail(`Invalid difficulty ${label}`);
     if (q.status !== 'validated' || !object(q.validation) || !/^\d{4}-\d{2}-\d{2}$/.test(q.validation.checkedOn) || !text(q.validation.review) || !Array.isArray(q.validation.sources) || !q.validation.sources.length || q.validation.sources.some(s => !object(s) || !text(s.title) || !/^https:\/\//.test(s.url))) fail(`Missing validation ${label}`);
     if (!Array.isArray(q.resources) || q.resources.some(r => !object(r) || !text(r.title) || !/^[a-z0-9][a-z0-9/_-]*(?:README)?\.md(?:#[a-z0-9-]+)?$/.test(r.path) || r.path.includes('..'))) fail(`Invalid resources ${label}`);
@@ -144,7 +174,7 @@ export function answer(session, bank, questionId, choiceIds, now = Date.now()) {
   expireSession(session, now);
   if (session.status !== 'active' || session.finalized.includes(questionId)) return false;
   const q = bank.questions.find(item => item.id === questionId);
-  if (!q || !session.questionIds.includes(questionId) || !unique(choiceIds) || choiceIds.some(id => !q.choices.some(c => c.id === id)) || choiceIds.length > (q.type === 'single' ? 1 : q.correct.length)) return false;
+  if (!q || !session.questionIds.includes(questionId) || !unique(choiceIds) || choiceIds.some(id => !q.choices.some(c => c.id === id)) || choiceIds.length > selectionCount(q)) return false;
   session.answers[questionId] = [...choiceIds];
   return true;
 }
@@ -234,7 +264,7 @@ export function restoreSession(raw, exam, bank, now = Date.now()) {
     const q = bank.questions.find(item => item.id === id);
     if (!Array.isArray(raw.choiceOrder[id]) || !sameSet(raw.choiceOrder[id], q.choices.map(c => c.id))) return null;
     const selected = raw.answers[id] || [];
-    if (!unique(selected) || selected.some(choice => !q.choices.some(c => c.id === choice)) || selected.length > (q.type === 'single' ? 1 : q.correct.length)) return null;
+    if (!unique(selected) || selected.some(choice => !q.choices.some(c => c.id === choice)) || selected.length > selectionCount(q)) return null;
   }
   if (certification) {
     const questions = raw.questionIds.map(id => bank.questions.find(q => q.id === id));
@@ -262,7 +292,7 @@ export function restoreSession(raw, exam, bank, now = Date.now()) {
 
 export function loadSession(storage, exam, bank, now = Date.now()) {
   try {
-    const raw = storage.getItem(STORAGE_KEY);
+    const raw = storage.getItem(sessionStorageKey(exam.id, exam.examVersion));
     if (raw === null) return { session: null, notice: '', available: true };
     const session = restoreSession(JSON.parse(raw), exam, bank, now);
     const notice = session?.submissionReason === 'expired' ? 'Your saved exam reached its deadline and has been submitted as expired.' : 'Your saved test has been restored.';
@@ -270,8 +300,11 @@ export function loadSession(storage, exam, bank, now = Date.now()) {
   } catch { return { session: null, notice: 'The saved test could not be read. You can start a new test.', available: false }; }
 }
 
-export function saveSession(storage, session) {
-  try { if (session) storage.setItem(STORAGE_KEY, JSON.stringify(session)); else storage.removeItem(STORAGE_KEY); return true; }
+export function saveSession(storage, session, exam) {
+  const key = exam ? sessionStorageKey(exam.id, exam.examVersion)
+    : session ? sessionStorageKey(session.config.certification, session.examVersion) : STORAGE_KEY;
+  if (session && exam && (session.config.certification !== exam.id || session.examVersion !== exam.examVersion)) return false;
+  try { if (session) storage.setItem(key, JSON.stringify(session)); else storage.removeItem(key); return true; }
   catch { return false; }
 }
 
