@@ -1,7 +1,7 @@
 {
   "certification": "network-plus",
   "examVersion": "N10-009",
-  "version": "2026-12-03.2",
+  "version": "2026-12-03.3",
   "questions": [
     {
       "id": "net-001",
@@ -3405,6 +3405,2746 @@
           {
             "title": "ASHRAE: Data center energy and thermal efficiency",
             "url": "https://www.ashrae.org/technical-resources/topics-and-initiatives/ai-data-center/energy-and-thermal-efficiency"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-052",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "3.0",
+      "objectives": [
+        "3.1"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "foundation",
+      "stem": "A technician preparing a switch replacement needs to confirm that a cabinet has two adjacent rack units free immediately below the patch panels. Which document should the technician consult?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The physical cable map",
+          "explanation": "A cable map traces runs and termination points but does not inventory adjacent rack space."
+        },
+        {
+          "id": "b",
+          "text": "The rack elevation diagram",
+          "explanation": "A rack elevation records equipment positions and occupied rack units, so it shows the space below the panels."
+        },
+        {
+          "id": "c",
+          "text": "The logical network diagram",
+          "explanation": "A logical diagram shows relationships such as VLANs, subnets, and routing rather than equipment placement."
+        },
+        {
+          "id": "d",
+          "text": "The switch asset inventory",
+          "explanation": "An inventory identifies the switch and its attributes. It may record a rack location without showing every neighboring occupied unit."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Start with the physical detail the work requires. A rack elevation shows vertical placement and occupancy at the rack-unit level. Cable maps, logical diagrams, and asset inventories answer different questions about the same equipment.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked rack diagram versus logical and cabling records against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "NIST CSF 2.0: Asset management and supply chain outcomes",
+            "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
+          },
+          {
+            "title": "NIST SP 800-128: Security-focused configuration management",
+            "url": "https://csrc.nist.gov/pubs/sp/800/128/upd1/final"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-053",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "3.0",
+      "objectives": [
+        "3.1"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "applied",
+      "stem": "A campus expansion requires a new management subnet that does not overlap an existing assignment. The purchasing team must also verify which access switches are still under support by model and serial number. Which TWO records should the technician use? (Select two.)",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The hardware asset inventory",
+          "explanation": "Asset records connect model and serial details to each device and its support or warranty status."
+        },
+        {
+          "id": "b",
+          "text": "The IP address management database",
+          "explanation": "IPAM records allocated address space and can show whether the candidate subnet overlaps a registered assignment."
+        },
+        {
+          "id": "c",
+          "text": "The network service-level agreement",
+          "explanation": "It sets service commitments, such as availability or response, without identifying support entitlement for each serial number."
+        },
+        {
+          "id": "d",
+          "text": "The golden switch configuration",
+          "explanation": "An approved template defines standard settings. It does not track which address ranges are free or which devices are under support."
+        },
+        {
+          "id": "e",
+          "text": "The latest wireless coverage survey",
+          "explanation": "It can show where radios serve the new space but does not provide the subnet allocation or support contract data."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "Use the authoritative records for the two decisions. IPAM answers how address space is allocated. The hardware inventory provides the device identity needed to check service entitlement. A configuration standard or network drawing is useful context and does not replace either record.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked iPAM and asset inventory for network expansion against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Microsoft: IP Address Management overview",
+            "url": "https://learn.microsoft.com/en-us/windows-server/networking/technologies/ipam/ipam-top"
+          },
+          {
+            "title": "NIST CSF 2.0: Asset management and supply chain outcomes",
+            "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-054",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "3.0",
+      "objectives": [
+        "3.1"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "Six edge routers reach end of support next quarter. They are stable today, but policy requires supported firmware on internet-facing equipment and limits outage time. Which action should the lead technician take while there is time to plan?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Restore a known-good configuration to extend the current firmware’s support.",
+          "explanation": "Restoring settings can recover service, but it does not change a vendor firmware support date."
+        },
+        {
+          "id": "b",
+          "text": "Retain the routers until a hardware fault makes replacement necessary.",
+          "explanation": "A functioning device can still be outside its support window, so the policy gap would persist."
+        },
+        {
+          "id": "c",
+          "text": "Open one break-fix service request and replace all routers during the next available shift.",
+          "explanation": "Incident or request tracking alone does not establish the testing, authorization, or rollback needed for this planned outage."
+        },
+        {
+          "id": "d",
+          "text": "Plan a supported replacement or migration under change control, with validation and rollback.",
+          "explanation": "This addresses the support deadline while controlling downtime through staged approval, testing, and recovery."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "End of support is a lifecycle event even when hardware is healthy. Plan the transition before the deadline, verify the replacement or supported successor configuration, and use the approved change window and rollback plan to protect service.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked end-of-support lifecycle and controlled cutover against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: End-of-life policy",
+            "url": "https://www.cisco.com/c/en/us/products/eos-eol-policy.html"
+          },
+          {
+            "title": "NIST SP 800-128: Security-focused configuration management",
+            "url": "https://csrc.nist.gov/pubs/sp/800/128/upd1/final"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-055",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "3.0",
+      "objectives": [
+        "3.1"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A failed change interrupted reachability to a branch management VLAN. The rollback plan calls for restoring the most recent verified working configuration from that exact device. Which record should the engineer select?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The 21:50 backup from the affected branch switch",
+          "explanation": "It is the newest verified copy taken before the change and includes this branch’s working local settings."
+        },
+        {
+          "id": "b",
+          "text": "The 22:12 export from the affected branch switch",
+          "explanation": "It preserves evidence of the failed state, but reapplying it would retain the misconfiguration."
+        },
+        {
+          "id": "c",
+          "text": "The 21:55 verified backup from the neighboring branch",
+          "explanation": "It is newer and healthy, but it belongs to a switch with different site-specific settings."
+        },
+        {
+          "id": "d",
+          "text": "The 18:00 approved standard for the switch model",
+          "explanation": "The baseline is useful for auditing, but the template does not contain the device’s site-specific VLAN and uplink settings."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "A golden baseline is an approved reference for a class of devices. A device backup is a snapshot of one installation. Select the last working copy for the affected switch, restore it under the rollback plan, and verify branch management reachability.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked site-specific configuration rollback versus baseline and failed state against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "NIST SP 800-128: Security-focused configuration management",
+            "url": "https://csrc.nist.gov/pubs/sp/800/128/upd1/final"
+          },
+          {
+            "title": "NIST: Baseline configuration",
+            "url": "https://csrc.nist.gov/glossary/term/baseline_configuration"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Configuration records",
+          "headers": [
+            "Time",
+            "Record",
+            "Contents and validation"
+          ],
+          "rows": [
+            [
+              "18:00",
+              "Model baseline",
+              "Approved template without branch-local values"
+            ],
+            [
+              "21:50",
+              "Affected switch backup",
+              "Prechange, management VLAN verified"
+            ],
+            [
+              "21:55",
+              "Neighboring switch backup",
+              "Different branch VLAN and uplink verified"
+            ],
+            [
+              "22:12",
+              "Affected switch export",
+              "Postchange, management unreachable"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-056",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "3.0",
+      "objectives": [
+        "3.2"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "foundation",
+      "stem": "A monitoring tool receives an SNMP value labeled only with a dotted numeric object identifier. What information should an engineer consult to determine the object’s symbolic name, meaning, and data type?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The interface traffic baseline for that device",
+          "explanation": "A baseline shows normal measurements and does not tell the engineer what an unfamiliar SNMP object represents."
+        },
+        {
+          "id": "b",
+          "text": "The SNMP community string on the device",
+          "explanation": "A community string is an SNMPv1/v2c access value. It does not define the objects being monitored."
+        },
+        {
+          "id": "c",
+          "text": "The collector’s list of trap sender addresses",
+          "explanation": "The list identifies notification sources but does not define the meaning or type of the OID."
+        },
+        {
+          "id": "d",
+          "text": "The MIB module that defines the object",
+          "explanation": "The MIB maps the relevant OID to a defined object and describes its syntax and semantics."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Separate object identity from device access. An OID identifies an object or object instance. The corresponding MIB definition explains what the identifier represents and how to interpret the returned value.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked sNMP OID and MIB interpretation against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 2578: Structure of Management Information Version 2",
+            "url": "https://www.rfc-editor.org/rfc/rfc2578.html"
+          },
+          {
+            "title": "RFC 3416: SNMP protocol operations",
+            "url": "https://www.rfc-editor.org/rfc/rfc3416.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-057",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "3.0",
+      "objectives": [
+        "3.2"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "A management policy requires both message authentication and confidentiality for routine SNMP reads. Traps are already configured and are unrelated to the audit finding. The manager and agent support the same authentication and privacy algorithms. Which change addresses the finding?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Keep authNoPriv and increase the authentication credential length.",
+          "explanation": "Authentication strength does not enable SNMP message privacy."
+        },
+        {
+          "id": "b",
+          "text": "Change the polling connection to SNMPv2c with a long read-only community.",
+          "explanation": "The community restricts access but v2c does not provide the required authentication and encryption protections."
+        },
+        {
+          "id": "c",
+          "text": "Configure authenticated and encrypted traps while leaving polling at authNoPriv.",
+          "explanation": "The change secures notifications rather than the manager’s separate polling traffic."
+        },
+        {
+          "id": "d",
+          "text": "Use SNMPv3 authPriv with matching settings on both peers.",
+          "explanation": "SNMPv3 authPriv retains authentication and encrypts the scoped management data when the manager and agent agree on the parameters."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "SNMPv3 has multiple security levels. The audit sees valid authentication because polling uses authNoPriv. Configure authPriv for the routine reads, including a privacy protocol and corresponding key at both ends.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked sNMPv3 authentication and privacy on the polling path against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 3414: SNMPv3 user-based security model",
+            "url": "https://www.rfc-editor.org/rfc/rfc3414.html"
+          },
+          {
+            "title": "RFC 3416: SNMP protocol operations",
+            "url": "https://www.rfc-editor.org/rfc/rfc3416.html"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "SNMP audit of switch polling",
+          "headers": [
+            "Control",
+            "Observation"
+          ],
+          "rows": [
+            [
+              "Polling version",
+              "SNMPv3"
+            ],
+            [
+              "Polling security level",
+              "authNoPriv"
+            ],
+            [
+              "Authentication verification",
+              "Pass"
+            ],
+            [
+              "Returned management data on the wire",
+              "Readable"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-058",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "3.0",
+      "objectives": [
+        "3.2"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "An ISP wants a daily report of top source and destination address pairs and byte counts on a busy edge. The platform already exports unsampled flow records. Storage policy prohibits retaining packet payloads. Which collection method best meets the reporting need?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Mirror the uplink to a capture system and archive complete frames.",
+          "explanation": "Full packet capture retains packet contents, which the reporting policy prohibits."
+        },
+        {
+          "id": "b",
+          "text": "Centralize device syslog messages and count records per IP address.",
+          "explanation": "Event records do not measure the bytes carried by each normal traffic conversation."
+        },
+        {
+          "id": "c",
+          "text": "Aggregate byte counts by address pair from the flow exports.",
+          "explanation": "Flow records can supply the endpoint fields and byte totals needed for conversation summaries."
+        },
+        {
+          "id": "d",
+          "text": "Poll the edge interface’s octet counters with SNMP.",
+          "explanation": "Interface counters show total traffic on the link and cannot separate it by communicating address pair."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "Match the granularity of the measurement to the request. Flow exports summarize conversations using metadata, while interface counters measure the port as a whole and packet captures can expose content. Endpoint fields plus byte counters are sufficient for this report.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked flow export versus packet capture at a busy edge against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 7011: IP Flow Information Export protocol",
+            "url": "https://www.rfc-editor.org/rfc/rfc7011.html"
+          },
+          {
+            "title": "Cisco: Switched Port Analyzer overview",
+            "url": "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/10570-41.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-059",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "3.0",
+      "objectives": [
+        "3.2"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "Users report that uploads slow every afternoon on a branch link. The afternoon baseline represents the same business period before the complaints began. Which monitoring conclusion best fits the new observations?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The branch router is repeatedly going offline.",
+          "explanation": "Availability probes remain successful and the exhibit shows sustained traffic."
+        },
+        {
+          "id": "b",
+          "text": "The WAN egress is congested and its queue is dropping packets.",
+          "explanation": "The one-minute transmit samples approach link capacity, output drops rise, and physical indicators remain stable."
+        },
+        {
+          "id": "c",
+          "text": "The router is CPU-bound during the reporting window.",
+          "explanation": "CPU use is close to its baseline and well below capacity while the WAN output queue drops rise."
+        },
+        {
+          "id": "d",
+          "text": "The WAN circuit is experiencing bit errors on the physical link.",
+          "explanation": "No CRC errors were recorded in either interval. Egress utilization and output drops point to a queueing issue."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Compare a current sample with a matching baseline, then check independent indicators. Transmit demand moved close to 200 Mb/s and output queue drops increased. Stable CRC, CPU, and reachability measurements make congestion the better explanation.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked performance baselines and corroborating congestion indicators against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 2863: The Interfaces Group MIB",
+            "url": "https://www.rfc-editor.org/rfc/rfc2863.html"
+          },
+          {
+            "title": "NIST SP 800-137: Information security continuous monitoring",
+            "url": "https://csrc.nist.gov/pubs/sp/800/137/final"
+          }
+        ]
+      },
+      "secondaryObjectives": [
+        "5.4"
+      ],
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Branch 200 Mb/s WAN uplink",
+          "headers": [
+            "Measurement",
+            "Afternoon baseline",
+            "Current afternoon"
+          ],
+          "rows": [
+            [
+              "One-minute transmit utilization",
+              "58% to 68%",
+              "96% to 100%"
+            ],
+            [
+              "Output queue drops per minute",
+              "0 to 2",
+              "480 to 710"
+            ],
+            [
+              "CRC errors per minute",
+              "0",
+              "0"
+            ],
+            [
+              "Router CPU",
+              "25% to 35%",
+              "27% to 36%"
+            ],
+            [
+              "Availability probe success",
+              "100%",
+              "100%"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-060",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "3.0",
+      "objectives": [
+        "3.2"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A VPN gateway already sends sign-in events to a central syslog collector. A firewall exposes configuration-change events only through its audit API. Operations needs an alert when a VPN sign-in is followed within ten minutes by a sensitive change tied to the same administrator. What should the team add?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Correlate API-sourced firewall events and VPN logs in a SIEM.",
+          "explanation": "The SIEM can collect the missing event stream and match both records by identity and time."
+        },
+        {
+          "id": "b",
+          "text": "A flow collector configured to report top users of the link.",
+          "explanation": "Network conversation metadata lacks the administrative sign-in and configuration-change details required."
+        },
+        {
+          "id": "c",
+          "text": "Another syslog collector that stores copies of the VPN records.",
+          "explanation": "This improves log redundancy but never receives the firewall’s change events."
+        },
+        {
+          "id": "d",
+          "text": "A scheduled inventory query to both devices’ API endpoints.",
+          "explanation": "Inventory discovery identifies devices and properties. It does not retrieve and join the required identity and change events."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "The firewall audit API supplies records the syslog collector lacks. Once the SIEM has both streams, it can normalize identity and time fields and evaluate the linked sequence. Log retention alone does not produce that correlation.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked aPI-based ingestion and cross-source SIEM correlation against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "NIST SP 800-92: Guide to computer security log management",
+            "url": "https://csrc.nist.gov/pubs/sp/800/92/final"
+          },
+          {
+            "title": "Microsoft: Sentinel REST API data connectors",
+            "url": "https://learn.microsoft.com/en-us/azure/sentinel/isv/create-codeless-connector"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-061",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "3.0",
+      "objectives": [
+        "3.3"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "foundation",
+      "stem": "After introducing a pool of spare switches, operations wants to measure whether technicians repair failed access switches faster. The team will track elapsed time from failure confirmation to completed repair across incidents. Which metric should it report?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Recovery time objective",
+          "explanation": "RTO is a target for how quickly a service needs to recover. The team is averaging observed repair durations."
+        },
+        {
+          "id": "b",
+          "text": "Mean time to repair",
+          "explanation": "MTTR averages repair intervals. It reflects whether the spares reduce the time needed to restore the failed equipment."
+        },
+        {
+          "id": "c",
+          "text": "Recovery point objective",
+          "explanation": "RPO defines tolerable data loss measured in time. It does not measure completed repairs."
+        },
+        {
+          "id": "d",
+          "text": "Mean time between failures",
+          "explanation": "MTBF tracks operating time between failures. Faster repairs do not directly measure how often equipment fails."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Distinguish an observed result from a planning target. When the samples are actual repair durations, their mean is MTTR. MTBF concerns time between failures, and RTO states the desired recovery time rather than the average measured repair time.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked mTTR as an observed repair metric against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "IBM: MTTR, MTBF, MTTF, and MTTA",
+            "url": "https://www.ibm.com/think/topics/mttr"
+          },
+          {
+            "title": "NIST SP 800-34 Rev. 1: Contingency planning for federal information systems",
+            "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-062",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "3.0",
+      "objectives": [
+        "3.3"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "A failure interrupts a branch provisioning service. The recovery plan measures RTO from the interruption through verified restoration, and measures RPO against the latest recoverable committed data. Based on the timeline, which targets were met?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Neither RPO nor RTO",
+          "explanation": "Service restoration was late. That does not make the 15-minute data gap exceed the 20-minute limit."
+        },
+        {
+          "id": "b",
+          "text": "Both RPO and RTO",
+          "explanation": "The dataset was recent enough, but the application did not pass its recovery checks before the downtime limit."
+        },
+        {
+          "id": "c",
+          "text": "RTO only",
+          "explanation": "This reverses the results. The service missed the downtime limit, and the data gap met the recovery point requirement."
+        },
+        {
+          "id": "d",
+          "text": "RPO only",
+          "explanation": "The recoverable point is 15 minutes before interruption, within the 20-minute RPO. Verified service was restored after 38 minutes, beyond the 35-minute RTO."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Use the interruption as the reference point. Look backward to 08:55 for the amount of potentially lost data, which is 15 minutes. Look forward to verified service at 09:48 for downtime, which is 38 minutes. The intermediate start of the standby system does not end the outage.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked recovery timeline versus RPO and RTO thresholds against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "NIST SP 800-34 Rev. 1: Contingency planning for federal information systems",
+            "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Provisioning service recovery",
+          "headers": [
+            "Event or objective",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Latest recoverable committed data",
+              "08:55"
+            ],
+            [
+              "Service interruption",
+              "09:10"
+            ],
+            [
+              "Standby application started",
+              "09:35"
+            ],
+            [
+              "Application checks passed and users readmitted",
+              "09:48"
+            ],
+            [
+              "Business RPO",
+              "20 minutes"
+            ],
+            [
+              "Business RTO",
+              "35 minutes"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-063",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "3.0",
+      "objectives": [
+        "3.3"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A regional office must restore its dispatch application within four hours of losing the primary site. A restore exercise took two hours using backups at a location with installed servers and network access but no running production instance. Management wants to avoid paying for a continuously running replica. Which recovery site should it choose?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A hot site with a ready-to-run production replica.",
+          "explanation": "It can offer faster recovery, but it imposes the standby operating cost the office wants to avoid."
+        },
+        {
+          "id": "b",
+          "text": "A cold site with space and power only.",
+          "explanation": "The tested timing depends on hardware and network readiness. The cold site would first need those resources installed."
+        },
+        {
+          "id": "c",
+          "text": "An active-active secondary site that serves dispatch requests continuously.",
+          "explanation": "This uses running production capacity in both sites rather than preparing a recovery-only location."
+        },
+        {
+          "id": "d",
+          "text": "A warm site with prepared infrastructure and a tested restore process.",
+          "explanation": "The tested two-hour restoration meets the target without keeping a full production replica running."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "The tested configuration is a warm site. Its infrastructure is prepared, but the application and data need restoration. Use the measured recovery result to justify that choice rather than assuming that a warm site always meets a fixed recovery window.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked cold, warm, and hot recovery site trade-offs against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "NIST SP 800-34 Rev. 1: Contingency planning for federal information systems",
+            "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final"
+          },
+          {
+            "title": "AWS: Disaster recovery strategies for workloads",
+            "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_disaster_recovery.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-064",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "3.0",
+      "objectives": [
+        "3.3"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "applied",
+      "stem": "Two gateways must both process production sessions during normal operation. Before launch, the team must demonstrate that the surviving gateway can carry the expected peak load when the other becomes unavailable. Which TWO actions meet these requirements? (Select two.)",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Use an active-active design that distributes normal sessions across both gateways.",
+          "explanation": "Both systems handle production load, as the operating requirement specifies."
+        },
+        {
+          "id": "b",
+          "text": "Test the two gateways at peak load only while both remain available.",
+          "explanation": "This measures aggregate capacity and leaves single-gateway behavior untested."
+        },
+        {
+          "id": "c",
+          "text": "Walk through the failure in a tabletop exercise only.",
+          "explanation": "A discussion verifies roles and decisions but cannot demonstrate throughput or session recovery."
+        },
+        {
+          "id": "d",
+          "text": "Use an active-passive design with a standby gateway idle during normal service.",
+          "explanation": "It provides failover but does not use both gateways to handle normal production sessions."
+        },
+        {
+          "id": "e",
+          "text": "Run a controlled functional failover test with representative peak traffic.",
+          "explanation": "A functional test can measure survivor capacity and behavior after a gateway failure."
+        }
+      ],
+      "correct": [
+        "a",
+        "e"
+      ],
+      "explanation": "Active-active describes how production work is distributed. It does not prove either member can carry the full load. A controlled failover test measures that separate capacity requirement while validating the recovery procedure.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked active-active service and functional failover validation against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "AWS: Disaster recovery strategies for workloads",
+            "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_disaster_recovery.html"
+          },
+          {
+            "title": "NIST SP 800-34 Rev. 1: Contingency planning for federal information systems",
+            "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-065",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "3.0",
+      "objectives": [
+        "3.4"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "foundation",
+      "stem": "A mail administrator is asked to make a public IPv4 address resolve back to its server hostname when another mail system performs a reverse DNS lookup. Which type of record is needed?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "MX",
+          "explanation": "An MX record identifies hosts that receive mail for a domain, not the name associated with an IP address."
+        },
+        {
+          "id": "b",
+          "text": "PTR",
+          "explanation": "A PTR record in the reverse namespace maps the address-derived owner name to a hostname."
+        },
+        {
+          "id": "c",
+          "text": "A",
+          "explanation": "An A record maps a hostname to an IPv4 address in the forward direction."
+        },
+        {
+          "id": "d",
+          "text": "CNAME",
+          "explanation": "A CNAME aliases one DNS name to another. The reverse lookup service needs a pointer record for the address."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Look at the direction of the lookup. Forward lookups begin with a hostname. For IPv4 reverse lookups, the resolver queries the corresponding in-addr.arpa name for PTR data.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked reverse DNS record selection against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 1035: Domain names implementation and specification",
+            "url": "https://www.rfc-editor.org/rfc/rfc1035.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-066",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "3.0",
+      "objectives": [
+        "3.4"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "analysis",
+      "stem": "A DHCP scope will go live for a new VLAN. A legacy printer keeps its manually configured IPv4 address. A label station must keep using DHCP and always receive the assigned station address. The station sends a stable client identifier. Both proposed addresses are currently unused by DHCP. Which TWO changes satisfy the requirements? (Select two.)",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Change the scope start to 192.0.2.71 and leave the label station on ordinary leases.",
+          "explanation": "This protects the printer but gives no assurance that the station will receive .96."
+        },
+        {
+          "id": "b",
+          "text": "Reserve 192.0.2.96 for the label station’s DHCP client identifier.",
+          "explanation": "The server can consistently assign that address to this DHCP client and reserve it from general allocation."
+        },
+        {
+          "id": "c",
+          "text": "Shorten the lease duration and let the label station renew its previous address.",
+          "explanation": "A shorter lease reclaims pool addresses sooner. It does not protect the printer’s static address or guarantee a specific station address."
+        },
+        {
+          "id": "d",
+          "text": "Exclude 192.0.2.96 and leave the label station on dynamic allocation.",
+          "explanation": "An exclusion prevents normal DHCP assignment of that address. It does not associate it with the station."
+        },
+        {
+          "id": "e",
+          "text": "Exclude 192.0.2.70 from the dynamic scope.",
+          "explanation": "The printer keeps its manual address, and the server stops offering that address to DHCP clients."
+        }
+      ],
+      "correct": [
+        "b",
+        "e"
+      ],
+      "explanation": "Exclude an address when another device owns it outside DHCP. Create a reservation when a DHCP client should always receive a particular address. Both addresses are valid hosts in the /26 and appear inside the proposed pool, so each needs its own treatment.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked dHCP exclusion versus client reservation against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 2131: Dynamic Host Configuration Protocol",
+            "url": "https://www.rfc-editor.org/rfc/rfc2131.html"
+          },
+          {
+            "title": "Microsoft: DHCP deployment guide",
+            "url": "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-deploy-wps"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Labeling VLAN predeployment settings",
+          "headers": [
+            "Field",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Subnet",
+              "192.0.2.64/26"
+            ],
+            [
+              "Default gateway",
+              "192.0.2.65"
+            ],
+            [
+              "Dynamic pool",
+              "192.0.2.68 through 192.0.2.120"
+            ],
+            [
+              "Legacy printer",
+              "Static 192.0.2.70"
+            ],
+            [
+              "Label station",
+              "DHCP, designated 192.0.2.96"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-067",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "3.0",
+      "objectives": [
+        "3.4"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A new routed VLAN can reach the central DHCP server when a technician tests with a temporary static address. The server already has a scope for the VLAN, but unconfigured clients send Discover messages and the server sees none. Policy permits DHCP relay traffic across the routed path. Where should the engineer enable relay?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "On the routed interface facing the server instead of the client VLAN.",
+          "explanation": "That interface does not receive the clients’ local broadcast messages across the routing boundary."
+        },
+        {
+          "id": "b",
+          "text": "On an access switch port assigned to one client.",
+          "explanation": "That would not relay requests for the whole routed VLAN to the central server."
+        },
+        {
+          "id": "c",
+          "text": "On the router interface that acts as the client VLAN’s default gateway.",
+          "explanation": "This interface receives the initial local broadcasts and can relay them to the remote server."
+        },
+        {
+          "id": "d",
+          "text": "In the DHCP scope’s default router option on the server.",
+          "explanation": "The correct option is delivered after a request reaches the server. It cannot forward the initial Discover."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "Successful static connectivity proves a unicast path exists. Initial DHCPv4 client messages use a local broadcast that normal routing does not forward. A relay listening on the client-facing gateway receives it and provides subnet context so the server can select the right scope.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked dHCP relay on a routed client VLAN against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 2131: Dynamic Host Configuration Protocol",
+            "url": "https://www.rfc-editor.org/rfc/rfc2131.html"
+          },
+          {
+            "title": "RFC 1542: BOOTP relay agent behavior",
+            "url": "https://www.rfc-editor.org/rfc/rfc1542.html"
+          }
+        ]
+      },
+      "secondaryObjectives": [
+        "5.3"
+      ]
+    },
+    {
+      "id": "net-068",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "3.0",
+      "objectives": [
+        "3.4"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A new IPv6 VLAN needs hosts to form global addresses automatically without obtaining address leases. Hosts must also learn how to reach off-link IPv6 destinations. Which router behavior provides both?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Advertise an autonomous /64 prefix with a router lifetime of zero.",
+          "explanation": "Hosts can form addresses from the prefix, but the sender will not be learned as a default router."
+        },
+        {
+          "id": "b",
+          "text": "Run stateful DHCPv6 and disable Router Advertisements.",
+          "explanation": "It would supply address assignments by lease and would not supply a default router through Router Advertisements."
+        },
+        {
+          "id": "c",
+          "text": "Advertise a /64 with the autonomous flag and a nonzero router lifetime.",
+          "explanation": "The autonomous prefix allows SLAAC address formation, and the router lifetime makes the sender eligible as a default router."
+        },
+        {
+          "id": "d",
+          "text": "Send DHCPv6 DNS options only, with no advertised prefix or router lifetime.",
+          "explanation": "This can inform clients about DNS where supported, but does not provide either required addressing function."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "A Router Advertisement carries two relevant pieces of information. An autonomous prefix enables the host to form its own address. The router lifetime lets the host install the advertising router as a default route. SLAAC does not require an address lease.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked sLAAC prefix and IPv6 default router learning against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 4862: IPv6 stateless address autoconfiguration",
+            "url": "https://www.rfc-editor.org/rfc/rfc4862.html"
+          },
+          {
+            "title": "RFC 4861: IPv6 Neighbor Discovery",
+            "url": "https://www.rfc-editor.org/rfc/rfc4861.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-069",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "3.0",
+      "objectives": [
+        "3.4"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "analysis",
+      "stem": "Operations is moving inbound mail for branch.example to relay.branch.example. The new relay must accept both IPv4 and IPv6 connections and use its own hostname in the mail routing record. Existing mail for the domain still goes to the old relay. Which TWO DNS changes are required? (Select two.)",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Add a PTR record for 2001:db8:34::25 and leave the domain MX unchanged.",
+          "explanation": "Reverse DNS can identify the relay by address, but it cannot redirect inbound mail or supply the forward IPv6 address."
+        },
+        {
+          "id": "b",
+          "text": "Add the IPv6 address as another A record for relay.branch.example.",
+          "explanation": "A records contain IPv4 addresses. An IPv6 address requires AAAA."
+        },
+        {
+          "id": "c",
+          "text": "Add an AAAA record for relay.branch.example with 2001:db8:34::25.",
+          "explanation": "The new host already has IPv4 data. AAAA publishes its IPv6 address for dual-stack delivery."
+        },
+        {
+          "id": "d",
+          "text": "Replace the existing relay A record with the new AAAA record.",
+          "explanation": "That would remove the new relay’s advertised IPv4 address and break the dual-stack requirement."
+        },
+        {
+          "id": "e",
+          "text": "Replace the MX target for branch.example with relay.branch.example.",
+          "explanation": "The MX record directs remote mail systems to the new relay name."
+        }
+      ],
+      "correct": [
+        "c",
+        "e"
+      ],
+      "explanation": "Apply two lookups in sequence. The sending mail server first reads the domain’s MX record to find the relay name. It then resolves that name to A or AAAA data. Update the destination name and add IPv6 while retaining the working IPv4 address.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked forward DNS MX and AAAA changes against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 1035: Domain names implementation and specification",
+            "url": "https://www.rfc-editor.org/rfc/rfc1035.html"
+          },
+          {
+            "title": "RFC 3596: DNS extensions to support IP version 6",
+            "url": "https://www.rfc-editor.org/rfc/rfc3596.html"
+          },
+          {
+            "title": "RFC 5321: Simple Mail Transfer Protocol",
+            "url": "https://www.rfc-editor.org/rfc/rfc5321.html"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Mail DNS records and interface address",
+          "headers": [
+            "Name or device",
+            "Type",
+            "Current value"
+          ],
+          "rows": [
+            [
+              "branch.example",
+              "MX",
+              "10 oldrelay.branch.example"
+            ],
+            [
+              "relay.branch.example",
+              "A",
+              "192.0.2.25"
+            ],
+            [
+              "relay.branch.example",
+              "AAAA",
+              "No record"
+            ],
+            [
+              "New relay’s IPv6 interface",
+              "IPv6",
+              "2001:db8:34::25"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-070",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "3.0",
+      "objectives": [
+        "3.4"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A managed endpoint fleet must use DNS over TLS to its recursive resolver. The resolver must also verify the authenticity of data from signed zones. The team manages both the endpoints and the resolver. Which configuration meets both requirements?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Configure DoT from endpoints to the resolver and enable DNSSEC validation on the resolver.",
+          "explanation": "TLS protects DNS exchanges on this link, and DNSSEC validation checks the signed DNS data."
+        },
+        {
+          "id": "b",
+          "text": "Enable DNSSEC validation and leave endpoint DNS queries on ordinary unencrypted transport.",
+          "explanation": "This provides authenticity checks for signed data without meeting the encrypted transport requirement."
+        },
+        {
+          "id": "c",
+          "text": "Encrypt traffic between the resolver and its upstream service and leave endpoint queries in cleartext.",
+          "explanation": "This protects a different leg of the DNS path and leaves the required endpoint link unprotected."
+        },
+        {
+          "id": "d",
+          "text": "Enable DoT and turn off DNSSEC validation to avoid duplicate checks.",
+          "explanation": "TLS protects traffic to the configured resolver. It does not verify the signature chain from authoritative DNS."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Distinguish the transport from the DNS data. DoT encrypts the connection to the resolver. DNSSEC validates signed records and related denial-of-existence data. Configuring both addresses privacy on the specified link and authenticity of signed answers without assuming that TLS alone authenticates authoritative records.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked dNSSEC validation versus encrypted resolver transport against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 4033: DNS security introduction and requirements",
+            "url": "https://www.rfc-editor.org/rfc/rfc4033.html"
+          },
+          {
+            "title": "RFC 7858: DNS over Transport Layer Security",
+            "url": "https://www.rfc-editor.org/rfc/rfc7858.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-071",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "3.0",
+      "objectives": [
+        "3.4"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A lab needs tight synchronization among hardware-timestamping instruments on a PTP-capable switched network. Separate office clients need authenticated synchronization with an external service that offers NTS for NTP. Which pairing fits these two requirements?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Use plain NTP for both instrument and office clients.",
+          "explanation": "Plain NTP does not use the specified PTP timestamping design or provide the office authentication required here."
+        },
+        {
+          "id": "b",
+          "text": "Use PTP in both networks and add NTS to the office clients’ PTP sessions.",
+          "explanation": "NTS protects NTP client-server exchanges. It is not a mechanism for securing PTP sessions."
+        },
+        {
+          "id": "c",
+          "text": "Use PTP within the instrument network and NTP with NTS for the office clients.",
+          "explanation": "Hardware-timestamped PTP fits the local precision requirement, and NTS authenticates the office clients’ NTP exchanges."
+        },
+        {
+          "id": "d",
+          "text": "Use NTP with NTS on the instrument network and unauthenticated NTP for office clients.",
+          "explanation": "This places authentication on the wrong network and does not take advantage of the local PTP design."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "Select the synchronization method by application and path. PTP can achieve high precision on a suitable hardware-timestamped topology, subject to measurement in the actual environment. NTS establishes keys and authenticates NTP exchanges with the office provider.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked local PTP precision versus authenticated NTP with NTS against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 5905: NTP Version 4",
+            "url": "https://www.rfc-editor.org/rfc/rfc5905.html"
+          },
+          {
+            "title": "RFC 8915: Network Time Security for NTP",
+            "url": "https://www.rfc-editor.org/rfc/rfc8915.html"
+          },
+          {
+            "title": "Cisco: Precision Time Protocol",
+            "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/lyr2/b_1715_lyr2_9300_cg/configuring_precision_time_protocol__ptp_.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-072",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "3.0",
+      "objectives": [
+        "3.5"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "foundation",
+      "stem": "A replacement router has no configured management IP address. A technician is physically in the closet and needs an interactive command line for initial setup. Which access method can work immediately?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Use the router’s local console port.",
+          "explanation": "The local console provides direct management independently of IP configuration."
+        },
+        {
+          "id": "b",
+          "text": "Send an HTTPS request to the management API.",
+          "explanation": "The API requires a functioning network path to its address and service."
+        },
+        {
+          "id": "c",
+          "text": "Connect to the router’s normal SSH service.",
+          "explanation": "SSH requires an IP path and a listening service reachable by the client."
+        },
+        {
+          "id": "d",
+          "text": "Open the router’s IP-based management GUI.",
+          "explanation": "The browser still needs a usable management endpoint on the router."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Choose an interface that is independent of the service being configured. The console can establish local administrative access before IP management is available. SSH, a network GUI, and an HTTPS API can be used after appropriate network settings exist.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked local console versus network-based management against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "NSA: Network infrastructure security guidance",
+            "url": "https://media.defense.gov/2022/Jun/15/2003018261/0/0/0/CTR_NSA_NETWORK_INFRASTRUCTURE_SECURITY_GUIDE_20220615.PDF"
+          },
+          {
+            "title": "NIST SP 800-46 Rev. 2: Enterprise telework, remote access, and BYOD security",
+            "url": "https://csrc.nist.gov/pubs/sp/800/46/r2/final"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-073",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "3.0",
+      "objectives": [
+        "3.5"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A branch must reach headquarters from its entire business subnet without a VPN agent on each device. Managed laptops used by traveling staff must send corporate and internet-bound traffic through the headquarters security stack while connected. Which VPN design satisfies both needs?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A site-to-site tunnel for the branch and full-tunnel client-to-site VPN for travelers.",
+          "explanation": "Gateways carry the branch subnet, and the full-tunnel clients send both traffic categories through headquarters."
+        },
+        {
+          "id": "b",
+          "text": "A site-to-site tunnel for the branch and split-tunnel client-to-site VPN for travelers.",
+          "explanation": "The branch requirement is met, but split tunneling normally leaves general internet traffic outside the corporate tunnel."
+        },
+        {
+          "id": "c",
+          "text": "A full-tunnel client-to-site VPN on each branch device and a clientless portal for travelers.",
+          "explanation": "This requires a branch endpoint agent and does not route all traveler traffic through headquarters."
+        },
+        {
+          "id": "d",
+          "text": "A clientless browser portal for the branch and full-tunnel client-to-site VPN for travelers.",
+          "explanation": "A browser portal can expose specific applications, but it does not route the entire branch subnet transparently."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Use a gateway-to-gateway VPN when a site needs subnet connectivity. A full client tunnel carries the traveling endpoint’s default traffic through headquarters for inspection. A split tunnel or application portal deliberately leaves some endpoint traffic outside that path.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked site-to-site VPN and full-tunnel client access against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "NIST SP 800-77 Rev. 1: Guide to IPsec VPNs",
+            "url": "https://csrc.nist.gov/pubs/sp/800/77/r1/final"
+          },
+          {
+            "title": "NIST SP 800-46 Rev. 2: Enterprise telework, remote access, and BYOD security",
+            "url": "https://csrc.nist.gov/pubs/sp/800/46/r2/final"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-074",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "3.0",
+      "objectives": [
+        "3.5"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "A core router no longer forwards production traffic after a routing change. A remote engineer must troubleshoot without first restoring the data-plane route. Policy requires all remote administrative access to pass through the designated bastion. Which management path remains usable?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Use the ordinary branch VPN and reach the router from a production workstation.",
+          "explanation": "The branch VPN depends on the same failed production routing listed in the exhibit."
+        },
+        {
+          "id": "b",
+          "text": "Use the bastion to SSH to the router’s production VLAN address.",
+          "explanation": "This respects the bastion requirement but still depends on the unavailable production path."
+        },
+        {
+          "id": "c",
+          "text": "Start an HTTPS management session directly from the internet to the router.",
+          "explanation": "This bypasses the bastion requirement and depends on reachable management over IP."
+        },
+        {
+          "id": "d",
+          "text": "Go through the bastion to the console server’s serial session.",
+          "explanation": "This follows the access policy and bypasses the failed production forwarding path."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Out-of-band management stays reachable through infrastructure independent of the production path. The engineer enters the authorized bastion over the separate management circuit, then uses the console server’s serial connection to reach the failed router.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked out-of-band bastion access during a production routing outage against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "NSA: Network infrastructure security guidance",
+            "url": "https://media.defense.gov/2022/Jun/15/2003018261/0/0/0/CTR_NSA_NETWORK_INFRASTRUCTURE_SECURITY_GUIDE_20220615.PDF"
+          },
+          {
+            "title": "NIST SP 800-46 Rev. 2: Enterprise telework, remote access, and BYOD security",
+            "url": "https://csrc.nist.gov/pubs/sp/800/46/r2/final"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Available and failed management paths",
+          "headers": [
+            "Path",
+            "Observed status"
+          ],
+          "rows": [
+            [
+              "Production VLAN and branch VPN",
+              "Unreachable through the failed routing path"
+            ],
+            [
+              "Dedicated management circuit",
+              "Healthy, reaches the designated bastion"
+            ],
+            [
+              "Bastion to console server",
+              "Healthy over management network"
+            ],
+            [
+              "Console server to core router",
+              "Serial connection attached and reachable"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-075",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "4.0",
+      "objectives": [
+        "4.1"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "foundation",
+      "stem": "A router configuration archive remains accessible to authorized staff and no files are disclosed. A later audit finds that stored configuration lines were altered without authorization. Which information security property was directly compromised?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Confidentiality",
+          "explanation": "The scenario gives no evidence that an unauthorized party viewed or obtained the archive."
+        },
+        {
+          "id": "b",
+          "text": "Availability",
+          "explanation": "Authorized staff could still reach the archive. Accessibility does not show whether its contents are correct."
+        },
+        {
+          "id": "c",
+          "text": "Integrity",
+          "explanation": "The unauthorized modification makes the archived configuration unreliable as an accurate record."
+        },
+        {
+          "id": "d",
+          "text": "Nonrepudiation",
+          "explanation": "Attribution can establish who performed an action, but the directly observed failure here is a change to the stored data."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "Classify the demonstrated effect first. An unauthorized change compromises data integrity even when the record remains reachable and access controls prevent disclosure. Access, secrecy, and correctness are separate properties.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked integrity of network configuration records against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "NIST SP 800-128: Security-focused configuration management",
+            "url": "https://csrc.nist.gov/pubs/sp/800/128/upd1/final"
+          },
+          {
+            "title": "NIST: Integrity definition",
+            "url": "https://csrc.nist.gov/glossary/term/integrity"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-076",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "4.0",
+      "objectives": [
+        "4.1"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "Managed administrator workstations must use an internal HTTPS console with verified server identity. The organization runs a private CA and prohibits per-host certificate exceptions. What should the team deploy?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A certificate for a different console under the same private CA.",
+          "explanation": "A trusted issuer does not compensate for a certificate name that does not match the contacted service."
+        },
+        {
+          "id": "b",
+          "text": "Issue a certificate for the console name and deploy the private CA trust chain.",
+          "explanation": "Clients can validate the chain to an approved root and verify that the certificate identifies the console they contacted."
+        },
+        {
+          "id": "c",
+          "text": "A new self-signed leaf certificate and a browser exception on each workstation.",
+          "explanation": "An exception bypasses the required centrally managed identity validation."
+        },
+        {
+          "id": "d",
+          "text": "Storage encryption for the console and the current untrusted HTTPS certificate.",
+          "explanation": "Protecting data at rest does not solve server authentication during a TLS connection."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "A successful certificate check needs both a trusted certification path and a matching service identity. Issue a certificate with the correct DNS name and distribute the approved trust chain. Encryption at rest serves a different purpose.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked private PKI and TLS service identity against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 9525: Service identity in TLS",
+            "url": "https://www.rfc-editor.org/rfc/rfc9525.html"
+          },
+          {
+            "title": "RFC 5280: Internet X.509 PKI certificate profile",
+            "url": "https://www.rfc-editor.org/rfc/rfc5280.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-077",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "4.0",
+      "objectives": [
+        "4.1"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "Several SAML-capable web applications need the same employee sign-in. Policy requires a password and a separate possession factor at the shared sign-in, with each application retaining its own role assignments. Which design satisfies the request?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Assign the same administrator role in each application and retain separate password logins.",
+          "explanation": "A shared role does not create SSO or MFA and would grant broader authorization than the applications require."
+        },
+        {
+          "id": "b",
+          "text": "Use a SAML identity provider with a password and registered hardware security key.",
+          "explanation": "The identity provider can authenticate the user with a knowledge factor and a possession factor, then send sign-in assertions to the applications."
+        },
+        {
+          "id": "c",
+          "text": "Configure one LDAP directory password for each application with no shared sign-in service.",
+          "explanation": "A common credential store can reuse a password across applications, but this design provides neither federated SSO nor a second factor."
+        },
+        {
+          "id": "d",
+          "text": "Use a SAML identity provider with a password and a memorized PIN.",
+          "explanation": "Federation provides shared sign-in, but a password and a memorized PIN are both knowledge factors here."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Authentication establishes the user’s identity and SAML carries that result to participating applications. MFA comes from using different factor types at the identity provider. The applications can still decide which role the authenticated user receives.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked sAML federation, SSO, and distinct authentication factors against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "OASIS: SAML V2.0 technical overview",
+            "url": "https://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0.html"
+          },
+          {
+            "title": "NIST SP 800-63B-4: Authentication and authenticator management",
+            "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-078",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "4.0",
+      "objectives": [
+        "4.1"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "applied",
+      "stem": "A campus wants centralized authentication for users joining its enterprise Wi-Fi. Its network devices also support centralized authorization of individual administrator commands. Which TWO service choices are appropriate? (Select two.)",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Use LDAP bind results alone to enforce individual switch commands.",
+          "explanation": "A directory bind can establish an identity but does not provide the device command authorization exchange."
+        },
+        {
+          "id": "b",
+          "text": "Use RADIUS as the enterprise WLAN authentication backend.",
+          "explanation": "The WLAN infrastructure can use RADIUS to relay authentication exchanges and receive network access decisions."
+        },
+        {
+          "id": "c",
+          "text": "Use SAML assertions as the AP-to-server exchange for the existing enterprise WLAN authentication infrastructure.",
+          "explanation": "SAML is useful for federated application sign-in. It is not the WLAN’s RADIUS authentication exchange."
+        },
+        {
+          "id": "d",
+          "text": "Assign all administrators the same local privileged account.",
+          "explanation": "A shared local account weakens accountability and does not make use of centralized command authorization."
+        },
+        {
+          "id": "e",
+          "text": "Use TACACS+ for switch administrator command authorization.",
+          "explanation": "TACACS+ supports individual device administration authorization requests, including commands on compatible devices."
+        }
+      ],
+      "correct": [
+        "b",
+        "e"
+      ],
+      "explanation": "Choose by the type of access being controlled. RADIUS commonly handles network admission through the WLAN infrastructure. TACACS+ is designed for network device administration and can separate command authorization from the initial login.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked rADIUS access authentication and TACACS+ device administration against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 2865: Remote Authentication Dial In User Service",
+            "url": "https://www.rfc-editor.org/rfc/rfc2865.html"
+          },
+          {
+            "title": "RFC 3579: RADIUS support for EAP",
+            "url": "https://www.rfc-editor.org/rfc/rfc3579.html"
+          },
+          {
+            "title": "RFC 8907: TACACS+ protocol",
+            "url": "https://www.rfc-editor.org/rfc/rfc8907.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-079",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "4.0",
+      "objectives": [
+        "4.1"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A manufacturer needs a staffed dashboard to read temperature reports from a plant’s industrial sensors. The dashboard may receive telemetry but must never initiate changes to controllers. A contract requires the reports to remain in the plant’s region. Which design satisfies both constraints?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Keep a restricted OT boundary and forward the reports to a collector outside the region.",
+          "explanation": "Network segmentation limits access, but the off-region collector violates the contract."
+        },
+        {
+          "id": "b",
+          "text": "Use a regional collector and allow only sensor reporting across the OT boundary.",
+          "explanation": "Limited communication provides the readings without permitting arbitrary access to controllers or exporting the reports."
+        },
+        {
+          "id": "c",
+          "text": "Place the dashboard and controllers on the same corporate VLAN and use a regional collector.",
+          "explanation": "The reports stay local, but shared network reachability does not enforce the required controller isolation."
+        },
+        {
+          "id": "d",
+          "text": "Allow administration from the dashboard across the OT boundary and encrypt the reports.",
+          "explanation": "Encryption protects confidentiality but does not prevent unauthorized controller changes if administration remains open."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Apply the two controls at their respective boundaries. Restrict what can cross between OT and enterprise systems to the telemetry flow, and place the collector within the contractually approved region. Encryption does not substitute for either decision.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked oT segmentation, least privilege, and data locality against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "NIST SP 800-82 Rev. 3: Guide to operational technology security",
+            "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final"
+          }
+        ]
+      },
+      "secondaryObjectives": [
+        "4.3"
+      ]
+    },
+    {
+      "id": "net-080",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "4.0",
+      "objectives": [
+        "4.1"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "foundation",
+      "stem": "A security team places a single isolated decoy backup server on a monitored segment. It has no production credentials or customer data, and unexpected connections to it generate alerts. What is the decoy?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A network IDS sensor",
+          "explanation": "A passive IDS analyzes traffic. The visible backup server itself is the decoy rather than the monitoring sensor."
+        },
+        {
+          "id": "b",
+          "text": "A jump host",
+          "explanation": "A jump host mediates legitimate administrative access to other systems. This decoy grants no administrative access to production."
+        },
+        {
+          "id": "c",
+          "text": "A honeynet",
+          "explanation": "A honeynet is a decoy network of systems or services. The scenario describes a single decoy host."
+        },
+        {
+          "id": "d",
+          "text": "A honeypot",
+          "explanation": "The team intentionally exposed one decoy system to attract and observe unexpected activity."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Identify the asset’s purpose. The isolated server exists to attract and reveal interactions that ordinary users should never need to make. Monitoring reports those interactions, but the decoy host is the honeypot.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked honeypot versus honeynet and passive monitoring against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "NIST: Honeypot definition",
+            "url": "https://csrc.nist.gov/glossary/term/honeypot"
+          },
+          {
+            "title": "NIST SP 800-94: Intrusion detection and prevention systems",
+            "url": "https://csrc.nist.gov/pubs/sp/800/94/final"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-081",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "4.0",
+      "objectives": [
+        "4.2"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "Several workstations can reach local peers but lose some internet sessions. Their gateway and DNS settings are unchanged. The gateway has no redundancy feature or scheduled hardware change. Which attack best explains the new evidence?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A rogue DHCP service",
+          "explanation": "A rogue lease could assign a different gateway or resolver. The clients’ lease settings did not change and their incorrect binding is below IP configuration."
+        },
+        {
+          "id": "b",
+          "text": "MAC flooding",
+          "explanation": "A full switch forwarding table can cause unexpected flooding. That does not explain the specific incorrect mapping in the hosts’ ARP caches."
+        },
+        {
+          "id": "c",
+          "text": "DNS cache poisoning",
+          "explanation": "Incorrect name-to-address answers would not replace the MAC address associated with the unchanged gateway IP."
+        },
+        {
+          "id": "d",
+          "text": "ARP poisoning",
+          "explanation": "The workstations now associate the legitimate gateway IP with an unauthorized workstation MAC, so their off-subnet Ethernet frames go to the wrong local destination."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Check which table changed. The hosts still use the same gateway IP, but their ARP entries now direct frames for that IP to an unauthorized MAC. This can disrupt connectivity or put an unauthorized device in the traffic path without a change to DHCP or DNS.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked aRP poisoning from changed gateway bindings against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 826: Ethernet Address Resolution Protocol",
+            "url": "https://www.rfc-editor.org/rfc/rfc826.html"
+          },
+          {
+            "title": "Cisco: DHCP snooping and dynamic ARP inspection",
+            "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750/swdynarp.html"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Gateway and affected workstation observations",
+          "headers": [
+            "Observation",
+            "Before disruption",
+            "During disruption"
+          ],
+          "rows": [
+            [
+              "Configured default gateway",
+              "192.0.2.1",
+              "192.0.2.1"
+            ],
+            [
+              "Gateway MAC in client ARP cache",
+              "02:00:00:00:10:01",
+              "02:00:00:00:99:09"
+            ],
+            [
+              "Verified gateway interface MAC",
+              "02:00:00:00:10:01",
+              "02:00:00:00:10:01"
+            ],
+            [
+              "Switch inventory for 02:00:00:00:99:09",
+              "User access port",
+              "User access port"
+            ],
+            [
+              "DHCP lease and DNS answer checks",
+              "Expected",
+              "Expected"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-082",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "4.0",
+      "objectives": [
+        "4.2"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "Some fresh connections on a visit-room VLAN lose access to company resources. The capture below shows both offers for the same request from one client. Only the central service is authorized to issue leases. What most likely caused the inconsistent client settings?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The gateway address was poisoned in the ARP cache.",
+          "explanation": "That could alter where frames go after configuration. The evidence here shows conflicting values delivered during DHCP."
+        },
+        {
+          "id": "b",
+          "text": "An unauthorized DHCP server responded from the visit-room segment.",
+          "explanation": "An additional server offered competing settings and clients that accept its lease can lose expected reachability."
+        },
+        {
+          "id": "c",
+          "text": "The authorized DHCP pool became exhausted.",
+          "explanation": "The authorized server still offered a lease, and pool exhaustion does not account for a second server’s competing offer."
+        },
+        {
+          "id": "d",
+          "text": "The switch placed the failing access ports in the wrong VLAN.",
+          "explanation": "A VLAN placement error could isolate clients, but the trace specifically shows competing authorized and unauthorized offers for the same request."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Identify which service supplied the differing settings. The authorized server offered the expected gateway, but an endpoint on an access port issued a competing offer. Receiving inconsistent addressing at lease time fits a rogue DHCP service.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked rogue DHCP service inferred from competing offers against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 2131: Dynamic Host Configuration Protocol",
+            "url": "https://www.rfc-editor.org/rfc/rfc2131.html"
+          },
+          {
+            "title": "Cisco: DHCP snooping and dynamic ARP inspection",
+            "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750/swdynarp.html"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "type": "text",
+          "title": "DHCP offers for one Discover",
+          "text": "Authorized server   offer gateway 192.0.2.1\nVisit-room access port 17   unexpected offer gateway 192.0.2.99\nAffected client   accepted offer with gateway 192.0.2.99"
+        }
+      ]
+    },
+    {
+      "id": "net-083",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "4.0",
+      "objectives": [
+        "4.2"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A public case portal becomes unreachable from multiple providers. Its origin servers are healthy and a private management path still reaches them. The response team confirms that the sustained traffic came from many independent external systems and is unrelated to the portal’s service. Which diagnosis is most consistent with the evidence?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A single-source denial-of-service attack.",
+          "explanation": "A single source could consume capacity, but the response team confirmed independent sending systems."
+        },
+        {
+          "id": "b",
+          "text": "A legitimate application-level traffic spike.",
+          "explanation": "The load does not target an offered service, and the origin request rate did not increase with the circuit traffic."
+        },
+        {
+          "id": "c",
+          "text": "DNS poisoning of the portal name.",
+          "explanation": "A wrong DNS answer could misdirect clients but does not account for the measured link saturation and unrelated inbound traffic."
+        },
+        {
+          "id": "d",
+          "text": "A volumetric distributed denial-of-service attack.",
+          "explanation": "Unwanted traffic from many sources saturates the internet circuit and keeps legitimate traffic from reaching healthy servers."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Separate application health from network availability. The servers and private management path still work, but unsolicited traffic from many external systems consumes the public link. That pattern supports volumetric DDoS rather than a surge in legitimate application requests.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked distributed availability attack versus an application surge against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "CISA: Understanding and responding to distributed denial-of-service attacks",
+            "url": "https://www.cisa.gov/sites/default/files/2024-03/understanding-and-responding-to-distributed-denial-of-service-attacks_508c.pdf"
+          },
+          {
+            "title": "RFC 7011: IP Flow Information Export protocol",
+            "url": "https://www.rfc-editor.org/rfc/rfc7011.html"
+          }
+        ]
+      },
+      "secondaryObjectives": [
+        "5.4"
+      ],
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Public availability incident",
+          "headers": [
+            "Measurement",
+            "Normal window",
+            "Incident window"
+          ],
+          "rows": [
+            [
+              "Public circuit inbound utilization",
+              "32%",
+              "99% to 100%"
+            ],
+            [
+              "Portal HTTPS requests per second",
+              "110 to 140",
+              "115 to 137"
+            ],
+            [
+              "Unsolicited inbound traffic from external systems",
+              "Negligible",
+              "Dominant share of circuit traffic"
+            ],
+            [
+              "Origin health check via private path",
+              "Pass",
+              "Pass"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-084",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "4.0",
+      "objectives": [
+        "4.2"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "foundation",
+      "stem": "A staff member badges into a server room. An unbadged person follows closely and enters before the door closes without receiving permission. Which social engineering incident should the supervisor record?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Tailgating",
+          "explanation": "The person followed an authorized entrant through a controlled door without completing their own access check."
+        },
+        {
+          "id": "b",
+          "text": "Shoulder surfing",
+          "explanation": "Shoulder surfing involves observing credentials or sensitive information, rather than following someone through an access barrier."
+        },
+        {
+          "id": "c",
+          "text": "Dumpster diving",
+          "explanation": "Dumpster diving involves obtaining information or material from discarded items rather than bypassing a door check."
+        },
+        {
+          "id": "d",
+          "text": "Phishing",
+          "explanation": "Phishing uses deceptive communications to elicit action or information. No such message is involved."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Classify the access behavior. The unauthorized person relied on the door already being open after another person authenticated. The physical control was bypassed without obtaining or using a second badge.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked physical social engineering at badge-controlled doors against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "NIST SP 800-53 Rev. 5: Physical and environmental protection controls",
+            "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-085",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "4.0",
+      "objectives": [
+        "4.2"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "Employees report a credential prompt after choosing a network displayed with their staff Wi-Fi name near a shared lobby. Wireless operations verifies that the listed BSSIDs and security profiles are current and no legitimate change is under way. Which explanation fits the exhibit?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A rogue DHCP server on the authorized staff wireless network.",
+          "explanation": "DHCP can alter settings after association. It cannot account for a separate transmitter advertising the same SSID with a different security profile."
+        },
+        {
+          "id": "b",
+          "text": "A legitimate employee AP added a new basic service set with the expected security.",
+          "explanation": "Additional BSSIDs can be normal, but this one is absent from inventory and does not use the approved authentication."
+        },
+        {
+          "id": "c",
+          "text": "An evil twin is impersonating the staff wireless network.",
+          "explanation": "An unauthorized radio advertises the same employee-facing name but uses a different security profile and a web prompt."
+        },
+        {
+          "id": "d",
+          "text": "Channel overlap between two authorized employee APs.",
+          "explanation": "Overlap can affect throughput or reliability, but it does not explain the unrecognized radio and changed authentication experience."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "SSID is the displayed network name and can appear on more than one basic service set. Compare the radio identity and authentication method with the approved inventory. The combination of name impersonation, unauthorized BSSID, and unexpected portal distinguishes an evil twin.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked wireless evil twin identified from SSID, inventory, and authentication against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "NIST SP 800-153: Guidelines for securing wireless LANs",
+            "url": "https://csrc.nist.gov/pubs/sp/800/153/final"
+          }
+        ]
+      },
+      "secondaryObjectives": [
+        "2.3"
+      ],
+      "exhibits": [
+        {
+          "type": "text",
+          "title": "Wireless operations comparison",
+          "text": "Approved profile   SSID Depot-Staff   BSSID 02:00:00:20:14:01   WPA3-Enterprise\nObserved in lobby  SSID Depot-Staff   BSSID 02:00:00:90:06:11   Open with web credential prompt\nInventory finding  Observed BSSID is not assigned to any approved AP"
+        }
+      ]
+    },
+    {
+      "id": "net-086",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "4.0",
+      "objectives": [
+        "4.3"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "applied",
+      "stem": "A management audit finds an unused Telnet service still listening on network switches. It also finds a former contractor’s unique SSH public key still authorized. Active staff already use separate approved SSH keys. Which TWO actions directly close the two findings? (Select two.)",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Reconfigure Telnet to use a nonstandard listening port.",
+          "explanation": "Changing the port leaves the unused cleartext service accessible."
+        },
+        {
+          "id": "b",
+          "text": "Remove the former contractor’s authorized SSH key from the switches.",
+          "explanation": "Revoking that authorization stops the corresponding private key from being accepted."
+        },
+        {
+          "id": "c",
+          "text": "Reissue the switches’ SSH host certificates without changing user authorizations.",
+          "explanation": "A host certificate helps clients identify the switch. It does not revoke a client authentication key."
+        },
+        {
+          "id": "d",
+          "text": "Disable the unused Telnet service.",
+          "explanation": "This removes the legacy management listener while leaving the required SSH service available."
+        },
+        {
+          "id": "e",
+          "text": "Disable the contractor’s old web portal password only.",
+          "explanation": "This affects password access to a different service, while the SSH public key remains trusted."
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "explanation": "Remove the unnecessary network service and the stale authorization separately. Disabling Telnet reduces the exposed management surface. Removing the contractor’s key addresses that user identity without disrupting the distinct keys used by active staff.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked management service hardening and stale key revocation against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "NSA: Network infrastructure security guidance",
+            "url": "https://media.defense.gov/2022/Jun/15/2003018261/0/0/0/CTR_NSA_NETWORK_INFRASTRUCTURE_SECURITY_GUIDE_20220615.PDF"
+          },
+          {
+            "title": "RFC 4252: SSH authentication and public-key authorization",
+            "url": "https://www.rfc-editor.org/rfc/rfc4252.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-087",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "4.0",
+      "objectives": [
+        "4.3"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A lab requires wired desk ports to grant production VLAN access only after a managed laptop proves possession of a valid device certificate. The access switches and authentication server support enterprise network admission. Which control should the administrator configure?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Use 802.1X with EAP-TLS for port admission.",
+          "explanation": "EAP-TLS can authenticate the managed endpoint with its certificate before the switch authorizes access."
+        },
+        {
+          "id": "b",
+          "text": "A MAC allowlist with a captive portal after admission.",
+          "explanation": "The allowlist supplies a link identifier rather than certificate-based network admission, and the portal occurs later."
+        },
+        {
+          "id": "c",
+          "text": "An IP-based ACL that permits the lab’s assigned DHCP range.",
+          "explanation": "A valid address does not authenticate the endpoint before granting VLAN access."
+        },
+        {
+          "id": "d",
+          "text": "Switch port security based only on a saved MAC address.",
+          "explanation": "A saved hardware address is not proof that the endpoint holds a certificate or its private key."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Network admission and traffic filtering answer different questions. An 802.1X authenticator gates the port using an authentication result. EAP-TLS supplies certificate-based identity proof, after which policy can grant the production VLAN.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked wired 802.1X with certificate-based network admission against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 9190: EAP-TLS 1.3",
+            "url": "https://www.rfc-editor.org/rfc/rfc9190.html"
+          },
+          {
+            "title": "RFC 2865: Remote Authentication Dial In User Service",
+            "url": "https://www.rfc-editor.org/rfc/rfc2865.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-088",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "4.0",
+      "objectives": [
+        "4.3"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A supported Cisco switch has a desk port with one IP phone and one workstation, each presenting one expected source MAC. An unknown device must be blocked and logged while the phone and workstation stay online. Which port security setting meets all three requirements?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Allow the two approved secure MAC addresses and use shutdown mode.",
+          "explanation": "A violation can disable the port and interrupt the legitimate phone and workstation."
+        },
+        {
+          "id": "b",
+          "text": "Allow a maximum of three dynamically learned MAC addresses and use restrict mode.",
+          "explanation": "The additional slot can admit the unknown third address instead of treating it as a violation."
+        },
+        {
+          "id": "c",
+          "text": "Allow the two approved secure MAC addresses and use protect mode.",
+          "explanation": "Protect mode can drop unknown traffic but does not report violations as required."
+        },
+        {
+          "id": "d",
+          "text": "Allow the two approved secure MAC addresses and use restrict mode.",
+          "explanation": "Restrict mode drops traffic from an unknown source, reports the violation, and keeps traffic from secure addresses working."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Set the allowed identities first, then choose the violation response. Restrict fits a policy that requires filtering and a violation notification while leaving the authorized devices connected. Protect lacks the notification, and shutdown interrupts service.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked port security restriction and alerting without shutdown against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: Configure MAC port security and violation modes",
+            "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/cdp-lldp-mac-udld/cdp-lldp-mac-udld-configuration-guide/c-configure-mac.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-089",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "4.0",
+      "objectives": [
+        "4.3"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "On the router interface receiving traffic from a partner VLAN, an inbound IPv4 ACL uses the first match and denies unmatched packets. Only the approved partner workstation 192.0.2.41 needs HTTPS to the portal. All partner clients must retain existing DNS access to the approved resolver. Responses are already handled on the return path. Which change meets the requirement?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Replace rule 10 with a permit for TCP from the entire partner subnet to the portal on port 443.",
+          "explanation": "This opens access to every partner workstation instead of the single approved source."
+        },
+        {
+          "id": "b",
+          "text": "Insert a permit for the approved host’s HTTPS traffic after rule 10.",
+          "explanation": "The earlier subnet-wide HTTPS deny matches the workstation before the permit can be evaluated."
+        },
+        {
+          "id": "c",
+          "text": "Insert a deny for all partner traffic before rule 20 and place the HTTPS permit at the top.",
+          "explanation": "The new broad deny would match existing DNS queries before their permit."
+        },
+        {
+          "id": "d",
+          "text": "Insert a permit for TCP from 192.0.2.41 to 198.51.100.80 destination port 443 before rule 10.",
+          "explanation": "The host-specific exception is checked first. The broader portal deny and existing DNS permit still apply."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Walk the list in packet order. The authorized host needs an early exception for the specific source, destination, protocol, and destination port. Keeping the broader deny below it preserves the restriction for other hosts. Keeping the DNS permit before the implicit deny preserves DNS.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked inbound ACL ordering, host exceptions, and implicit deny against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: Configure and filter IP access lists",
+            "url": "https://www.cisco.com/c/en/us/support/docs/ip/access-lists/26448-ACLsamples.html"
+          },
+          {
+            "title": "NIST SP 800-41 Rev. 1: Guidelines on firewalls and firewall policy",
+            "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "ACL applied inbound from the partner VLAN",
+          "headers": [
+            "Rule",
+            "Action and protocol",
+            "Source",
+            "Destination",
+            "Destination port"
+          ],
+          "rows": [
+            [
+              "10",
+              "Deny TCP",
+              "192.0.2.0/24",
+              "198.51.100.80",
+              "443"
+            ],
+            [
+              "20",
+              "Permit UDP",
+              "192.0.2.0/24",
+              "198.51.100.53",
+              "53"
+            ],
+            [
+              "Default",
+              "Deny all",
+              "Any",
+              "Any",
+              "Any"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-090",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "4.0",
+      "objectives": [
+        "4.3"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A company permits the support pages on a shared HTTPS host but prohibits its public file-upload section. The secure web gateway already has approved visibility into full request URLs. Which rule can block the upload section while preserving the support pages?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Block the upload URL path at the web gateway.",
+          "explanation": "Matching the path lets the gateway distinguish sections served from the same HTTPS host."
+        },
+        {
+          "id": "b",
+          "text": "An IP and TCP port ACL that denies the host on port 443.",
+          "explanation": "Both sections use the same service endpoint, so this rule would also prevent access to support pages."
+        },
+        {
+          "id": "c",
+          "text": "A DNS policy that blocks the host name entirely.",
+          "explanation": "DNS resolves the host independent of URL path, so this blocks both sections."
+        },
+        {
+          "id": "d",
+          "text": "A content rule that blocks only files flagged as malware.",
+          "explanation": "It may prevent known malicious content transfers, but it does not block access to the prohibited upload section itself."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Use a control that sees the part of the request that differs. The host and port are shared. A gateway that can inspect the full URL can apply a rule only to the upload path. Malware content filtering addresses a different policy decision.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked uRL path filtering versus host or content controls against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "NIST SP 800-41 Rev. 1: Guidelines on firewalls and firewall policy",
+            "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-091",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "4.0",
+      "objectives": [
+        "4.3"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A company must publish an HTTPS reverse proxy. The internal application must accept the required service traffic only from that proxy. Internet clients must never connect directly to internal hosts. Which zone design supports these requirements?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Put only the proxy in the screened subnet but permit all traffic from that subnet to the internal network.",
+          "explanation": "The placement separates the zones, but a broad internal permit grants more access than the service requires."
+        },
+        {
+          "id": "b",
+          "text": "Put the application in the screened subnet and forward internet HTTPS directly to it.",
+          "explanation": "This exposes the application directly and bypasses its required reverse-proxy entry point."
+        },
+        {
+          "id": "c",
+          "text": "Put both servers on the trusted user VLAN and permit internet HTTPS to that VLAN.",
+          "explanation": "The rule provides public reachability directly to the trusted zone and leaves the internal tier without the required separation."
+        },
+        {
+          "id": "d",
+          "text": "Put the reverse proxy in a screened subnet and permit only its required flow to the internal application.",
+          "explanation": "The external rule exposes the proxy. A separate boundary rule limits which traffic can reach the internal tier."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "A screened subnet separates an internet-facing component from internal hosts. Permit public HTTPS to the proxy and authorize only the necessary proxy-to-application flow across the internal boundary. This preserves both the intended entry point and least-privilege reachability.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked screened subnet boundaries for a public service against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "NIST SP 800-41 Rev. 1: Guidelines on firewalls and firewall policy",
+            "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
           }
         ]
       }

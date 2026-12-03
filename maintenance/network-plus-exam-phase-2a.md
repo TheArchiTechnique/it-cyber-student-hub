@@ -90,3 +90,5 @@ Related topics informed a reasoning step or a plausible alternative. Remaining g
 The editorial review solved all 51 items from the stems, exhibits, and shuffled choices before comparing against their keys. IPv4 allocation and gateway calculations, route choice, the remaining spine path, and UPS sizing were independently recomputed. The bank includes the technical references and individual rationale for each option. Automated checks validate the production data, render it in Practice Mode, and verify the publication gate and incomplete-bank behavior.
 
 The next authoring phase covers Network Operations and Network Security. Keep the launch unpublished while the production bank is being assembled. [Exam foundation and authoring contract](network-plus-exam.md)
+
+[Continue to the Domains 3 and 4 coverage matrix](network-plus-exam-phase-2b.md)

@@ -253,7 +253,7 @@ async function enableNetworkExam(context) {
 
 async function networkPlusProductionBrowser(browser, base, key, query) {
   const { production } = require('./fixtures/network-plus-exam.cjs');
-  const byId = new Map(production.questions.filter(q => ['1.0', '2.0'].includes(q.domain)).map(q => [q.id, q]));
+  const byId = new Map(production.questions.filter(q => ['1.0', '2.0', '3.0', '4.0'].includes(q.domain)).map(q => [q.id, q]));
   const context = await browser.newContext({ viewport: { width: 390, height: 900 } });
   try {
     // Reveal the entry only in this test context and load the actual production JSON and assets.
@@ -270,7 +270,7 @@ async function networkPlusProductionBrowser(browser, base, key, query) {
     if (production.questions.length === byId.size) {
       await click('mode-certification');
       assert.equal(await p.locator('#start-exam').isDisabled(), true);
-      assert.match(await p.locator('#certification-availability').textContent(), /Network Operations requires 17 validated MCQs; only 0 are available/);
+      assert.match(await p.locator('#certification-availability').textContent(), /Network Troubleshooting requires 22 validated MCQs; only 0 are available/);
       assert.equal(await p.evaluate(k => localStorage.getItem(k), key), null);
       await click('mode-practice');
     }
@@ -279,9 +279,11 @@ async function networkPlusProductionBrowser(browser, base, key, query) {
     const attempt = await p.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
     assert.equal(attempt.questionIds.length, production.questions.length);
     const nav = p.locator('#question-navigator button');
+    const audited = new Set();
     for (const [index, id] of attempt.questionIds.entries()) {
       const q = byId.get(id);
       if (!q) continue;
+      audited.add(id);
       await nav.nth(index).click();
       assert.equal(await p.locator('#question-body > p').textContent(), q.stem, q.id);
       const choices = p.locator('#answer-options input');
@@ -307,8 +309,9 @@ async function networkPlusProductionBrowser(browser, base, key, query) {
     await click('confirm-action');
     assert.match(await p.locator('#results').innerText(),
       new RegExp(`${byId.size} correct · 0 incorrect · ${attempt.questionIds.length - byId.size} unanswered`));
+    assert.equal(audited.size, 91);
     assert.deepEqual(errors, []);
-    console.log('PASS Network+ production Practice Mode renders and scores all 51 Phase 2A items, loads every exhibit, and reports the incomplete timed bank.');
+    console.log('PASS Network+ production Practice Mode renders and scores all 91 Phase 2A and 2B items, loads every exhibit, and reports the incomplete timed bank.');
   } finally {
     await context.close();
   }
