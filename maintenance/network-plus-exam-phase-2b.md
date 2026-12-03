@@ -76,3 +76,5 @@ The item matrix identifies direct assessment. The second column records related 
 The editorial review solved the questions from the stems and exhibits before comparing the selected answers with the stored keys. It recalculated the recovery intervals and address boundaries and checked the ACL’s effect on the permitted host, other partner hosts, and DNS traffic.
 
 The 91-question bank is available to automated Practice Mode tests. The student launch remains unpublished, and Certification Mode still requires 22 Network Troubleshooting questions in a timed attempt. Phase 2C adds the 29 Domain 5.0 bank items. [Shared exam foundation and authoring contract](network-plus-exam.md)
+
+[Continue to the Domain 5 coverage matrix](network-plus-exam-phase-2c.md)

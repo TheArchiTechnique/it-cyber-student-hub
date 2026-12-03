@@ -253,7 +253,7 @@ async function enableNetworkExam(context) {
 
 async function networkPlusProductionBrowser(browser, base, key, query) {
   const { production } = require('./fixtures/network-plus-exam.cjs');
-  const byId = new Map(production.questions.filter(q => ['1.0', '2.0', '3.0', '4.0'].includes(q.domain)).map(q => [q.id, q]));
+  const byId = new Map(production.questions.map(q => [q.id, q]));
   const context = await browser.newContext({ viewport: { width: 390, height: 900 } });
   try {
     // Reveal the entry only in this test context and load the actual production JSON and assets.
@@ -265,25 +265,28 @@ async function networkPlusProductionBrowser(browser, base, key, query) {
       if (response.url().startsWith(base) && response.status() >= 400) errors.push(response.url());
     });
     const click = id => p.locator('#' + id).click();
+    const state = () => p.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
+    const bankRoute = '**/network-plus-questions.json';
+    const partial = { ...production, questions: production.questions.filter(q => q.domain !== '5.0') };
+    await context.route(bankRoute, request => request.fulfill({ json: partial }));
     await p.goto(base + '/it-cyber-student-hub' + route + query);
     await p.locator('#setup').waitFor({ state: 'visible' });
-    if (production.questions.length === byId.size) {
-      await click('mode-certification');
-      assert.equal(await p.locator('#start-exam').isDisabled(), true);
-      assert.match(await p.locator('#certification-availability').textContent(), /Network Troubleshooting requires 22 validated MCQs; only 0 are available/);
-      assert.equal(await p.evaluate(k => localStorage.getItem(k), key), null);
-      await click('mode-practice');
-    }
+    await click('mode-certification');
+    assert.equal(await p.locator('#start-exam').isDisabled(), true);
+    assert.match(await p.locator('#certification-availability').textContent(), /Network Troubleshooting requires 22 validated MCQs; only 0 are available/);
+    assert.equal(await state(), null);
+    await context.unroute(bankRoute);
+    await p.reload();
+    await p.locator('#setup').waitFor({ state: 'visible' });
     await p.locator('#count-preset').selectOption('all');
     await click('start-test');
-    const attempt = await p.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
-    assert.equal(attempt.questionIds.length, production.questions.length);
+    const attempt = await state();
+    assert.equal(attempt.questionIds.length, 120);
+    assert.equal(new Set(attempt.questionIds).size, 120);
     const nav = p.locator('#question-navigator button');
-    const audited = new Set();
     for (const [index, id] of attempt.questionIds.entries()) {
       const q = byId.get(id);
-      if (!q) continue;
-      audited.add(id);
+      assert.ok(q, id);
       await nav.nth(index).click();
       assert.equal(await p.locator('#question-body > p').textContent(), q.stem, q.id);
       const choices = p.locator('#answer-options input');
@@ -307,11 +310,36 @@ async function networkPlusProductionBrowser(browser, base, key, query) {
     }
     await click('submit-test');
     await click('confirm-action');
-    assert.match(await p.locator('#results').innerText(),
-      new RegExp(`${byId.size} correct · 0 incorrect · ${attempt.questionIds.length - byId.size} unanswered`));
-    assert.equal(audited.size, 91);
+    assert.match(await p.locator('#results').innerText(), /120 correct · 0 incorrect · 0 unanswered · 120 total/);
+
+    await click('new-test');
+    await click('confirm-action');
+    await click('mode-certification');
+    const quotas = [21, 18, 17, 12, 22];
+    assert.deepEqual(await p.locator('#certification-allocation tbody tr td:last-child').allTextContents(), quotas.map(String));
+    await click('start-exam');
+    const timed = await state();
+    assert.equal(timed.config.mode, 'certification');
+    assert.equal(timed.deadline - timed.startedAt, duration);
+    assert.equal(timed.questionIds.length, 90);
+    assert.equal(new Set(timed.questionIds).size, 90);
+    const selected = timed.questionIds.map(id => byId.get(id));
+    assert.deepEqual(['1.0', '2.0', '3.0', '4.0', '5.0'].map(domain => selected.filter(q => q.domain === domain).length), quotas);
+    const singleIndex = selected.findIndex(q => q.domain === '5.0' && q.type === 'single');
+    const wrongIndex = selected.findIndex(q => q.domain !== '5.0' && q.type === 'single');
+    await nav.nth(singleIndex).click();
+    assert.equal(await p.locator('#question-body > p').textContent(), selected[singleIndex].stem);
+    await p.locator(`#answer-options input[value="${selected[singleIndex].correct[0]}"]`).check();
+    await nav.nth(wrongIndex).click();
+    const incorrect = selected[wrongIndex].choices.find(c => !selected[wrongIndex].correct.includes(c.id));
+    await p.locator(`#answer-options input[value="${incorrect.id}"]`).check();
+    await noFeedback(p);
+    await click('submit-test');
+    await click('confirm-action');
+    assert.match(await p.locator('#results').innerText(), /1 correct · 1 incorrect · 88 unanswered · 90 total/);
+    assert.equal(await p.getByRole('table', { name: 'Performance by domain' }).locator('tbody tr').count(), 5);
     assert.deepEqual(errors, []);
-    console.log('PASS Network+ production Practice Mode renders and scores all 91 Phase 2A and 2B items, loads every exhibit, and reports the incomplete timed bank.');
+    console.log('PASS 120 production questions and exhibits in Practice Mode, weighted 90-question production Certification Mode, and timed launch rejection with Domain 5 missing.');
   } finally {
     await context.close();
   }

@@ -45,18 +45,19 @@ const objectiveCounts = {
   '2.1': 7, '2.2': 7, '2.3': 7, '2.4': 3,
   '3.1': 4, '3.2': 5, '3.3': 4, '3.4': 7, '3.5': 3,
   '4.1': 6, '4.2': 5, '4.3': 6,
+  '5.1': 4, '5.2': 6, '5.3': 7, '5.4': 6, '5.5': 6,
 };
-const checkedDomains = ['1.0', '2.0', '3.0', '4.0'];
-const partial = { ...production, questions: production.questions.filter(q => checkedDomains.includes(q.domain)) };
-assert.deepEqual(partial.questions.map(q => q.id), Array.from({ length: 91 }, (_, i) => `net-${String(i + 1).padStart(3, '0')}`));
+const domainIds = exam.domains.map(domain => domain.id);
+assert.deepEqual(production.questions.map(q => q.id), Array.from({ length: 120 }, (_, i) => `net-${String(i + 1).padStart(3, '0')}`));
 for (const [id, count] of Object.entries(objectiveCounts)) {
-  assert.equal(partial.questions.filter(q => q.objectives[0] === id).length, count, `Primary objective ${id}`);
+  assert.equal(production.questions.filter(q => q.objectives[0] === id).length, count, `Primary objective ${id}`);
 }
-assert.deepEqual(checkedDomains.map(domain => partial.questions.filter(q => q.domain === domain).length), [27, 24, 23, 17]);
+assert.deepEqual(domainIds.map(domain => production.questions.filter(q => q.domain === domain).length), [27, 24, 23, 17, 29]);
 assert.equal(new Set(production.questions.map(q => q.stem.toLowerCase().trim())).size, production.questions.length);
 for (const { questions, format, difficulty, exhibits } of [
-  { questions: partial.questions.slice(0, 51), format: [43, 8], difficulty: [10, 30, 11], exhibits: 15 },
-  { questions: partial.questions.slice(51), format: [34, 6], difficulty: [8, 24, 8], exhibits: 12 },
+  { questions: production.questions.slice(0, 51), format: [43, 8], difficulty: [10, 30, 11], exhibits: 15 },
+  { questions: production.questions.slice(51, 91), format: [34, 6], difficulty: [8, 24, 8], exhibits: 12 },
+  { questions: production.questions.slice(91), format: [25, 4], difficulty: [3, 17, 9], exhibits: 18 },
 ]) {
   assert.deepEqual(['single', 'multiple'].map(type => questions.filter(q => q.type === type).length), format);
   assert.deepEqual(['foundation', 'applied', 'analysis'].map(level => questions.filter(q => q.difficulty === level).length), difficulty);
@@ -68,22 +69,49 @@ for (const { questions, format, difficulty, exhibits } of [
   }
 }
 
+const partial = { ...production, questions: production.questions.filter(q => q.domain !== '5.0') };
 const shortage = /Network Troubleshooting requires 22 validated MCQs; only 0 are available/;
 assert.equal(partial.questions.length, 91, 'A partial bank can exceed the timed exam length');
 assert.match(E.certificationAvailability(exam, partial).reason, shortage);
 assert.throws(() => start(1, partial), shortage);
 const practiceConfig = {
-  ...config, mode: 'practice', count: partial.questions.length, domains: checkedDomains,
+  ...config, mode: 'practice', count: production.questions.length, domains: domainIds,
   objectives: Object.keys(objectiveCounts),
 };
-const practice = E.createSession(exam, partial, practiceConfig, seeded(16), today);
-assert.ok(partial.questions.some(q => practice.choiceOrder[q.id].join() !== q.choices.map(c => c.id).join()), 'Choices have been shuffled');
-for (const q of partial.questions) {
+const practice = E.createSession(exam, production, practiceConfig, seeded(16), today);
+assert.ok(production.questions.some(q => practice.choiceOrder[q.id].join() !== q.choices.map(c => c.id).join()), 'Choices have been shuffled');
+for (const q of production.questions) {
   const keys = practice.choiceOrder[q.id].filter(id => q.correct.includes(id));
-  assert.equal(E.answer(practice, partial, q.id, keys, today + 1000), true, q.id);
+  assert.equal(E.answer(practice, production, q.id, keys, today + 1000), true, q.id);
 }
 E.submit(practice, today + 1000);
-assert.equal(E.grade(practice, exam, partial).percentage, 100);
+assert.equal(E.grade(practice, exam, production).percentage, 100);
+
+assert.equal(E.certificationAvailability(exam, production).available, true);
+const productionById = new Map(production.questions.map(q => [q.id, q]));
+const productionSubsets = new Set();
+for (let seed = 1; seed <= 32; seed++) {
+  const session = start(seed, production);
+  assert.equal(session.questionIds.length, 90);
+  assert.equal(new Set(session.questionIds).size, 90);
+  const selected = session.questionIds.map(id => productionById.get(id));
+  assert.deepEqual(domainIds.map(domain => selected.filter(q => q.domain === domain).length), quotas);
+  assert.equal(new Set(selected.map(q => q.objectives[0])).size, 25);
+  assert.ok(selected.some(q => session.choiceOrder[q.id].join() !== q.choices.map(c => c.id).join()));
+  productionSubsets.add([...session.questionIds].sort().join(','));
+  for (const q of selected) {
+    assert.deepEqual([...session.choiceOrder[q.id]].sort(), q.choices.map(c => c.id).sort());
+    const keys = session.choiceOrder[q.id].filter(id => q.correct.includes(id));
+    assert.equal(E.answer(session, production, q.id, keys, today + 1000), true, q.id);
+  }
+  assert.equal(E.grade(session, exam, production), null);
+  assert.ok(E.submit(session, today + 2000));
+  const result = E.grade(session, exam, production);
+  assert.equal(result.percentage, 100);
+  assert.deepEqual(result.domains.map(domain => domain.correct), quotas);
+}
+assert.equal(productionSubsets.size, 32, 'The production draws differ even after ignoring order');
+console.log('PASS full 120-question Practice Mode and 32 distinct production Certification draws with fixed quotas, objective coverage, shuffled choices, and exact scoring.');
 assert.deepEqual(E.validateBank(exam, bank, { assetExists: path => path === imagePath }), []);
 assert.match(E.validateBank(exam, { ...bank, questions: [bank.questions[0]] }, { assetExists })[0], /Invalid or missing exhibit/);
 assert.equal(E.certificationAvailability(exam, bank).available, true);

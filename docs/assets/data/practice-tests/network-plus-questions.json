@@ -1,7 +1,7 @@
 {
   "certification": "network-plus",
   "examVersion": "N10-009",
-  "version": "2026-12-03.3",
+  "version": "2026-12-03.4",
   "questions": [
     {
       "id": "net-001",
@@ -6148,6 +6148,2206 @@
           }
         ]
       }
+    },
+    {
+      "id": "net-092",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "5.0",
+      "objectives": [
+        "5.1"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "foundation",
+      "stem": "A technician suspects a damaged patch lead. During diagnosis, the technician temporarily substitutes a known-good lead while keeping the same workstation and switch port, then compares link stability. Which troubleshooting activity is the technician performing?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Establishing a theory of probable cause.",
+          "explanation": "The technician already formed the patch-lead theory and is gathering evidence to confirm or reject it."
+        },
+        {
+          "id": "b",
+          "text": "Testing a theory to determine the cause.",
+          "explanation": "The technician changes one variable temporarily to see whether the suspected lead accounts for the symptom."
+        },
+        {
+          "id": "c",
+          "text": "Implementing the permanent solution.",
+          "explanation": "This is a diagnostic substitution before a permanent replacement decision."
+        },
+        {
+          "id": "d",
+          "text": "Verifying full system functionality after remediation.",
+          "explanation": "A controlled link test during diagnosis does not establish that all required services work after a final fix."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "The same physical action can serve different purposes. Here the substitution is temporary and the technician is comparing link behavior against a theory. A final replacement and service verification follow once the evidence supports that action.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked testing a probable cause with a controlled substitution against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Fluke Networks: Wire map testing",
+            "url": "https://www.flukenetworks.com/blog/cabling-chronicles/wire-map-testing-it-s-not-all-about-color"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-093",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "5.0",
+      "objectives": [
+        "5.1"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A ticket says a whole floor is offline, but the only report is from one analyst who could not reach a shared drive. Monitoring shows the floor uplink is up. The help desk has not yet verified the affected scope. What should the technician do first?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Replace the floor uplink optic and check whether the ticket clears.",
+          "explanation": "The report does not establish an uplink fault and a replacement could disrupt unaffected workers."
+        },
+        {
+          "id": "b",
+          "text": "Declare an access-switch failure and request emergency replacement.",
+          "explanation": "One application symptom cannot identify a failed switch when floor scope is still unknown."
+        },
+        {
+          "id": "c",
+          "text": "Reset the analyst’s drive permissions based on the report.",
+          "explanation": "A permission change assumes the cause before checking whether the shared drive or the floor is affected."
+        },
+        {
+          "id": "d",
+          "text": "Reproduce the symptom and compare the same service from another floor workstation.",
+          "explanation": "These checks distinguish a single endpoint or service issue from a wider floor outage."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Restate the specific symptom before acting on the reported scope. Reproducing the shared-drive failure and checking an independent workstation shows whether the symptom follows one client, one service, or a broader network path.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked scoping a reported outage before selecting a cause against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "NIST SP 800-128: Security-focused configuration management",
+            "url": "https://csrc.nist.gov/pubs/sp/800/128/upd1/final"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-094",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "5.0",
+      "objectives": [
+        "5.1"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A distribution switch fault has been isolated. The technician has a verified replacement, but the shared switch carries several production VLANs and no repair window or rollback plan has been established. What should happen next?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Prepare the repair plan, identify affected services, and arrange a window and rollback.",
+          "explanation": "The confirmed cause allows planning, but replacing the shared switch without assessing impact could create a larger outage."
+        },
+        {
+          "id": "b",
+          "text": "Mark the incident resolved because the spare passed its bench test.",
+          "explanation": "A bench check establishes readiness of the spare, while the fault remains in the production switch."
+        },
+        {
+          "id": "c",
+          "text": "Replace the switch now and assess downstream impact if users report problems.",
+          "explanation": "This puts impact assessment after the disruptive action and leaves no agreed recovery plan."
+        },
+        {
+          "id": "d",
+          "text": "Repeat the original fault-isolation test until the replacement is installed.",
+          "explanation": "The evidence already isolates the fault and does not address change impact."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Confirming a fault allows the technician to move from diagnosis to planning. Here the replacement is ready, but the service impact and rollback depend on where the failing switch sits. Establish those details before making the cutover.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked planning and impact assessment after confirming a cause against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "NIST SP 800-128: Security-focused configuration management",
+            "url": "https://csrc.nist.gov/pubs/sp/800/128/upd1/final"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Repair handoff",
+          "headers": [
+            "Checkpoint",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Fault isolation",
+              "Affected switch reproduced the fault on a known-good test link"
+            ],
+            [
+              "Replacement readiness",
+              "Spare validated on the bench"
+            ],
+            [
+              "Service dependencies",
+              "Several production VLANs share the switch"
+            ],
+            [
+              "Change planning",
+              "No window or rollback recorded"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-095",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "5.0",
+      "objectives": [
+        "5.1"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "applied",
+      "stem": "Replacing a damaged patch lead brings a mobile workstation’s link back up. The technician found repeated strain on the connector when the cart moved. The incident timeline is already recorded. Which TWO actions complete service verification and address the cause before closure? (Select two.)",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Close the incident once the switch link light returns.",
+          "explanation": "Link state alone does not verify that applications or network services are working."
+        },
+        {
+          "id": "b",
+          "text": "Test the required workstation services with the cart in normal operating positions.",
+          "explanation": "This verifies the applications and connectivity users need under the conditions that triggered the original failure."
+        },
+        {
+          "id": "c",
+          "text": "Keep collecting fault evidence without attempting a service test.",
+          "explanation": "The fault and repair are already known, so the remaining requirement is verification under normal use."
+        },
+        {
+          "id": "d",
+          "text": "Fit the approved strain relief and confirm the lead is no longer pulled during cart movement.",
+          "explanation": "This addresses the recurring mechanical stress identified during diagnosis."
+        },
+        {
+          "id": "e",
+          "text": "Replace the access switch to prevent the connector problem.",
+          "explanation": "The observed strain is at the cart connection, and there is no evidence of a failing access switch."
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "explanation": "Restoring the link is only a preliminary check. Validate the end-to-end services with the workstation in use, then remove the mechanical condition that caused repeat damage. The existing incident record can capture the results at closure.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked post-repair service verification and prevention against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Fluke Networks: Wire map testing",
+            "url": "https://www.flukenetworks.com/blog/cabling-chronicles/wire-map-testing-it-s-not-all-about-color"
+          },
+          {
+            "title": "NIST SP 800-128: Security-focused configuration management",
+            "url": "https://csrc.nist.gov/pubs/sp/800/128/upd1/final"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-096",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "5.0",
+      "objectives": [
+        "5.2"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "A copper drop was reterminated at both ends. A basic continuity check shows all eight pins connected straight through, but the link produces errors under load. Which cabling defect most directly accounts for the certification result?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A split pair at the terminations.",
+          "explanation": "Individual conductors land on the right pin numbers, but the affected logical pair uses conductors from different physical twists."
+        },
+        {
+          "id": "b",
+          "text": "A reversed pair at one termination.",
+          "explanation": "Reversing the conductors at just one end changes their end-to-end pin mapping, which the tester did not observe."
+        },
+        {
+          "id": "c",
+          "text": "An open conductor in the horizontal cable.",
+          "explanation": "An open would interrupt continuity on at least one pin. All eight conductors have continuity."
+        },
+        {
+          "id": "d",
+          "text": "Cable length beyond the supported channel limit.",
+          "explanation": "Length can contribute to loss, but the measured run and attenuation passed. The failure identifies pair construction instead."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "A simple pin continuity check cannot tell whether the two conductors assigned to one circuit actually twist around one another. Check the pair assignment and near-end crosstalk result together before accepting the termination.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked split pair diagnosis despite pin continuity against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Fluke Networks: Split pair identification",
+            "url": "https://www.flukenetworks.com/support/knowledge-base/linkiq/split-pair-identification"
+          },
+          {
+            "title": "Fluke Networks: Wire map testing",
+            "url": "https://www.flukenetworks.com/blog/cabling-chronicles/wire-map-testing-it-s-not-all-about-color"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Copper channel test report",
+          "headers": [
+            "Measurement",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Pin-to-pin map",
+              "1–1 through 8–8, no opens or shorts"
+            ],
+            [
+              "Length",
+              "42 m, pass"
+            ],
+            [
+              "Insertion loss",
+              "Pass"
+            ],
+            [
+              "Pair composition at pins 3 and 6",
+              "Conductors are from two different physical pairs"
+            ],
+            [
+              "Near-end crosstalk",
+              "Fail"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-097",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "5.0",
+      "objectives": [
+        "5.2"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "A packaging line sees Ethernet frame errors when a motor-driven conveyor runs. A technician compares the installed link with a known-good test lead of the same category and similar length. The switch port and endpoint stay unchanged. Which conclusion best fits the controlled comparison?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The noisy cable route is coupling interference into the copper link.",
+          "explanation": "The same test lead develops errors near the equipment and remains clean on a separated pathway while the motor still runs."
+        },
+        {
+          "id": "b",
+          "text": "The workstation and switch use mismatched duplex settings.",
+          "explanation": "The port settings are held constant, but changing the cable route changes whether errors occur."
+        },
+        {
+          "id": "c",
+          "text": "The link has a persistent split pair independent of equipment use.",
+          "explanation": "Certification passed while the equipment was idle. More decisively, the same known-good test lead changes behavior when rerouted."
+        },
+        {
+          "id": "d",
+          "text": "The installed channel exceeds its allowable length.",
+          "explanation": "A comparable lead behaves differently when routed away, and certification with the equipment idle found no length problem."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "CRC errors identify corrupted frames without identifying a cause on their own. The errors track both equipment operation and the cable pathway with the same test lead. That isolates an environmental factor and supports using an approved data pathway away from the interference source.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked electromagnetic interference versus permanent cable defects against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Fluke Networks: Industrial Ethernet and electrical noise",
+            "url": "https://www.flukenetworks.com/industrialethernet/learn-about"
+          },
+          {
+            "title": "Fluke Networks: Wire map testing",
+            "url": "https://www.flukenetworks.com/blog/cabling-chronicles/wire-map-testing-it-s-not-all-about-color"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Before and after pathway comparison",
+          "headers": [
+            "Link and route",
+            "Conveyor idle",
+            "Conveyor running"
+          ],
+          "rows": [
+            [
+              "Installed channel beside equipment power route",
+              "Certifies and runs clean",
+              "CRC errors rise"
+            ],
+            [
+              "Known-good test lead along the same route",
+              "No new errors",
+              "CRC errors rise"
+            ],
+            [
+              "Same test lead on separated data pathway",
+              "No new errors",
+              "No new errors"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-098",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "5.0",
+      "objectives": [
+        "5.2"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A duplex fiber link stops working immediately after a patch-panel move. The original matched optics remain installed, and technicians verified that each transmit port emits within its specified range. A continuity trace of the disconnected patch path gives the results below. What change should restore the link?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Reverse the duplex pair at both ends of the path.",
+          "explanation": "Swapping both ends preserves the existing transmit-to-transmit and receive-to-receive mapping."
+        },
+        {
+          "id": "b",
+          "text": "Reverse the duplex pair at one end of the patch path.",
+          "explanation": "One crossover makes each local transmitter reach the remote receiver."
+        },
+        {
+          "id": "c",
+          "text": "Replace the matched optics with a different wavelength pair.",
+          "explanation": "The problem is the traced connector polarity, while the existing optics were compatible and transmitting."
+        },
+        {
+          "id": "d",
+          "text": "Install higher-output optics on both ends.",
+          "explanation": "More optical power cannot help when each transmitting strand reaches another transmit port."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Trace the path from each transmitter to a receiver. The exhibit shows the two transmitters connected together. Swapping one end changes both directions. Swapping twice would leave the same incorrect mapping.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked duplex fiber transmit-to-receive polarity against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: Troubleshoot fiber links and interpret optical receive power",
+            "url": "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9200-switch-stack/222738-troubleshoot-fiber-links-on-catalyst-900.html"
+          },
+          {
+            "title": "Cisco: 10GBASE SFP+ modules data sheet",
+            "url": "https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/data_sheet_c78-455693.html"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Fiber continuity after the move",
+          "headers": [
+            "Endpoint A",
+            "Endpoint B",
+            "Continuity"
+          ],
+          "rows": [
+            [
+              "Transmit",
+              "Transmit",
+              "Pass"
+            ],
+            [
+              "Receive",
+              "Receive",
+              "Pass"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-099",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "5.0",
+      "objectives": [
+        "5.2"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "A previously working link becomes unstable after fiber patching at a distribution frame. The installed single-mode optics match, polarity has been verified, and the transmit readings are within specification. Which fault is supported by the current readings?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Failure of site B’s transmitter.",
+          "explanation": "B is transmitting within the supplied range, and its signal reaches site A within the receive range."
+        },
+        {
+          "id": "b",
+          "text": "Receiver overload at site B.",
+          "explanation": "B’s reading is below the minimum sensitivity. Receiver overload occurs above the supported maximum input."
+        },
+        {
+          "id": "c",
+          "text": "Excessive optical loss from site A toward site B.",
+          "explanation": "The A-to-B path loses about 15.7 dB, putting the received signal below B’s specified minimum."
+        },
+        {
+          "id": "d",
+          "text": "A mismatch in the installed fiber optic wavelength.",
+          "explanation": "Both modules match and one direction remains healthy. The measured weak direction establishes an optical loss problem without identifying a wavelength mismatch."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "Compare each transmitter with the remote receiver in the same direction. A transmits at −2.0 dBm, but B receives −17.7 dBm, about 15.7 dB lower. The specified minimum is −14.4 dBm, so B is 3.3 dB below sensitivity. Check the affected strand, connectors, and patch path before deciding which component caused the loss.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked directional optical attenuation and receiver sensitivity against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: Troubleshoot fiber links and interpret optical receive power",
+            "url": "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9200-switch-stack/222738-troubleshoot-fiber-links-on-catalyst-900.html"
+          },
+          {
+            "title": "Cisco: 10GBASE SFP+ modules data sheet",
+            "url": "https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/data_sheet_c78-455693.html"
+          }
+        ]
+      },
+      "secondaryObjectives": [
+        "1.5"
+      ],
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Matched optical interfaces",
+          "headers": [
+            "Measurement",
+            "Site A",
+            "Site B"
+          ],
+          "rows": [
+            [
+              "Transmit power",
+              "−2.0 dBm",
+              "−2.2 dBm"
+            ],
+            [
+              "Receive power",
+              "−9.2 dBm",
+              "−17.7 dBm"
+            ],
+            [
+              "Specified receive range",
+              "−14.4 to +0.5 dBm",
+              "−14.4 to +0.5 dBm"
+            ],
+            [
+              "Last known good receive power",
+              "−9.1 dBm",
+              "−10.0 dBm"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-100",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "5.0",
+      "objectives": [
+        "5.2"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "applied",
+      "stem": "A new wireless AP requires IEEE 802.3at Type 2 power. This switch must reserve the full indicated source-side allocation before enabling the AP. The AP has no injector or local power option. Which TWO changes are necessary? (Select two.)",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Move the AP to an available Type 2-capable port.",
+          "explanation": "The current Type 1 port cannot supply the source power required under the stated allocation policy."
+        },
+        {
+          "id": "b",
+          "text": "Reserve 25.5 W at the switch because that is the AP’s device-side requirement.",
+          "explanation": "The scenario explicitly requires a 30 W source-side reservation. The device-side figure allows for cable loss."
+        },
+        {
+          "id": "c",
+          "text": "Move the AP to the Type 2 port and leave all current allocations in place.",
+          "explanation": "This fixes the per-port limit but does not make the required 30 W available from the switch."
+        },
+        {
+          "id": "d",
+          "text": "Leave the AP on the current port and release at least 30 W.",
+          "explanation": "That resolves aggregate headroom but cannot change the Type 1 hardware limit on the port."
+        },
+        {
+          "id": "e",
+          "text": "Release at least 12 W of existing switch PoE allocation.",
+          "explanation": "Only 18 W is available. Reserving 30 W for the AP requires at least another 12 W."
+        }
+      ],
+      "correct": [
+        "a",
+        "e"
+      ],
+      "explanation": "Check the port class and the budget separately. A Type 2 port can satisfy the per-link requirement. The chassis has 240 − 222 = 18 W left, and the AP needs a 30 W allocation at the source, so at least 12 W of existing allocation must be freed.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked poE per-port capability and total switch allocation against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: Troubleshooting Power over Ethernet and switch power budgets",
+            "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/troubleshooting/g_power_over_ethernet.html"
+          },
+          {
+            "title": "Cisco: Power over Ethernet technology and source/device power",
+            "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/infra/poe/poe-configuration-guide/g-poe/c-poe.html"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Switch and AP power limits",
+          "headers": [
+            "Item",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Switch total PoE budget",
+              "240 W"
+            ],
+            [
+              "Existing source-side allocations",
+              "222 W"
+            ],
+            [
+              "Current AP port",
+              "Type 1 only, 15.4 W source maximum"
+            ],
+            [
+              "Available alternative port",
+              "Type 2, 30 W source maximum"
+            ],
+            [
+              "New AP input and switch reservation",
+              "25.5 W at device, 30 W required at source"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-101",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "5.0",
+      "objectives": [
+        "5.2"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A desk jack went offline after an unmanaged bridge was attached. The switch treats this interface as a protected edge port, and the bridge is unauthorized. Which action addresses the cause before service is restored?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Remove the bridge, then recover the edge port according to policy.",
+          "explanation": "The switch disabled the interface after receiving a BPDU. Removing the unexpected bridge clears the trigger before recovery."
+        },
+        {
+          "id": "b",
+          "text": "Change the protected edge port to a standard inter-switch uplink.",
+          "explanation": "That could accommodate a bridge, but it would authorize equipment the stated policy forbids."
+        },
+        {
+          "id": "c",
+          "text": "Correct a link aggregation mismatch on the endpoint.",
+          "explanation": "This is a standalone edge port, and the evidence identifies a BPDU Guard event rather than a suspended bundle member."
+        },
+        {
+          "id": "d",
+          "text": "Re-enable the interface repeatedly while leaving the bridge connected.",
+          "explanation": "The protection can trigger again as long as the unexpected BPDU source remains in place."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "An err-disabled state is a protective shutdown and differs from a port that an administrator intentionally shut down. The log identifies the trigger. Address that trigger before restoring the interface so the protection does not immediately disable it again.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked err-disabled access port after a spanning-tree protection event against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: Understand Spanning Tree PortFast and BPDU Guard",
+            "url": "https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/10586-65.html"
+          },
+          {
+            "title": "Cisco: Recover Errdisable Port State",
+            "url": "https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/69980-errdisable-recovery.html"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "type": "text",
+          "title": "Cisco switch incident summary",
+          "text": "Desk interface   enabled in configuration, standalone access port\nOperational status   err-disabled\nTrigger   BPDU Guard received a BPDU on the protected edge port"
+        }
+      ]
+    },
+    {
+      "id": "net-102",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "5.0",
+      "objectives": [
+        "5.3"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "VLAN 50 has an unexpected active spanning-tree root after a lab switch was added. The design requires Distribution A as primary and Distribution B as backup among the three connected switches. The lab switch must stay connected. Which adjustment restores both preferences?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Set the lab switch’s base priority above both distribution switches.",
+          "explanation": "Distribution A then has the lowest priority value and Distribution B the next lowest."
+        },
+        {
+          "id": "b",
+          "text": "Set Distribution A’s base priority lower than the lab switch and leave the others unchanged.",
+          "explanation": "This can restore Distribution A as root but would leave the lab switch ahead of Distribution B if A failed."
+        },
+        {
+          "id": "c",
+          "text": "Raise both distribution switches’ base priorities above the lab switch.",
+          "explanation": "That makes the lab switch even more preferred because spanning tree elects the lowest bridge ID."
+        },
+        {
+          "id": "d",
+          "text": "Set Distribution B’s base priority below the lab switch while leaving Distribution A unchanged.",
+          "explanation": "Distribution B would be elected first, contrary to the designated primary role."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Compare the base priorities because all entries are for the same VLAN and their values differ. At present 4096 beats both distribution switches. Giving the lab switch a larger value than 12288 leaves Distribution A at 8192 first and Distribution B at 12288 second.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked spanning-tree root selection and designated failover order against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: Understand and configure Spanning Tree Protocol on Catalyst switches",
+            "url": "https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/5234-5.html"
+          }
+        ]
+      },
+      "secondaryObjectives": [
+        "2.2"
+      ],
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "VLAN 50 bridge election summary",
+          "headers": [
+            "Switch",
+            "Base priority",
+            "Current status"
+          ],
+          "rows": [
+            [
+              "Distribution A",
+              "8192",
+              "Not root"
+            ],
+            [
+              "Distribution B",
+              "12288",
+              "Not root"
+            ],
+            [
+              "Lab switch",
+              "4096",
+              "Root"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-103",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "5.0",
+      "objectives": [
+        "5.3"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "After a desk move, an employee’s wired system receives a valid guest lease and reaches the internet, but internal services are blocked. Other workstations on the employee network are healthy. The switch shows the moved system’s MAC learned on an access port assigned to the guest VLAN. What should the technician change?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Increase the employee DHCP scope size before moving the cable.",
+          "explanation": "There is no evidence of scope exhaustion. The current port keeps the client from joining that scope."
+        },
+        {
+          "id": "b",
+          "text": "Configure a static employee address while leaving the port in the guest VLAN.",
+          "explanation": "A static address does not change the switch’s Layer 2 VLAN classification."
+        },
+        {
+          "id": "c",
+          "text": "Modify the guest firewall policy to allow internal services.",
+          "explanation": "This changes the guest security boundary and leaves the workstation attached to the wrong VLAN."
+        },
+        {
+          "id": "d",
+          "text": "Put the desk port in the authorized employee access VLAN, then renew the lease.",
+          "explanation": "The current port membership places the machine in the guest broadcast domain. Correct membership lets it obtain the employee settings."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "A usable guest lease proves DHCP is working for the VLAN the switch actually assigned. Move the interface to the intended access VLAN first, then obtain its subnet settings and verify internal service access.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked incorrect access VLAN after a workstation move against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: Configure inter-VLAN routing with Catalyst switches",
+            "url": "https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/41260-189.html"
+          },
+          {
+            "title": "RFC 2131: Dynamic Host Configuration Protocol",
+            "url": "https://www.rfc-editor.org/rfc/rfc2131.html"
+          }
+        ]
+      },
+      "secondaryObjectives": [
+        "2.2"
+      ]
+    },
+    {
+      "id": "net-104",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "5.0",
+      "objectives": [
+        "5.3"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "A branch client at 192.0.2.34 cannot establish a session to the headquarters application at 198.51.100.78. A capture confirms the request reaches the server and the server sends its reply to its local gateway. The transit link is healthy, and there are no filters or translations on this path. Which routing change is needed?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "On the branch router, replace the route to 198.51.100.64/26 with a default route.",
+          "explanation": "The existing forward route delivers the request. This change would leave the headquarters return lookup unresolved."
+        },
+        {
+          "id": "b",
+          "text": "On the headquarters router, route 192.0.2.32/27 via 203.0.113.1.",
+          "explanation": "The reply needs the branch’s current subnet route and must be sent toward the branch router across the transit link."
+        },
+        {
+          "id": "c",
+          "text": "On the headquarters router, renew the route to 192.0.2.0/27 through the same branch next hop.",
+          "explanation": "That prefix ends at 192.0.2.31 and does not cover the current client at .34."
+        },
+        {
+          "id": "d",
+          "text": "On the headquarters router, route 192.0.2.32/27 via 203.0.113.2.",
+          "explanation": "That address belongs to the headquarters router itself rather than its branch neighbor."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Troubleshoot the reverse path after establishing that the request reached the target. The client’s .34 address belongs to 192.0.2.32/27, not the old .0/27. The headquarters router needs the current prefix with the branch router’s transit address as its next hop.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked missing return route despite successful forward delivery against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 1812: Requirements for IPv4 routers",
+            "url": "https://www.rfc-editor.org/rfc/rfc1812.html"
+          },
+          {
+            "title": "RFC 4632: Classless Inter-domain Routing",
+            "url": "https://www.rfc-editor.org/rfc/rfc4632.html"
+          }
+        ]
+      },
+      "secondaryObjectives": [
+        "2.1"
+      ],
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Relevant IPv4 forwarding entries",
+          "headers": [
+            "Router",
+            "Destination",
+            "Entry"
+          ],
+          "rows": [
+            [
+              "Branch",
+              "192.0.2.32/27",
+              "Connected, gateway .33"
+            ],
+            [
+              "Branch",
+              "203.0.113.0/30",
+              "Connected, local .1"
+            ],
+            [
+              "Branch",
+              "198.51.100.64/26",
+              "Via 203.0.113.2"
+            ],
+            [
+              "Headquarters",
+              "198.51.100.64/26",
+              "Connected, gateway .65"
+            ],
+            [
+              "Headquarters",
+              "203.0.113.0/30",
+              "Connected, local .2"
+            ],
+            [
+              "Headquarters",
+              "192.0.2.0/27",
+              "Via 203.0.113.1"
+            ],
+            [
+              "Headquarters",
+              "Default route",
+              "None"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-105",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "5.0",
+      "objectives": [
+        "5.3"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "A statically configured Windows workstation reaches local printers but cannot reach an application in 192.0.2.128/26. The workstation belongs to 192.0.2.64/26, gateway 192.0.2.65. The gateway routes both VLANs and does not proxy ARP. A client-side capture shows repeated ARP requests for application address 192.0.2.129. What correction solves this behavior?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Set the workstation mask to 255.255.255.192.",
+          "explanation": "A /26 limits the workstation’s on-link range to its assigned subnet so packets for .129 use the gateway."
+        },
+        {
+          "id": "b",
+          "text": "Change the DNS server to one on the printer subnet.",
+          "explanation": "The test already uses a known IP address and the observed failure is a local address-resolution attempt."
+        },
+        {
+          "id": "c",
+          "text": "Change the default gateway to 192.0.2.129.",
+          "explanation": "The application address is not a router for the workstation’s VLAN."
+        },
+        {
+          "id": "d",
+          "text": "Clear the workstation’s ARP cache and keep the /24.",
+          "explanation": "Clearing entries cannot change the routing decision that causes the workstation to ARP directly for the application."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "The /24 makes Windows classify both .70 and .129 as local. The intended /26 puts .70 in the .64–.127 block and .129 in the .128–.191 block. The correct mask sends off-subnet traffic to the existing gateway instead of trying to resolve the application on the local link.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked incorrect mask causes ARP for a routed destination against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 1122: Internet host communications requirements",
+            "url": "https://www.rfc-editor.org/rfc/rfc1122.html"
+          },
+          {
+            "title": "RFC 4632: Classless Inter-domain Routing",
+            "url": "https://www.rfc-editor.org/rfc/rfc4632.html"
+          },
+          {
+            "title": "Microsoft Learn: ipconfig",
+            "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig"
+          }
+        ]
+      },
+      "secondaryObjectives": [
+        "1.7"
+      ],
+      "exhibits": [
+        {
+          "type": "text",
+          "title": "Windows ipconfig excerpt",
+          "text": "IPv4 Address . . . . . . . . . . : 192.0.2.70\nSubnet Mask  . . . . . . . . . . : 255.255.255.0\nDefault Gateway . . . . . . . . : 192.0.2.65"
+        }
+      ]
+    },
+    {
+      "id": "net-106",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "5.0",
+      "objectives": [
+        "5.3"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "New check-in tablets on an event VLAN fall back to IPv4 link-local addresses. Existing tablets with valid leases still work. The server receives the new DHCP requests, logs that their VLAN scope has zero free leases, and continues to issue leases on other VLANs. What is the cause for this VLAN?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Clients received the wrong DNS server option.",
+          "explanation": "A DNS option can affect lookup after a lease is established. It does not explain the absence of an available address."
+        },
+        {
+          "id": "b",
+          "text": "The DHCP server is offline.",
+          "explanation": "It is processing requests, logging the affected scope condition, and serving other VLANs."
+        },
+        {
+          "id": "c",
+          "text": "The DHCP relay cannot forward requests from this VLAN.",
+          "explanation": "The requests have already reached the correct scope at the server."
+        },
+        {
+          "id": "d",
+          "text": "Its DHCP address pool is exhausted.",
+          "explanation": "The server can receive requests but has no addresses it can offer from this scope."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "A link-local address is only a symptom of missing usable dynamic configuration. The scope-specific server log identifies the cause. Existing leases may remain usable while fresh clients receive no offers until capacity is available.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked dHCP scope exhaustion with a reachable server against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 2131: Dynamic Host Configuration Protocol",
+            "url": "https://www.rfc-editor.org/rfc/rfc2131.html"
+          },
+          {
+            "title": "RFC 3927: IPv4 link-local addresses",
+            "url": "https://www.rfc-editor.org/rfc/rfc3927.html"
+          }
+        ]
+      },
+      "secondaryObjectives": [
+        "3.4"
+      ]
+    },
+    {
+      "id": "net-107",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "5.0",
+      "objectives": [
+        "5.3"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "An inventory workstation at 198.51.100.21/26 reaches a file server on its VLAN but cannot reach a remote application by IP. A working peer on that VLAN uses 198.51.100.1 as its gateway. The affected workstation lists 198.51.100.62 instead, and the switch inventory identifies .62 as a printer. What should the technician correct?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Replace the workstation’s DNS settings with the working peer’s.",
+          "explanation": "The failure occurs when reaching the application by IP, so DNS changes do not address it."
+        },
+        {
+          "id": "b",
+          "text": "Replace the workstation’s subnet mask with /24.",
+          "explanation": "This expands the on-link range and leaves the endpoint using a printer as its gateway."
+        },
+        {
+          "id": "c",
+          "text": "Update the switch port to an application VLAN.",
+          "explanation": "The workstation is already on its intended VLAN and can reach the file server. Its gateway value is the identified error."
+        },
+        {
+          "id": "d",
+          "text": "Change the workstation’s default gateway to 198.51.100.1.",
+          "explanation": "The workstation needs the actual router to forward traffic outside its subnet."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Working access to a same-VLAN server does not require a router. Off-subnet packets go to the configured gateway. Both .1 and .62 are local addresses in the /26, but the inventory confirms that only .1 is the router.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked default gateway mismatch on a single endpoint against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 1122: Internet host communications requirements",
+            "url": "https://www.rfc-editor.org/rfc/rfc1122.html"
+          },
+          {
+            "title": "Microsoft Learn: ipconfig",
+            "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig"
+          }
+        ]
+      },
+      "secondaryObjectives": [
+        "1.7"
+      ]
+    },
+    {
+      "id": "net-108",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "5.0",
+      "objectives": [
+        "5.3"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "A shipping scanner and a packing printer intermittently disappear from the inventory application. Both are in the same VLAN, use static addressing, and their switch interfaces remain up. The application server on that VLAN has recorded both hardware addresses for the same neighbor entry at different times. Inventory requires the scanner to keep .45 and assigns .49 to the printer. Which correction will stabilize both devices?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Repair a switching loop between the two access ports.",
+          "explanation": "Neither port flaps and the evidence shows the same IP configured on two distinct endpoints. A loop fix would not change that assignment."
+        },
+        {
+          "id": "b",
+          "text": "Give both devices the same default gateway again.",
+          "explanation": "The gateway is already consistent. Changing it cannot resolve two devices claiming one address."
+        },
+        {
+          "id": "c",
+          "text": "Renumber the printer to its assigned 198.51.100.49.",
+          "explanation": "Two endpoints own the same IPv4 address, so assigning a unique address removes the conflicting Layer 3 identity."
+        },
+        {
+          "id": "d",
+          "text": "Flush the application server’s neighbor cache and leave the endpoints unchanged.",
+          "explanation": "A cache flush may briefly force fresh discovery, but the duplicate assignment would still exist."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "Compare the claimed IP addresses and verified hardware identities. The IP is the same on two endpoints with different MAC addresses. That explains why delivery can alternate even though the switch links remain up. The scanner must retain .45, so restore the printer to its approved .49 in the same /26 and verify both devices independently.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked intermittent traffic caused by duplicate static IPv4 addresses against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 5227: IPv4 address conflict detection",
+            "url": "https://www.rfc-editor.org/rfc/rfc5227.html"
+          },
+          {
+            "title": "RFC 1122: Internet host communications requirements",
+            "url": "https://www.rfc-editor.org/rfc/rfc1122.html"
+          }
+        ]
+      },
+      "secondaryObjectives": [
+        "1.7"
+      ],
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Endpoint configuration and Layer 2 verification",
+          "headers": [
+            "Endpoint",
+            "IPv4 setting",
+            "MAC address",
+            "Switch port"
+          ],
+          "rows": [
+            [
+              "Shipping scanner",
+              "198.51.100.45/26",
+              "02:00:00:05:08:01",
+              "Access 8"
+            ],
+            [
+              "Packing printer",
+              "198.51.100.45/26",
+              "02:00:00:05:11:01",
+              "Access 11"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-109",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "5.0",
+      "objectives": [
+        "5.4"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A branch reports slow uploads to headquarters. The team runs memory-based TCP throughput tests from the same wired host to local and remote test systems with verified spare capacity. Where should the team investigate the consistent remote throughput ceiling?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A physical defect on the branch host’s access cable.",
+          "explanation": "The same host and access link delivered high local throughput and showed no new interface errors."
+        },
+        {
+          "id": "b",
+          "text": "The branch host’s local Ethernet speed.",
+          "explanation": "Local throughput is close to the expected payload rate of its 1 Gb/s Ethernet link."
+        },
+        {
+          "id": "c",
+          "text": "The headquarters test server’s storage write rate.",
+          "explanation": "The test is not disk-backed, and the destination test system has independently verified spare capacity."
+        },
+        {
+          "id": "d",
+          "text": "The outbound WAN traffic shaper.",
+          "explanation": "It caps this branch-to-headquarters class near the observed WAN throughput despite the higher provisioned link rate."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Measure across different path segments before trying to improve the application. The local result rules out a similar host-side ceiling. The WAN result approaches a configured 50 Mb/s outbound limit even though the handoff and service contract are faster.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked throughput bound by a WAN shaper rather than line speed against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 6349: Framework for TCP throughput testing",
+            "url": "https://www.rfc-editor.org/rfc/rfc6349.html"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Controlled upload comparison",
+          "headers": [
+            "Check",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Branch host link and local test",
+              "1 Gb/s negotiated, 934 Mb/s TCP throughput"
+            ],
+            [
+              "Branch to headquarters test",
+              "47 Mb/s TCP throughput"
+            ],
+            [
+              "WAN service tier",
+              "500 Mb/s"
+            ],
+            [
+              "Branch outbound class shaper for this traffic",
+              "50 Mb/s"
+            ],
+            [
+              "Interface errors during both tests",
+              "No increase"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-110",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "5.0",
+      "objectives": [
+        "5.4"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "Users hear gaps in a voice call. At the receiver the capture contains every packet shown, in order. Synchronized captures give the send and arrival times below. The configured playback deadline is 35 ms after sending for each packet. Which explanation fits the evidence?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "All these packets exceeded the playback deadline because of uniform latency.",
+          "explanation": "The measured one-way delays are 24, 22, 22, and 51 ms. Only one exceeds the deadline."
+        },
+        {
+          "id": "b",
+          "text": "One voice packet was lost in transit.",
+          "explanation": "The receiver capture includes all four packets. Missing playback does not imply missing network delivery."
+        },
+        {
+          "id": "c",
+          "text": "The receiver discarded a packet because the network delivered these four out of order.",
+          "explanation": "The capture preserves the sequence. Late arrival can cause a playback gap even with correct order."
+        },
+        {
+          "id": "d",
+          "text": "Delay variation made one delivered packet arrive too late for playback.",
+          "explanation": "Packet 4 took 51 ms and missed the 35 ms deadline. The other packets arrived in time."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Subtract the send time from the arrival time for each packet. The delay is mostly 22–24 ms but increases to 51 ms for packet 4. That variation is jitter. The late packet is still visible in the capture even though the application could not use it for timely playback.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked jitter and late audio despite network delivery against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 3550: RTP and interarrival jitter",
+            "url": "https://www.rfc-editor.org/rfc/rfc3550.html"
+          },
+          {
+            "title": "RFC 2681: Round-trip delay metric for IP",
+            "url": "https://www.rfc-editor.org/rfc/rfc2681.html"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Synchronized voice capture timing",
+          "headers": [
+            "Packet",
+            "Send time from test start",
+            "Arrival time from test start"
+          ],
+          "rows": [
+            [
+              "1",
+              "0 ms",
+              "24 ms"
+            ],
+            [
+              "2",
+              "20 ms",
+              "42 ms"
+            ],
+            [
+              "3",
+              "40 ms",
+              "62 ms"
+            ],
+            [
+              "4",
+              "60 ms",
+              "111 ms"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-111",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "5.0",
+      "objectives": [
+        "5.4"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A cart’s Wi-Fi link has high retransmissions near a test station. The cart remains in the same location during a controlled trial. Both tested 5 GHz channels are permitted at this site, use 20 MHz widths, and have comparable ordinary Wi-Fi traffic. What best explains the failures on the original channel?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The client disconnects to roam to a distant AP.",
+          "explanation": "It stays associated to the same test radio. There is no association change to explain the different retransmission rates."
+        },
+        {
+          "id": "b",
+          "text": "Insufficient coverage from the AP.",
+          "explanation": "The same AP provides nearly identical, adequate signal levels and good performance on the alternate channel."
+        },
+        {
+          "id": "c",
+          "text": "A wider channel setting at the test station.",
+          "explanation": "Both tests use the same 20 MHz width. The distinguishing feature is the measured energy bursts."
+        },
+        {
+          "id": "d",
+          "text": "Intermittent non-Wi-Fi interference on the original channel.",
+          "explanation": "The spectrum trace shows bursts unrelated to ordinary Wi-Fi there. Retries fall when a channel without those bursts is used."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Signal strength alone does not establish signal quality. The controlled channel change keeps the AP, client, position, and width the same. Similar received signal but very different retries, together with the spectrum trace, points to interference on the original channel.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked wireless interference with adequate signal strength against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: Wireless RF reference guide",
+            "url": "https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/technical-reference/wireless-rf-reference-guide.html"
+          },
+          {
+            "title": "Cisco: Campus LAN and wireless LAN solution design guide",
+            "url": "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "5 GHz test from the same cart position",
+          "headers": [
+            "Measurement",
+            "Original channel",
+            "Alternate channel"
+          ],
+          "rows": [
+            [
+              "Received AP signal",
+              "−55 dBm",
+              "−56 dBm"
+            ],
+            [
+              "802.11 frame retry rate",
+              "27%",
+              "2%"
+            ],
+            [
+              "Spectrum analyzer",
+              "Intermittent non-802.11 energy bursts",
+              "No matching bursts"
+            ],
+            [
+              "Client association",
+              "Remains on test AP",
+              "Remains on test AP"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-112",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "5.0",
+      "objectives": [
+        "5.4"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "A managed tablet loses its wireless session when moved between buildings. It has an approved profile for Field-Staff only. At the walkway, the new AP has adequate signal by site design, and no authentication attempt occurs before the old association drops. Which change addresses the roaming failure?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Increase transmit power on the new AP while leaving its WLAN unchanged.",
+          "explanation": "The new AP is already strong enough. More signal does not make its unrelated WLAN an eligible roaming target."
+        },
+        {
+          "id": "b",
+          "text": "Provision Field-Staff on the new AP with matching security and the intended network mapping.",
+          "explanation": "This gives the tablet a compatible candidate for its existing profile in the overlap area."
+        },
+        {
+          "id": "c",
+          "text": "Make the tablet roam more aggressively while leaving the new WLAN unchanged.",
+          "explanation": "Earlier candidate scanning cannot make a different SSID eligible under the stated device profile."
+        },
+        {
+          "id": "d",
+          "text": "Reset the staff authentication credentials.",
+          "explanation": "The event log records no authentication attempt with the new AP. The advertised WLAN differs from the configured profile."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "A visible AP need not be a usable candidate. The new AP advertises a different WLAN where the old one becomes weak. Provision the approved SSID and security on the intended network, then retest authentication and roaming across the overlap.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked disassociation without an eligible roaming candidate against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: Wireless RF reference guide",
+            "url": "https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/technical-reference/wireless-rf-reference-guide.html"
+          },
+          {
+            "title": "Cisco: Campus LAN and wireless LAN solution design guide",
+            "url": "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Walkway survey and association check",
+          "headers": [
+            "Observation",
+            "Old AP",
+            "New AP"
+          ],
+          "rows": [
+            [
+              "Advertised SSID",
+              "Field-Staff",
+              "Field-Staging"
+            ],
+            [
+              "Signal at the walkway",
+              "Below the site roaming target",
+              "Above the site roaming target"
+            ],
+            [
+              "Staff profile on tablet",
+              "Matches this WLAN",
+              "No matching profile"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-113",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "5.0",
+      "objectives": [
+        "5.4"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "New steel storage racks block the view from scanners to the serving AP in one aisle. Retries and weak receive levels occur only in that aisle, where readings fall below the site’s validated coverage target. Elsewhere on the same channel, scanners work and utilization is low. A temporary AP inside the affected aisle restored service. Which fix follows from the evidence?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Add planned AP coverage on the scanner side of the obstruction.",
+          "explanation": "The test shows that providing a usable local RF path corrects the coverage deficiency."
+        },
+        {
+          "id": "b",
+          "text": "Increase the clients’ roaming aggressiveness without changing AP coverage.",
+          "explanation": "There is no usable existing candidate in the aisle for a more aggressive scan to select."
+        },
+        {
+          "id": "c",
+          "text": "Add WAN bandwidth for all scanners.",
+          "explanation": "Unaffected aisles on the same network work. The loss tracks physical location rather than the upstream path."
+        },
+        {
+          "id": "d",
+          "text": "Widen the original AP’s channel to improve coverage behind the racks.",
+          "explanation": "More channel width does not remove the obstruction and can complicate channel reuse."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "When performance changes sharply with location, compare RF measurements and isolate the physical path. The low signal behind the steel and the successful temporary AP both support a coverage remedy, rather than a change to upstream capacity or channel width.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked wireless coverage loss from physical obstruction against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: Wireless RF reference guide",
+            "url": "https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/technical-reference/wireless-rf-reference-guide.html"
+          },
+          {
+            "title": "Cisco: Campus LAN and wireless LAN solution design guide",
+            "url": "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-114",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "5.0",
+      "objectives": [
+        "5.4"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "An interactive console becomes sluggish after its backend moves to a distant region. Repeated tests show 147–151 ms round-trip time instead of the previous 18–22 ms. There is no measured packet loss, link utilization stays low, and large transfers still reach their expected rate. Which performance constraint best explains the change?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Higher end-to-end latency on the longer path.",
+          "explanation": "Interactive actions wait for a round trip, and every observed round trip is substantially longer."
+        },
+        {
+          "id": "b",
+          "text": "Insufficient bulk throughput.",
+          "explanation": "Transfers still reach the expected rate, and the symptom affects request-response interaction."
+        },
+        {
+          "id": "c",
+          "text": "Higher jitter across consecutive samples.",
+          "explanation": "Both measurements vary by about 4 ms. The baseline delay shifted while variability remained similar."
+        },
+        {
+          "id": "d",
+          "text": "Intermittent packet loss during the session.",
+          "explanation": "The measurements show stable delivery. The large consistent RTT increase explains the delay without loss."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "A connection can transfer data quickly once it gets going and still respond slowly to each interactive action. Compare the typical RTT separately from its variation, loss, and throughput. The strongest change here is a sustained rise in round-trip delay.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked consistent path latency versus jitter or loss against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 2681: Round-trip delay metric for IP",
+            "url": "https://www.rfc-editor.org/rfc/rfc2681.html"
+          },
+          {
+            "title": "RFC 6349: Framework for TCP throughput testing",
+            "url": "https://www.rfc-editor.org/rfc/rfc6349.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-115",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "5.0",
+      "objectives": [
+        "5.5"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "foundation",
+      "stem": "An unused copper wall jack has no label. Its cable is disconnected from active equipment at both ends, and the technician must identify the matching termination in a bundle of unmarked patch-panel runs before testing it. Which tool is designed for this task?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A network tap.",
+          "explanation": "A tap copies traffic from a connected link. This run is disconnected and has no traffic to observe."
+        },
+        {
+          "id": "b",
+          "text": "A continuity tester that only supports a known far-end remote.",
+          "explanation": "Such a tester can check a selected pair of endpoints. The unidentified far endpoint has to be found first under the stated tool capabilities."
+        },
+        {
+          "id": "c",
+          "text": "A visual fault locator.",
+          "explanation": "It uses visible light to trace fiber or expose fiber faults, while this route is copper."
+        },
+        {
+          "id": "d",
+          "text": "A tone generator and probe.",
+          "explanation": "The generator injects a tracing signal into the copper run and the probe locates the matching conductor pair or port."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Choose a locator when the immediate problem is finding the far end. After the technician identifies the run with a toner and probe, a wire map or certification test can evaluate its termination and performance.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked toner and probe for locating an unlabelled copper run against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Fluke Networks: IntelliTone cable toner and probe",
+            "url": "https://www.flukenetworks.com/content/datasheet-intellitone-pro-toner-and-probe-series"
+          },
+          {
+            "title": "Fluke Networks: Wire map testing",
+            "url": "https://www.flukenetworks.com/blog/cabling-chronicles/wire-map-testing-it-s-not-all-about-color"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-116",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "5.0",
+      "objectives": [
+        "5.5"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "foundation",
+      "stem": "A network team is reconciling its asset inventory on an approved lab subnet. It needs a tool that can discover responsive devices and report which network services are reachable on them. Which tool is designed for both tasks?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "ping.",
+          "explanation": "It tests whether a device responds to an echo request. It does not identify listening services."
+        },
+        {
+          "id": "b",
+          "text": "Nmap.",
+          "explanation": "It provides network discovery and service reachability reporting for authorized inventory work."
+        },
+        {
+          "id": "c",
+          "text": "nslookup.",
+          "explanation": "It queries DNS records. A name lookup does not establish which services are reachable on a host."
+        },
+        {
+          "id": "d",
+          "text": "An LLDP neighbor display.",
+          "explanation": "LLDP identifies directly connected neighbors that participate. It does not inventory reachable services across the subnet."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Match the scope and output to the task. An inventory needs information across hosts and services. A link neighbor report, a DNS lookup, or a single reachability probe answers only one narrower question.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked authorized host and service inventory tool selection against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Nmap: Network inventory and discovery overview",
+            "url": "https://nmap.org/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-117",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "5.0",
+      "objectives": [
+        "5.5"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A Windows technician runs tracert to investigate complaints about a remote application. The command returns the excerpt below. Which conclusion about reachability is supported by this result?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Packets between hops 1 and 3 all exceeded the timeout.",
+          "explanation": "Hop 3 and the destination answered within the timeout. An intermediate response can be suppressed or rate limited independently of forwarding."
+        },
+        {
+          "id": "b",
+          "text": "The destination website is healthy because the final IP answered.",
+          "explanation": "A response to tracert verifies the response to the test probes. It does not validate the application or its port."
+        },
+        {
+          "id": "c",
+          "text": "Hop 2 is offline and is dropping all traffic to the destination.",
+          "explanation": "The replies beyond hop 2 contradict a complete forwarding outage along the traced path."
+        },
+        {
+          "id": "d",
+          "text": "The destination answered, so the asterisks do not by themselves show a broken path.",
+          "explanation": "Later hops and the destination responded, even though no corresponding reply was received from hop 2 for these probes."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "On Windows, tracert shows an asterisk for a probe that did not get the expected response in time. A later hop’s response shows that probes reached beyond that position. Use an application-specific test for the reported service rather than diagnosing a routing break from the missing hop response alone.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked interpreting Windows tracert asterisks when later hops respond against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Microsoft Learn: tracert",
+            "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "type": "text",
+          "title": "Windows tracert /d 203.0.113.14 excerpt",
+          "text": "  1     1 ms     1 ms     1 ms  192.0.2.1\n  2        *        *        *  Request timed out.\n  3    22 ms    23 ms    22 ms  198.51.100.9\n  4    24 ms    24 ms    25 ms  203.0.113.14\nTrace complete."
+        }
+      ]
+    },
+    {
+      "id": "net-118",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "5.0",
+      "objectives": [
+        "5.5"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A technician can reach an application’s new IPv6 address directly but some Linux clients still fail by name. The help desk needs to compare the answer for app.example from each configured resolver without relying on the test workstation’s resolver setting. Which test gathers the required evidence?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Use nslookup to compare only A records from the two resolvers.",
+          "explanation": "A records contain IPv4 addresses. The investigation concerns the returned IPv6 record."
+        },
+        {
+          "id": "b",
+          "text": "Use dig to query app.example AAAA separately at each resolver.",
+          "explanation": "Selecting the server explicitly compares the IPv6 address records returned by each resolver."
+        },
+        {
+          "id": "c",
+          "text": "Run ping for app.example once from a working Linux client.",
+          "explanation": "This uses that client’s resolution path and tests echo replies, without comparing answers from both configured resolvers."
+        },
+        {
+          "id": "d",
+          "text": "Use netstat to list the workstation’s active connections.",
+          "explanation": "The local connection list does not query either resolver for the application’s AAAA answer."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Query both the record type and the server under investigation. On Linux with BIND tools, dig @192.0.2.53 app.example AAAA and the corresponding query to .54 return each resolver’s view of the name. This separates DNS answers from reachability and from the workstation’s default resolver selection.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked querying AAAA records against specific resolvers on Linux against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "ISC BIND 9: dig DNS lookup utility",
+            "url": "https://bind9.readthedocs.io/en/stable/manpages.html#dig-dns-lookup-utility"
+          },
+          {
+            "title": "RFC 3596: DNS extensions for IPv6",
+            "url": "https://www.rfc-editor.org/rfc/rfc3596.html"
+          }
+        ]
+      },
+      "secondaryObjectives": [
+        "3.4"
+      ],
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Network support notes",
+          "headers": [
+            "Check",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Affected site resolver",
+              "192.0.2.53"
+            ],
+            [
+              "Unaffected site resolver",
+              "192.0.2.54"
+            ],
+            [
+              "Direct application IPv6 reachability",
+              "Works from both sites"
+            ],
+            [
+              "Question to verify",
+              "Do both resolvers return the current IPv6 address?"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-119",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "5.0",
+      "objectives": [
+        "5.5"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "applied",
+      "stem": "An appliance’s full-duplex uplink carries all test traffic to and from a storage server. Neither endpoint can run a capture and the access switch’s mirror feature is unavailable. A maintenance window permits installing an approved two-output device in that link. Which TWO tools should the team use to record and decode both directions of the test traffic? (Select two.)",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Read the appliance’s interface counters and use them alone to reconstruct the packets.",
+          "explanation": "Counters summarize interface activity and cannot reproduce individual headers or payloads."
+        },
+        {
+          "id": "b",
+          "text": "Install a full-duplex network tap in the monitored link.",
+          "explanation": "Its two monitoring outputs provide copies from each direction without relying on switch port mirroring."
+        },
+        {
+          "id": "c",
+          "text": "Use a cable tester on the live link to record frame contents.",
+          "explanation": "A cable tester checks physical characteristics rather than capturing active application conversations."
+        },
+        {
+          "id": "d",
+          "text": "Connect a protocol analyzer to an unrelated access port on the same VLAN.",
+          "explanation": "A switched network does not normally forward the monitored endpoints’ unicast frames to an unrelated access port."
+        },
+        {
+          "id": "e",
+          "text": "Connect both tap outputs to a capture system and use a protocol analyzer.",
+          "explanation": "Capture interfaces record the mirrored traffic, and the analyzer decodes the resulting frames and conversations."
+        }
+      ],
+      "correct": [
+        "b",
+        "e"
+      ],
+      "explanation": "A protocol analyzer needs visibility into the actual link. A tap supplies network copies without endpoint software or port mirroring. A collector can capture both monitor feeds with tcpdump or a protocol analyzer. Decoding both feeds together lets the technician compare requests and responses.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked passive link tap and protocol analyzer for both traffic directions against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Wireshark: Ethernet capture setup",
+            "url": "https://wiki.wireshark.org/capturesetup/ethernet"
+          }
+        ]
+      },
+      "secondaryObjectives": [
+        "3.2"
+      ]
+    },
+    {
+      "id": "net-120",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "5.0",
+      "objectives": [
+        "5.5"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "applied",
+      "stem": "A technician must trace a migrated endpoint to its final switch port. The distribution switch learned the endpoint MAC on an uplink, so the displayed port is not the final access port. Neighbor discovery is enabled on the multivendor switches. Which TWO data sources should the technician check next? (Select two.)",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A reverse DNS lookup for the endpoint IP address.",
+          "explanation": "A PTR result might return a name but cannot trace Layer 2 forwarding through the uplink."
+        },
+        {
+          "id": "b",
+          "text": "The neighboring switch’s MAC address table for that VLAN.",
+          "explanation": "Looking up the endpoint MAC on the next switch reveals which port to follow, including the final access port if the endpoint terminates there."
+        },
+        {
+          "id": "c",
+          "text": "LLDP neighbor information for the distribution uplink.",
+          "explanation": "LLDP identifies the directly connected switch and its port so the technician can follow the path."
+        },
+        {
+          "id": "d",
+          "text": "The distribution router’s IP routing table.",
+          "explanation": "It selects Layer 3 paths and does not map this endpoint MAC to an access switch port."
+        },
+        {
+          "id": "e",
+          "text": "An interface error summary from the endpoint’s existing VLAN gateway.",
+          "explanation": "Error counters are useful for link health, but they do not identify which neighboring port learned this endpoint’s MAC."
+        }
+      ],
+      "correct": [
+        "b",
+        "c"
+      ],
+      "explanation": "An address learned on a trunk is reachable beyond that port, not necessarily attached to it. Use LLDP to identify the immediate neighbor and then repeat the MAC-table lookup in the same VLAN until the learned port is an access port.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked lLDP neighbor identity and downstream forwarding-table lookup against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: Configure LLDP",
+            "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/cdp-lldp-mac-udld/cdp-lldp-mac-udld-configuration-guide/c-configure-lldp.html"
+          },
+          {
+            "title": "Cisco: Configure MAC address table",
+            "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/cdp-lldp-mac-udld/cdp-lldp-mac-udld-configuration-guide/c-configure-mac.html"
+          }
+        ]
+      },
+      "secondaryObjectives": [
+        "2.2"
+      ],
+      "exhibits": [
+        {
+          "type": "text",
+          "title": "Distribution switch forwarding summary",
+          "text": "VLAN   MAC address           Type       Learned port\n70     02:00:00:07:00:14      Dynamic    Gi1/0/48 (switch trunk)"
+        }
+      ]
     }
   ]
 }
