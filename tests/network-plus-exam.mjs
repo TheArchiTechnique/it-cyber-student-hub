@@ -35,11 +35,45 @@ assert.equal(production.certification, exam.id);
 assert.equal(production.examVersion, exam.examVersion);
 assert.ok(production.version);
 assert.ok(production.questions.every(q => !q.id.startsWith('fixture-')));
-if (production.questions.length) assert.deepEqual(E.validateBank(exam, production, { assetExists }), []);
-else {
-  assert.deepEqual(E.validateBank(exam, production), ['Empty or unversioned bank']);
-  assert.throws(() => start(1, production), /must pass validation/);
+assert.deepEqual(E.validateBank(exam, production, { assetExists }), []);
+const empty = { ...production, questions: [] };
+assert.deepEqual(E.validateBank(exam, empty), ['Empty or unversioned bank']);
+assert.throws(() => start(1, empty), /must pass validation/);
+
+const phase2a = { ...production, questions: production.questions.filter(q => ['1.0', '2.0'].includes(q.domain)) };
+const objectiveCounts = {
+  '1.1': 3, '1.2': 3, '1.3': 3, '1.4': 5, '1.5': 3, '1.6': 3, '1.7': 4, '1.8': 3,
+  '2.1': 7, '2.2': 7, '2.3': 7, '2.4': 3,
+};
+assert.deepEqual(phase2a.questions.map(q => q.id), Array.from({ length: 51 }, (_, i) => `net-${String(i + 1).padStart(3, '0')}`));
+for (const [id, count] of Object.entries(objectiveCounts)) {
+  assert.equal(phase2a.questions.filter(q => q.objectives[0] === id).length, count, `Primary objective ${id}`);
 }
+assert.equal(new Set(phase2a.questions.map(q => q.stem.toLowerCase().trim())).size, 51);
+assert.deepEqual(['single', 'multiple'].map(type => phase2a.questions.filter(q => q.type === type).length), [43, 8]);
+assert.deepEqual(['foundation', 'applied', 'analysis'].map(level => phase2a.questions.filter(q => q.difficulty === level).length), [10, 30, 11]);
+assert.equal(phase2a.questions.filter(q => q.exhibits?.length).length, 15);
+for (const q of phase2a.questions) {
+  assert.equal(q.choices.length, q.type === 'multiple' ? 5 : 4, q.id);
+  if (q.type === 'multiple') assert.match(q.stem, /\(Select two\.\)$/);
+  assert.ok(q.validation.sources.length >= 2, q.id);
+}
+
+const shortage = /Network Operations requires 17 validated MCQs; only 0 are available/;
+assert.match(E.certificationAvailability(exam, phase2a).reason, shortage);
+assert.throws(() => start(1, phase2a), shortage);
+const practiceConfig = {
+  ...config, mode: 'practice', count: phase2a.questions.length, domains: ['1.0', '2.0'],
+  objectives: Object.keys(objectiveCounts),
+};
+const practice = E.createSession(exam, phase2a, practiceConfig, seeded(16), today);
+assert.ok(phase2a.questions.some(q => practice.choiceOrder[q.id].join() !== q.choices.map(c => c.id).join()), 'Choices have been shuffled');
+for (const q of phase2a.questions) {
+  const keys = practice.choiceOrder[q.id].filter(id => q.correct.includes(id));
+  assert.equal(E.answer(practice, phase2a, q.id, keys, today + 1000), true, q.id);
+}
+E.submit(practice, today + 1000);
+assert.equal(E.grade(practice, exam, phase2a).percentage, 100);
 assert.deepEqual(E.validateBank(exam, bank, { assetExists: path => path === imagePath }), []);
 assert.match(E.validateBank(exam, { ...bank, questions: [bank.questions[0]] }, { assetExists })[0], /Invalid or missing exhibit/);
 assert.equal(E.certificationAvailability(exam, bank).available, true);

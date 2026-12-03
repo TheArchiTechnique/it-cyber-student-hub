@@ -241,6 +241,79 @@ async function browser(base) {
   } finally { await b.close(); }
 }
 
+async function enableNetworkExam(context) {
+  await context.route('**/practice-tests/registry.mjs', async request => {
+    const response = await request.fetch();
+    const original = await response.text();
+    const registry = original.replace("examVersion: 'N10-009', published: false", "examVersion: 'N10-009', published: true");
+    assert.notEqual(registry, original);
+    await request.fulfill({ response, body: registry });
+  });
+}
+
+async function networkPlusProductionBrowser(browser, base, key, query) {
+  const { production } = require('./fixtures/network-plus-exam.cjs');
+  const byId = new Map(production.questions.filter(q => ['1.0', '2.0'].includes(q.domain)).map(q => [q.id, q]));
+  const context = await browser.newContext({ viewport: { width: 390, height: 900 } });
+  try {
+    // Reveal the entry only in this test context and load the actual production JSON and assets.
+    await enableNetworkExam(context);
+    const p = await context.newPage();
+    const errors = [];
+    p.on('pageerror', error => errors.push(error.message));
+    p.on('response', response => {
+      if (response.url().startsWith(base) && response.status() >= 400) errors.push(response.url());
+    });
+    const click = id => p.locator('#' + id).click();
+    await p.goto(base + '/it-cyber-student-hub' + route + query);
+    await p.locator('#setup').waitFor({ state: 'visible' });
+    if (production.questions.length === byId.size) {
+      await click('mode-certification');
+      assert.equal(await p.locator('#start-exam').isDisabled(), true);
+      assert.match(await p.locator('#certification-availability').textContent(), /Network Operations requires 17 validated MCQs; only 0 are available/);
+      assert.equal(await p.evaluate(k => localStorage.getItem(k), key), null);
+      await click('mode-practice');
+    }
+    await p.locator('#count-preset').selectOption('all');
+    await click('start-test');
+    const attempt = await p.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
+    assert.equal(attempt.questionIds.length, production.questions.length);
+    const nav = p.locator('#question-navigator button');
+    for (const [index, id] of attempt.questionIds.entries()) {
+      const q = byId.get(id);
+      if (!q) continue;
+      await nav.nth(index).click();
+      assert.equal(await p.locator('#question-body > p').textContent(), q.stem, q.id);
+      const choices = p.locator('#answer-options input');
+      assert.deepEqual(await choices.evaluateAll(items => items.map(input => input.value)), attempt.choiceOrder[id], q.id);
+      assert.equal(await choices.first().getAttribute('type'), q.type === 'multiple' ? 'checkbox' : 'radio', q.id);
+      for (const exhibit of q.exhibits ?? []) {
+        if (exhibit.type === 'table') {
+          const table = p.getByRole('table', { name: exhibit.title, exact: true });
+          assert.deepEqual(await table.locator('thead th').allTextContents(), exhibit.headers, q.id);
+          assert.deepEqual(await table.locator('tbody td').allTextContents(), exhibit.rows.flat(), q.id);
+        } else if (exhibit.type === 'text') {
+          assert.equal(await p.locator('#question-body pre').textContent(), exhibit.text, q.id);
+        } else {
+          const graphic = p.getByRole('img', { name: exhibit.alt, exact: true });
+          await graphic.evaluate(image => image.decode());
+          assert.ok((await graphic.getAttribute('src')).endsWith(exhibit.path), q.id);
+        }
+        assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, q.id);
+      }
+      for (const answer of q.correct) await p.locator(`#answer-options input[value="${answer}"]`).check();
+    }
+    await click('submit-test');
+    await click('confirm-action');
+    assert.match(await p.locator('#results').innerText(),
+      new RegExp(`${byId.size} correct · 0 incorrect · ${attempt.questionIds.length - byId.size} unanswered`));
+    assert.deepEqual(errors, []);
+    console.log('PASS Network+ production Practice Mode renders and scores all 51 Phase 2A items, loads every exhibit, and reports the incomplete timed bank.');
+  } finally {
+    await context.close();
+  }
+}
+
 async function networkPlusBrowser(browser, base) {
   const { bank: networkBank, imagePath } = require('./fixtures/network-plus-exam.cjs');
   const { sessionStorageKey } = await import('../docs/assets/javascripts/practice-tests/engine.mjs');
@@ -261,17 +334,12 @@ async function networkPlusBrowser(browser, base) {
   assert.deepEqual(draftRequests, []);
   assert.equal((await draftContext.request.get(base + '/practice/tests/network-plus/')).status(), 404);
   await draftContext.close();
+  await networkPlusProductionBrowser(browser, base, key, query);
 
   for (const prefix of ['', '/it-cyber-student-hub']) {
     const context = await browser.newContext({ viewport: { width: prefix ? 390 : 1440, height: 900 } });
-    // This context alone sees a published entry and the synthetic question bank.
-    await context.route('**/practice-tests/registry.mjs', async request => {
-      const response = await request.fetch();
-      const original = await response.text();
-      const registry = original.replace("examVersion: 'N10-009', published: false", "examVersion: 'N10-009', published: true");
-      assert.notEqual(registry, original);
-      await request.fulfill({ response, body: registry });
-    });
+    // This context sees a published entry and a synthetic full bank.
+    await enableNetworkExam(context);
     await context.route('**/network-plus-questions.json', request => request.fulfill({ json: networkBank }));
     await context.route('**/' + imagePath, request => request.fulfill({
       contentType: 'image/svg+xml',

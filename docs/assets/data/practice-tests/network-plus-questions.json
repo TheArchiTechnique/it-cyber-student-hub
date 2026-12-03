@@ -1,6 +1,3413 @@
 {
   "certification": "network-plus",
   "examVersion": "N10-009",
-  "version": "2026-12-03.1",
-  "questions": []
+  "version": "2026-12-03.2",
+  "questions": [
+    {
+      "id": "net-001",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "1.0",
+      "objectives": [
+        "1.1"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "foundation",
+      "stem": "A host maintains separate TCP conversations for a browser and a backup agent. Which OSI layer uses port numbers to deliver incoming data to the correct conversation?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Transport",
+          "explanation": "TCP uses source and destination ports to distinguish transport conversations."
+        },
+        {
+          "id": "b",
+          "text": "Data link",
+          "explanation": "The data link layer delivers frames across the local link using link-layer addressing."
+        },
+        {
+          "id": "c",
+          "text": "Session",
+          "explanation": "The session layer describes coordinating dialogues, while TCP port demultiplexing is a transport function."
+        },
+        {
+          "id": "d",
+          "text": "Network",
+          "explanation": "The network layer uses logical addresses to forward packets between networks."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "A destination IP address gets the packet to the host. The destination TCP port and the connection tuple let the transport implementation identify the socket and conversation inside that host.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked transport-layer multiplexing against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "ITU-T X.200: OSI basic reference model",
+            "url": "https://www.itu.int/rec/T-REC-X.200-199407-I/en"
+          },
+          {
+            "title": "IANA: Service name and transport protocol port number registry",
+            "url": "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-002",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "1.0",
+      "objectives": [
+        "1.1"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A tester moves a workstation between two switch ports in the same VLAN. The IP configuration stays unchanged, and the switch relearns the workstation on the new port. Which information drives that relearning?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Destination MAC address and ingress port",
+          "explanation": "The destination informs the egress decision. Learning it on ingress would associate the receiver with the sender’s port."
+        },
+        {
+          "id": "b",
+          "text": "Source MAC address and ingress port",
+          "explanation": "A bridge learns the source MAC address on the port where a frame arrives, within the associated VLAN."
+        },
+        {
+          "id": "c",
+          "text": "Source IPv4 address and default gateway",
+          "explanation": "Those network-layer values do not update a Layer 2 forwarding entry."
+        },
+        {
+          "id": "d",
+          "text": "Destination IPv4 address and longest prefix",
+          "explanation": "Prefix matching describes routing between IP networks and does not locate a host on a bridge port."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Separate bridge learning from bridge forwarding. The switch records where it has seen a source MAC address and later looks up that address as a destination when sending frames to the workstation.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked data-link versus network forwarding against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "ITU-T X.200: OSI basic reference model",
+            "url": "https://www.itu.int/rec/T-REC-X.200-199407-I/en"
+          },
+          {
+            "title": "RFC 1812: IPv4 router requirements",
+            "url": "https://www.rfc-editor.org/rfc/rfc1812.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-003",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "1.0",
+      "objectives": [
+        "1.1"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "analysis",
+      "stem": "A technician compares captures on both sides of a single IPv4 router. Forwarding succeeds and the router performs no address translation. Which TWO conclusions about the changes and their OSI layers are supported? (Select two.)",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Layer 3 forwarding accounted for one router hop.",
+          "explanation": "The IPv4 forwarding hop decrements the TTL, which keeps routing loops from forwarding indefinitely."
+        },
+        {
+          "id": "b",
+          "text": "Layer 4 acknowledgement tracking caused the value 64 to become 63.",
+          "explanation": "Endpoint transport stacks manage the sequence space. The value that decreased is IPv4 TTL. The TCP sequence number is unchanged."
+        },
+        {
+          "id": "c",
+          "text": "Layer 2 framing was rebuilt to reach the next hop.",
+          "explanation": "The router builds the outgoing frame for the next link and uses the next hop’s MAC address."
+        },
+        {
+          "id": "d",
+          "text": "Layer 3 forwarding rewrote the destination to identify the next hop.",
+          "explanation": "Normal forwarding retains the end-to-end destination address. The exhibit also shows the same address."
+        },
+        {
+          "id": "e",
+          "text": "Layer 4 port translation explains the new forwarding address.",
+          "explanation": "Normal routing retains the transport destination port unless another function, such as port translation, is involved."
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "explanation": "The incoming frame addresses the router on the first link. The outgoing frame addresses the next hop on a different link. Inside that frame the IPv4 destination remains the same, while the router decrements the network-layer TTL.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked data-link rewriting and IPv4 hop processing against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "ITU-T X.200: OSI basic reference model",
+            "url": "https://www.itu.int/rec/T-REC-X.200-199407-I/en"
+          },
+          {
+            "title": "RFC 1812: IPv4 router requirements",
+            "url": "https://www.rfc-editor.org/rfc/rfc1812.html"
+          }
+        ]
+      },
+      "secondaryObjectives": [
+        "1.2"
+      ],
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Capture of the same segment",
+          "headers": [
+            "Field",
+            "Before router",
+            "After router"
+          ],
+          "rows": [
+            [
+              "Ethernet destination",
+              "02:00:00:00:10:01",
+              "02:00:00:00:20:09"
+            ],
+            [
+              "IPv4 destination",
+              "192.0.2.90",
+              "192.0.2.90"
+            ],
+            [
+              "IPv4 TTL",
+              "64",
+              "63"
+            ],
+            [
+              "TCP destination port",
+              "443",
+              "443"
+            ],
+            [
+              "TCP sequence",
+              "5124",
+              "5124"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-004",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "1.0",
+      "objectives": [
+        "1.2"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "foundation",
+      "stem": "Virtualization hosts must see remote storage as block devices so each host can create and manage its own local filesystem on the assigned volumes. Which architecture delivers this presentation?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "An NFS network-attached storage appliance",
+          "explanation": "NFS exports a filesystem namespace and provides file-level operations instead of a remote block device."
+        },
+        {
+          "id": "b",
+          "text": "An SMB network-attached storage appliance",
+          "explanation": "SMB presents files and shares. The appliance owns the filesystem."
+        },
+        {
+          "id": "c",
+          "text": "An HTTPS object storage gateway",
+          "explanation": "Object APIs read and write objects and do not expose the underlying storage blocks as a host disk."
+        },
+        {
+          "id": "d",
+          "text": "An iSCSI storage area network",
+          "explanation": "iSCSI carries block storage commands across an IP network and exposes logical disks to the hosts."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Start with the interface the host requires. Block storage looks like a disk that the host can format. A file service exports a filesystem the server already manages, and an object service exposes objects through an API.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked nAS file access versus SAN block storage against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "NIST SP 800-209: Security guidelines for storage infrastructure",
+            "url": "https://csrc.nist.gov/pubs/sp/800/209/final"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-005",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "1.0",
+      "objectives": [
+        "1.2"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A training provider serves the same approved video files to students on three continents. Its origin has enough capacity, but distant users experience slow starts. The provider wants a service that can cache copies near viewers. Which should it deploy?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A load balancer across servers in the origin data center",
+          "explanation": "Distributing requests across local servers helps origin capacity and still leaves the long client-to-origin path."
+        },
+        {
+          "id": "b",
+          "text": "A provider-side QoS policy that prioritizes video",
+          "explanation": "Prioritizing outbound packets can help local congestion but does not move a cached copy closer to distant viewers."
+        },
+        {
+          "id": "c",
+          "text": "A reverse proxy in the origin data center",
+          "explanation": "A proxy there can cache or route requests, but users still reach the distant data center."
+        },
+        {
+          "id": "d",
+          "text": "A geographic content delivery network",
+          "explanation": "Regional edge caches can serve a cached copy close to viewers and avoid an origin fetch for every request."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "The limiting requirement is the distance from viewers to content. A content delivery network stores cacheable video at distributed edge locations. Scaling equipment at the original site leaves that distance in place.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked cDN edge caching versus proxies and load distribution against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "AWS CloudFront: How CloudFront delivers content",
+            "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-006",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "1.0",
+      "objectives": [
+        "1.2"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A virtual firewall permits an approved application through TCP port 443. A reverse proxy terminates TLS before sending the request to the application on a dedicated inspection segment. The team must automatically stop requests matching a known malicious payload signature without blocking ordinary requests to the service. Which deployment meets the requirement?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A virtual IDS receiving mirrored traffic from the segment",
+          "explanation": "A passive IDS can inspect a copy and produce alerts. Traffic continues on the original path."
+        },
+        {
+          "id": "b",
+          "text": "A virtual IPS inline on the inspection segment",
+          "explanation": "The inline IPS can inspect the already decrypted traffic and drop traffic that matches the prevention policy."
+        },
+        {
+          "id": "c",
+          "text": "A packet-filtering rule on the existing firewall",
+          "explanation": "The rule can match addresses and ports, but the allowed and suspect application requests use the same permitted service."
+        },
+        {
+          "id": "d",
+          "text": "A transport load balancer in front of the reverse proxy",
+          "explanation": "It can distribute connections and monitor backend availability. The requirement is signature-based enforcement on the decrypted path."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "The proxy establishes where the signature is visible. An inline IPS on that segment can enforce a payload decision before traffic reaches the application, while a passive sensor on a mirror port can only observe its copy.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked inline virtual network IPS versus passive detection against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "NIST SP 800-94: Guide to intrusion detection and prevention systems",
+            "url": "https://csrc.nist.gov/pubs/sp/800/94/final"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-007",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "1.0",
+      "objectives": [
+        "1.3"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "foundation",
+      "stem": "A cloud provider patches the operating system and manages the runtime. The customer supplies its own application code and controls its application configuration. Which service model fits this division of responsibility?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Platform as a service",
+          "explanation": "PaaS supplies a managed platform for customer applications, including the runtime and operating system in this scenario."
+        },
+        {
+          "id": "b",
+          "text": "Network functions virtualization",
+          "explanation": "NFV runs network functions in software and does not define the application hosting responsibility split."
+        },
+        {
+          "id": "c",
+          "text": "Infrastructure as a service",
+          "explanation": "With IaaS virtual machines, customers ordinarily control and maintain their guest operating systems."
+        },
+        {
+          "id": "d",
+          "text": "Software as a service",
+          "explanation": "SaaS provides a finished provider application for the customer to use and configure."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Locate the boundary in the stack. The customer is responsible for the application it builds, and the provider manages the environment that runs it. That is the PaaS division of responsibility.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked paaS responsibility boundary against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "NIST SP 800-145: The NIST definition of cloud computing",
+            "url": "https://csrc.nist.gov/pubs/sp/800/145/final"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-008",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "1.0",
+      "objectives": [
+        "1.3"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A retailer must retain a data service in its existing private cloud. A front end in a public cloud connects to that service and automatically adds instances during a sale, then removes them afterward. Which pair describes this design?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Private cloud and scalability",
+          "explanation": "A private-only deployment omits the public front end. Scalability alone does not specify automatic release of excess capacity."
+        },
+        {
+          "id": "b",
+          "text": "Hybrid cloud and multitenancy",
+          "explanation": "The deployment is hybrid, but the observed behavior is adding and removing capacity. No tenant-sharing evidence is given."
+        },
+        {
+          "id": "c",
+          "text": "Public cloud and multitenancy",
+          "explanation": "Multitenancy describes shared provider infrastructure. It does not describe the integrated private service or the changing instance count."
+        },
+        {
+          "id": "d",
+          "text": "Hybrid cloud and elasticity",
+          "explanation": "The public and private environments are connected, and front-end capacity expands and contracts with demand."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Classify the deployment by the environments it connects. Then classify what happens to capacity. Provisioning during the spike and releasing resources afterward are the two directions of elasticity.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked hybrid deployment and elastic capacity against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "NIST SP 800-145: The NIST definition of cloud computing",
+            "url": "https://csrc.nist.gov/pubs/sp/800/145/final"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-009",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "1.0",
+      "objectives": [
+        "1.3"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "analysis",
+      "stem": "An AWS administrator must let a worker reach a public patch repository and receive replies. The worker must keep its private IPv4 address and accept no new inbound connections. The subnet network ACL already permits the required traffic in both directions. Which TWO changes meet the requirements? (Select two.)",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Allow new inbound TCP 443 in the worker’s security group.",
+          "explanation": "The worker is the HTTPS client. Return traffic belongs to its outbound sessions, and new inbound access breaks the stated policy."
+        },
+        {
+          "id": "b",
+          "text": "Allow outbound TCP 443 only in the subnet network ACL.",
+          "explanation": "The existing ACL is already permissive for this flow. It cannot override the worker’s security group or supply the missing route."
+        },
+        {
+          "id": "c",
+          "text": "Allow outbound TCP 443 to the repository in the worker’s security group.",
+          "explanation": "An outbound rule permits these connections. The stateful group permits their replies without a new inbound rule."
+        },
+        {
+          "id": "d",
+          "text": "Set the worker subnet’s default route to the public NAT gateway.",
+          "explanation": "The public NAT gateway translates worker-initiated traffic and uses the public egress subnet’s internet gateway."
+        },
+        {
+          "id": "e",
+          "text": "Set the worker subnet’s default route directly to the internet gateway.",
+          "explanation": "The private-only worker has no public IPv4 association for direct IPv4 internet access through that gateway."
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "explanation": "The route and the traffic filter solve different requirements. The NAT gateway provides outbound IPv4 translation through the public subnet. The stateful security group admits responses to connections the worker starts, so unsolicited inbound connections can remain denied.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked public NAT gateway and stateful cloud isolation against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "AWS VPC: NAT gateways",
+            "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+          },
+          {
+            "title": "AWS VPC: Compare security groups and network ACLs",
+            "url": "https://docs.aws.amazon.com/vpc/latest/userguide/nacl-examples.html"
+          }
+        ]
+      },
+      "secondaryObjectives": [
+        "2.1"
+      ],
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Cloud network snapshot",
+          "headers": [
+            "Component",
+            "Current state"
+          ],
+          "rows": [
+            [
+              "Worker",
+              "Private IPv4 only"
+            ],
+            [
+              "Worker subnet route table",
+              "Local VPC route only"
+            ],
+            [
+              "Public egress subnet",
+              "Default route to internet gateway"
+            ],
+            [
+              "Public NAT gateway",
+              "Available in the public egress subnet"
+            ],
+            [
+              "Worker security group",
+              "No inbound or outbound rules"
+            ],
+            [
+              "Patch repository",
+              "Public IPv4 endpoint on TCP 443"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-010",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "1.0",
+      "objectives": [
+        "1.4"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "foundation",
+      "stem": "A vendor enables SFTP on its default port for a scheduled file transfer. Which destination should the firewall allow from the transfer client?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "TCP 443",
+          "explanation": "This is the conventional HTTPS port. The vendor specified SFTP."
+        },
+        {
+          "id": "b",
+          "text": "TCP 21",
+          "explanation": "FTP uses this TCP port for its control connection. SFTP uses SSH instead."
+        },
+        {
+          "id": "c",
+          "text": "TCP 22",
+          "explanation": "SFTP runs over the SSH transport, which conventionally listens on TCP 22."
+        },
+        {
+          "id": "d",
+          "text": "UDP 69",
+          "explanation": "TFTP starts requests on UDP 69 and provides a different transfer protocol."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "Select the port for the protocol named in the requirement. SFTP is the SSH File Transfer Protocol, so the client first establishes the SSH connection on TCP 22.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked sFTP over SSH and conventional ports against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "IANA: Service name and transport protocol port number registry",
+            "url": "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml"
+          },
+          {
+            "title": "OpenBSD: OpenSSH SFTP manual",
+            "url": "https://man.openbsd.org/sftp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-011",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "1.0",
+      "objectives": [
+        "1.4"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A client can resolve small DNS answers through a firewall, but some lookups with larger responses fail. Which rule change addresses the behavior in the capture while retaining ordinary lookups?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Add inbound UDP 53 to the client and keep TCP 53 denied.",
+          "explanation": "The observed UDP reply already arrived. The failure is the blocked client-initiated TCP connection."
+        },
+        {
+          "id": "b",
+          "text": "Permit UDP 5353 to the resolver and retain UDP 53.",
+          "explanation": "UDP 5353 is used by multicast DNS and cannot admit this unicast TCP SYN."
+        },
+        {
+          "id": "c",
+          "text": "Replace UDP 53 with TCP 853 to the resolver.",
+          "explanation": "TCP 853 is used for DNS over TLS. The shown client retries conventional DNS on TCP 53."
+        },
+        {
+          "id": "d",
+          "text": "Permit client connections to the resolver on TCP 53 and retain UDP 53.",
+          "explanation": "A truncated UDP answer can trigger a retry over TCP on the same service port."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "The truncation flag tells the client that the UDP response is incomplete. The following SYN identifies the retry’s transport and destination. Permitting both UDP and TCP to the resolver on port 53 preserves the small lookups and completes the larger one.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked dNS UDP truncation and TCP retry against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 7766: DNS transport over TCP",
+            "url": "https://www.rfc-editor.org/rfc/rfc7766.html"
+          },
+          {
+            "title": "IANA: Service name and transport protocol port number registry",
+            "url": "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "type": "text",
+          "title": "Client-side capture and firewall decision",
+          "text": "client → resolver   UDP/53  DNS query\nresolver → client   UDP     DNS response, TC=1\nclient → resolver   TCP/53  SYN   DENIED"
+        }
+      ]
+    },
+    {
+      "id": "net-012",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "1.0",
+      "objectives": [
+        "1.4"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "applied",
+      "stem": "A switch must synchronize with a time server and push standard SNMP traps to a monitoring collector. A stateful firewall already allows replies to permitted requests. Which TWO new destination flows should be allowed from the switch? (Select two.)",
+      "choices": [
+        {
+          "id": "a",
+          "text": "TCP 443 to the time server",
+          "explanation": "HTTPS can provide a web interface, while the time synchronization requirement calls for NTP."
+        },
+        {
+          "id": "b",
+          "text": "UDP 123 to the time server",
+          "explanation": "NTP uses UDP 123 to accept time queries at the server."
+        },
+        {
+          "id": "c",
+          "text": "UDP 162 to the monitoring collector",
+          "explanation": "An SNMP notification receiver conventionally listens for traps on UDP 162."
+        },
+        {
+          "id": "d",
+          "text": "UDP 161 to the monitoring collector",
+          "explanation": "UDP 161 is the conventional destination for SNMP requests sent to an agent. The switch is sending traps."
+        },
+        {
+          "id": "e",
+          "text": "UDP 514 to the monitoring collector",
+          "explanation": "UDP 514 is a common syslog destination. The required notifications are SNMP traps."
+        }
+      ],
+      "correct": [
+        "b",
+        "c"
+      ],
+      "explanation": "Map each flow from the sender to the service that listens for it. The time server answers NTP requests on UDP 123. The trap collector receives unsolicited notifications on UDP 162. In polling, the manager would instead send to an agent on UDP 161.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked nTP and SNMP notification flows against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "IANA: Service name and transport protocol port number registry",
+            "url": "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml"
+          },
+          {
+            "title": "RFC 5905: Network Time Protocol Version 4",
+            "url": "https://www.rfc-editor.org/rfc/rfc5905.html"
+          },
+          {
+            "title": "RFC 3417: Transport mappings for SNMP",
+            "url": "https://www.rfc-editor.org/rfc/rfc3417.html"
+          }
+        ]
+      },
+      "secondaryObjectives": [
+        "3.2"
+      ]
+    },
+    {
+      "id": "net-013",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "1.0",
+      "objectives": [
+        "1.4"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A DNS operator advertises the same resolver address from three sites. A client sends one query to that address, and normal routing delivers it to one reachable site according to route preference. Which delivery method is in use?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Directed broadcast",
+          "explanation": "An IPv4 directed broadcast targets a whole destination subnet, rather than one resolver selected by routing."
+        },
+        {
+          "id": "b",
+          "text": "Anycast",
+          "explanation": "Multiple sites advertise a common service address, and the network selects one destination instance according to routing policy."
+        },
+        {
+          "id": "c",
+          "text": "Unicast to site-specific addresses",
+          "explanation": "Site-specific unicast would require a different address for each site or external selection among those addresses."
+        },
+        {
+          "id": "d",
+          "text": "Multicast",
+          "explanation": "A multicast group permits distribution to multiple joined receivers. The query here is sent to one resolver instance."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Watch how the destination is chosen. Anycast gives multiple sites the same service address and uses routing to choose a reachable instance. The preferred instance follows routing policy and need not be geographically closest.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked anycast versus unicast, multicast, and broadcast against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 4786: Operation of anycast services",
+            "url": "https://www.rfc-editor.org/rfc/rfc4786.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-014",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "1.0",
+      "objectives": [
+        "1.4"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "A workstation can reach a web dashboard and open its assigned remote desktop, but it cannot open a departmental SMB share. The firewall permits return traffic for allowed sessions. Which rule should the administrator add to restore the share while keeping the exception limited to the affected service and endpoints?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Permit TCP from 192.0.2.0/24 to 198.51.100.30 destination port 445.",
+          "explanation": "This would enable the correct service but extends access to the whole workstation subnet."
+        },
+        {
+          "id": "b",
+          "text": "Permit TCP from 198.51.100.30 to 192.0.2.41 destination port 445.",
+          "explanation": "This reverses the initiating direction. Return packets for the workstation’s connection are already handled by state tracking."
+        },
+        {
+          "id": "c",
+          "text": "Permit TCP from 192.0.2.41 to 198.51.100.30 destination port 445.",
+          "explanation": "The denied flow goes from the affected workstation to the file server’s direct-hosted SMB port."
+        },
+        {
+          "id": "d",
+          "text": "Permit TCP from 192.0.2.41 to 198.51.100.30 source port 445.",
+          "explanation": "The client uses an ephemeral source port. The SMB service listens on the destination port."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "The table separates unrelated allowed sessions from the failed file connection. Use the direction of the initial SYN and match the fixed service on destination TCP 445. The client’s ephemeral port and stateful replies require no separate exception.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked service identification and least-privilege firewall tuple against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "IANA: Service name and transport protocol port number registry",
+            "url": "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml"
+          },
+          {
+            "title": "Microsoft: SMB secure traffic guidance",
+            "url": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-secure-traffic"
+          }
+        ]
+      },
+      "secondaryObjectives": [
+        "4.3"
+      ],
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Firewall session log",
+          "headers": [
+            "Source endpoint",
+            "Destination endpoint",
+            "Transport",
+            "Decision"
+          ],
+          "rows": [
+            [
+              "192.0.2.41:51510",
+              "198.51.100.10:443",
+              "TCP",
+              "Allow"
+            ],
+            [
+              "192.0.2.41:51528",
+              "198.51.100.20:3389",
+              "TCP",
+              "Allow"
+            ],
+            [
+              "192.0.2.41:51538",
+              "198.51.100.30:445",
+              "TCP",
+              "Deny"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-015",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "1.0",
+      "objectives": [
+        "1.5"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "foundation",
+      "stem": "A replacement fiber patch lead must fit a duplex SFP+ optic. Each side of the connector uses a 1.25 mm ferrule and a small retaining latch. Which connector should the technician order?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Duplex LC",
+          "explanation": "LC uses a 1.25 mm ferrule and latch and is commonly used on duplex SFP+ optical interfaces."
+        },
+        {
+          "id": "b",
+          "text": "Duplex ST",
+          "explanation": "ST uses a 2.5 mm ferrule with a bayonet attachment."
+        },
+        {
+          "id": "c",
+          "text": "MPO",
+          "explanation": "MPO carries several fibers in one connector face, rather than using two individually latched 1.25 mm ferrules."
+        },
+        {
+          "id": "d",
+          "text": "Duplex SC",
+          "explanation": "SC uses a larger 2.5 mm ferrule and a push-pull body."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "The ferrule size and fastening method distinguish the connector. An LC duplex lead provides two small latched optical contacts, one to transmit and one to receive on the specified optic.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked fiber connector identification against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: 10GBASE SFP+ modules data sheet",
+            "url": "https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/data_sheet_c78-455693.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-016",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "1.0",
+      "objectives": [
+        "1.5"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "Two buildings must share a 10 Gb Ethernet link. The existing 2.4 km fiber run is OS2 single-mode with duplex LC termination. The switch slots support the listed modules, the loss is within budget for the listed OS2 pairs, and the cable cannot be replaced. Which pair should the technician use?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "10GBASE-LR at both buildings",
+          "explanation": "LR uses single-mode fiber and the stated distance is within its 10 km rated reach."
+        },
+        {
+          "id": "b",
+          "text": "1000BASE-LX at both buildings",
+          "explanation": "LX can meet the listed fiber reach, but its rate is only 1 Gb/s."
+        },
+        {
+          "id": "c",
+          "text": "10GBASE-SR at one building and 10GBASE-LR at the other",
+          "explanation": "The PHYs are designed for different media and wavelengths. Matching connector shapes does not make them interoperable."
+        },
+        {
+          "id": "d",
+          "text": "10GBASE-SR at both buildings",
+          "explanation": "SR is specified for multimode fiber and the shown maximum on OM3 is shorter than the link."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Check rate, media, and reach before matching connectors. The LR pair meets 10 Gb/s and is rated for the existing OS2 distance. The LX pair satisfies the media and distance constraints but falls short on rate.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked ethernet SFP+ media, speed, and reach against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: 10GBASE SFP+ modules data sheet",
+            "url": "https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/data_sheet_c78-455693.html"
+          },
+          {
+            "title": "Cisco: 1000BASE-LX reach and standard",
+            "url": "https://www.cisco.com/site/us/en/products/networking/interfaces-modules/1000base-lx-lh-sfp/index.html"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Approved optical modules",
+          "headers": [
+            "Module",
+            "Line rate",
+            "Media",
+            "Rated reach",
+            "Connector"
+          ],
+          "rows": [
+            [
+              "10GBASE-SR",
+              "10 Gb/s",
+              "OM3 multimode",
+              "300 m",
+              "Duplex LC"
+            ],
+            [
+              "10GBASE-LR",
+              "10 Gb/s",
+              "OS2 single-mode",
+              "10 km",
+              "Duplex LC"
+            ],
+            [
+              "1000BASE-LX",
+              "1 Gb/s",
+              "OS2 single-mode",
+              "5 km",
+              "Duplex LC"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-017",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "1.0",
+      "objectives": [
+        "1.5"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "applied",
+      "stem": "A technician must cable two links. The first connects supported 10 Gb SFP+ ports 2 m apart in the same rack and must use a passive assembly without separate optical transceivers. The second connects two 10GBASE-T ports over 65 m through a return-air plenum. The project specifies listed plenum-rated cable there. Which TWO selections meet the requirements? (Select two.)",
+      "choices": [
+        {
+          "id": "a",
+          "text": "An SFP+ active optical cable for the rack",
+          "explanation": "An AOC can span the distance, but uses active optical components and fails the passive-assembly requirement."
+        },
+        {
+          "id": "b",
+          "text": "A riser-rated Category 6A copper channel for the longer link",
+          "explanation": "It meets the Ethernet rate and distance, but the project requires a plenum listing for this path."
+        },
+        {
+          "id": "c",
+          "text": "A passive SFP+ direct-attach twinax cable for the longer link",
+          "explanation": "The cable terminates in SFP+ ends, which do not fit the 10GBASE-T ports. Passive DAC reach also falls far short of 65 m."
+        },
+        {
+          "id": "d",
+          "text": "A plenum-rated Category 6A copper channel for the longer link",
+          "explanation": "Cat 6A supports the 10GBASE-T channel length, and the specified jacket meets the project’s plenum requirement."
+        },
+        {
+          "id": "e",
+          "text": "A supported passive SFP+ direct-attach twinax cable for the rack",
+          "explanation": "The passive DAC is a fixed copper assembly suited to the short, compatible SFP+ link."
+        }
+      ],
+      "correct": [
+        "d",
+        "e"
+      ],
+      "explanation": "Match each media choice to both the electrical interface and the installation. Passive DAC fits the short SFP+ connection. The long copper channel needs 10GBASE-T performance and the specified plenum jacket rating.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked twinax DAC and plenum-rated copper against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: 10GBASE SFP+ modules data sheet",
+            "url": "https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/data_sheet_c78-455693.html"
+          },
+          {
+            "title": "UL Solutions: Cable fire performance",
+            "url": "https://code-authorities.ul.com/about/blog/products-used-in-air-handling-spaces/"
+          },
+          {
+            "title": "CommScope: Category 6A channel applications",
+            "url": "https://www.commscope.com/insights/the-enterprise-source/cat6a-the-fact-file/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-018",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "1.0",
+      "objectives": [
+        "1.6"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "foundation",
+      "stem": "An application server sends queries to a database server in the same data center. The servers connect to different racks and their traffic stays inside the data center. Which description applies to this traffic?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Internet transit",
+          "explanation": "The traffic remains within the data center and does not cross an internet transit service."
+        },
+        {
+          "id": "b",
+          "text": "Out-of-band management",
+          "explanation": "Out-of-band traffic uses a separate management path, while this is production application traffic."
+        },
+        {
+          "id": "c",
+          "text": "North-south",
+          "explanation": "This describes traffic crossing between the data center and external networks or users."
+        },
+        {
+          "id": "d",
+          "text": "East-west",
+          "explanation": "Server-to-server communication inside the data center is east-west traffic."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Traffic direction describes what boundaries packets cross. A database query between servers is east-west even when it crosses racks, switches, or internal IP subnets.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked east-west data center traffic against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: Secure data center architecture guide",
+            "url": "https://www.cisco.com/c/en/us/solutions/collateral/enterprise/design-zone-security/safe-secure-dc-architecture-guide.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-019",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "1.0",
+      "objectives": [
+        "1.6"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A two-building campus needs a separate access tier for user connections. There are too few access blocks to justify dedicated distribution and core hardware, but the design must retain a redundant pair for aggregation and backbone forwarding. Which architecture fits?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A single-layer stack serving access and backbone roles",
+          "explanation": "Combining every role into one tier removes the separate access layer the campus requires."
+        },
+        {
+          "id": "b",
+          "text": "A hub-and-spoke WAN with a single central router",
+          "explanation": "This models site reachability and would place aggregation on a single device, not the required redundant campus pair."
+        },
+        {
+          "id": "c",
+          "text": "A three-tier campus with separate distribution and core pairs",
+          "explanation": "This retains both dedicated upper tiers and exceeds the design constraint."
+        },
+        {
+          "id": "d",
+          "text": "A two-tier campus with a redundant collapsed-core pair",
+          "explanation": "The pair combines distribution and core functions and retains a separate access tier."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "A collapsed core combines the distribution and core functions above a distinct access layer. Using a redundant pair at that combined tier meets the failure requirement without requiring separate pairs for each upper layer.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked collapsed-core campus architecture against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: Campus network design and deployment models",
+            "url": "https://www.cisco.com/c/en/us/td/docs/solutions/Enterprise/Campus/Borderless_Campus_Network_1-0/Borderless_Campus_1-0_Design_Guide/BN_Campus_Models.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-020",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "1.0",
+      "objectives": [
+        "1.6"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "Servers attach to Leaf A and Leaf B. The exhibit shows every inter-switch link, and forwarding between the leaves uses one spine. The Leaf A to Spine 1 uplink fails. Which path remains available after convergence?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Leaf A → Spine 2 → Spine 3 → Leaf B",
+          "explanation": "The exhibit shows no links between spines. Leaf-to-leaf forwarding uses a spine adjacent to both leaves."
+        },
+        {
+          "id": "b",
+          "text": "Leaf A → Spine 2 → Leaf B",
+          "explanation": "Leaf A reaches Spine 2, but Leaf B has no link to it."
+        },
+        {
+          "id": "c",
+          "text": "Leaf A → Spine 3 → Leaf B",
+          "explanation": "Both leaf-to-Spine 3 links are present and neither failed."
+        },
+        {
+          "id": "d",
+          "text": "Leaf A → Spine 1 → Leaf B",
+          "explanation": "Leaf B still reaches Spine 1, but Leaf A lost its link to that spine."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "Find the intersection of the two leaves’ working spine neighbors. Before the failure it contains Spine 1 and Spine 3. Removing Leaf A’s connection to Spine 1 leaves only Spine 3 as a common next hop.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked spine-leaf path redundancy after an uplink failure against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: Network topology and spine-and-leaf architecture",
+            "url": "https://www.cisco.com/site/us/en/learn/topics/networking/what-is-network-topology.html"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "type": "image",
+          "title": "Leaf-to-spine uplinks",
+          "alt": "Leaf A connects to Spine 1, Spine 2, and Spine 3. Leaf B connects to Spine 1 and Spine 3 only. There are no links between spines.",
+          "path": "assets/images/practice-tests/network-plus/leaf-uplinks.svg"
+        }
+      ]
+    },
+    {
+      "id": "net-021",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "1.0",
+      "objectives": [
+        "1.7"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "An administrator may assign addresses only from the site’s 172.20.64.0/20 private allocation. Which candidate can be assigned to a host in that block?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "172.32.70.34",
+          "explanation": "RFC 1918 space in this range ends at 172.31.255.255, and this address is outside the assigned block."
+        },
+        {
+          "id": "b",
+          "text": "169.254.70.34",
+          "explanation": "This is IPv4 link-local addressing and belongs to a different address block."
+        },
+        {
+          "id": "c",
+          "text": "172.20.79.34",
+          "explanation": "It is within the third-octet span 64 through 79 and is neither the network nor broadcast address."
+        },
+        {
+          "id": "d",
+          "text": "172.20.80.34",
+          "explanation": "It is RFC 1918 space, but third octet 80 starts the next /20 block."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "A /20 mask is 255.255.240.0, which advances in steps of 16 in the third octet. This block spans 172.20.64.0 through 172.20.79.255. The site boundary is narrower than the full 172.16.0.0/12 private range.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked rFC 1918 assignment and CIDR membership against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 1918: Address allocation for private internets",
+            "url": "https://www.rfc-editor.org/rfc/rfc1918.html"
+          },
+          {
+            "title": "RFC 3927: IPv4 link-local addressing",
+            "url": "https://www.rfc-editor.org/rfc/rfc3927.html"
+          },
+          {
+            "title": "RFC 4632: CIDR address strategy",
+            "url": "https://www.rfc-editor.org/rfc/rfc4632.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-022",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "1.0",
+      "objectives": [
+        "1.7"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "A network planner must allocate three IPv4 subnets inside 198.51.100.0/24. Keep the reserved block intact. Allocate from largest to smallest, using the smallest sufficient subnet and lowest available aligned start for each group. Which plan meets all requirements?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "198.51.100.64/26, 198.51.100.128/28, 198.51.100.144/28",
+          "explanation": "This plan avoids overlap, but the second group’s /28 has only 14 usable addresses."
+        },
+        {
+          "id": "b",
+          "text": "198.51.100.64/26, 198.51.100.128/27, 198.51.100.160/28",
+          "explanation": "The blocks are aligned, have 62, 30, and 14 usable addresses, and begin at the lowest available starts."
+        },
+        {
+          "id": "c",
+          "text": "198.51.100.32/26, 198.51.100.128/27, 198.51.100.160/28",
+          "explanation": "A /26 begins on multiples of 64. The .32 entry is inside the reserved first block."
+        },
+        {
+          "id": "d",
+          "text": "198.51.100.64/26, 198.51.100.96/27, 198.51.100.128/28",
+          "explanation": "The .96/27 block is entirely inside the .64/26 block and cannot be assigned independently."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Choose host bits first. Six, five, and four bits yield 62, 30, and 14 usable addresses after reserving the network and broadcast addresses. The corresponding blocks consume 64, 32, and 16 total addresses. After the reserved .0–.63 range, align each new block at .64, .128, and .160.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked vLSM sizing, alignment, and non-overlap against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 4632: CIDR address strategy",
+            "url": "https://www.rfc-editor.org/rfc/rfc4632.html"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Allocation requirements",
+          "headers": [
+            "Block or group",
+            "Requirement"
+          ],
+          "rows": [
+            [
+              "Reserved",
+              "198.51.100.0/26"
+            ],
+            [
+              "Operations",
+              "58 usable IPv4 addresses"
+            ],
+            [
+              "Support",
+              "28 usable IPv4 addresses"
+            ],
+            [
+              "Lab",
+              "12 usable IPv4 addresses"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-023",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "1.0",
+      "objectives": [
+        "1.7"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A new Ethernet VLAN needs addresses for 12 sensors, one default gateway, and one spare host. Each gets its own usable IPv4 address. Which is the smallest traditional subnet that meets the requirement?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "/29",
+          "explanation": "Three host bits provide only six usable addresses."
+        },
+        {
+          "id": "b",
+          "text": "/27",
+          "explanation": "A /27 supplies 30 usable addresses, so it fits but is larger than necessary."
+        },
+        {
+          "id": "c",
+          "text": "/28",
+          "explanation": "Four host bits provide 16 addresses, of which 14 are usable after reserving the network and broadcast addresses."
+        },
+        {
+          "id": "d",
+          "text": "/26",
+          "explanation": "A /26 supplies 62 usable addresses, which is more address space than this VLAN needs."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "Count the gateway and the spare with the sensors, giving 14 usable addresses. Add the network and broadcast addresses to reach 16 total. Since 2⁴ is 16, reserve four host bits and use a 28-bit prefix.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked minimum conventional IPv4 host capacity against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 4632: CIDR address strategy",
+            "url": "https://www.rfc-editor.org/rfc/rfc4632.html"
+          },
+          {
+            "title": "RFC 1812: IPv4 router requirements",
+            "url": "https://www.rfc-editor.org/rfc/rfc1812.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-024",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "1.0",
+      "objectives": [
+        "1.7"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "An existing workstation at 203.0.113.77/27 can reach both its local VLAN and remote networks through 203.0.113.65. A replacement appliance on the same VLAN must use the same mask and gateway and a free unicast address. Assume the otherwise usable candidate host addresses are unassigned. Which address and gateway should the technician enter?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "203.0.113.93/27 with gateway 203.0.113.97",
+          "explanation": "The appliance address is usable, but the gateway is in 203.0.113.96/27 and is outside the local subnet."
+        },
+        {
+          "id": "b",
+          "text": "203.0.113.96/27 with gateway 203.0.113.65",
+          "explanation": "The .96 address is the network address of the next /27, and the gateway is outside that block."
+        },
+        {
+          "id": "c",
+          "text": "203.0.113.94/27 with gateway 203.0.113.65",
+          "explanation": "Both are usable host addresses in 203.0.113.64/27, and the gateway matches the working configuration."
+        },
+        {
+          "id": "d",
+          "text": "203.0.113.95/27 with gateway 203.0.113.65",
+          "explanation": "The .95 address is the directed broadcast of the workstation’s /27."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "A /27 has 32-address steps. The .77 host falls in .64 through .95, where .64 is the network and .95 is broadcast. Usable addresses run from .65 through .94. A valid host choice must also keep the reachable local router at .65.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked aligned usable range and default gateway selection against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 4632: CIDR address strategy",
+            "url": "https://www.rfc-editor.org/rfc/rfc4632.html"
+          },
+          {
+            "title": "RFC 1812: IPv4 router requirements",
+            "url": "https://www.rfc-editor.org/rfc/rfc1812.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-025",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "1.0",
+      "objectives": [
+        "1.8"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A company uses broadband and cellular at its branches. New appliances must start from a centrally assigned template, and call traffic must move to the backup link if the primary link’s loss exceeds policy while the link remains up. Which solution best meets both needs?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Centrally managed SD-WAN with application-aware routing",
+          "explanation": "It combines zero-touch provisioning with class-specific path decisions based on measured link quality."
+        },
+        {
+          "id": "b",
+          "text": "A version-controlled provisioning pipeline without live path monitoring",
+          "explanation": "Versioned templates standardize configuration. That alone does not steer calls when a WAN path develops loss."
+        },
+        {
+          "id": "c",
+          "text": "Primary and floating default routes driven only by interface state",
+          "explanation": "This can provide basic link failure recovery, but the primary interface remains up during the loss event and the routes do not classify calls."
+        },
+        {
+          "id": "d",
+          "text": "A security service edge that only controls access to web applications",
+          "explanation": "Identity-based access policy can protect web sessions but does not provision the WAN appliances or choose a path for calls."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "The trigger is loss above a call policy threshold, even though the link is still up. An SD-WAN edge can steer that application using measured path health, and a controller can apply the initial configuration from the branch template.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked sD-WAN application-aware paths and centralized provisioning against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: Catalyst SD-WAN design guide",
+            "url": "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-026",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "1.0",
+      "objectives": [
+        "1.8"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A migration requires workloads in two data-center pods to remain on the same logical Ethernet segment. The intervening IP fabric must stay routed, and switches must encapsulate Ethernet frames rather than bridge VLAN trunks across the fabric. Which technology meets the requirement?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "OSPF route exchange",
+          "explanation": "OSPF can provide reachability in the underlay but exchanges IP routes rather than extending an Ethernet segment."
+        },
+        {
+          "id": "b",
+          "text": "An end-to-end 802.1Q trunk",
+          "explanation": "A trunk labels Layer 2 frames on a link. It does not, by itself, carry them through a routed IP fabric."
+        },
+        {
+          "id": "c",
+          "text": "VXLAN",
+          "explanation": "Tunnel endpoints encapsulate Ethernet frames over UDP/IP so a logical Layer 2 segment can span the routed underlay."
+        },
+        {
+          "id": "d",
+          "text": "A routed IPsec tunnel carrying IPv4 packets only",
+          "explanation": "It can protect IP packets between pods but does not carry the required Ethernet frames in that mode."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "The routed fabric transports the outer IP packets. VXLAN tunnel endpoints wrap and unwrap the inner Ethernet frames, preserving the logical segment without turning the intervening fabric into a VLAN trunk.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked vXLAN Layer 2 overlay across a routed underlay against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 7348: Virtual eXtensible Local Area Network",
+            "url": "https://www.rfc-editor.org/rfc/rfc7348.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-027",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "1.0",
+      "objectives": [
+        "1.8"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "analysis",
+      "stem": "A new IPv6-only client network must reach an unchanged IPv4-only API by hostname. The API has only an A record. The clients must keep their IPv6-only stack, and the team wants automatic name resolution without assigning one IPv6 address by hand for each service. Which TWO functions should be deployed? (Select two.)",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Dual-stack configuration on the client endpoints",
+          "explanation": "Dual stack could enable direct IPv4 access, but it breaks the requirement that the client endpoints stay IPv6-only."
+        },
+        {
+          "id": "b",
+          "text": "DNS64 at the clients’ resolver",
+          "explanation": "DNS64 synthesizes an AAAA record from the API’s A record using the translation prefix."
+        },
+        {
+          "id": "c",
+          "text": "NAT64 on the boundary to the IPv4 network",
+          "explanation": "NAT64 translates the resulting IPv6 connection to the IPv4 address embedded in the synthesized destination."
+        },
+        {
+          "id": "d",
+          "text": "An IPv6-over-IPv4 tunnel between the routers",
+          "explanation": "Tunneling carries IPv6 over IPv4 but leaves an IPv4-only server unable to terminate the inner IPv6 flow."
+        },
+        {
+          "id": "e",
+          "text": "IPv4 PAT at the client edge",
+          "explanation": "IPv4 PAT expects IPv4 client traffic and does not translate from the IPv6-only side."
+        }
+      ],
+      "correct": [
+        "b",
+        "c"
+      ],
+      "explanation": "Name resolution gives the client an IPv6 destination with the IPv4 service address encoded in it. The translator then converts the actual traffic at the boundary. DNS64 supplies an address the client can use, and NAT64 supplies the data-plane translation.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked iPv6-only clients reaching IPv4 services with DNS64 and NAT64 against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 6146: Stateful NAT64",
+            "url": "https://www.rfc-editor.org/rfc/rfc6146.html"
+          },
+          {
+            "title": "RFC 6147: DNS64",
+            "url": "https://www.rfc-editor.org/rfc/rfc6147.html"
+          }
+        ]
+      },
+      "secondaryObjectives": [
+        "3.4"
+      ]
+    },
+    {
+      "id": "net-028",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "2.0",
+      "objectives": [
+        "2.1"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "foundation",
+      "stem": "A protocol trace from an internal routing domain shows routers exchanging link-state advertisements and computing a shortest-path tree for each area. Which routing protocol matches this behavior?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "RIP",
+          "explanation": "RIP is a distance-vector protocol based on hop count and does not calculate an area link-state tree."
+        },
+        {
+          "id": "b",
+          "text": "EIGRP",
+          "explanation": "EIGRP uses neighbor exchanges and DUAL rather than an OSPF-style link-state database and area tree."
+        },
+        {
+          "id": "c",
+          "text": "BGP",
+          "explanation": "BGP uses path attributes and policy to select routes and does not flood an area link-state database."
+        },
+        {
+          "id": "d",
+          "text": "OSPF",
+          "explanation": "OSPF floods link-state advertisements and runs a shortest-path calculation within areas."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "The combination of link-state advertisements and an area-based shortest-path tree identifies OSPF. The routing methods used by the other protocols exchange reachability through different mechanisms.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked oSPF as a link-state interior protocol against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 2328: OSPF Version 2",
+            "url": "https://www.rfc-editor.org/rfc/rfc2328.html"
+          },
+          {
+            "title": "RFC 4271: Border Gateway Protocol 4",
+            "url": "https://www.rfc-editor.org/rfc/rfc4271.html"
+          },
+          {
+            "title": "Cisco: Route selection in Cisco routers",
+            "url": "https://www.cisco.com/c/en/us/support/docs/ip/enhanced-interior-gateway-routing-protocol-eigrp/8651-21.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-029",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "2.0",
+      "objectives": [
+        "2.1"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "A router has already installed the routes shown. A packet arrives for 192.0.2.110. All listed next hops are reachable. To which next hop should the router forward the packet?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "198.51.100.10",
+          "explanation": "The /24 matches, but its lower administrative distance does not override a more specific installed route."
+        },
+        {
+          "id": "b",
+          "text": "198.51.100.14",
+          "explanation": "The /26 also matches, but it is less specific than the installed /27."
+        },
+        {
+          "id": "c",
+          "text": "198.51.100.22",
+          "explanation": "The default route is used only when there is no more specific installed match."
+        },
+        {
+          "id": "d",
+          "text": "198.51.100.18",
+          "explanation": "The /27 starting at .96 covers .96 through .127 and is the longest installed match."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "This is a forwarding decision against installed prefixes. The destination matches /0, /24, /26, and /27. The router chooses the longest match, /27. Administrative distance compares route sources for the same prefix during route installation.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked iPv4 forwarding by longest installed prefix against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 1812: IPv4 router requirements",
+            "url": "https://www.rfc-editor.org/rfc/rfc1812.html"
+          },
+          {
+            "title": "Cisco: Route selection in Cisco routers",
+            "url": "https://www.cisco.com/c/en/us/support/docs/ip/enhanced-interior-gateway-routing-protocol-eigrp/8651-21.html"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Installed IPv4 routing table",
+          "headers": [
+            "Destination prefix",
+            "Next hop",
+            "Route source",
+            "Administrative distance"
+          ],
+          "rows": [
+            [
+              "0.0.0.0/0",
+              "198.51.100.22",
+              "Static",
+              "1"
+            ],
+            [
+              "192.0.2.0/24",
+              "198.51.100.10",
+              "Static",
+              "1"
+            ],
+            [
+              "192.0.2.64/26",
+              "198.51.100.14",
+              "OSPF",
+              "110"
+            ],
+            [
+              "192.0.2.96/27",
+              "198.51.100.18",
+              "RIP",
+              "120"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-030",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "2.0",
+      "objectives": [
+        "2.1"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A Cisco router receives the following eligible routes to the same /24. Route type and policy are equal between the two OSPF candidates. No multipath route is required. Which next hop is installed initially, and which replaces it if that candidate is withdrawn?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "198.51.100.13 first, then 198.51.100.17",
+          "explanation": "This sorts the OSPF costs correctly but ignores the more preferred routing source while its route is available."
+        },
+        {
+          "id": "b",
+          "text": "198.51.100.9 first, then 198.51.100.13",
+          "explanation": "External BGP has the lower administrative distance. Once withdrawn, OSPF selects the lower-cost path."
+        },
+        {
+          "id": "c",
+          "text": "198.51.100.9 first, then 198.51.100.17",
+          "explanation": "The first choice follows administrative distance, but the surviving OSPF route with cost 30 loses to cost 10."
+        },
+        {
+          "id": "d",
+          "text": "198.51.100.17 first, then 198.51.100.9",
+          "explanation": "A greater OSPF cost is less preferred, and the external BGP route already has the better administrative distance."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Compare administrative distance between routing sources for this exact prefix. The external BGP route at distance 20 wins over OSPF at 110. After its withdrawal, compare the two OSPF costs in the same route class and use the next hop with cost 10.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked same-prefix route installation and within-protocol metric against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: Route selection in Cisco routers",
+            "url": "https://www.cisco.com/c/en/us/support/docs/ip/enhanced-interior-gateway-routing-protocol-eigrp/8651-21.html"
+          },
+          {
+            "title": "RFC 2328: OSPF Version 2",
+            "url": "https://www.rfc-editor.org/rfc/rfc2328.html"
+          },
+          {
+            "title": "RFC 4271: Border Gateway Protocol 4",
+            "url": "https://www.rfc-editor.org/rfc/rfc4271.html"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Eligible routes to 203.0.113.0/24",
+          "headers": [
+            "Source",
+            "Next hop",
+            "Administrative distance",
+            "OSPF cost"
+          ],
+          "rows": [
+            [
+              "External BGP",
+              "198.51.100.9",
+              "20",
+              "Not applicable"
+            ],
+            [
+              "OSPF intra-area",
+              "198.51.100.13",
+              "110",
+              "10"
+            ],
+            [
+              "OSPF intra-area",
+              "198.51.100.17",
+              "110",
+              "30"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-031",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "2.0",
+      "objectives": [
+        "2.1"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A branch router has one ISP uplink and only connected routes for the local VLANs and ISP handoff. The provider supplies a reachable next-hop address but offers no routing adjacency. Which routing action gives unmatched IPv4 destinations an ISP next hop with the fewest route entries?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Add a static route for the ISP handoff subnet.",
+          "explanation": "That connected subnet is already reachable. Adding it again gives no route for remote internet prefixes."
+        },
+        {
+          "id": "b",
+          "text": "Enable OSPF on the ISP-facing interface.",
+          "explanation": "Without a participating neighbor, OSPF cannot learn the remote routes or a default through that link."
+        },
+        {
+          "id": "c",
+          "text": "Install a summary only for the branch VLAN prefixes.",
+          "explanation": "A summary of local ranges does not cover internet destinations and duplicates local reachability."
+        },
+        {
+          "id": "d",
+          "text": "Install 0.0.0.0/0 with the ISP router as next hop.",
+          "explanation": "A static default route covers unknown IPv4 destinations and uses the reachable uplink neighbor."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "A single-exit branch does not need individual external prefixes. A static /0 sends unmatched destinations to the provider, while the router continues using its more specific connected routes for local traffic.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked static default routing on a single-exit network against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 1812: IPv4 router requirements",
+            "url": "https://www.rfc-editor.org/rfc/rfc1812.html"
+          },
+          {
+            "title": "Cisco: Route selection in Cisco routers",
+            "url": "https://www.cisco.com/c/en/us/support/docs/ip/enhanced-interior-gateway-routing-protocol-eigrp/8651-21.html"
+          },
+          {
+            "title": "RFC 4271: Border Gateway Protocol 4",
+            "url": "https://www.rfc-editor.org/rfc/rfc4271.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-032",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "2.0",
+      "objectives": [
+        "2.1"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "Two internal clients both use source TCP port 49160 to connect to the same Internet server. At the server both connections arrive from the same public IPv4 address, but their source ports are 53210 and 53211. Which edge function accounts for both simultaneous connections?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Destination NAT for the public web service",
+          "explanation": "Destination NAT rewrites where traffic is sent. The observed change is in the public sources of outgoing connections."
+        },
+        {
+          "id": "b",
+          "text": "Dynamic basic NAT with a pool of public addresses",
+          "explanation": "Basic address-only translation uses bindings to public IP addresses. It does not explain how the two clients share one IP by port."
+        },
+        {
+          "id": "c",
+          "text": "Static one-to-one NAT",
+          "explanation": "A fixed one-to-one relationship assigns a separate external address to each internal address and does not explain port-based sharing."
+        },
+        {
+          "id": "d",
+          "text": "Port address translation",
+          "explanation": "PAT changes transport identifiers as needed and tracks unique translated tuples so replies reach the correct clients."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Both internal tuples would collide externally if their original ports and shared address were retained for the same server. PAT gives them distinct translated source ports and keeps enough state to reverse each mapping when the replies arrive.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked port address translation and return-flow de-multiplexing against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 3022: Traditional IP network address translator",
+            "url": "https://www.rfc-editor.org/rfc/rfc3022.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-033",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "2.0",
+      "objectives": [
+        "2.1"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "Two routers attach to a user VLAN. Clients must keep the same configured default gateway address if the currently forwarding router fails. Which configuration should the administrator use?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Advertise both physical router IPs as ordinary DHCP gateway options.",
+          "explanation": "Multiple physical addresses do not supply the single stable gateway identity required by the clients."
+        },
+        {
+          "id": "b",
+          "text": "Configure both routers in a VRRP group and advertise the group’s virtual IP as the gateway.",
+          "explanation": "One router forwards for the virtual IP and another can take over without a client gateway change."
+        },
+        {
+          "id": "c",
+          "text": "Configure the switches for link aggregation toward the primary router.",
+          "explanation": "Link redundancy to one router does not replace that router after a device failure."
+        },
+        {
+          "id": "d",
+          "text": "Enable OSPF on the routers and advertise only the current primary router’s physical IP to clients.",
+          "explanation": "OSPF can change routed paths, but the clients would still target the failed router’s physical gateway address."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "A first-hop redundancy protocol assigns a virtual IP and corresponding gateway identity to the router group. Clients use that identity, and the backup can take ownership after failure without waiting for clients to reconfigure.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked fHRP shared virtual gateway against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 9568: Virtual Router Redundancy Protocol Version 3",
+            "url": "https://www.rfc-editor.org/rfc/rfc9568.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-034",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "2.0",
+      "objectives": [
+        "2.1"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "analysis",
+      "stem": "VLAN 10 clients reach their gateway. VLAN 20 clients cannot reach theirs. Each client port is in its intended VLAN, and the tagged trunk is the only link to the router. VLAN 20 must retain its existing client subnet and remain tagged. Which TWO changes restore access? (Select two.)",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Change VLAN 20 to the untagged native VLAN on the trunk.",
+          "explanation": "That violates the tagging requirement and does not align with the router’s currently configured tagged subinterface."
+        },
+        {
+          "id": "b",
+          "text": "Change the second subinterface to the VLAN 10 tag.",
+          "explanation": "VLAN 10 already has its own subinterface. VLAN 20 traffic arrives with a different tag."
+        },
+        {
+          "id": "c",
+          "text": "Add VLAN 30 to the trunk’s allowed list.",
+          "explanation": "This would permit VLAN 30, while the client interfaces stay in VLAN 20."
+        },
+        {
+          "id": "d",
+          "text": "Change the second router subinterface’s 802.1Q tag to 20 and keep its IP configuration.",
+          "explanation": "The gateway for the VLAN 20 subnet must terminate frames carrying VLAN 20’s tag."
+        },
+        {
+          "id": "e",
+          "text": "Add VLAN 20 to the allowed VLANs on the switch trunk.",
+          "explanation": "The trunk must carry VLAN 20 frames between the switch and the router."
+        }
+      ],
+      "correct": [
+        "d",
+        "e"
+      ],
+      "explanation": "The packet fails at two different points. The switch excludes VLAN 20 from the trunk, and the correct gateway IP is on a router subinterface associated with tag 30. Permit VLAN 20 on the trunk and bind its gateway to tag 20.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked router subinterfaces and tagged VLAN delivery against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: External router inter-VLAN routing",
+            "url": "https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/14976-50.html"
+          },
+          {
+            "title": "Cisco: Catalyst interface and native VLAN command reference",
+            "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/command/reference/cr2960/cli3.html"
+          }
+        ]
+      },
+      "secondaryObjectives": [
+        "2.2"
+      ],
+      "exhibits": [
+        {
+          "type": "text",
+          "title": "Interface configuration summary",
+          "text": "Switch uplink   802.1Q trunk   allowed VLANs 10,99   native VLAN 99\nRouter link     subinterface 1   tag 10   192.0.2.1/27\nRouter link     subinterface 2   tag 30   192.0.2.33/27\nVLAN 20 client  192.0.2.40/27    gateway 192.0.2.33"
+        }
+      ]
+    },
+    {
+      "id": "net-035",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "2.0",
+      "objectives": [
+        "2.2"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "foundation",
+      "stem": "A Layer 3 switch must act as the default gateway for client VLAN 80. The clients already attach to switch access ports, and the design has no external router or dedicated physical routed port for the VLAN. Which interface should hold the gateway address?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A tagged subinterface on an external router",
+          "explanation": "A tagged router subinterface could route for the VLAN in a different design, but no external router is present."
+        },
+        {
+          "id": "b",
+          "text": "The access interface of one VLAN 80 workstation",
+          "explanation": "That interface is a Layer 2 switchport and represents only one connected workstation."
+        },
+        {
+          "id": "c",
+          "text": "A switch virtual interface for VLAN 80",
+          "explanation": "The SVI associates a Layer 3 interface with the Layer 2 VLAN and can serve as its local gateway."
+        },
+        {
+          "id": "d",
+          "text": "A loopback interface in the switch routing table",
+          "explanation": "A loopback has no Layer 2 presence inside VLAN 80 to answer the clients’ gateway address resolution."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "An SVI provides the switch’s Layer 3 endpoint inside the VLAN. Clients send frames for off-subnet destinations to the SVI’s gateway identity, and the switch routes those packets to the next network.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked switch virtual interface as a VLAN gateway against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: Configure inter-VLAN routing with Catalyst switches",
+            "url": "https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/41260-189.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-036",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "2.0",
+      "objectives": [
+        "2.2"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A new switch connects to the distribution switch. On this trunk, native VLAN frames are sent untagged. VLANs 10 and 20 are working and must stay tagged, while operations requires VLAN 99 to carry untagged traffic. What change fixes the discrepancy?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Add VLAN 99 to the new switch’s allowed VLAN list.",
+          "explanation": "VLAN 99 is already allowed. The native classification still differs."
+        },
+        {
+          "id": "b",
+          "text": "Convert the new switch uplink to an access port in VLAN 99.",
+          "explanation": "This handles a single untagged VLAN and loses the required VLAN 10 and 20 trunk traffic."
+        },
+        {
+          "id": "c",
+          "text": "Set the distribution switch’s trunk native VLAN to 1.",
+          "explanation": "This aligns both ends, but places untagged traffic into VLAN 1 instead of the required VLAN 99."
+        },
+        {
+          "id": "d",
+          "text": "Set the new switch’s trunk native VLAN to 99.",
+          "explanation": "Then both peers classify incoming untagged frames as VLAN 99, while VLANs 10 and 20 remain tagged."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "An untagged frame carries no VLAN identifier, so the receiving trunk applies its own native VLAN setting. Agreeing on VLAN 99 at both ends fixes classification without changing tagged VLANs.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked native VLAN mismatch with tagged service VLANs against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: Catalyst interface and native VLAN command reference",
+            "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/command/reference/cr2960/cli3.html"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Uplink settings",
+          "headers": [
+            "Trunk endpoint",
+            "Allowed VLANs",
+            "Native VLAN"
+          ],
+          "rows": [
+            [
+              "Distribution switch",
+              "1,10,20,99",
+              "99"
+            ],
+            [
+              "New access switch",
+              "1,10,20,99",
+              "1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-037",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "2.0",
+      "objectives": [
+        "2.2"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "applied",
+      "stem": "An IP phone and a desk PC share one supported switch port. The phone bridges the PC’s untagged frames and can tag voice traffic. Data belongs in VLAN 40 and voice belongs in VLAN 140. Which TWO switch port settings meet the requirement? (Select two.)",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Set the untagged access VLAN to 140.",
+          "explanation": "Untagged PC traffic would enter the voice VLAN and violate separation."
+        },
+        {
+          "id": "b",
+          "text": "Set the untagged access VLAN to 40.",
+          "explanation": "The switch assigns untagged PC frames to the data VLAN."
+        },
+        {
+          "id": "c",
+          "text": "Set the tagged voice VLAN to 140.",
+          "explanation": "The phone can mark its voice frames with VLAN 140, keeping them separate on the shared port."
+        },
+        {
+          "id": "d",
+          "text": "Use a general VLAN 140 access port with no voice VLAN configured.",
+          "explanation": "That setting puts untagged traffic in VLAN 140 and lacks the intended separate voice handling."
+        },
+        {
+          "id": "e",
+          "text": "Set the tagged voice VLAN to 40.",
+          "explanation": "The phone would tag its traffic for the data VLAN instead of the dedicated voice VLAN."
+        }
+      ],
+      "correct": [
+        "b",
+        "c"
+      ],
+      "explanation": "An access port with a voice VLAN supports two traffic treatments on one physical link. The PC’s untagged frames enter the access VLAN, and the phone’s voice frames carry the voice VLAN tag.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked voice VLAN tagging and untagged access data against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: Voice VLAN operation",
+            "url": "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-2950-series-switches/113260-voice-vlan-00.html"
+          },
+          {
+            "title": "Cisco: Catalyst interface and native VLAN command reference",
+            "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/command/reference/cr2960/cli3.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-038",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "2.0",
+      "objectives": [
+        "2.2"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "Two switches have two parallel 1 Gb/s links. The goal is one logical trunk, more aggregate capacity for many simultaneous flows, and continued service if a member fails. Both switches support industry-standard link aggregation. What should the technician configure?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "One LACP bundle carrying the trunk VLANs",
+          "explanation": "LACP negotiates an aggregate, permits multiple flows to use different members, and keeps the bundle up through a member loss if one is sufficient."
+        },
+        {
+          "id": "b",
+          "text": "Two access links in different VLANs with no aggregation",
+          "explanation": "This separates traffic by VLAN and does not provide one logical trunk or shared member failover."
+        },
+        {
+          "id": "c",
+          "text": "Two standalone forwarding trunks with spanning tree disabled",
+          "explanation": "Parallel Layer 2 forwarding paths outside a bundle can form a loop."
+        },
+        {
+          "id": "d",
+          "text": "Two standalone trunks with spanning tree blocking one of them",
+          "explanation": "This provides a backup path, but it does not let both links carry this VLAN traffic concurrently as one trunk."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Bundle the links between the same two peers. Forwarding logic normally hashes a flow onto one member, so additional members increase capacity across flows. A single flow is not promised the sum of both link rates.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked lACP link aggregation and flow distribution against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: EtherChannel load balancing and redundancy",
+            "url": "https://www.cisco.com/c/en/us/support/docs/lan-switching/etherchannel/12023-4.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-039",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "2.0",
+      "objectives": [
+        "2.2"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A 100 Mb/s copper link stays up, but large copies slow down and counters rise when both sides transmit. The cable passed certification at 24 m. Both devices support 100 Mb/s full duplex and reliable autonegotiation. Which change addresses the most likely fault?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Increase the network MTU on both interfaces.",
+          "explanation": "A frame size problem can create drops, while late collisions on the half-duplex end and the shown modes point to duplex."
+        },
+        {
+          "id": "b",
+          "text": "Enable autonegotiation on both interfaces.",
+          "explanation": "The peers can agree on speed and duplex instead of retaining the displayed half/full mismatch."
+        },
+        {
+          "id": "c",
+          "text": "Force the switch to half duplex and leave the appliance unchanged.",
+          "explanation": "This keeps the switch half duplex while the appliance continues operating at full duplex."
+        },
+        {
+          "id": "d",
+          "text": "Set both interfaces to 10 Mb/s and retain their current duplex settings.",
+          "explanation": "Lowering speed does not remove the duplex mismatch or the incompatible access behavior."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "At 100 Mb/s a side using half duplex treats simultaneous transmissions as collisions, while its full-duplex peer can send while receiving. Matching autonegotiation on both sides restores agreement. The short, certified cable makes excessive segment length a poor match for this evidence.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked duplex mismatch and late collisions against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: Troubleshooting Ethernet collisions",
+            "url": "https://www.cisco.com/c/en/us/support/docs/interfaces-modules/port-adapters/12768-eth-collisions.html"
+          }
+        ]
+      },
+      "secondaryObjectives": [
+        "5.2"
+      ],
+      "exhibits": [
+        {
+          "type": "text",
+          "title": "Two endpoint summaries",
+          "text": "Access switch   100 Mb/s half duplex, autonegotiation enabled   late collisions increasing\nAppliance       100 Mb/s full duplex, forced       FCS errors increasing"
+        }
+      ]
+    },
+    {
+      "id": "net-040",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "2.0",
+      "objectives": [
+        "2.2"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "Switch A remains the RSTP root. On switch B, the direct uplink to A fails. The path from switch C to A remains up and C continues to advertise a valid route to the root over its designated port toward B. Which change should occur on B after convergence?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Port 2 becomes designated and forwards toward the root.",
+          "explanation": "C remains designated on that link. On B the port used to reach the root is a root port."
+        },
+        {
+          "id": "b",
+          "text": "Port 3 becomes the root port and forwards.",
+          "explanation": "A host-facing port with no neighboring bridge cannot supply B with a path to the root."
+        },
+        {
+          "id": "c",
+          "text": "Port 2 becomes the root port and forwards.",
+          "explanation": "B now reaches the same root through C. Its alternate port is promoted to the active root path."
+        },
+        {
+          "id": "d",
+          "text": "Port 2 stays alternate and discards.",
+          "explanation": "The previous root port is gone, so the valid remaining path through C should be selected."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "RSTP identifies the port with the best remaining path to the root. B loses its existing root port, leaving the alternate path through C. Port 2 moves into forwarding as B’s root port. Port 3 remains designated for the attached host.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked rSTP alternate path promotion against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: Understanding Rapid Spanning Tree Protocol",
+            "url": "https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/24062-146.html"
+          }
+        ]
+      },
+      "secondaryObjectives": [
+        "5.3"
+      ],
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Switch B before the failure",
+          "headers": [
+            "Port",
+            "Peer",
+            "Role",
+            "State"
+          ],
+          "rows": [
+            [
+              "1",
+              "Switch A",
+              "Root",
+              "Forwarding"
+            ],
+            [
+              "2",
+              "Switch C",
+              "Alternate",
+              "Discarding"
+            ],
+            [
+              "3",
+              "Workstation",
+              "Designated",
+              "Forwarding"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-041",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "2.0",
+      "objectives": [
+        "2.2"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "Two storage endpoints must exchange IPv4 packets up to 9000 bytes without fragmentation. Both endpoints use IP MTU 9000, but a 1500-byte routed hop drops larger packets with Don’t Fragment set. The hardware supports jumbo operation. Which change meets the requirement?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Support an IP MTU of at least 9000 across the path and the corresponding frame sizes on its links.",
+          "explanation": "Every hop must carry the full IP packet, and the link-layer limit must also account for Ethernet overhead."
+        },
+        {
+          "id": "b",
+          "text": "Raise the MTU on only the receiving endpoint.",
+          "explanation": "The smaller routed hop still limits the path."
+        },
+        {
+          "id": "c",
+          "text": "Disable Don’t Fragment and keep the smaller hop.",
+          "explanation": "Fragmentation may permit delivery on IPv4, but the application requires the packets to remain whole."
+        },
+        {
+          "id": "d",
+          "text": "Lower both endpoints’ IP MTU to 1500 and leave the path unchanged.",
+          "explanation": "This avoids oversized packets but gives up the required 9000-byte packet delivery."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "The smallest supported IP MTU on the path limits unfragmented packet size. Use jumbo-capable settings on every relevant interface and allow the Ethernet frames that carry the larger IP packets, including their link overhead where applicable.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked jumbo frames and end-to-end MTU against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 1191: IPv4 path MTU discovery",
+            "url": "https://www.rfc-editor.org/rfc/rfc1191.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-042",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "2.0",
+      "objectives": [
+        "2.3"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "foundation",
+      "stem": "A wireless survey lists several entries named FieldOps, all on the same channel. The technician needs the MAC-format identifier of the particular basic service set carrying a client’s association. Which field should be recorded?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "BSSID",
+          "explanation": "The BSSID identifies the particular basic service set and is commonly represented by a radio’s assigned MAC-format identifier."
+        },
+        {
+          "id": "b",
+          "text": "Channel number",
+          "explanation": "Multiple radios can operate on the same channel, so the channel does not identify a specific basic service set."
+        },
+        {
+          "id": "c",
+          "text": "SSID",
+          "explanation": "The SSID is the network name. Multiple basic service sets can advertise FieldOps."
+        },
+        {
+          "id": "d",
+          "text": "ESSID",
+          "explanation": "The extended service set shares the same logical network name across multiple basic service sets."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Use the SSID to identify what users select and the BSSID to distinguish a particular basic service set. An AP may advertise several BSSIDs, so the association identifier is more specific than the access point’s physical location.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked bSSID versus shared wireless network name against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: Wireless RF reference guide",
+            "url": "https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/technical-reference/wireless-rf-reference-guide.html"
+          },
+          {
+            "title": "Cisco: Campus LAN and wireless LAN solution design guide",
+            "url": "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-043",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "2.0",
+      "objectives": [
+        "2.3"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A US site must keep a 2.4 GHz radio enabled for handheld scanners. The design prefers the least contended of the standard non-overlapping 20 MHz channels. A survey at the work area measured peak-shift channel utilization and neighboring AP signal levels. Which configuration best fits?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Channel 11 at 20 MHz",
+          "explanation": "It is one of the non-overlapping choices and it has the lowest measured utilization and weakest co-channel neighbor."
+        },
+        {
+          "id": "b",
+          "text": "Channel 6 at 20 MHz",
+          "explanation": "It is a valid non-overlapping choice in the standard plan, but it has a much stronger neighboring signal than channel 11."
+        },
+        {
+          "id": "c",
+          "text": "Channel 3 at 20 MHz",
+          "explanation": "Although there is no measured transmitter centered on 3, it overlaps the strong signals centered on channels 1 and 6."
+        },
+        {
+          "id": "d",
+          "text": "Channel 6 at 40 MHz",
+          "explanation": "Bonding widens the occupied spectrum and violates the 20 MHz plan in an already crowded band."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "For this 20 MHz channel plan, compare channels 1, 6, and 11. Channel 11 has the lowest measured airtime use and the weakest co-channel neighbor at −83 dBm, which is more negative than the other readings. An unused intermediate channel can still overlap neighboring channels.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked 2.4 GHz channel reuse and 20 MHz channel width against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: Wireless RF reference guide",
+            "url": "https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/technical-reference/wireless-rf-reference-guide.html"
+          }
+        ]
+      },
+      "secondaryObjectives": [
+        "5.4"
+      ],
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Survey at the scanner work area",
+          "headers": [
+            "Channel",
+            "Width",
+            "Utilization",
+            "Strongest co-channel neighbor"
+          ],
+          "rows": [
+            [
+              "1",
+              "20 MHz",
+              "74%",
+              "−39 dBm"
+            ],
+            [
+              "6",
+              "20 MHz",
+              "61%",
+              "−48 dBm"
+            ],
+            [
+              "11",
+              "20 MHz",
+              "13%",
+              "−83 dBm"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-044",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "2.0",
+      "objectives": [
+        "2.3"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A campus must keep a single employee SSID. It serves both 5 GHz-only clients and Wi-Fi 6E clients. All clients support the selected enterprise authentication, and the survey confirms adequate 6 GHz coverage in the work area. Which configuration can encourage eligible clients onto 6 GHz while preserving access for 5 GHz-only clients?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Advertise the SSID on both bands and enable a supported 6 GHz preference for capable clients.",
+          "explanation": "Both client groups can connect, and the policy can influence supported clients’ band selection."
+        },
+        {
+          "id": "b",
+          "text": "Run the employee SSID only on 5 GHz and increase its transmit power.",
+          "explanation": "This preserves compatibility but offers no 6 GHz association and does not relieve 5 GHz contention."
+        },
+        {
+          "id": "c",
+          "text": "Give each radio band a separate employee SSID and require manual selection.",
+          "explanation": "Separate names can guide users but break the single-SSID requirement."
+        },
+        {
+          "id": "d",
+          "text": "Run the employee SSID on 6 GHz only.",
+          "explanation": "A 5 GHz-only client cannot associate with the 6 GHz radio."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Wi-Fi 6E can operate on 6 GHz, but the older client group still needs 5 GHz. Advertise the same network on both and use a supported band preference to encourage 6 GHz associations. Clients and vendor support determine how steering behaves.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked 6 GHz and 5 GHz coexistence with band preference against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: Wireless RF reference guide",
+            "url": "https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/technical-reference/wireless-rf-reference-guide.html"
+          },
+          {
+            "title": "Cisco: 6 GHz client steering",
+            "url": "https://www.cisco.com/c/en/us/td/docs/wireless/access_point/technical-reference/cat9136-series-ap-deployment-guide.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-045",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "2.0",
+      "objectives": [
+        "2.3"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A US warehouse AP on 5 GHz channel 100 records valid DFS radar events and moves channels during scanning shifts. The survey confirms that channel 36 is permitted and clear, and operations requires a 20 MHz 5 GHz channel outside DFS for this area. What should the technician configure?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Use channel 104 at 20 MHz.",
+          "explanation": "This is also a DFS channel in the stated plan and can still trigger a channel change."
+        },
+        {
+          "id": "b",
+          "text": "Move the radio to channel 36 at 20 MHz.",
+          "explanation": "In the stated US plan the permitted channel is non-DFS and satisfies the required width."
+        },
+        {
+          "id": "c",
+          "text": "Keep channel 100 but reduce the transmit power.",
+          "explanation": "Lower power does not remove the radar detection and channel vacation obligations on that channel."
+        },
+        {
+          "id": "d",
+          "text": "Use channel 36 at 80 MHz.",
+          "explanation": "It can use non-DFS spectrum in the stated plan, but it violates the confirmed 20 MHz requirement."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "DFS channel changes are a protective response to radar. A permitted non-DFS channel removes DFS-triggered moves on that radio, and the site’s clear 20 MHz channel 36 satisfies both constraints.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked uS DFS radar response and non-DFS channel selection against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: Wireless RF reference guide",
+            "url": "https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/technical-reference/wireless-rf-reference-guide.html"
+          },
+          {
+            "title": "FCC rules: 47 CFR 15.407, including DFS",
+            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15/subpart-E/section-15.407"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-046",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "2.0",
+      "objectives": [
+        "2.3"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "applied",
+      "stem": "A medical office needs individual employee authentication on Wi-Fi. Its managed devices support WPA3-Enterprise and it operates RADIUS. Visitors must acknowledge a use policy and reach the internet only. Which TWO configurations meet these requirements? (Select two.)",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Use an isolated guest SSID with immediate access and no captive portal.",
+          "explanation": "This can isolate visitor traffic but omits the required policy acknowledgement."
+        },
+        {
+          "id": "b",
+          "text": "Put visitors on the staff VLAN and use a captive portal there.",
+          "explanation": "A portal can record acknowledgement, but shared VLAN placement without isolation does not enforce internet-only access."
+        },
+        {
+          "id": "c",
+          "text": "Put a captive portal on an isolated guest SSID with internet-only network policy.",
+          "explanation": "The portal presents the terms, and separate network policy keeps visitor traffic off internal services."
+        },
+        {
+          "id": "d",
+          "text": "Use WPA3-Enterprise and individual employee credentials on the staff SSID.",
+          "explanation": "Enterprise authentication uses the available RADIUS backend and can enforce and revoke access per user or device."
+        },
+        {
+          "id": "e",
+          "text": "Replace staff authentication with a single WPA2-Personal passphrase.",
+          "explanation": "A shared passphrase cannot provide the required individual authentication."
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "explanation": "Staff access and guest access have separate requirements. RADIUS-backed WPA3-Enterprise addresses individual staff authentication. A guest portal handles acknowledgement, while segmentation and access policy enforce what visitors can reach.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked wPA3-Enterprise staff access and isolated guest captive portal against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: Campus LAN and wireless LAN solution design guide",
+            "url": "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html"
+          },
+          {
+            "title": "Cisco: WPA3 configuration tasks",
+            "url": "https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/26-1/configuration-guide/wl-26-1-cg/wpa3/wpa3-configuration-tasks.html"
+          }
+        ]
+      },
+      "secondaryObjectives": [
+        "4.1",
+        "4.3"
+      ]
+    },
+    {
+      "id": "net-047",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "2.0",
+      "objectives": [
+        "2.3"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "Two fixed buildings have a verified line-of-sight path and clearance for a wireless bridge. There are no clients or sites to serve off that axis. The project requires a dedicated bridge and minimal coverage outside the link corridor. Which design best fits?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "An ad hoc client network with no bridge radios",
+          "explanation": "Peer-to-peer client connectivity does not provide the dedicated bridge between the wired building networks."
+        },
+        {
+          "id": "b",
+          "text": "A point-to-point bridge with directional antennas aimed at each other",
+          "explanation": "A directional antenna focuses transmission and reception along the fixed path and limits coverage outside it."
+        },
+        {
+          "id": "c",
+          "text": "A wireless mesh with omnidirectional APs serving the area around both buildings",
+          "explanation": "Mesh and broad coverage address multiple paths or service areas, neither of which is required."
+        },
+        {
+          "id": "d",
+          "text": "A point-to-point bridge with omnidirectional antennas at both ends",
+          "explanation": "It can form a bridge, but the broader horizontal radiation pattern does not meet the coverage constraint as well."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Fix the topology first, then match the antenna pattern. A dedicated point-to-point bridge links the two fixed sites. Directional antennas concentrate useful signal along the verified path rather than covering the surrounding area.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked directional point-to-point building link against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: Omni and directional antennas",
+            "url": "https://www.cisco.com/c/en/us/support/docs/wireless-mobility/wireless-lan-wlan/82068-omni-vs-direct.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-048",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "2.0",
+      "objectives": [
+        "2.3"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A college is replacing 45 access points. The team must push one WLAN policy, coordinate channels, and manage radio configuration centrally. New APs can reach the campus management service over an IP network, and technicians should not have to configure each AP separately. Which design best meets the requirement?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Standalone mesh APs with per-device management",
+          "explanation": "Mesh provides a wireless transport between APs. Per-device management does not deliver the required common control plane."
+        },
+        {
+          "id": "b",
+          "text": "Autonomous APs with local configuration on each device",
+          "explanation": "These can serve clients, but the described deployment requires per-AP administration."
+        },
+        {
+          "id": "c",
+          "text": "Ad hoc wireless between endpoints",
+          "explanation": "Ad hoc mode connects endpoints directly and provides no centrally managed infrastructure APs."
+        },
+        {
+          "id": "d",
+          "text": "Lightweight APs managed by a wireless LAN controller",
+          "explanation": "Controller-managed APs can join the management service and receive centrally coordinated WLAN and radio configuration."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "The key requirement concerns who configures the APs. A controller coordinates WLAN and RF settings for lightweight APs, which can reach it across the IP network. Whether an AP uses wired or wireless backhaul is a separate design decision.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked controller-managed lightweight access points against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "RFC 5415: Control and provisioning of wireless access points",
+            "url": "https://www.rfc-editor.org/rfc/rfc5415.html"
+          },
+          {
+            "title": "Cisco: Campus LAN and wireless LAN solution design guide",
+            "url": "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-049",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "2.0",
+      "objectives": [
+        "2.4"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "foundation",
+      "stem": "The building backbone connects a central entrance room to a locked telecom closet on each upper floor. The floor closet holds patch panels for desk runs and the access switches. Which label describes the floor closet’s role?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Fiber distribution panel",
+          "explanation": "A panel terminates and organizes fiber. It can sit in the closet and does not describe the whole floor distribution point."
+        },
+        {
+          "id": "b",
+          "text": "Intermediate distribution frame",
+          "explanation": "An IDF is a secondary distribution point between the backbone and the equipment or runs it serves locally."
+        },
+        {
+          "id": "c",
+          "text": "Equipment rack",
+          "explanation": "A rack can hold the switches and panels, but it refers to the mounting hardware rather than the closet’s distribution role."
+        },
+        {
+          "id": "d",
+          "text": "Main distribution frame",
+          "explanation": "The MDF is the main or central distribution point, while the described room serves one floor."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Follow the cabling hierarchy. The backbone runs from the central distribution point to the floor-level IDF. Horizontal desk cabling terminates on patch panels in the IDF and is patched to local access equipment.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked mDF and floor-level IDF roles against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: Networking and cabling glossary",
+            "url": "https://www.cisco.com/E-Learning/bulk/public/celc/SECL_10/media/glossary.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "net-050",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "2.0",
+      "objectives": [
+        "2.4"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "A 120 V network rack draws 680 W at a power factor of 0.80. Its equipment must stay up for at least 15 minutes at that load. The exhibit shows compatible 120 V UPS candidates with manufacturer runtime data. Which UPS meets the watt, VA, and runtime requirements?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "UPS B",
+          "explanation": "Its 1000 VA rating is sufficient, but the 650 W rating is below the real load."
+        },
+        {
+          "id": "b",
+          "text": "UPS A",
+          "explanation": "It can supply 680 W, but its 750 VA capacity is below the required 850 VA."
+        },
+        {
+          "id": "c",
+          "text": "UPS C",
+          "explanation": "It supports both 680 W and 850 VA, and its stated 18-minute runtime meets the requirement."
+        },
+        {
+          "id": "d",
+          "text": "UPS D",
+          "explanation": "Both output ratings are sufficient, but the load-specific runtime is only nine minutes."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "Calculate apparent power as real power divided by power factor, so 680 ÷ 0.80 = 850 VA. Eliminate units rated below either 680 W or 850 VA. Of the remaining units, only UPS C provides at least 15 minutes at the specified load.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked uPS watts, apparent power, and load-specific runtime against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Schneider Electric: UPS sizing and battery runtime",
+            "url": "https://www.se.com/us/en/work/support/product-support/ups-buying-guide-for-selecting-a-battery-backup-system/"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "UPS ratings and manufacturer runtime",
+          "headers": [
+            "Model",
+            "Output rating",
+            "Real power limit",
+            "Runtime at 680 W and 850 VA"
+          ],
+          "rows": [
+            [
+              "UPS A",
+              "750 VA",
+              "700 W",
+              "Outside rating"
+            ],
+            [
+              "UPS B",
+              "1000 VA",
+              "650 W",
+              "Outside rating"
+            ],
+            [
+              "UPS C",
+              "1100 VA",
+              "850 W",
+              "18 minutes"
+            ],
+            [
+              "UPS D",
+              "1500 VA",
+              "1000 W",
+              "9 minutes"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-051",
+      "certification": "network-plus",
+      "examVersion": "N10-009",
+      "domain": "2.0",
+      "objectives": [
+        "2.4"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A top-of-rack switch’s ports must face the cold aisle to match fixed patch-panel placement. The manufacturer offers two airflow versions, and the site sets temperature and humidity limits at the equipment inlet. Which installation should the technician choose?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Use port-side exhaust and open panels between the hot and cold aisles.",
+          "explanation": "This invites air mixing and does not correct the switch’s intake direction."
+        },
+        {
+          "id": "b",
+          "text": "Use port-side exhaust with matching fan and power-supply airflow, then verify the room thermostat.",
+          "explanation": "The switch would draw from the hot side and discharge into the cold aisle. A room reading may miss hot recirculated air at the inlet."
+        },
+        {
+          "id": "c",
+          "text": "Use port-side intake fans with port-side exhaust power supplies and check the exhaust temperature.",
+          "explanation": "Opposing airflow directions can disrupt chassis cooling, and exhaust is not the specified measurement point."
+        },
+        {
+          "id": "d",
+          "text": "Use port-side intake with matching fan and power-supply airflow, then verify conditions at the intake.",
+          "explanation": "The switch draws from the cold aisle and exhausts toward the hot aisle. Inlet readings reflect what the hardware receives."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Select airflow from the equipment’s actual orientation. With ports facing the cold aisle, port-side intake draws conditioned air through the chassis toward the hot aisle. Verify both temperature and humidity at that inlet under operating conditions.",
+      "resources": [],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-03",
+        "review": "Checked port-side airflow and rack environmental validation against the objective, keyed set, and each distractor.",
+        "sources": [
+          {
+            "title": "CompTIA Network+ N10-009 V9 exam objectives, version 6.0",
+            "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+          },
+          {
+            "title": "Cisco: Switch port-side airflow requirements",
+            "url": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/hw/n9396y12c-se1/cisco-nexus-9396y12c-se1-nx-os-mode-switch-hardware-installation-guide/site-prep/airflow-requirements.html"
+          },
+          {
+            "title": "ASHRAE: Data center energy and thermal efficiency",
+            "url": "https://www.ashrae.org/technical-resources/topics-and-initiatives/ai-data-center/energy-and-thermal-efficiency"
+          }
+        ]
+      }
+    }
+  ]
 }
