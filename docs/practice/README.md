@@ -8,7 +8,7 @@ Practice commands, check your decisions, and develop problem-solving skills.
 
 - [Practice Tests](tests/README.md)
 
-    Build a focused A+ Core 2 test by domain, objective, and question count, with configurable answer feedback and explanations.
+    Take a focused A+ Core 2 or Network+ practice test, or start a timed certification simulation.
 
 - [Practice Questions](questions/README.md)
 

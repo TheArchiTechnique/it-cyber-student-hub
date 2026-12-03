@@ -44,6 +44,7 @@
       - [Network Cabling & Physical Installation PBQ](docs/practice/pbqs/network-plus/physical-cabling-installation/README.md)
       - [VLSM Merger Address Allocation PBQ](docs/practice/pbqs/network-plus/vlsm-merger-address-allocation/README.md)
   - [Practice Tests](docs/practice/tests/README.md)
+    - [Network+ Practice Tests](docs/practice/tests/network-plus.md)
 - [Labs](docs/labs/README.md)
   - [IT Support](docs/labs/it-support/README.md)
     - [VirtualBox: Installing Linux Mint](docs/labs/it-support/virtualbox-linux-mint/README.md)

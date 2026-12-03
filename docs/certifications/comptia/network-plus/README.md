@@ -36,13 +36,10 @@ hub:hidden -->
 
     Review all 25 N10-009 objectives with definitions, comparisons, worked examples, troubleshooting guidance, and related Hub resources.
 
-<!-- hub:hidden
 - [Network+ Practice Tests](../../../practice/tests/network-plus.md)
 
     Use focused practice or the N10-009 timed certification simulation.
 
-
-hub:hidden -->
 - [Practice Quizzes](#practice-quizzes)
 
     Launch self-paced Network+ knowledge reviews.

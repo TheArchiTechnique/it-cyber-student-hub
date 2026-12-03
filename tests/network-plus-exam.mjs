@@ -7,7 +7,10 @@ import fixture from './fixtures/network-plus-exam.cjs';
 const { exam, production, bank, imagePath } = fixture;
 const readCore = name => JSON.parse(fs.readFileSync(new URL(`../docs/assets/data/practice-tests/${name}.json`, import.meta.url)));
 const today = Date.parse('2026-12-03T12:00:00Z');
-const seeded = seed => () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
+const seeded = seed => {
+  let state = Math.imul(seed, 0x9e3779b1);
+  return () => ((state = (Math.imul(state, 1664525) + 1013904223) >>> 0) / 2 ** 32);
+};
 const config = E.certificationConfig(exam);
 const start = (seed, source = bank) => E.createSession(exam, source, config, seeded(seed), today);
 const assetExists = path => fs.statSync(new URL(`../docs/${path}`, import.meta.url), { throwIfNoEntry: false })?.isFile() ?? false;
@@ -30,7 +33,7 @@ assert.deepEqual(exam.objectives.map(o => o.id), [8, 4, 5, 3, 5].flatMap((count,
 for (const objective of exam.objectives) assert.equal(objective.domain, `${objective.id.split('.')[0]}.0`);
 
 const registry = certifications.find(item => item.id === exam.id);
-assert.deepEqual([registry.published, registry.metadata, registry.bank], [false, 'network-plus.json', 'network-plus-questions.json']);
+assert.deepEqual([registry.published, registry.metadata, registry.bank], [true, 'network-plus.json', 'network-plus-questions.json']);
 assert.equal(production.certification, exam.id);
 assert.equal(production.examVersion, exam.examVersion);
 assert.ok(production.version);
@@ -90,7 +93,10 @@ assert.equal(E.grade(practice, exam, production).percentage, 100);
 assert.equal(E.certificationAvailability(exam, production).available, true);
 const productionById = new Map(production.questions.map(q => [q.id, q]));
 const productionSubsets = new Set();
-for (let seed = 1; seed <= 32; seed++) {
+const draws = 200;
+const exposure = new Map(production.questions.map(q => [q.id, 0]));
+const correctPositions = new Map(production.questions.map(q => [q.id, new Map(q.correct.map(id => [id, new Set()]))]));
+for (let seed = 1; seed <= draws; seed++) {
   const session = start(seed, production);
   assert.equal(session.questionIds.length, 90);
   assert.equal(new Set(session.questionIds).size, 90);
@@ -100,8 +106,13 @@ for (let seed = 1; seed <= 32; seed++) {
   assert.ok(selected.some(q => session.choiceOrder[q.id].join() !== q.choices.map(c => c.id).join()));
   productionSubsets.add([...session.questionIds].sort().join(','));
   for (const q of selected) {
-    assert.deepEqual([...session.choiceOrder[q.id]].sort(), q.choices.map(c => c.id).sort());
-    const keys = session.choiceOrder[q.id].filter(id => q.correct.includes(id));
+    assert.equal(q.certification, exam.id);
+    const order = session.choiceOrder[q.id];
+    assert.deepEqual([...order].sort(), q.choices.map(c => c.id).sort());
+    const keys = order.filter(id => q.correct.includes(id));
+    assert.equal(keys.length, q.selectCount);
+    exposure.set(q.id, exposure.get(q.id) + 1);
+    for (const id of keys) correctPositions.get(q.id).get(id).add(order.indexOf(id));
     assert.equal(E.answer(session, production, q.id, keys, today + 1000), true, q.id);
   }
   assert.equal(E.grade(session, exam, production), null);
@@ -110,8 +121,60 @@ for (let seed = 1; seed <= 32; seed++) {
   assert.equal(result.percentage, 100);
   assert.deepEqual(result.domains.map(domain => domain.correct), quotas);
 }
-assert.equal(productionSubsets.size, 32, 'The production draws differ even after ignoring order');
-console.log('PASS full 120-question Practice Mode and 32 distinct production Certification draws with fixed quotas, objective coverage, shuffled choices, and exact scoring.');
+assert.equal(productionSubsets.size, draws, 'The seeded draws differ even after ignoring order');
+for (const q of production.questions) {
+  assert.ok(exposure.get(q.id) > 0 && exposure.get(q.id) < draws, `${q.id} was never selected or never omitted`);
+  for (const positions of correctPositions.get(q.id).values()) assert.equal(positions.size, q.choices.length, q.id);
+}
+const ranges = domainIds.map(domain => {
+  const counts = production.questions.filter(q => q.domain === domain).map(q => exposure.get(q.id));
+  return `${domain} ${Math.min(...counts)}–${Math.max(...counts)}`;
+});
+console.log(`PASS full Practice Mode and ${draws} distinct seeded Certification draws. Item exposure out of ${draws}: ${ranges.join(', ')}.`);
+
+const incorrectOrUnanswered = [
+  { seed: 201, respond: true, expected: [0, 90, 0, 0] },
+  { seed: 202, respond: false, expected: [0, 0, 90, 0] },
+];
+for (const { seed, respond, expected } of incorrectOrUnanswered) {
+  const attempt = start(seed, production);
+  if (respond) for (const id of attempt.questionIds) {
+    const q = productionById.get(id);
+    const wrong = q.choices.filter(c => !q.correct.includes(c.id)).slice(0, q.selectCount).map(c => c.id);
+    assert.equal(wrong.length, q.selectCount);
+    assert.ok(E.answer(attempt, production, id, wrong, today + 1000));
+  }
+  assert.ok(E.submit(attempt, today + 2000));
+  const { correct, incorrect, unanswered, percentage, domains } = E.grade(attempt, exam, production);
+  assert.deepEqual([correct, incorrect, unanswered, percentage], expected);
+  assert.deepEqual(domains.map(row => (respond ? row.incorrect : row.unanswered)), quotas);
+}
+
+const mixed = start(203, production);
+const sampled = mixed.questionIds.map(id => productionById.get(id));
+const [changed, ...singles] = sampled.filter(q => q.type === 'single');
+const [complete, partialCredit, wrongSet] = sampled.filter(q => q.type === 'multiple');
+const right = [changed, ...singles.slice(0, 3), complete];
+const wrong = [singles[3], partialCredit, wrongSet];
+const wrongChoices = q => q.choices.filter(c => !q.correct.includes(c.id)).slice(0, q.selectCount).map(c => c.id);
+assert.ok(E.answer(mixed, production, changed.id, wrongChoices(changed), today + 1000));
+for (const q of right) assert.ok(E.answer(mixed, production, q.id, [...q.correct].reverse(), today + 2000));
+for (const q of [singles[3], wrongSet]) assert.ok(E.answer(mixed, production, q.id, wrongChoices(q), today + 2000));
+assert.ok(E.answer(mixed, production, partialCredit.id, partialCredit.correct.slice(0, 1), today + 2000));
+assert.equal(E.expireSession(mixed, mixed.deadline - 1), false);
+assert.ok(E.expireSession(mixed, mixed.deadline));
+assert.equal(E.submit(mixed, mixed.deadline + 1000), false);
+assert.equal(mixed.submissionReason, 'expired');
+const mixedResult = E.grade(mixed, exam, production);
+assert.deepEqual([mixedResult.correct, mixedResult.incorrect, mixedResult.unanswered, mixedResult.percentage], [5, 3, 82, 6]);
+for (const [key, rows] of [['domain', mixedResult.domains], ['objective', mixedResult.objectives]]) {
+  for (const row of rows) {
+    const matches = q => key === 'domain' ? q.domain === row.id : q.objectives[0] === row.id;
+    const correct = right.filter(matches).length, incorrect = wrong.filter(matches).length;
+    const total = sampled.filter(matches).length;
+    assert.deepEqual([row.correct, row.incorrect, row.unanswered, row.total], [correct, incorrect, total - correct - incorrect, total]);
+  }
+}
 assert.deepEqual(E.validateBank(exam, bank, { assetExists: path => path === imagePath }), []);
 assert.match(E.validateBank(exam, { ...bank, questions: [bank.questions[0]] }, { assetExists })[0], /Invalid or missing exhibit/);
 assert.equal(E.certificationAvailability(exam, bank).available, true);
@@ -126,7 +189,6 @@ for (let seed = 1; seed <= 40; seed++) {
   for (const d of exam.domains) {
     const coverage = exam.objectives.filter(o => o.domain === d.id).map(o => selected.filter(q => q.objectives[0] === o.id).length);
     assert.ok(Math.min(...coverage) > 0);
-    assert.ok(Math.max(...coverage) - Math.min(...coverage) <= 1);
   }
   for (const q of selected) {
     assert.deepEqual([...session.choiceOrder[q.id]].sort(), q.choices.map(c => c.id).sort());
@@ -144,6 +206,8 @@ assert.match(E.certificationAvailability(exam, short).reason, /Networking Concep
 assert.throws(() => start(1, short), /requires 21/);
 const gap = { ...bank, questions: bank.questions.filter(q => q.objectives[0] !== '1.1') };
 assert.match(E.certificationAvailability(exam, gap).reason, /coverage for every objective/);
+const tooFewSlots = { ...exam, certificationMode: { ...exam.certificationMode, questionCount: 25 } };
+assert.match(E.certificationAvailability(tooFewSlots, production).reason, /exam questions to cover every objective/);
 const expanded = { ...bank, questions: [...bank.questions, { ...bank.questions[0], id: 'fixture-extra' }] };
 assert.equal(start(1, expanded).questionIds.length, 90);
 
@@ -208,4 +272,10 @@ assert.deepEqual(E.feedbackPolicy(expired, multiple.id), { answers: true, explan
 assert.equal(E.saveSession(storage, null, exam), true);
 assert.equal(E.loadSession(storage, exam, bank, today).session, null);
 assert.deepEqual(JSON.parse(storage.getItem(E.STORAGE_KEY)), legacy);
-console.log('PASS Network+ metadata, bank and exhibit validation, weighted selection, objective balance, shortages, scoring, expiry, and Core 2 storage isolation.');
+const networkKey = E.sessionStorageKey(exam.id, exam.examVersion);
+state.set(networkKey, '{invalid');
+assert.match(E.loadSession(storage, exam, production, today).notice, /could not be read/);
+state.set(networkKey, JSON.stringify({ ...mixed, bankVersion: 'outdated' }));
+assert.match(E.loadSession(storage, exam, production, today).notice, /incompatible/);
+assert.deepEqual(E.loadSession(storage, core, coreBank, today).session.config, legacy.config);
+console.log('PASS Network+ metadata and exhibits, weighted selection, objective coverage, shortages, exact scoring, expiry, corrupt and outdated saves, and Core 2 isolation.');

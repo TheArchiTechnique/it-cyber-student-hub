@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
-const { chromium } = require('playwright');
+const { chromium, firefox } = require('playwright');
 const { whiteboardFlow } = require('./practice-tests-browser.cjs');
 const bank = require('../docs/assets/data/practice-tests/a-plus-core-2-questions.json');
 const KEY = 'student-hub.exam.session.v1', duration = 90 * 60000;
@@ -21,13 +21,18 @@ async function noFeedback(p) {
 }
 
 async function browser(base) {
-  const b = await chromium.launch({ headless: true, executablePath: process.env.PBQ_CHROMIUM_PATH || undefined, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
+  const b = process.argv.includes('--firefox') ? await firefox.launch()
+    : await chromium.launch({ headless: true, executablePath: process.env.PBQ_CHROMIUM_PATH || undefined, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
   const shot = async (p, name) => {
     if (!process.env.EXAM_QA_SCREENSHOT_DIR) return;
     fs.mkdirSync(process.env.EXAM_QA_SCREENSHOT_DIR, { recursive: true });
     await p.screenshot({ path: path.join(process.env.EXAM_QA_SCREENSHOT_DIR, `certification-${name}.png`), fullPage: true });
   };
   try {
+    if (process.argv.includes('--network-only')) {
+      await networkPlusBrowser(b, base);
+      return;
+    }
     for (const prefix of ['', '/it-cyber-student-hub']) {
       const context = await b.newContext({ viewport: { width: 1440, height: 1000 } }), p = await context.newPage();
       const errors = [], missing = [];
@@ -241,11 +246,11 @@ async function browser(base) {
   } finally { await b.close(); }
 }
 
-async function enableNetworkExam(context) {
+async function simulateUnpublishedNetworkExam(context) {
   await context.route('**/practice-tests/registry.mjs', async request => {
     const response = await request.fetch();
     const original = await response.text();
-    const registry = original.replace("examVersion: 'N10-009', published: false", "examVersion: 'N10-009', published: true");
+    const registry = original.replace("examVersion: 'N10-009', published: true", "examVersion: 'N10-009', published: false");
     assert.notEqual(registry, original);
     await request.fulfill({ response, body: registry });
   });
@@ -256,8 +261,6 @@ async function networkPlusProductionBrowser(browser, base, key, query) {
   const byId = new Map(production.questions.map(q => [q.id, q]));
   const context = await browser.newContext({ viewport: { width: 390, height: 900 } });
   try {
-    // Reveal the entry only in this test context and load the actual production JSON and assets.
-    await enableNetworkExam(context);
     const p = await context.newPage();
     const errors = [];
     p.on('pageerror', error => errors.push(error.message));
@@ -345,12 +348,241 @@ async function networkPlusProductionBrowser(browser, base, key, query) {
   }
 }
 
+async function networkPlusStudentWorkflow(browser, hub, key, viewport) {
+  const { production } = require('./fixtures/network-plus-exam.cjs');
+  const byId = new Map(production.questions.map(q => [q.id, q]));
+  const hasTouch = viewport.width === 390;
+  const context = await browser.newContext({ viewport, hasTouch });
+  try {
+    const p = await context.newPage(), errors = [];
+    await p.clock.install({ time: new Date('2026-12-03T12:00:00Z') });
+    p.on('pageerror', error => errors.push(error.message));
+    p.on('response', response => {
+      if (response.url().startsWith(hub) && response.status() >= 400) errors.push(response.url());
+    });
+    const button = name => p.getByRole('button', { name, exact: true });
+    const contentLink = name => p.locator('article').getByRole('link', { name, exact: true });
+    const state = (storageKey = key) => p.evaluate(k => JSON.parse(localStorage.getItem(k)), storageKey);
+    const option = id => p.locator(`#answer-options input[value="${id}"]`);
+    const go = index => p.locator('#question-navigator button').nth(index).press('Enter');
+    const notes = p.getByRole('textbox', { name: 'Exam notes' });
+    const board = p.locator('.exam-whiteboard');
+    const whiteboard = button('Whiteboard');
+    const out = () => p.locator('#results').innerText();
+    const checkLayout = async () => {
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Page overflow at ${viewport.width}px`);
+      if (await board.isVisible()) {
+        const boundingBox = await board.boundingBox();
+        for (const selector of ['#exam-clock', '#new-test', '#flag', '#previous', '#next', '#submit-test']) {
+          const target = p.locator(selector);
+          if (!await target.isVisible()) continue;
+          const box = await target.boundingBox();
+          assert.ok(boundingBox.x + boundingBox.width <= box.x + 1 || box.x + box.width <= boundingBox.x + 1
+            || boundingBox.y + boundingBox.height <= box.y + 1 || box.y + box.height <= boundingBox.y + 1, `${selector} overlaps the whiteboard`);
+        }
+      }
+    };
+
+    await p.goto(hub + '/');
+    await contentLink('Network+').click();
+    assert.equal(p.url(), hub + '/certifications/comptia/network-plus/');
+    await contentLink('Network+ Practice Tests').click();
+    assert.equal(p.url(), hub + '/practice/tests/network-plus/');
+    await contentLink('Launch Network+ Practice Tests').press('Enter');
+    await p.getByRole('heading', { name: 'CompTIA Network+ Practice Tests' }).waitFor();
+    assert.deepEqual(await p.locator('#certification option').evaluateAll(items => items.map(item => item.value)), ['a-plus-core-2', 'network-plus']);
+    await p.getByRole('link', { name: 'Practice Tests overview' }).press('Enter');
+    assert.equal(p.url(), hub + '/practice/tests/');
+    await contentLink('Network+ Practice Tests').click();
+    await contentLink('Launch Network+ Practice Tests').click();
+    await p.locator('#setup').waitFor({ state: 'visible' });
+
+    await button('Clear selection').press('Enter');
+    assert.ok(await button('Start Practice Test').isDisabled());
+    const domains = viewport.width > 390 ? ['1.0', '2.0'] : ['1.0'];
+    for (const domain of domains) {
+      const block = p.locator('.domain-block').filter({ has: p.locator(`[id="domain-${domain}"]`) });
+      await block.locator(`[id="domain-${domain}"]`).check();
+      await block.locator('summary').press('Enter');
+      const target = domain === '1.0' ? '1.1' : '2.4';
+      for (const input of await block.locator('.objectives input').all()) if (await input.inputValue() !== target) await input.uncheck();
+    }
+    await p.locator('#count-preset').selectOption('custom');
+    await p.locator('#custom-count').fill('99');
+    assert.ok(await button('Start Practice Test').isDisabled());
+    await button(`Use ${3 * domains.length} available questions`).press('Enter');
+    await p.locator('#feedback-timing').selectOption('immediate');
+    await button('Start Practice Test').press('Enter');
+    const practice = await state();
+    assert.equal(practice.config.mode, 'practice');
+    assert.deepEqual(practice.config.domains, domains);
+    assert.equal(practice.questionIds.length, 3 * domains.length);
+    assert.ok(practice.questionIds.every(id => ['1.1', '2.4'].includes(byId.get(id).objectives[0])));
+    const practiceQuestions = practice.questionIds.map(id => byId.get(id));
+    const singleIndex = practiceQuestions.findIndex(q => q.type === 'single');
+    await go(singleIndex);
+    const single = practiceQuestions[singleIndex];
+    const wrong = single.choices.find(c => c.id !== single.correct[0]);
+    const radio = option(wrong.id);
+    await radio.press('Space');
+    assert.ok(await radio.evaluate(input => document.activeElement === input && getComputedStyle(input).outlineStyle === 'solid'));
+    assert.ok(await radio.isChecked());
+    await button('Check Answer').press('Enter');
+    assert.match(await p.locator('#feedback').innerText(), /Incorrect/);
+    assert.ok((await p.locator('#feedback .rationale p').allTextContents()).includes(wrong.explanation));
+    assert.equal(await p.getByRole('radio', { checked: true }).count(), 1);
+    assert.ok(await radio.isDisabled());
+    const multiIndex = practiceQuestions.findIndex(q => q.type === 'multiple');
+    await go(multiIndex);
+    const multi = practiceQuestions[multiIndex];
+    assert.equal(await p.getByRole('checkbox').count(), multi.choices.length);
+    for (const id of multi.correct) await option(id).press('Space');
+    const extra = option(multi.choices.find(c => !multi.correct.includes(c.id)).id);
+    await extra.press('Space');
+    assert.equal(await extra.isChecked(), false);
+    assert.match(await p.locator('#answer-status').innerText(), /Choose no more than 2/);
+    await button('Check Answer').press('Enter');
+    assert.match(await p.locator('#feedback').innerText(), /Correct answers/);
+    assert.equal(await p.getByRole('progressbar', { name: 'Questions answered' }).getAttribute('value'), '2');
+    if (hasTouch) await whiteboard.tap();
+    else await whiteboard.press('Enter');
+    const subnetNotes = '11100000 = 224\n192.0.2.32/27\nHosts .33–.62\nWAN → R1 → SW1';
+    await notes.fill(subnetNotes);
+    await button(multiIndex === 0 ? 'Next' : 'Previous').press('Enter');
+    assert.equal(await notes.inputValue(), subnetNotes);
+    await checkLayout();
+    await button('Close Whiteboard').press('Enter');
+    await button('Submit Test').press('Enter');
+    const modal = p.getByRole('dialog', { name: 'Submit this test?' });
+    await modal.waitFor();
+    assert.ok(await button('Cancel').evaluate(cancel => document.activeElement === cancel));
+    await p.keyboard.press('Shift+Tab');
+    assert.ok(await modal.getByRole('button', { name: 'Submit Test' }).evaluate(confirm => document.activeElement === confirm));
+    await p.keyboard.press('Enter');
+    assert.match(await out(), new RegExp(`1 correct · 1 incorrect · ${practice.questionIds.length - 2} unanswered`));
+    await whiteboard.press('Enter');
+    assert.equal(await notes.inputValue(), subnetNotes);
+    await board.getByRole('button', { name: 'Clear Notes' }).press('Enter');
+    await p.getByRole('dialog', { name: 'Clear whiteboard notes?' }).getByRole('button', { name: 'Clear Notes' }).press('Enter');
+    assert.equal(await notes.inputValue(), '');
+    await button('Start New Test').press('Enter');
+    await p.getByRole('dialog').getByRole('button', { name: 'Start New Test' }).press('Enter');
+    assert.equal(await state(), null);
+
+    await button('Certification Mode').press('Enter');
+    assert.match(await p.locator('#certification-facts').innerText(), /N10-009 V9/);
+    assert.deepEqual(await p.locator('#certification-allocation tbody tr td:last-child').allTextContents(), ['21', '18', '17', '12', '22']);
+    await button('Start Exam').press('Enter');
+    const attempt = await state();
+    assert.equal(attempt.questionIds.length, 90);
+    assert.equal(attempt.deadline - attempt.startedAt, duration);
+    assert.equal(await p.getByRole('timer', { name: 'Time remaining' }).innerText(), '90:00');
+    const drawn = attempt.questionIds.map(id => byId.get(id));
+    const timedSingle = drawn.findIndex(q => q.type === 'single');
+    const [timedMulti, timedPartial] = drawn.map((q, i) => q.type === 'multiple' ? i : -1).filter(i => i >= 0);
+    await go(timedSingle);
+    const questionTitle = p.getByRole('heading', { name: `Question ${timedSingle + 1}`, exact: true });
+    assert.ok(await questionTitle.evaluate(title => document.activeElement === title));
+    await option(drawn[timedSingle].choices.find(c => c.id !== drawn[timedSingle].correct[0]).id).press('Space');
+    await option(drawn[timedSingle].correct[0]).press('Space');
+    await go(timedPartial);
+    await option(drawn[timedPartial].correct[0]).press('Space');
+    await go(timedMulti);
+    for (const id of drawn[timedMulti].correct) await option(id).press('Space');
+    await button('Flag for Review').press('Enter');
+    assert.equal(await button('Remove Flag').getAttribute('aria-pressed'), 'true');
+    await button('Remove Flag').press('Enter');
+    assert.equal(await button('Flag for Review').getAttribute('aria-pressed'), 'false');
+    await button('Flag for Review').press('Enter');
+    const skipped = drawn.findIndex((q, i) => ![timedSingle, timedMulti, timedPartial].includes(i));
+    await go(skipped);
+    assert.match(await p.locator('#question-navigator button').nth(skipped).getAttribute('aria-label'), /unanswered/);
+    await noFeedback(p);
+    await go(timedMulti);
+    await noFeedback(p);
+    await p.locator('#theme-toggle').press('Enter');
+    assert.equal(await p.locator('body').getAttribute('data-md-color-scheme'), 'slate');
+    await whiteboard.press('Enter');
+    await notes.fill('VLSM: /26 → 62 hosts\n/27 → 30 hosts\nCheck gateway and return route');
+    if (viewport.width === 1440) {
+      const move = board.getByRole('button', { name: 'Move Whiteboard' });
+      const before = (await state()).tools.whiteboard.bounds;
+      const handle = await move.boundingBox();
+      await p.mouse.move(handle.x + 16, handle.y + 10);
+      await p.mouse.down();
+      await p.mouse.move(handle.x - 12, handle.y + 10, { steps: 4 });
+      await p.mouse.up();
+      assert.ok((await state()).tools.whiteboard.bounds.x < before.x);
+      await board.getByRole('button', { name: 'Resize Whiteboard' }).press('ArrowLeft');
+      assert.ok((await state()).tools.whiteboard.bounds.width < before.width);
+    } else assert.equal(await board.getAttribute('data-docked'), 'true');
+    await checkLayout();
+    const before = await state();
+    if (viewport.width === 768) {
+      const other = await context.newPage();
+      await other.goto(hub + '/practice/');
+      await other.bringToFront();
+      await p.clock.fastForward(30000);
+      await p.bringToFront();
+      await other.close();
+    } else await p.clock.fastForward(30000);
+    assert.ok(seconds(await p.locator('#time-remaining').innerText()) <= 90 * 60 - 30);
+    await p.reload();
+    await notes.waitFor();
+    const after = await state();
+    assert.deepEqual(after, before);
+    assert.match(await notes.inputValue(), /62 hosts/);
+    assert.match(await p.locator('#progress-text').innerText(), /3 of 90 answered · 1 flagged/);
+    assert.ok(seconds(await p.locator('#time-remaining').innerText()) <= 90 * 60 - 30);
+    await noFeedback(p);
+    await button('Close Whiteboard').press('Enter');
+    await button('Submit Exam').press('Enter');
+    const submit = p.getByRole('dialog', { name: 'Submit this exam?' });
+    assert.match(await submit.innerText(), /3 answered · 87 unanswered · 1 flagged/);
+    if (hasTouch) await p.clock.fastForward(duration);
+    else await submit.getByRole('button', { name: 'Submit Exam' }).press('Enter');
+    await p.locator('#results').waitFor({ state: 'visible' });
+    assert.match(await out(), /2 correct · 1 incorrect · 87 unanswered · 90 total/);
+    assert.match(await p.locator('#exam-outcome').innerText(), hasTouch ? /Time expired/ : /submitted manually/);
+    assert.deepEqual(await p.getByRole('table', { name: 'Performance by domain' }).locator('tbody tr td:last-child').allTextContents(), ['21', '18', '17', '12', '22']);
+    await go(timedPartial);
+    assert.match(await p.locator('#feedback').innerText(), /Incorrect/);
+    assert.equal(await p.locator('#feedback .rationale').count(), drawn[timedPartial].choices.length);
+    await checkLayout();
+
+    const completed = await state();
+    await p.goto(hub + route);
+    await button('Start Practice Test').press('Enter');
+    const core = await state(KEY);
+    assert.equal(core.config.certification, 'a-plus-core-2');
+    assert.deepEqual(await state(), completed);
+    await p.goto(hub + route + '?certification=network-plus');
+    await p.locator('#results').waitFor({ state: 'visible' });
+    assert.deepEqual(await state(), completed);
+    await button('Start New Exam').press('Enter');
+    await p.getByRole('dialog').getByRole('button', { name: 'Start New Exam' }).press('Enter');
+    assert.equal(await state(), null);
+    await button('Start Exam').press('Enter');
+    const retake = await state();
+    assert.notEqual(retake.id, attempt.id);
+    assert.notDeepEqual(retake.questionIds, attempt.questionIds);
+    assert.equal(await p.locator('#time-remaining').innerText(), '90:00');
+    assert.equal(retake.tools.whiteboard.text, '');
+    assert.deepEqual(await state(KEY), core);
+    assert.deepEqual(errors, []);
+    console.log(`PASS Network+ student workflows at ${viewport.width}×${viewport.height} (${hub.includes('/it-cyber-student-hub') ? 'project subpath' : 'root'}).`);
+  } finally {
+    await context.close();
+  }
+}
+
 async function networkPlusBrowser(browser, base) {
   const { bank: networkBank, imagePath } = require('./fixtures/network-plus-exam.cjs');
   const { sessionStorageKey } = await import('../docs/assets/javascripts/practice-tests/engine.mjs');
   const key = sessionStorageKey(networkBank.certification, networkBank.examVersion);
   const query = '?certification=network-plus';
   const draftContext = await browser.newContext();
+  await simulateUnpublishedNetworkExam(draftContext);
   const draftPage = await draftContext.newPage();
   const draftRequests = [];
   draftPage.on('request', request => {
@@ -363,14 +595,15 @@ async function networkPlusBrowser(browser, base) {
   await draftPage.getByText('This certification does not have a published question bank.', { exact: false }).waitFor();
   assert.equal(await draftPage.locator('#setup, #exam').evaluateAll(sections => sections.every(section => section.hidden)), true);
   assert.deepEqual(draftRequests, []);
-  assert.equal((await draftContext.request.get(base + '/practice/tests/network-plus/')).status(), 404);
   await draftContext.close();
   await networkPlusProductionBrowser(browser, base, key, query);
+  for (const [width, height, prefix] of [[320, 700, ''], [390, 844, '/it-cyber-student-hub'], [768, 1024, '/it-cyber-student-hub'], [1440, 900, '']]) {
+    await networkPlusStudentWorkflow(browser, base + prefix, key, { width, height });
+  }
 
   for (const prefix of ['', '/it-cyber-student-hub']) {
     const context = await browser.newContext({ viewport: { width: prefix ? 390 : 1440, height: 900 } });
-    // This context sees a published entry and a synthetic full bank.
-    await enableNetworkExam(context);
+    // The synthetic bank drives mode behavior and the isolated fixture exhibit cases.
     await context.route('**/network-plus-questions.json', request => request.fulfill({ json: networkBank }));
     await context.route('**/' + imagePath, request => request.fulfill({
       contentType: 'image/svg+xml',
@@ -469,7 +702,7 @@ async function networkPlusBrowser(browser, base) {
     assert.match(await p.locator('#exam-label').innerText(), /220-1202/);
     await context.close();
   }
-  console.log('PASS Network+ publication gate, shared Practice and Certification modes, exhibits, review, timing, whiteboard, and Core 2 isolation at both URL prefixes.');
+  console.log(`PASS ${browser.browserType().name()} ${browser.version()}: Network+ published student journeys, isolated draft guard, both modes, exhibits, review, timing, whiteboard, and Core 2 isolation at both URL prefixes.`);
 }
 
 if (process.argv.includes('--local')) {

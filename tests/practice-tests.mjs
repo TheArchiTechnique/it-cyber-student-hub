@@ -23,7 +23,7 @@ assert.equal(bank.version, '2026-10-27.3');
 assert.deepEqual(bank.questions.map(q => q.id), Array.from({ length: total }, (_, i) => `apc2-${String(i + 1).padStart(3, '0')}`));
 assert.equal(exam.objectives.length, 36);
 assert.equal(certifications.length, 5);
-assert.deepEqual(certifications.filter(c => c.published && c.bank && c.metadata).map(c => c.id), ['a-plus-core-2']);
+assert.deepEqual(certifications.filter(c => c.published && c.bank && c.metadata).map(c => c.id), ['a-plus-core-2', 'network-plus']);
 assert.equal(new Set(bank.questions.map(q => q.stem.trim().toLowerCase())).size, total);
 for (const domain of exam.domains) assert.equal(bank.questions.filter(q => q.domain === domain.id).length, domainCounts[domain.id]);
 assert.equal(bank.questions.filter(q => q.type === 'multiple').length, 9);

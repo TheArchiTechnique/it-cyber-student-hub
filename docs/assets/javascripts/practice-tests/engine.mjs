@@ -98,7 +98,8 @@ export function certificationAvailability(exam, bank) {
   if (!policy?.implemented) return unavailable('Certification Mode is not available for this examination version.');
   if (!Number.isInteger(policy.questionCount) || policy.questionCount < 1
       || !Number.isInteger(policy.maximumQuestions) || policy.questionCount > policy.maximumQuestions
-      || !Number.isFinite(policy.minutes) || policy.minutes <= 0 || !time(policy.minutes * 60000)) {
+      || !Number.isFinite(policy.minutes) || policy.minutes <= 0 || !time(policy.minutes * 60000)
+      || (policy.reserveOnePerObjective && exam.questionSchema !== 'primary-secondary')) {
     return unavailable('This examination has an invalid question-count or time-limit configuration.');
   }
   let allocation;
@@ -108,8 +109,12 @@ export function certificationAvailability(exam, bank) {
   const eligible = eligibleQuestions(exam, bank, certificationConfig(exam));
   for (const domain of allocation) {
     const pool = eligible.filter(q => q.domain === domain.id);
+    const objectives = exam.objectives.filter(o => o.domain === domain.id);
     if (pool.length < domain.count) return unavailable(`${domain.name} requires ${domain.count} validated MCQs; only ${pool.length} are available.`);
-    if (domain.count && exam.objectives.some(o => o.domain === domain.id && !pool.some(q => q.objectives.includes(o.id)))) {
+    if (policy.reserveOnePerObjective && domain.count < objectives.length) {
+      return unavailable(`${domain.name} needs at least ${objectives.length} exam questions to cover every objective.`);
+    }
+    if (domain.count && objectives.some(o => !pool.some(q => q.objectives.includes(o.id)))) {
       return unavailable(`${domain.name} needs validated MCQ coverage for every objective before this simulation can start.`);
     }
   }
@@ -153,7 +158,8 @@ export function createSession(exam, bank, config, random = Math.random, now = Da
   const eligible = eligibleQuestions(exam, bank, config);
   const selected = config.mode === 'certification'
     ? allocateDomains(exam.domains, config.count).flatMap(domain => sampleObjectives(
-      eligible.filter(q => q.domain === domain.id), exam.objectives.filter(o => o.domain === domain.id).map(o => o.id), domain.count, random))
+      eligible.filter(q => q.domain === domain.id), exam.objectives.filter(o => o.domain === domain.id).map(o => o.id),
+      domain.count, random, exam.certificationMode.reserveOnePerObjective))
     : shuffle(eligible, random).slice(0, config.count);
   const questions = config.mode === 'certification' ? shuffle(selected, random) : selected;
   return {

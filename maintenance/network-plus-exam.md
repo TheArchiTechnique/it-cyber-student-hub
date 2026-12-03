@@ -1,6 +1,6 @@
 # Network+ N10-009 exam foundation
 
-Use the existing branch `feature/network-plus-final-practice-exam` for the remaining phases. Both modes use the shared application at `docs/practice/tests/app/index.html`. The Network+ launch passes `?certification=network-plus`. The registry marks the entry unpublished, and the draft overview in `docs/practice/tests/network-plus.md` uses the Hub's content visibility rules to suppress the navigation cards. Keep both gates in place during question authoring. Enable them together after the production bank and integration have been verified.
+Use the existing branch `feature/network-plus-final-practice-exam` for final release review. Both modes use the shared application at `docs/practice/tests/app/index.html`. The published Network+ overview links to the application with `?certification=network-plus`. The registry controls eligible certifications, and the Hub's content visibility rules generate navigation from the published overview. [Phase 3B functional QA](network-plus-exam-phase-3b.md)
 
 ## Blueprint
 
@@ -14,7 +14,7 @@ The Network+ V9 metadata in `docs/assets/data/practice-tests/network-plus.json` 
 | 4.0 Network Security | 14% | 17 | 12 |
 | 5.0 Network Troubleshooting | 24% | 29 | 22 |
 
-Largest-remainder allocation favors the higher-weight domain when two fractions tie. At 90 questions, this awards Domain 5 the last slot. Selection samples without replacement and favors the least represented available primary objectives within each quota. A shortage or missing objective coverage prevents a timed attempt from starting. The bank targets guide authoring and the timed quotas come from metadata, so the engine can use a larger bank.
+Largest-remainder allocation favors the higher-weight domain when two fractions tie. At 90 questions, this awards Domain 5 the last slot. Network+ randomly selects one question per primary objective, then samples the remaining questions in each domain without replacement. A shortage or missing objective coverage prevents a timed attempt from starting. The bank targets guide authoring and the timed quotas come from metadata, so the engine can use a larger bank.
 
 ## Authoring and validation
 
@@ -31,4 +31,4 @@ Core 2 retains its original save slot and schema-1 Practice Mode migration. Netw
 
 PBQs continue to launch from the centralized library. A future mixed exam can reference its stable activity IDs and metadata, with its own response and scoring adapters under the shared attempt lifecycle. Keep the current MCQ contract and leave PBQ behavior to a separately assigned phase.
 
-Run `npm run test:practice-tests` after a strict MkDocs build. The Network+ tests cover the production publication gate and use a synthetic bank for both modes, while the existing Core 2 suites verify the original behavior.
+Run `npm run test:practice-tests` after a strict MkDocs build. Network+ tests exercise the actual published routes and production items. Isolated fixtures cover insufficient questions, a draft registry entry, and specific exhibit combinations. Existing Core 2 suites verify Core 2 behavior. To exercise the Network+ browser flows in Firefox, run `node tests/certification-mode-browser.cjs --local --network-only --firefox` with Playwright's Firefox installed.
