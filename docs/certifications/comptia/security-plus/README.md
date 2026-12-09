@@ -30,6 +30,10 @@ hub:hidden -->
 
     Open CompTIA's official Security+ (SY0-701, V7) exam objectives.
 
+- [Student Objective Breakdown](objective-breakdown.md)
+
+    Review all 28 SY0-701 objectives with definitions, comparisons, scenarios, and worked risk calculations.
+
 - [Course Topics](#course-topics)
 
     Browse shared topic hubs.

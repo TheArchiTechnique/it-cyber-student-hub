@@ -10,6 +10,7 @@
     - [Network+](docs/certifications/comptia/network-plus/README.md)
       - [Network+ Objective Breakdown](docs/certifications/comptia/network-plus/objective-breakdown.md)
     - [Security+](docs/certifications/comptia/security-plus/README.md)
+      - [Security+ Objective Breakdown](docs/certifications/comptia/security-plus/objective-breakdown.md)
     - [CySA+](docs/certifications/comptia/cysa-plus/README.md)
 - [Learn](docs/learn/README.md)
   - [Networking](docs/learn/networking/README.md)

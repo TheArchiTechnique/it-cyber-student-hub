@@ -69,7 +69,9 @@ nav:
       - Overview: certifications/comptia/a-plus-core-2/README.md
       - Objective Breakdown: certifications/comptia/a-plus-core-2/objective-breakdown.md
     - Network+: certifications/comptia/network-plus/README.md
-    - Security+: certifications/comptia/security-plus/README.md
+    - Security+:
+      - Overview: certifications/comptia/security-plus/README.md
+      - Security+ Objective Breakdown: certifications/comptia/security-plus/objective-breakdown.md
     - CySA+: certifications/comptia/cysa-plus/README.md
 - Learn:
   - Overview: learn/README.md
