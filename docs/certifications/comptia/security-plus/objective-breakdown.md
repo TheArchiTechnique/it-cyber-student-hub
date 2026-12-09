@@ -68,10 +68,10 @@ These three goals form the **Confidentiality, Integrity, and Availability (CIA) 
 | --- | --- | --- |
 | **Policy engine** | Control | Evaluates policy and signals and decides whether access should be granted, denied, or revoked. |
 | **Policy administrator** | Control | Carries out the decision by directing changes to the communication path or session. |
-| **Policy enforcement point** | Data | Permits, monitors, or terminates the connection as directed. A gateway can fill this role. |
-| **Subject/system** | Data | A user on a device or a service requests access and uses the permitted communication path. |
+| **Policy enforcement point** | Data | Permits, monitors, or terminates the data connection. It receives instructions from the policy administrator over the control plane. A gateway can fill this role. |
+| **Subject/system** | Data | A user or service requests access from a source system. Once authorized, it reaches the protected resource through the enforcement point. |
 
-The **control plane** makes and administers decisions. The **data plane** carries permitted traffic between the requesting subject/system and resource. An **implicit trust zone** is the area beyond an enforcement boundary where traffic can flow under an existing trust decision. Smaller zones and additional enforcement closer to valuable resources constrain the consequences of that trust. For example, the policy engine can revoke finance access after a device falls out of compliance, and the enforcement point closes the session.
+The **control plane** makes and administers decisions. The **data plane** carries permitted traffic to the protected resource. An **implicit trust zone** is the area beyond an enforcement boundary where traffic can flow under an existing trust decision. Smaller zones and additional enforcement closer to valuable resources constrain the consequences of that trust. For example, when a device falls out of compliance, the policy engine decides to revoke its finance access. The policy administrator instructs the enforcement point to close the session.
 
 #### Physical protection and deception
 
@@ -120,12 +120,12 @@ For a firewall change, test application connectivity from an authorized network 
 
 | Technology | Mechanism and purpose | Limits and typical use |
 | --- | --- | --- |
-| **Symmetric encryption** | Parties use a shared secret key. The Advanced Encryption Standard (AES) is a common symmetric cipher. | Efficient for bulk data at rest or during a session. Parties need a secure way to establish and protect the shared key. Use an authenticated mode where the design calls for confidentiality and integrity. |
+| **Symmetric encryption** | Encryption and decryption use the same secret key. The Advanced Encryption Standard (AES) is a common symmetric cipher. | Efficient for bulk data at rest or during a session. Parties need a secure way to establish and protect the shared key. Use an authenticated mode where the design calls for confidentiality and integrity. |
 | **Asymmetric cryptography** | Uses a mathematically related public key and private key. An appropriate public-key encryption scheme lets a sender encrypt for the holder of the corresponding private key. | Supports encryption, signatures, or key agreement depending on the algorithm. Public-key operations typically cost more than symmetric operations. |
-| **Hashing** | Maps input to a fixed-length digest using a one-way function such as Secure Hash Algorithm 256-bit (SHA-256). | Compare against a trusted digest to detect alteration. An unprotected digest offers no proof of who supplied the data, and ordinary fast hashes are unsuitable alone for password storage. |
-| **Digital signature** | Uses a private signing key to produce a signature over a message or its digest. The matching public key verifies origin and integrity. | A signed file can still be read by anyone who receives it unless it is separately encrypted. Confidence in who signed it depends on the trusted identity binding and key custody. |
+| **Hashing** | Maps input to a fixed-length digest with a one-way function such as the 256-bit Secure Hash Algorithm (SHA-256). | Compare against a trusted digest to detect alteration. An unprotected digest offers no proof of who supplied the data, and ordinary fast hashes are unsuitable alone for password storage. |
+| **Digital signature** | Uses a private signing key to produce a signature over a message, typically through a digest. The matching public key verifies that the signed contents are intact and that the signer controlled the private key. | A signed file can still be read by anyone who receives it unless it is separately encrypted. Confidence in who signed it depends on the trusted identity binding and key custody. |
 
-**Key exchange** establishes shared key material without sending the resulting secret in cleartext. A protocol such as **Transport Layer Security (TLS)** can authenticate a server with its certificate, negotiate session secrets with an ephemeral method such as Elliptic Curve Diffie-Hellman Ephemeral (ECDHE), and then encrypt application traffic symmetrically. Authentication prevents an unauthenticated exchange from becoming an on-path interception opportunity. **Transport or communication encryption** protects data between the endpoints of that encrypted connection. If a proxy terminates TLS, the proxy sees the plaintext and needs its own protected connection to the backend where required.
+**Key exchange** establishes shared key material without sending the resulting secret in cleartext. A protocol such as **Transport Layer Security (TLS)** can use Elliptic Curve Diffie-Hellman Ephemeral (ECDHE) to agree on session keys and authenticate the exchange using a server certificate and proof of private-key possession. It then protects application traffic with symmetric encryption. Binding the exchange to the verified server identity prevents an on-path party from negotiating separate sessions while posing as the server. **Transport or communication encryption** protects data between the endpoints of that encrypted connection. If a proxy terminates TLS, the proxy sees the plaintext and needs its own protected connection to the backend where required.
 
 An **algorithm** is the defined method for encryption, hashing, signing, or key agreement. For example, Rivest-Shamir-Adleman (RSA) supports public-key encryption or signing through distinct schemes, while Elliptic Curve Digital Signature Algorithm (ECDSA) serves signing and verification. Mode, implementation, and parameter choice matter alongside the algorithm. **Key length** affects resistance to guessing within an algorithm family. Raw lengths across symmetric encryption, public-key systems, and elliptic-curve systems represent different security strengths, so use approved comparable strengths and configurations.
 
@@ -138,7 +138,7 @@ An **algorithm** is the defined method for encryption, hashing, signing, or key 
 
 | Level | What it covers | When it fits |
 | --- | --- | --- |
-| **Full-disk** | Data across a drive, subject to implementation details such as required boot areas. | Protects a powered-off or locked stolen laptop when its decryption key stays protected. |
+| **Full-disk** | Data across a drive, subject to implementation details such as required boot areas. | Protects data on a stolen laptop whose drive remains cryptographically locked, such as a powered-off laptop with protected key release. After the drive is unlocked, the operating system controls access, even when the screen is locked. |
 | **Partition** | A chosen subdivision of a disk. | Separates protected work data from another partition under a different policy. |
 | **Volume** | A logical storage unit that may correspond to one partition or span underlying storage. | Encrypts an entire mounted data volume with one storage policy. |
 | **File** | A specific file or set of files. | Protects a sensitive document independently of other files, if it stays encrypted across copies. |
@@ -167,22 +167,24 @@ Generate keys with approved randomness, restrict use to authorized identities, s
 | **Tokenization** | Replaces sensitive values with surrogates. A controlled mapping or token service can resolve tokens where required. | A checkout application stores a payment token and leaves the original payment data under tighter controls. |
 | **Data masking** | Redacts or substitutes part or all of a value for display or use. | Support sees only the last four digits of an identifier. A permanently masked test dataset can limit exposure from production copies. |
 
-A **blockchain** groups records into blocks and links them with hashes. A shared network may apply consensus rules to agree on history. Changing a prior block breaks subsequent hash links and conflicts with the accepted history under those rules. An **open public ledger** is a record system whose entries are publicly inspectable. Public visibility aids independent verification and makes sensitive plaintext a poor fit. Verifying the original real-world claim requires separate evidence.
+A **blockchain** groups records into blocks and links them with hashes. A shared network may apply consensus rules to agree on history. Changing a prior block breaks subsequent hash links and conflicts with the accepted history under those rules. An **open public ledger** lets anyone inspect the recorded transactions and verify the history under the ledger's rules. Store sensitive records in a system with access controls because ledger entries are public. Verifying the original real-world claim requires separate evidence.
 
 #### Certificate issuance and validation
 
 | Certificate concept | What it means in practice |
 | --- | --- |
 | **Certificate authority (CA)** | Signs certificates under an issuance policy. An intermediate CA can issue certificates under a trusted root while the root key remains more tightly protected. |
-| **Root of trust** | An explicitly trusted starting point. A client uses a trusted root certificate to validate a chain of issuer signatures. |
+| **Root of trust** | A trust anchor that the client already trusts, commonly represented by a root CA certificate in a local trust store. The client uses it to verify the chain of issuer signatures. |
 | **Certificate signing request (CSR)** | Carries a requested identity and a public key, with a signature made using the corresponding private key. The private key stays with its holder while the CA validates the request. |
 | **Self-signed certificate** | Signed with its own corresponding private key. A local service can use one when clients have a secure way to establish explicit trust in it. |
 | **Third-party certificate** | Signed by an outside CA. Trust depends on the client accepting the issuing chain and verifying the presented identity, validity, usage, and applicable revocation status. |
 | **Wildcard certificate** | Covers a matching set of names, such as a single subdomain label in `*.example.com`. Deeper subdomains or the base domain require appropriate separate names. Sharing its private key across servers broadens the impact of compromise. |
 | **Certificate revocation list (CRL)** | A CA periodically publishes a signed list of revoked certificates. Cached lists reduce query traffic but may lag revocations. |
-| **Online Certificate Status Protocol (OCSP)** | Queries status for a particular certificate. A server may staple a signed response so the client can verify it without querying the responder directly. |
+| **Online Certificate Status Protocol (OCSP)** | Queries revocation status for a particular certificate. A signed response can report good, revoked, or unknown. A server may staple a signed response so the client can check its validity and freshness without querying the responder directly. |
 
-A valid chain can coexist with a wrong hostname. If the certificate names a different service, investigate the endpoint or issuance configuration before trusting the connection.
+For a TLS connection to `payroll.example.com`, the client verifies a chain from the server certificate through any intermediates to a trusted root. It checks dates and permitted uses, matches the expected hostname to the certificate's subject alternative names, and evaluates revocation status as required. A valid chain with a mismatched hostname still fails identity verification.
+
+A trusted file digest lets a student verify a download's integrity. A verified signature adds authenticity by binding the signed contents to a signing key associated with an identity. Trustworthy identity records, timestamps, and key custody can support non-repudiation. Encryption limits who can read the contents.
 
 ## 2.0 Threats, Vulnerabilities, and Mitigations
 
@@ -249,7 +251,7 @@ A vulnerability describes the weakness. A malicious event describes how the weak
 
 | Vulnerability | How it arises and what reduces exposure |
 | --- | --- |
-| **Memory injection** | An application permits untrusted code or data to be placed or used in a process's memory. Process isolation, memory protections, patching, and endpoint telemetry help protect and monitor sensitive processes. |
+| **Memory injection** | A flaw or excessive process permissions can let unauthorized code execute in the context of a running process. Process isolation, memory protections, patching, and endpoint telemetry help protect and monitor sensitive processes. |
 | **Buffer overflow** | A program exceeds a buffer's bounds, which can corrupt memory and affect application behavior. Bounds checking, memory-safe code, and security updates reduce risk. |
 | **Race condition** | A result depends on the ordering or timing of concurrent activity. A **time-of-check (TOC)** check can become stale by **time-of-use (TOU)** if the target changes in between. Atomic operations and synchronization keep validation and use consistent. |
 | **Malicious update** | A trusted update path distributes altered or adversarial code. Separate build and signing permissions, validate signatures and provenance, and monitor deployments for unexpected changes. |
@@ -264,7 +266,7 @@ A vulnerability describes the weakness. A malicious event describes how the weak
 | **Cryptographic weakness** | Weak algorithms, key reuse, poor randomness, expired trust, or mishandled private keys defeat intended guarantees. Address the failing layer, such as rotating an exposed key or replacing an obsolete algorithm. |
 | **Misconfiguration** | A setting such as public storage or an overly permissive rule exceeds the design's intent. Compare effective state with the baseline and verify through an access test. |
 | **Sideloading and jailbreaking** | Sideloading installs outside the usual store or managed channel. Jailbreaking bypasses platform restrictions. Managed app sourcing and integrity checks reduce their respective risks. |
-| **Zero-day** | A vulnerability is unknown to parties expected to fix or defend against it or is disclosed before a fix is available. Limit exposure and monitor for vendor guidance and suspicious behavior while awaiting remediation. |
+| **Zero-day** | A newly discovered weakness for which defenders have had no advance opportunity to apply a fix. A zero-day attack uses such a weakness. A known vulnerability with an available patch remains an exposure on unpatched systems. Limit reachability and monitor for vendor guidance and suspicious activity where a fix is pending. |
 
 ### 2.4 Indicators of malicious activity
 
@@ -350,7 +352,7 @@ Related practice: [Phishing Email Investigation](../../../practice/pbqs/a-plus-c
 
 | Model | How it works | Security or operations clue |
 | --- | --- | --- |
-| **Cloud and shared responsibility** | The provider operates some layers while the customer secures others. A **responsibility matrix** assigns configuration, patching, data, identity, and incident duties for each service. | A managed platform may patch its runtime while the customer still owns its application code, access roles, and data. Use the actual service and contract to assign responsibilities. |
+| **Cloud and shared responsibility** | The provider operates some layers while the customer secures others. A **responsibility matrix** assigns configuration, patching, data, identity, and incident duties for each service. | With self-managed cloud VMs, customers generally patch the guest OS. In a managed runtime the provider may patch that layer while customers still secure their application code, access roles, and data. Check the actual service and contract. |
 | **Hybrid cloud** | Links on-premises or private resources with public cloud services. | Identity, connectivity, data placement, incident logging, and recovery span environments. Include **third-party vendors** and their integrations in the responsibility matrix and access review. |
 | **On-premises** | The organization directly operates infrastructure in its facilities or dedicated space. | Direct control over design carries responsibility for staffing, utilities, physical security, backups, and maintenance. |
 | **Infrastructure as code (IaC)** | Describes resources and settings in versioned definitions deployed by automation. | Review changes, test generated policies, and detect drift. A single flawed template can replicate an insecure configuration at scale. |
@@ -402,7 +404,7 @@ Begin with a traffic path and its trust boundaries. Choose **device placement** 
 | **Load balancer** | Distributes traffic and can remove unhealthy backends. Use health checks that test meaningful application readiness. |
 | **Sensors** | Observe traffic or other activity and supply telemetry. Place them where they see the relevant paths and account for encryption and visibility gaps. |
 
-At the access edge, **port security** constrains which devices can use a switch interface. Some implementations restrict learned Media Access Control (MAC) addresses. **Institute of Electrical and Electronics Engineers (IEEE) 802.1X** authenticates a device or user before allowing network access. A client exchanges **Extensible Authentication Protocol (EAP)** messages through the access device to the authentication system. EAP is a framework with selectable methods. Certificate-based EAP can authenticate endpoints and infrastructure when trust is configured properly.
+At the access edge, **port security** constrains which devices can use a switch interface. Some implementations restrict learned Media Access Control (MAC) addresses. **Institute of Electrical and Electronics Engineers (IEEE) 802.1X** authenticates a device or user before allowing network access. **Extensible Authentication Protocol (EAP)** provides a framework for methods such as certificate-based authentication. The client exchanges EAP messages with the switch or access point, which commonly relays them to a central server. The access device enforces the resulting decision. For example, a managed laptop that passes certificate-based authentication can join the employee network. An unapproved device can be denied access or directed to a restricted network, depending on policy.
 
 #### Firewall selection
 
@@ -556,9 +558,9 @@ A wireless **site survey** measures coverage, interference, and capacity at the 
 | **Acquisition and procurement** | Assess supplier, support dates, licensing, update process, management capability, and data handling before purchase. Record approvals and acceptance checks. |
 | **Assignment and accounting** | Assign an accountable owner, physical or logical custodian, and user or business purpose. Classify the data or asset so handling follows policy. |
 | **Monitoring and asset tracking** | Maintain an **inventory** with identifiers, locations, versions, and ownership. **Enumeration** discovers or lists currently observable assets and services. Reconcile discoveries with the inventory to find missing or unauthorized items. |
-| **Disposal and decommissioning** | Revoke accounts, secrets, licenses, and network access. **Sanitization** renders data recovery infeasible to the required level through a method suitable for the media. **Destruction** physically renders the media unusable when required. Record treatment, custody, and **certification** of completion. |
+| **Disposal and decommissioning** | Revoke accounts, secrets, licenses, and network access. **Sanitization** renders data recovery infeasible to the required level through a method suitable for the media. **Destruction** is a sanitization method that physically renders the media unusable when required. Record treatment, custody, and **certification** of completion. |
 
-**Data retention** specifies which records must be kept, for how long, and how to dispose of them after that period. Before retiring a storage device or subscription, verify preservation obligations, migrate retained records, then dispose of the asset. A disposal certificate can establish who performed sanitization or destruction and which devices the record covers.
+**Data retention** specifies which records must be kept, for how long, and how to dispose of them after that period. Before retiring a storage device or subscription, verify preservation obligations, migrate retained records, then dispose of the asset. A sanitization certificate can document the method, operator, devices, and verification outcome.
 
 ### 4.3 Vulnerability management and remediation
 
@@ -674,9 +676,11 @@ In this simplified zone policy, unlisted new flows are denied. Verify permitted 
 | Protocol or framework | Main purpose | Recognition clue |
 | --- | --- | --- |
 | **Lightweight Directory Access Protocol (LDAP)** | Queries and manages directory objects and can support authentication through a bind. Protect credentials and traffic with an appropriate secure transport configuration. | An app looks up a user's groups in an enterprise directory. |
-| **Security Assertion Markup Language (SAML)** | Uses signed assertions between an identity provider and a service, commonly for browser SSO. | A company sign-in sends an authentication assertion to a partner portal. |
+| **Security Assertion Markup Language (SAML)** | Passes Extensible Markup Language (XML) assertions from an identity provider to a service, commonly for browser SSO. The service validates the signature on the assertion or the enclosing response as required by its profile. | A company sign-in sends an authentication assertion to a partner portal. |
 | **OAuth 2.0** | Delegates scoped authorization to a client through access tokens. | An application obtains limited permission to read a calendar through an application programming interface (API). |
 | **OpenID Connect (OIDC)** | Adds an identity layer on OAuth 2.0, including an identity token for the application to validate. | An application needs to establish the user's identity as part of signing in through an identity provider. |
+
+If a scheduling app needs calendar access, an OAuth access token can carry that permission. If it also needs to know who signed in, it can validate an OIDC ID token issued for that application. A separate partner portal can use a SAML assertion for the same sign-in purpose.
 
 #### Access decisions and authentication factors
 
@@ -692,7 +696,7 @@ In this simplified zone policy, unlisted new flows are denied. Verify permitted 
 
 **MFA** combines at least two independent types of evidence. **Something you know** includes a password or personal identification number (PIN). **Something you have** includes a physical **hard token**, a device holding a **soft token**, or a hardware **security key** using challenge-response. **Something you are** includes **biometrics** such as a fingerprint. CompTIA also lists **somewhere you are**, a location signal that systems can employ for contextual policy. Because location is uncertain and can be shared or imitated, pair it with independently verified authenticators. Two passwords are both knowledge factors.
 
-A hardware key that binds authentication to the legitimate service origin resists common credential phishing. One-time codes can still be disclosed or relayed. Biometric unlocking of a backed authenticator can help confirm user presence locally. The implementation determines what independent factors are actually verified.
+A hardware key that binds authentication to the legitimate service origin resists common credential phishing. One-time codes can still be disclosed or relayed. A biometric match can verify the user locally and unlock access to a cryptographic authenticator. The implementation determines what independent factors are actually verified.
 
 #### Passwords and privileged access
 
@@ -766,7 +770,7 @@ If an endpoint shows rapid unexpected file changes, isolate it from shared stora
 
 #### Correlating a short investigation
 
-The following simplified records use coordinated universal time (UTC). The identity service and endpoint use a shared device name. A request identifier joins the application action to its reported session.
+The following simplified records use Coordinated Universal Time (UTC). The authentication and export records come from the same service. Session ID `83a` links those two records. Request ID `R-417` can help trace that export through other application logs. The firewall's device field represents a hostname added during log enrichment from contemporaneous device and address records.
 
 ```
 14:02:11Z auth      user=lee device=FIN-27 result=denied reason=invalid_password
@@ -776,7 +780,7 @@ The following simplified records use coordinated universal time (UTC). The ident
 14:05:25Z firewall  device=FIN-27 dst=203.0.113.18 dst_port=443 action=denied
 ```
 
-The records show a successful sign-in, an export, a file write, and a separately denied outbound connection. Determine whether the export was authorized and whether the firewall recorded other allowed destinations. Check proxy, application, and flow records for corroboration of any successful transfer. Correlate identity, device, and network evidence and retain original timestamps. For a missing collector interval, check whether the original logs are still available on the source.
+The records show a successful sign-in, an export, a file write, and a separately denied outbound connection. Check whether the export was authorized, whether the endpoint write matches the exported file, and whether any other connections carried that data. The failed sign-in could be a typing mistake, and a denied connection establishes a block for that recorded flow. Look for additional evidence before attributing the events to one incident. Correlate identity, device, and network evidence and retain original timestamps. For a missing collector interval, check whether the original logs are still available on the source.
 
 Related practice: [Wireshark Packet Analysis Lab](../../../labs/networking/wireshark/README.md).
 
@@ -829,8 +833,9 @@ Related practice: [Wireshark Packet Analysis Lab](../../../labs/networking/wires
 | **Quantitative analysis** | Uses numerical estimates such as event frequency and expected financial loss. Record assumptions and ranges because input uncertainty changes the result. |
 | **Probability and likelihood** | Probability is a numeric chance over a stated interval or condition. Likelihood can express that chance as a probability or qualitative estimate. Frequency expresses the expected number of events in a period. |
 | **Impact** | The consequence when an event occurs, including outage, safety, contractual, financial, privacy, or reputation effects. |
+| **Asset value (AV)** | The monetary value assigned to the asset in the scenario. Use a consistent basis, such as replacement cost. |
 | **Exposure factor (EF)** | The fraction of asset value lost from a single occurrence. An event expected to destroy a quarter of the asset value has an exposure factor of 25%. |
-| **Single loss expectancy (SLE)** | Estimated monetary loss for one event. Multiply asset value by the exposure factor expressed as a decimal. |
+| **Single loss expectancy (SLE)** | Estimated monetary loss for one event. Multiply AV by EF expressed as a decimal. |
 | **Annualized rate of occurrence (ARO)** | Expected events per year. One event every four years on average is 0.25 per year. |
 | **Annualized loss expectancy (ALE)** | Estimated annual loss. Multiply SLE by ARO. This is a modeled average over time, with actual yearly losses varying. |
 
@@ -861,8 +866,8 @@ A **business impact analysis (BIA)** identifies essential functions, supporting 
 
 | Measure | What it describes | Example |
 | --- | --- | --- |
-| **Recovery time objective (RTO)** | Target maximum time for restoring a service after disruption. | Restore order entry within four hours. |
-| **Recovery point objective (RPO)** | Target maximum period of data loss measured backward from disruption. | Restore to within 30 minutes of the outage. A four-hour return with two hours of lost orders can meet the RTO and miss this RPO. |
+| **Recovery time objective (RTO)** | Target time within which a service should be restored after disruption. | A four-hour RTO after a 10:00 outage means order entry must be back by 14:00. |
+| **Recovery point objective (RPO)** | The point to which data must be recovered, often expressed as acceptable data loss measured backward from disruption. | A 30-minute RPO for that 10:00 outage requires a recovery point of 09:30 or later. Restoring at 14:00 using an 08:00 copy meets the RTO and misses the RPO by 90 minutes. |
 | **Mean time to repair (MTTR)** | Observed average time to repair across failures. Definitions and measurement windows depend on the organization. | Three repairs lasting one, two, and three hours have a two-hour mean. |
 | **Mean time between failures (MTBF)** | Average operating time between failures of a repairable system under defined conditions. | 900 operating hours across three observed failure intervals yields 300 hours on average. |
 
