@@ -86,14 +86,18 @@ No PBQs published yet.
 hub:placeholder -->
 <!-- END GENERATED PBQ LISTINGS -->
 
-<!-- hub:hidden
 ## Lab Areas
 
 - [Cybersecurity](../../../labs/cybersecurity/README.md)
 
     Apply security tools and techniques.
 
+- [Cryptography and Honeytoken Detection Lab](../../../labs/cybersecurity/cryptography-and-honeytokens/README.md)
 
+    Practice cryptography with CyberChef and optionally explore honeytoken detection.
+
+
+<!-- hub:hidden
 - [Incident Response](../../../labs/incident-response/README.md)
 
     Work through response and recovery tasks.

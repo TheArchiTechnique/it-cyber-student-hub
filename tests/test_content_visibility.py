@@ -50,8 +50,7 @@ class VisibilityTests(unittest.TestCase):
 
     def test_current_publication_and_preserved_resources(self):
         a = Availability()
-        for hidden in ('labs/cybersecurity/README.md',
-                       'labs/log-analysis/README.md', 'labs/incident-response/README.md',
+        for hidden in ('labs/log-analysis/README.md', 'labs/incident-response/README.md',
                        'tools/nmap/README.md', 'tools/powershell/README.md',
                        'reference/powershell-commands.md', 'learn/hardware/README.md',
                        'practice/scenarios/README.md',
@@ -66,7 +65,8 @@ class VisibilityTests(unittest.TestCase):
                         'labs/networking/packet-tracer-setup/README.md',
                         'labs/it-support/README.md',
                         'labs/it-support/virtualbox-linux-mint/README.md',
-                        'reference/linux-commands.md'):
+                        'reference/linux-commands.md', 'labs/cybersecurity/README.md',
+                        'labs/cybersecurity/cryptography-and-honeytokens/README.md'):
             self.assertIn(visible, a.visible)
         published = [item for item in a.catalog['activities'] if item['status'] == 'published']
         self.assertEqual(len(published), 22)

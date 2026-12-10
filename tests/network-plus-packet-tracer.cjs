@@ -58,7 +58,7 @@ const server = http.createServer(async (request, response) => {
       await page.locator('.hub-page').getByRole('link', { name: 'Labs', exact: true }).click();
       await page.waitForURL(base + 'labs/');
       await page.locator('.hub-page li a').first().waitFor();
-      assert.deepEqual(await page.locator('.hub-page li a').allTextContents(), ['IT Support', 'Networking']);
+      assert.deepEqual(await page.locator('.hub-page li a').allTextContents(), ['IT Support', 'Networking', 'Cybersecurity']);
       await page.locator('.hub-page').getByRole('link', { name: 'Networking', exact: true }).click();
       await page.waitForURL(base + 'labs/networking/');
       await page.locator('.hub-page').getByRole('link', { name: start, exact: true }).waitFor();
@@ -243,7 +243,7 @@ const server = http.createServer(async (request, response) => {
       assert.equal(independentSearchTitle, independentTitle, 'Search title decodes to the student-facing title');
       for (const lab of labs)
         assert.ok(search.docs.some(doc => doc.location === 'labs/networking/' + lab.slug + '/' && doc.title === lab.title));
-      for (const unpublished of ['labs/cybersecurity/', 'labs/log-analysis/', 'labs/incident-response/']) {
+      for (const unpublished of ['labs/log-analysis/', 'labs/incident-response/']) {
         assert.equal((await page.request.get(base + unpublished)).status(), 404);
         assert.ok(search.docs.every(doc => !doc.location.startsWith(unpublished)));
         assert.equal(await page.locator(`a[href$="/${unpublished}"]`).count(), 0);
