@@ -298,7 +298,21 @@
     "concealment": "Concealment and ledgers",
     "actors": "Threat actors and motivations",
     "vectors": "Attack vectors and exposure",
-    "social": "Social engineering"
+    "social": "Social engineering",
+    "vulnerabilities": "Vulnerabilities and exposure",
+    "malware": "Malware behavior",
+    "malicious": "Malicious activity",
+    "evidence": "Evidence and indicators",
+    "mitigations": "Mitigations and enforcement",
+    "hardening": "Baselines and system hardening",
+    "wireless-mobile": "Wireless and mobile security",
+    "application-hardening": "Application hardening",
+    "infrastructure": "Infrastructure architecture",
+    "network-zones": "Security zones and inspection",
+    "secure-connectivity": "Secure connectivity and port access",
+    "cloud": "Cloud and virtualization",
+    "data-protection": "Data classification and protection",
+    "resilience": "Resilience and recovery"
   },
   "resources": {
     "objectives": [
@@ -312,6 +326,22 @@
     "phishing": [
       "Phishing Email Investigation PBQ",
       "practice/pbqs/a-plus-core-2/phishing-email-investigation/app/index.html"
+    ],
+    "malware-pbq": [
+      "Malware Investigation & Remediation PBQ",
+      "practice/pbqs/a-plus-core-2/malware-investigation-remediation/app/index.html"
+    ],
+    "wireless-coverage": [
+      "Wireless Coverage PBQ",
+      "practice/pbqs/a-plus-core-1/wireless-coverage/"
+    ],
+    "wireshark": [
+      "Wireshark Packet Analysis Lab",
+      "labs/networking/wireshark/"
+    ],
+    "virtualbox": [
+      "VirtualBox: Installing Linux Mint",
+      "labs/it-support/virtualbox-linux-mint/"
     ]
   },
   "days": [
@@ -373,8 +403,10 @@
       "goal": "Recognize common weaknesses and interpret evidence of malicious activity.",
       "recall": "Use observations to separate an indicator, a weakness, and a confirmed incident.",
       "resources": [
-        "objectives"
-      ]
+        "objectives",
+        "malware-pbq"
+      ],
+      "session": "day-4.json"
     },
     {
       "number": 5,
@@ -387,8 +419,10 @@
       "goal": "Reduce exposure through segmentation, access restrictions, and secure configurations.",
       "recall": "Match safeguards and secure baselines to the risk of an enterprise system.",
       "resources": [
-        "objectives"
-      ]
+        "objectives",
+        "wireless-coverage"
+      ],
+      "session": "day-5.json"
     },
     {
       "number": 6,
@@ -402,8 +436,10 @@
       "recall": "Explain device placement and failure behavior in a proposed network.",
       "resources": [
         "objectives",
-        "ports"
-      ]
+        "ports",
+        "wireshark"
+      ],
+      "session": "day-6.json"
     },
     {
       "number": 7,
@@ -417,8 +453,10 @@
       "goal": "Protect data across cloud, virtual, and on-premises environments and plan for recovery.",
       "recall": "Choose controls based on data state and test how services recover from a disruption.",
       "resources": [
-        "objectives"
-      ]
+        "objectives",
+        "virtualbox"
+      ],
+      "session": "day-7.json"
     },
     {
       "number": 8,

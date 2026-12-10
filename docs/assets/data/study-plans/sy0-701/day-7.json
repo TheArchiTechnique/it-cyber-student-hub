@@ -1,0 +1,717 @@
+{
+  "minutes": {
+    "reading": 25,
+    "cards": 20,
+    "acronyms": 15,
+    "quiz": 20,
+    "application": 5
+  },
+  "review": [
+    {
+      "objective": "3.1",
+      "title": "Find the owner of each cloud control",
+      "text": "Use the responsibility matrix for the actual service and contract. The cloud service provider (CSP) operates some layers and the customer remains responsible for others. In hybrid architecture, trace identity, data, connectivity, and incident accountability across local and cloud environments. Assign ownership for third-party access, change notification, logs, backup exports, and recovery. Review portability and exit options. An approved infrastructure-as-code template can apply policy across environments and spread an error at the same scale, so review definitions and validate effective access.",
+      "table": {
+        "caption": "Typical cloud responsibility boundaries",
+        "headers": [
+          "Model",
+          "Provider typically manages",
+          "Customer typically manages"
+        ],
+        "rows": [
+          [
+            "IaaS",
+            "Physical infrastructure and virtualization",
+            "Guest OS, workload configuration, access, and data"
+          ],
+          [
+            "PaaS",
+            "Infrastructure and managed runtime",
+            "Deployed application, dependencies within its control, identities, and data"
+          ],
+          [
+            "SaaS",
+            "Infrastructure and the application service",
+            "Tenant settings, access, data use, and relevant retention controls"
+          ]
+        ]
+      }
+    },
+    {
+      "objective": "3.1",
+      "title": "Compare execution models and recovery costs",
+      "text": "A hypervisor provides virtual hardware to a VM with its own guest OS. Containers generally share a host kernel and package an application and its dependencies. Serverless platforms operate the runtime infrastructure while customers secure code, dependencies, event permissions, and data. Microservices deploy and scale pieces independently. The added service identities, interfaces, and dependencies require protection and monitoring. Compare scaling limits, responsiveness, maintenance, patch availability, power and compute costs, and recovery dependencies. Redundant instances can improve availability when they avoid common failure points. Test recovery from configuration loss as well as hardware failure."
+    },
+    {
+      "objective": "3.3",
+      "title": "Classify the data before selecting a protection",
+      "text": "Recognize regulated data, trade secrets, intellectual property, legal records, and financial information. A record can belong to several types. Public, private, confidential, restricted, sensitive, and critical labels depend on organizational policy. Critical can describe business impact even for some public data. Machine-readable data such as a binary sensor export can still expose secrets when software interprets it. Data sovereignty concerns jurisdiction and applicable requirements. Geolocation describes where storage, processing, and access occur. Geographic restrictions limit eligible locations. Check replicas, backups, and service dependencies when a location restriction applies."
+    },
+    {
+      "objective": "3.3",
+      "title": "Select controls by data state and task",
+      "text": "Data at rest is stored, data in transit is moving, and data in use is being processed. Storage encryption protects offline copies. Authenticated transport encryption protects data between the designated endpoints. In-use protection can require narrowly scoped access, workload isolation, or a suitable trusted execution environment. Segmentation reduces reachability and permission restrictions limit actions. A hash can verify integrity against a trusted digest. Masking controls what a user or dataset reveals. Tokenization replaces a value with a surrogate and may let an authorized service resolve it. Obfuscation makes information harder to interpret. Layer these protections according to what each workflow must see."
+    },
+    {
+      "objective": "3.4",
+      "title": "Design for availability, then plan for recovery",
+      "text": "High availability (HA) uses redundancy and health checks to keep a service reachable after component failure. A load balancer distributes work across healthy instances. Clustering coordinates members for shared service delivery or failover. Disaster recovery (DR) restores services after a larger disruption. Continuity of operations (COOP) keeps essential functions running, including through workarounds. Geographic dispersion reduces shared site exposure. Platform diversity or multiple cloud providers can reduce dependence on one technology or provider and introduce new support and interoperability requirements. Plan enough people, technology, and infrastructure to run during failover.",
+      "table": {
+        "caption": "Recovery site readiness",
+        "headers": [
+          "Site",
+          "Typical readiness",
+          "Tradeoff"
+        ],
+        "rows": [
+          [
+            "Hot",
+            "Systems and data nearly ready to take service",
+            "Faster recovery with higher ongoing cost."
+          ],
+          [
+            "Warm",
+            "Some systems and connectivity prepared",
+            "Restore data or finish setup before use."
+          ],
+          [
+            "Cold",
+            "Facilities and basic utilities prepared",
+            "More equipment, setup, and restore time needed."
+          ]
+        ]
+      }
+    },
+    {
+      "objective": "3.4",
+      "title": "Verify restores, alternate power, and operational readiness",
+      "text": "Set backup frequency around the amount of data the organization can afford to lose. The recovery point objective (RPO) describes that tolerated data loss in time. The recovery time objective (RTO) describes the target time to restore a service. Keep appropriate onsite and offsite copies, encrypt backups and protect their keys, and verify restoration from an independent copy. Snapshots capture point-in-time state but can share storage and permissions with the source. Replication copies changes and can copy corruption. Journals record changes and may enable point-in-time recovery alongside a compatible base backup. A UPS bridges interruptions or supports a controlled shutdown. A generator supplies sustained power after it starts, subject to maintenance and fuel.",
+      "table": {
+        "caption": "Recovery exercise options",
+        "headers": [
+          "Exercise",
+          "Question it can answer"
+        ],
+        "rows": [
+          [
+            "Tabletop",
+            "Can staff explain who decides, communicates, and performs each step?"
+          ],
+          [
+            "Simulation",
+            "Can responders act on realistic injects in a controlled exercise?"
+          ],
+          [
+            "Failover test",
+            "Can the alternate system take over and can teams restore normal operations?"
+          ],
+          [
+            "Parallel processing",
+            "Do primary and alternate systems produce acceptable results side by side?"
+          ]
+        ]
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "responsibility-matrix",
+      "objective": "3.1",
+      "topic": "cloud",
+      "type": "definition",
+      "prompt": "What document assigns security and operational duties to customers, providers, and relevant vendors for a cloud service?",
+      "answer": "A shared responsibility matrix for the specific service and contract."
+    },
+    {
+      "id": "iaas-guest",
+      "objective": "3.1",
+      "topic": "cloud",
+      "type": "scenario",
+      "prompt": "A team rents virtual servers and maintains its own guest OSs. Who typically patches the guest OS?",
+      "answer": "The customer. The IaaS provider manages the underlying infrastructure."
+    },
+    {
+      "id": "paas-runtime",
+      "objective": "3.1",
+      "topic": "cloud",
+      "type": "scenario",
+      "prompt": "A provider runs the managed application runtime. What security work does the customer retain?",
+      "answer": "Secure its code and dependencies within its control, access permissions, configuration, and data."
+    },
+    {
+      "id": "saas-tenant",
+      "objective": "3.1",
+      "topic": "cloud",
+      "type": "scenario",
+      "prompt": "A vendor operates the entire mail service. Which responsibilities remain with the customer tenant?",
+      "answer": "Manage identities, permissions, tenant settings, data use, and relevant retention."
+    },
+    {
+      "id": "hybrid-ownership",
+      "objective": "3.1",
+      "topic": "cloud",
+      "type": "scenario",
+      "prompt": "An incident spans a local identity provider and a public cloud workload. Which design review helps response?",
+      "answer": "Confirm cross-environment ownership, log availability, connectivity, and the notification process with suppliers."
+    },
+    {
+      "id": "guest-v-container",
+      "objective": "3.1",
+      "topic": "cloud",
+      "type": "comparison",
+      "prompt": "What important kernel boundary differs between a typical VM and a container?",
+      "answer": "A VM runs a guest kernel. Typical containers share the kernel of the machine running the container engine."
+    },
+    {
+      "id": "serverless-customer",
+      "objective": "3.1",
+      "topic": "cloud",
+      "type": "term",
+      "prompt": "What security responsibilities remain when the provider manages the servers for a background function?",
+      "answer": "Secure the function’s code, dependencies, event permissions, and data, and monitor its operation."
+    },
+    {
+      "id": "microservice-tradeoff",
+      "objective": "3.1",
+      "topic": "cloud",
+      "type": "comparison",
+      "prompt": "How can microservices support scaling while adding security work?",
+      "answer": "Services can scale independently, but the design creates more interfaces, identities, and dependencies to protect."
+    },
+    {
+      "id": "template-scale",
+      "objective": "3.1",
+      "topic": "cloud",
+      "type": "scenario",
+      "prompt": "A shared infrastructure template accidentally gives all newly created accounts public data access. What practice reduces recurrence?",
+      "answer": "Validate the template’s effective access before rollout, and monitor deployments for unauthorized changes."
+    },
+    {
+      "id": "storage-location",
+      "objective": "3.3",
+      "topic": "data-protection",
+      "type": "comparison",
+      "prompt": "How does data sovereignty differ from geolocation?",
+      "answer": "Sovereignty concerns applicable laws and jurisdiction. Geolocation describes where data is stored, processed, or accessed."
+    },
+    {
+      "id": "retention-replicas",
+      "objective": "3.3",
+      "topic": "data-protection",
+      "type": "scenario",
+      "prompt": "A record must stay in an approved geographic region. Which copies must be considered?",
+      "answer": "Check primary data, replicas, backups, and any processing or access locations covered by policy."
+    },
+    {
+      "id": "critical-public",
+      "objective": "3.3",
+      "topic": "data-protection",
+      "type": "scenario",
+      "prompt": "A public transportation schedule is widely readable, but an outage would halt dispatch. Why might it still be classified critical?",
+      "answer": "Criticality can reflect business impact or availability independently of whether the data is confidential."
+    },
+    {
+      "id": "classified-type",
+      "objective": "3.3",
+      "topic": "data-protection",
+      "type": "comparison",
+      "prompt": "What is the difference between calling a record financial and labeling it restricted?",
+      "answer": "Financial describes its type. Restricted describes a handling classification under policy."
+    },
+    {
+      "id": "binary-content",
+      "objective": "3.3",
+      "topic": "data-protection",
+      "type": "scenario",
+      "prompt": "A binary export is unreadable in a text editor. Should that determine its classification?",
+      "answer": "No. Software may decode it. Classify by contents, sensitivity, and any handling obligations."
+    },
+    {
+      "id": "data-transit",
+      "objective": "3.3",
+      "topic": "data-protection",
+      "type": "definition",
+      "prompt": "What data state applies to a file being sent between two approved systems?",
+      "answer": "Data in transit."
+    },
+    {
+      "id": "data-in-use",
+      "objective": "3.3",
+      "topic": "data-protection",
+      "type": "scenario",
+      "prompt": "A workload is processing a confidential record in memory. What protection fits this data state?",
+      "answer": "Limit access to the workload and consider process isolation or a suitable trusted execution environment."
+    },
+    {
+      "id": "token-mask-use",
+      "objective": "3.3",
+      "topic": "data-protection",
+      "type": "comparison",
+      "prompt": "How do tokenization and masking affect a service that must support future payment refunds?",
+      "answer": "A token can represent a record that an authorized service can resolve. Masking hides values from specific users or datasets."
+    },
+    {
+      "id": "digest-v-secrecy",
+      "objective": "3.3",
+      "topic": "data-protection",
+      "type": "comparison",
+      "prompt": "What does comparing a file with a trusted hash check?",
+      "answer": "It checks integrity. Where confidentiality is required, choose encryption and authorized key handling."
+    },
+    {
+      "id": "permission-v-segment",
+      "objective": "3.3",
+      "topic": "data-protection",
+      "type": "comparison",
+      "prompt": "How is limiting who can query a data store different from restricting which networks can reach it?",
+      "answer": "Permissions control identity and operation. Segmentation controls reachability between zones."
+    },
+    {
+      "id": "ha-dr-scope",
+      "objective": "3.4",
+      "topic": "resilience",
+      "type": "comparison",
+      "prompt": "How does high availability differ from disaster recovery?",
+      "answer": "HA aims to keep service operating through component failure. DR restores services after a significant disruption."
+    },
+    {
+      "id": "cluster-v-balance",
+      "objective": "3.4",
+      "topic": "resilience",
+      "type": "comparison",
+      "prompt": "What distinguishes a load balancer from clustered service nodes?",
+      "answer": "A load balancer distributes traffic to eligible backends. A cluster coordinates members for service delivery or failover."
+    },
+    {
+      "id": "site-readiness",
+      "objective": "3.4",
+      "topic": "resilience",
+      "type": "comparison",
+      "prompt": "How do hot, warm, and cold recovery sites differ?",
+      "answer": "A hot site is nearly ready. A warm site needs some setup or data restoration. A cold site provides facilities but needs substantial setup."
+    },
+    {
+      "id": "region-dependency",
+      "objective": "3.4",
+      "topic": "resilience",
+      "type": "scenario",
+      "prompt": "Two recovery sites rely on the same regional utility and network hub. What should a resilience review address?",
+      "answer": "Choose geographic and dependency separation to reduce the risk of a common regional outage."
+    },
+    {
+      "id": "platform-diversity",
+      "objective": "3.4",
+      "topic": "resilience",
+      "type": "comparison",
+      "prompt": "What benefit and cost can a multi-cloud recovery strategy introduce?",
+      "answer": "It can reduce dependence on one provider and adds work to keep identity, data, and recovery processes interoperable."
+    },
+    {
+      "id": "continuity-service",
+      "objective": "3.4",
+      "topic": "resilience",
+      "type": "scenario",
+      "prompt": "Staff temporarily use an approved manual process to serve clients while technology is restored. What is this supporting?",
+      "answer": "Continuity of operations."
+    },
+    {
+      "id": "capacity-staff",
+      "objective": "3.4",
+      "topic": "resilience",
+      "type": "term",
+      "prompt": "What should recovery capacity planning include beyond server hardware?",
+      "answer": "Staffing and skills, compute and network capacity, facilities, utilities, and other operational dependencies."
+    },
+    {
+      "id": "rto-rpo-focus",
+      "objective": "3.4",
+      "topic": "resilience",
+      "type": "comparison",
+      "prompt": "Which objective measures tolerated data loss, and which sets a target for service restoration?",
+      "answer": "RPO measures the tolerated loss in time. RTO measures the target time to restore the service."
+    },
+    {
+      "id": "offsite-copy",
+      "objective": "3.4",
+      "topic": "resilience",
+      "type": "scenario",
+      "prompt": "A fire could destroy a production system and the backup device beside it. What reduces that shared loss risk?",
+      "answer": "Maintain a protected offsite backup and verify that it restores successfully."
+    },
+    {
+      "id": "snapshot-independence",
+      "objective": "3.4",
+      "topic": "resilience",
+      "type": "term",
+      "prompt": "Why might a storage snapshot fail as the sole response to losing a storage array?",
+      "answer": "It may depend on the same storage or permissions as the source. Keep an independent tested backup."
+    },
+    {
+      "id": "replica-corruption",
+      "objective": "3.4",
+      "topic": "resilience",
+      "type": "scenario",
+      "prompt": "Corrupted writes spread to a synced standby. Why is a versioned independent backup still useful?",
+      "answer": "Replication may copy the corruption. A separate backup can provide a clean recovery point."
+    },
+    {
+      "id": "journal-point",
+      "objective": "3.4",
+      "topic": "resilience",
+      "type": "definition",
+      "prompt": "What records changes in order and can support recovery to a chosen time from a compatible base backup?",
+      "answer": "A transaction journal."
+    },
+    {
+      "id": "backup-key-availability",
+      "objective": "3.4",
+      "topic": "resilience",
+      "type": "scenario",
+      "prompt": "A restore team has encrypted backup media but no recovery key. What must the plan verify?",
+      "answer": "Protect and test authorized key recovery separately from the threatened infrastructure."
+    },
+    {
+      "id": "exercise-choice",
+      "objective": "3.4",
+      "topic": "resilience",
+      "type": "comparison",
+      "prompt": "How does a tabletop exercise differ from a technical failover test?",
+      "answer": "A tabletop walks through decisions and responsibilities. A failover test verifies that an alternate system can take over."
+    },
+    {
+      "id": "parallel-validation",
+      "objective": "3.4",
+      "topic": "resilience",
+      "type": "scenario",
+      "prompt": "A team runs the alternate and production systems simultaneously to compare results. Which testing approach is this?",
+      "answer": "Parallel processing."
+    },
+    {
+      "id": "ups-generator",
+      "objective": "3.4",
+      "topic": "resilience",
+      "type": "comparison",
+      "prompt": "Why pair a UPS with a generator?",
+      "answer": "A UPS supplies immediate short-term power. The generator supports longer operation once running, with adequate fuel and maintenance."
+    }
+  ],
+  "acronyms": [
+    {
+      "id": "csp",
+      "objective": "3.1",
+      "topic": "cloud",
+      "abbreviation": "CSP",
+      "expansion": "Cloud Service Provider",
+      "purpose": "Operates specified cloud services and infrastructure under a shared responsibility arrangement.",
+      "clue": "Which entity operates public cloud services and defines which layers it manages under a service agreement?",
+      "context": "in cloud architecture"
+    },
+    {
+      "id": "iaas",
+      "objective": "3.1",
+      "topic": "cloud",
+      "abbreviation": "IaaS",
+      "expansion": "Infrastructure as a Service",
+      "purpose": "Supplies virtualized infrastructure while customers generally operate guest OSs and workloads.",
+      "clue": "Which cloud model supplies virtual machines and networks for a team that wants to manage its own guest operating systems?"
+    },
+    {
+      "id": "paas",
+      "objective": "3.1",
+      "topic": "cloud",
+      "abbreviation": "PaaS",
+      "expansion": "Platform as a Service",
+      "purpose": "Supplies a managed application platform or runtime for customer-deployed application code.",
+      "clue": "Which cloud model provides a managed application runtime while the customer deploys and secures its own code?"
+    },
+    {
+      "id": "saas",
+      "objective": "3.1",
+      "topic": "cloud",
+      "abbreviation": "SaaS",
+      "expansion": "Software as a Service",
+      "purpose": "Provides a provider-operated application to customers who manage tenant access and data use.",
+      "clue": "Which cloud model delivers a complete provider-operated application with configurable customer tenants?"
+    },
+    {
+      "id": "ha",
+      "objective": "3.4",
+      "topic": "resilience",
+      "abbreviation": "HA",
+      "expansion": "High Availability",
+      "purpose": "Uses redundancy and failover design to keep services operating through defined component failures.",
+      "clue": "Which design goal keeps a service running when one of its redundant components fails?",
+      "context": "in infrastructure design"
+    },
+    {
+      "id": "dr",
+      "objective": "3.4",
+      "topic": "resilience",
+      "abbreviation": "DR",
+      "expansion": "Disaster Recovery",
+      "purpose": "Plans and performs restoration of services and data after a major disruption.",
+      "clue": "Which activity focuses on restoring technology and data after a major disruption?",
+      "context": "in business recovery"
+    },
+    {
+      "id": "coop",
+      "objective": "3.4",
+      "topic": "resilience",
+      "abbreviation": "COOP",
+      "expansion": "Continuity of Operations",
+      "purpose": "Keeps essential functions operating during disruption through alternative staffing, facilities, technology, or workflows.",
+      "clue": "Which discipline focuses on continuing essential functions during an outage even if a temporary manual workflow is needed?",
+      "aliases": {
+        "expansion": [
+          "Continuity of Operations Plan",
+          "Continuity of Operation Planning",
+          "Continuity of Operations Planning"
+        ]
+      }
+    },
+    {
+      "id": "ups",
+      "objective": "3.4",
+      "topic": "resilience",
+      "abbreviation": "UPS",
+      "expansion": "Uninterruptible Power Supply",
+      "purpose": "Provides immediate temporary power or allows a controlled shutdown when utility power fails.",
+      "clue": "Which device provides immediate backup power while a generator starts or systems shut down?"
+    },
+    {
+      "id": "rto",
+      "objective": "3.4",
+      "topic": "resilience",
+      "abbreviation": "RTO",
+      "expansion": "Recovery Time Objective",
+      "purpose": "Sets the target elapsed time to restore a disrupted service.",
+      "clue": "Which objective says an application should be restored within two hours of an outage?"
+    },
+    {
+      "id": "rpo",
+      "objective": "3.4",
+      "topic": "resilience",
+      "abbreviation": "RPO",
+      "expansion": "Recovery Point Objective",
+      "purpose": "Sets the acceptable data loss in time, measured backward from an interruption.",
+      "clue": "Which objective says losing more than fifteen minutes of work after an outage is unacceptable?"
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "customer-boundary",
+      "answer": "iaas",
+      "options": [
+        "iaas",
+        "paas",
+        "saas"
+      ],
+      "prompt": "Which model lets a customer install and maintain its own guest operating system on rented compute?",
+      "explanation": "IaaS supplies infrastructure for customer-managed guests. PaaS manages the runtime, and SaaS provides a managed application."
+    },
+    {
+      "id": "runtime-boundary",
+      "answer": "paas",
+      "options": [
+        "iaas",
+        "paas",
+        "saas"
+      ],
+      "prompt": "Which model gives a developer a provider-managed runtime for an application the developer deploys?",
+      "explanation": "PaaS supplies the runtime. IaaS generally leaves the OS and runtime to the customer, and SaaS provides the application."
+    },
+    {
+      "id": "time-v-point",
+      "answer": "rpo",
+      "options": [
+        "rpo",
+        "rto",
+        "dr"
+      ],
+      "prompt": "Which objective governs the maximum acceptable age of recovered data after a disruption?",
+      "explanation": "RPO measures tolerated lost data in time. RTO measures the target time to restore service, and DR describes restoration work."
+    },
+    {
+      "id": "continue-v-restore",
+      "answer": "coop",
+      "options": [
+        "coop",
+        "dr",
+        "ha"
+      ],
+      "prompt": "Which discipline keeps essential work functioning during a major outage even if staff must use a temporary alternate process?",
+      "explanation": "COOP covers continuing essential functions. DR restores systems and data, while HA keeps designed services available through component failures."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "guest-maintenance",
+      "objective": "3.1",
+      "prompt": "A business rents cloud VMs for a custom tool. Its agreement assigns guest maintenance to the customer. Which action addresses an overdue guest patch?",
+      "explanation": "The responsibility matrix and agreed service assign this work to the customer. Hypervisor maintenance and guest OS patching are separate.",
+      "answers": [
+        "The customer schedules and validates the guest update under its change process"
+      ],
+      "distractors": [
+        "The customer waits for a physical host update to patch the guest automatically",
+        "The provider’s application team rewrites the customer’s tool",
+        "The customer changes the SaaS tenant retention setting"
+      ]
+    },
+    {
+      "id": "container-boundary",
+      "objective": "3.1",
+      "prompt": "Several containers share a worker. The team is evaluating an OS-level isolation risk. Which common architectural property matters most?",
+      "explanation": "Typical containers share a host kernel, making host protections and workload separation important. VMs ordinarily run their own guest kernels.",
+      "answers": [
+        "The containers share the worker’s kernel"
+      ],
+      "distractors": [
+        "Every container has its own guest kernel",
+        "Container images replace all need for host patching",
+        "The worker cannot run more than one trust level at a time"
+      ]
+    },
+    {
+      "id": "serverless-identity",
+      "objective": "3.1",
+      "prompt": "A provider manages the runtime for an event-driven function. The function can currently read every customer record but only needs one report. Who should narrow that access?",
+      "explanation": "Serverless abstracts infrastructure. The workload’s identity and data access still need customer control.",
+      "answers": [
+        "The customer team responsible for the function’s identity and permissions"
+      ],
+      "distractors": [
+        "The provider’s facilities team as sole owner of every security control",
+        "The users who receive the completed report",
+        "An unrelated business continuity vendor"
+      ]
+    },
+    {
+      "id": "data-location-policy",
+      "objective": "3.3",
+      "prompt": "An organization requires an approved storage region for sensitive legal records. Production meets the rule, but backups are created by a managed service. What should the team validate?",
+      "explanation": "Backup and replica locations can differ from primary storage. Encryption protects content and does not determine where it resides.",
+      "answers": [
+        "Where backup copies and replicas actually reside and whether their settings enforce the restriction"
+      ],
+      "distractors": [
+        "That the portal shows the local office time zone",
+        "That the backup uses a publicly resolvable domain name",
+        "Only that the production system encrypts its primary volume"
+      ]
+    },
+    {
+      "id": "regional-access",
+      "objective": "3.3",
+      "prompt": "A protected workload decrypts records to calculate a total. Which control directly limits exposure while it processes the records?",
+      "explanation": "Records are in use during the computation. Storage encryption and TLS protect different stages of the data flow.",
+      "answers": [
+        "Restrict the workload’s identity and isolate execution according to the policy for data in use"
+      ],
+      "distractors": [
+        "Encrypt only the archived copies",
+        "Use TLS only between unrelated services",
+        "Publish a hash of the data without changing workload access"
+      ]
+    },
+    {
+      "id": "masked-support",
+      "objective": "3.3",
+      "prompt": "Support needs to verify the last four digits of an identifier, but its users should never see the rest. What fits this display requirement?",
+      "explanation": "Masking makes only the approved portion visible to support. Transport encryption alone does not limit what the authorized user sees.",
+      "answers": [
+        "Mask the restricted portion in the support view"
+      ],
+      "distractors": [
+        "Grant support users direct access to the complete records",
+        "Substitute a public unkeyed digest for every authorized view of the identifier",
+        "Encrypt transport while continuing to display every digit"
+      ]
+    },
+    {
+      "id": "capacity-failover",
+      "objective": "3.4",
+      "prompt": "A service has two healthy sites, but the alternate site can serve only half the required load when the primary fails. What addresses this gap?",
+      "explanation": "Availability depends on actual recovery capacity and staffing, not the site label. A load test verifies it under realistic conditions.",
+      "answers": [
+        "Plan and test reserve compute, network, and support capacity for the required load"
+      ],
+      "distractors": [
+        "Add a second hostname pointing to the same insufficient capacity",
+        "Increase backup frequency alone",
+        "Re-label the alternate site as hot without changes"
+      ]
+    },
+    {
+      "id": "restore-corruption",
+      "objective": "3.4",
+      "prompt": "A database is replicated continuously. Incorrect writes have reached both instances. What provides the best path to recover valid data from before the writes?",
+      "explanation": "Replicas can contain the same corruption. A tested base backup and compatible journal can recover a state before it occurred.",
+      "answers": [
+        "Restore from a verified independent backup and use a suitable journal to reach a clean point"
+      ],
+      "distractors": [
+        "Fail over to the replica without checking its contents",
+        "Increase replication throughput to copy the changes faster",
+        "Reboot the two instances and assume the records will return"
+      ]
+    },
+    {
+      "id": "readiness-tier",
+      "objective": "3.4",
+      "prompt": "A recovery location has hardware and connectivity installed but needs data restoration and setup before its service can run. How should it be classified?",
+      "explanation": "A warm site has partial readiness. A hot site is almost immediately usable, and a cold site needs more extensive provisioning.",
+      "answers": [
+        "Warm site"
+      ],
+      "distractors": [
+        "Hot site",
+        "Cold site",
+        "Active-active primary site"
+      ]
+    },
+    {
+      "id": "point-versus-time",
+      "objective": "3.4",
+      "prompt": "Operations can tolerate losing at most 15 minutes of changes and wants service running within two hours. Which mapping is correct?",
+      "explanation": "RPO concerns how far back recovered data can be. RTO concerns how long service restoration should take.",
+      "answers": [
+        "RPO 15 minutes and RTO two hours"
+      ],
+      "distractors": [
+        "RTO 15 minutes and RPO two hours",
+        "Both are two-hour RPOs",
+        "Both are 15-minute RTOs"
+      ]
+    },
+    {
+      "id": "alternate-power",
+      "objective": "3.4",
+      "prompt": "A facility’s generator needs time to start after utility power fails. What keeps equipment running through the gap?",
+      "explanation": "The UPS supplies immediate temporary power. A transfer switch chooses a ready power source without storing enough energy to bridge the gap on its own.",
+      "answers": [
+        "A properly sized UPS"
+      ],
+      "distractors": [
+        "A backup of the network configuration",
+        "An alternate DNS record",
+        "An automatic transfer switch by itself"
+      ]
+    },
+    {
+      "id": "validate-parallel",
+      "objective": "3.4",
+      "prompt": "An operations team wants to verify alternate-system outputs under representative load before switching production to it. Which test meets that goal?",
+      "explanation": "Parallel processing lets the team compare real outputs and capacity. A tabletop validates coordination without proving technical results.",
+      "answers": [
+        "Process representative work in parallel and compare the two systems’ outputs"
+      ],
+      "distractors": [
+        "Only discuss responsibilities in a tabletop",
+        "Remove production before validating alternate output",
+        "Check only whether the alternate server responds to a ping"
+      ]
+    }
+  ],
+  "sources": []
+}
