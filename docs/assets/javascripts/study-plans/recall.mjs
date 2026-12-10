@@ -8,12 +8,46 @@ export const acronymModes = {
   typed: 'Typed recall'
 };
 
-export function matchesAcronym(question, value) {
-  const normalize = question.format === 'abbreviation'
+function normalizer(format) {
+  return format === 'abbreviation'
     ? text => text.normalize('NFKC').toLowerCase().replace(/[.\s‐‑–—-]+/g, '')
     : text => text.normalize('NFKC').toLowerCase().replace(/&/g, ' and ')
       .replace(/[.'’]/g, '').replace(/[,()\s‐‑–—-]+/g, ' ').trim();
+}
+
+export function matchesAcronym(question, value) {
+  const normalize = normalizer(question.format);
   return question.answers.some(answer => normalize(answer) === normalize(value));
+}
+
+export function acronymEntries(plan, sessions, reference) {
+  const entries = plan.days.flatMap(({ number }) =>
+    (sessions.get(number)?.acronyms || []).map(item => ({ ...item, day: number })));
+  if (!reference) return entries;
+
+  const labels = new Map();
+  for (const [abbreviation, ids] of Object.entries(reference.official)) {
+    for (const id of ids) labels.set(id, [...(labels.get(id) || []), abbreviation]);
+  }
+  const annex = reference.entries.map(entry => ({
+    ...entry, day: 'reference', clue: 'Which acronym matches this purpose? ' + entry.purpose
+  }));
+  const normalize = normalizer('abbreviation');
+  return [...entries, ...annex].map(entry => {
+    const published = labels.get(entry.id) || [];
+    const alternateLabels = published.filter(label => normalize(label) !== normalize(entry.abbreviation));
+    const origin = published.length ? 'Published acronym list' : reference.objectiveTerms.includes(entry.id) ? 'Objective terminology' : 'Supplemental';
+    return {
+      ...entry,
+      context: entry.context || reference.contexts[entry.id],
+      origin,
+      alternateLabels,
+      aliases: {
+        expansion: [...(entry.aliases?.expansion || []), ...(reference.expansionAliases?.[entry.id] || [])],
+        abbreviation: [...(entry.aliases?.abbreviation || []), ...alternateLabels]
+      }
+    };
+  });
 }
 
 export function acronymQuestions(entries, comparisons, pool, mode) {
@@ -22,14 +56,10 @@ export function acronymQuestions(entries, comparisons, pool, mode) {
     const explanation = abbreviation + ' means ' + expansion + '. ' + purpose;
     function question(id, prompt, format, typed = false) {
       const answer = format === 'expansion' ? expansion : abbreviation;
-      const related = shuffle(pool.filter(other => other.id !== entry.id))
-        .sort((a, b) => Number(b.topic === entry.topic) - Number(a.topic === entry.topic));
-      const field = format === 'expansion' ? 'expansion' : 'abbreviation';
-      const distractors = [...new Set(related.map(other => other[field]).filter(value => value !== answer))];
+      const answers = [answer, ...(entry.aliases?.[format] || [])];
+      const choices = typed ? [] : multipleChoice(entry, pool, format, answers);
       return {
-        id, entry, prompt, explanation, format, typed, answer,
-        answers: [answer, ...(entry.aliases?.[format] || [])],
-        choices: typed ? [] : shuffle([answer, ...distractors.slice(0, 3)])
+        id, entry, prompt, explanation, format, typed, answer, answers, choices
       };
     }
     const expansionPrompt = 'What does ' + abbreviation + (entry.context ? ' mean ' + entry.context + '?' : ' stand for?');
@@ -56,4 +86,20 @@ export function acronymQuestions(entries, comparisons, pool, mode) {
     }
   }
   return shuffle(questions);
+}
+
+function multipleChoice(entry, pool, format, answers) {
+  const normalize = normalizer(format);
+  const used = new Set(answers.map(normalize));
+  const related = shuffle(pool).sort((a, b) => Number(b.topic === entry.topic) - Number(a.topic === entry.topic));
+  const choices = [answers[0]];
+  for (const candidate of related) {
+    const value = format === 'expansion' ? candidate.expansion : candidate.abbreviation;
+    const key = normalize(value);
+    if (used.has(key)) continue;
+    used.add(key);
+    choices.push(value);
+    if (choices.length === 4) break;
+  }
+  return shuffle(choices);
 }

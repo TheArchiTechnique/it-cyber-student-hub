@@ -1,0 +1,639 @@
+{
+  "minutes": {
+    "reading": 20,
+    "cards": 15,
+    "acronyms": 15,
+    "quiz": 30,
+    "application": 10
+  },
+  "review": [
+    {
+      "objective": "1.1",
+      "title": "Select controls and cryptography by purpose",
+      "text": "Describe the desired security outcome, trace how access is enforced, and choose the cryptographic property the task requires. Include validation and recovery when changing controls.",
+      "table": {
+        "caption": "General Security Concepts comparisons",
+        "headers": [
+          "Compare",
+          "Distinguishing decision"
+        ],
+        "rows": [
+          [
+            "Preventive · Detective · Corrective",
+            "Prevent stops an action, detect makes it visible, and correct restores or repairs after it occurs."
+          ],
+          [
+            "Authentication · Authorization",
+            "Establish identity first, then decide what actions that identity may perform."
+          ],
+          [
+            "Symmetric · Asymmetric encryption",
+            "Symmetric uses a shared secret. Supported asymmetric schemes use a public/private key pair."
+          ],
+          [
+            "Encryption · Hashing · Digital signatures",
+            "Encryption protects confidentiality, a trusted digest supports an integrity check, and a verified signature binds integrity to a trusted signing key."
+          ]
+        ]
+      }
+    },
+    {
+      "objective": "2.1",
+      "title": "Read the evidence and choose a response",
+      "text": "Identify the exposure path, distinguish observed evidence from conclusions, and select the control that addresses the weakness or reduces its impact.",
+      "table": {
+        "caption": "Threats, Vulnerabilities, and Mitigations comparisons",
+        "headers": [
+          "Compare",
+          "Distinguishing decision"
+        ],
+        "rows": [
+          [
+            "Threat · Vulnerability · Risk",
+            "A threat can cause harm. A vulnerability is a weakness. Risk considers likelihood and impact."
+          ],
+          [
+            "Virus · Worm · Trojan",
+            "A virus depends on a host object, a worm spreads independently, and a Trojan hides an unapproved function in seemingly useful software."
+          ],
+          [
+            "SQL injection · XSS · CSRF",
+            "Check where instructions, scripts, or unwanted authorized requests were processed."
+          ],
+          [
+            "Indicator · Confirmed compromise",
+            "Correlate independent evidence before treating a clue as proof."
+          ]
+        ]
+      }
+    },
+    {
+      "objective": "3.1",
+      "title": "Protect connectivity, data, and service availability",
+      "text": "Assign ownership across architecture layers, choose where control must take effect, and test recovery assumptions against an actual loss scenario.",
+      "table": {
+        "caption": "Security Architecture comparisons",
+        "headers": [
+          "Compare",
+          "Distinguishing decision"
+        ],
+        "rows": [
+          [
+            "IDS · IPS",
+            "Use an IDS to observe and alert. An inline IPS can also enforce a block."
+          ],
+          [
+            "WAF · NGFW",
+            "A WAF examines HTTP for web application protection. An NGFW enforces broader application-aware network policy."
+          ],
+          [
+            "Masking · Tokenization",
+            "Mask to limit the displayed value. Tokenize when workflows need a surrogate linked through an approved mechanism."
+          ],
+          [
+            "High availability · Disaster recovery",
+            "Keep service available during component failure. Recover trusted service after a larger disruption."
+          ],
+          [
+            "RTO · RPO",
+            "RTO targets restoration time. RPO sets tolerated data loss measured backward in time."
+          ]
+        ]
+      }
+    },
+    {
+      "objective": "4.1",
+      "title": "Choose the right evidence and enterprise control",
+      "text": "Establish a baseline, validate findings with local evidence, and decide which step or technology changes the outcome. Include verification of administrative actions and restored service.",
+      "table": {
+        "caption": "Security Operations comparisons",
+        "headers": [
+          "Compare",
+          "Distinguishing decision"
+        ],
+        "rows": [
+          [
+            "SIEM · SOAR",
+            "SIEM aggregates and correlates events. SOAR coordinates security response actions and workflows."
+          ],
+          [
+            "EDR · XDR",
+            "EDR centers on endpoint activity. XDR integrates detection and response across sources."
+          ],
+          [
+            "SAML · OAuth · OIDC",
+            "Recognize federation assertions, scoped API authorization, and authentication with ID tokens respectively."
+          ],
+          [
+            "DAC · MAC · RBAC · ABAC",
+            "Distinguish owner discretion, mandatory labels, job roles, and policy attributes."
+          ],
+          [
+            "CVE · CVSS",
+            "A CVE ID names a vulnerability. CVSS describes technical severity."
+          ],
+          [
+            "False positive · False negative",
+            "A false positive flags an absent issue. A false negative misses a real one."
+          ],
+          [
+            "SPF · DKIM · DMARC",
+            "Check the authorized sending host, signature integrity, and alignment with the visible From domain."
+          ],
+          [
+            "Containment · Eradication",
+            "Contain to limit harm now. Eradicate to remove footholds and remediate the relevant cause."
+          ]
+        ]
+      }
+    },
+    {
+      "objective": "5.1",
+      "title": "Choose and justify a governance or risk decision",
+      "text": "Use the requirements, evidence, business impact, and accountable role to explain the appropriate action. Check assumptions before accepting a loss estimate or applying a control.",
+      "table": {
+        "caption": "Security Program Management and Oversight comparisons",
+        "headers": [
+          "Compare",
+          "Distinguishing decision"
+        ],
+        "rows": [
+          [
+            "Policy · Standard · Procedure",
+            "Policy directs. A standard states a mandatory requirement. A procedure specifies the steps."
+          ],
+          [
+            "SLE · ARO · ALE",
+            "Use loss per event and events per year to estimate annual loss."
+          ],
+          [
+            "Accept · Avoid · Mitigate · Transfer",
+            "Retain approved risk, stop the activity, reduce exposure, or shift defined consequences."
+          ],
+          [
+            "SLA · SOW · NDA",
+            "Distinguish measurable service levels, project deliverables, and confidentiality."
+          ],
+          [
+            "Audit · Attestation",
+            "An audit examines evidence against criteria. An attestation records a formal assertion."
+          ]
+        ]
+      }
+    }
+  ],
+  "cards": [],
+  "acronyms": [],
+  "comparisons": [],
+  "quiz": [
+    {
+      "id": "final-physical-boundary",
+      "objective": "1.1",
+      "prompt": "A loading area uses barriers to stop vehicles from reaching a wall that protects network equipment. How is the barrier classified?",
+      "explanation": "A barrier is a physical control and its direct function is to prevent access.",
+      "answers": [
+        "Physical and preventive"
+      ],
+      "distractors": [
+        "Operational and detective",
+        "Technical and corrective",
+        "Managerial and directive"
+      ]
+    },
+    {
+      "id": "final-session-decision",
+      "objective": "1.2",
+      "prompt": "A trusted user asks for a file from a device that just fell out of compliance. Which Zero Trust role applies the policy decision to the connection?",
+      "explanation": "The enforcement point permits or blocks the connection. The engine decides and the administrator coordinates the instructions.",
+      "answers": [
+        "Policy enforcement point"
+      ],
+      "distractors": [
+        "Policy engine alone",
+        "Certificate authority",
+        "Accounting service"
+      ]
+    },
+    {
+      "id": "final-change-gate",
+      "objective": "1.3",
+      "prompt": "A network change has an approved maintenance window but no way to restore service if the new routing policy fails. What is missing?",
+      "explanation": "The backout plan establishes when and how to return to the known-good state.",
+      "answers": [
+        "A tested backout plan with a rollback trigger"
+      ],
+      "distractors": [
+        "An additional weekly inventory report",
+        "A broader traffic allow rule",
+        "A change in policy ownership only"
+      ]
+    },
+    {
+      "id": "final-signature-trust",
+      "objective": "1.4",
+      "prompt": "A team must verify that a public archive has the original publisher’s content and may distribute it freely. Which mechanism meets both requirements?",
+      "explanation": "A signature supports verification of integrity and origin while the archive can remain readable.",
+      "answers": [
+        "A digital signature validated with the publisher’s trusted public key"
+      ],
+      "distractors": [
+        "Encryption using a shared disclosure key",
+        "An unsigned hash stored alongside the same archive",
+        "Masking part of the public data"
+      ]
+    },
+    {
+      "id": "final-actor-evidence",
+      "objective": "2.1",
+      "prompt": "An intrusion used a stolen employee identity. What does this establish about the actor?",
+      "explanation": "Credentials identify the account in use. Device, session, and other evidence are needed to attribute activity.",
+      "answers": [
+        "A valid identity was used and its operator still needs corroboration"
+      ],
+      "distractors": [
+        "The legitimate employee was confirmed to be the actor",
+        "A nation-state was the likely sponsor solely because login succeeded",
+        "The actor’s primary motive was established as financial"
+      ]
+    },
+    {
+      "id": "final-fraud-channel",
+      "objective": "2.2",
+      "prompt": "A project manager gets a phone call from an unfamiliar number asking for urgent credentials. What technique best fits the communication channel?",
+      "explanation": "Vishing is voice-based phishing. Verify the request through an established channel.",
+      "answers": [
+        "Vishing"
+      ],
+      "distractors": [
+        "Smishing",
+        "Watering hole",
+        "Typosquatting"
+      ]
+    },
+    {
+      "id": "final-weakness-boundary",
+      "objective": "2.3",
+      "prompt": "A guest unexpectedly changes data outside the isolation boundary enforced by the virtual platform. Which weakness should be investigated?",
+      "explanation": "VM escape crosses a guest isolation boundary and can affect the host or other isolated workloads.",
+      "answers": [
+        "Virtual machine escape"
+      ],
+      "distractors": [
+        "Password spraying",
+        "A static code analysis false positive",
+        "A public cloud retention exception"
+      ]
+    },
+    {
+      "id": "final-malware-movement",
+      "objective": "2.4",
+      "prompt": "Several systems exhibit the same harmful activity after contacting peers, without a shared executable opened by staff. Which behavior fits the evidence?",
+      "explanation": "Self-propagation between systems is characteristic of a worm. Corroborate the path with network and endpoint data.",
+      "answers": [
+        "Worm propagation"
+      ],
+      "distractors": [
+        "A file virus that depends on execution of a host file",
+        "An independently placed physical keylogger",
+        "An inventory of bundled bloatware"
+      ]
+    },
+    {
+      "id": "final-malicious-v-valid",
+      "objective": "2.4",
+      "prompt": "A login alert shows a user in two distant regions minutes apart. Which step supports an evidence-based assessment?",
+      "explanation": "Apparent travel can result from network routing or location estimates. Independent session data improves confidence.",
+      "answers": [
+        "Compare device, timestamp, and approved VPN exit data before attributing the sessions"
+      ],
+      "distractors": [
+        "Treat the location mismatch alone as proof of credential theft",
+        "Use a vulnerability severity score in place of session evidence",
+        "Change the alert to report success for all remote sessions"
+      ]
+    },
+    {
+      "id": "final-bounded-exposure",
+      "objective": "2.5",
+      "prompt": "A vulnerable service cannot be patched safely this week. It only needs to accept traffic from one application. What mitigation fits the interim need?",
+      "explanation": "Narrow segmentation lowers exposure while preserving the required path and evidence. Patch when safely possible.",
+      "answers": [
+        "Restrict access to the application using segmentation and monitor the service"
+      ],
+      "distractors": [
+        "Allow access from all trusted departments until patching",
+        "Disable logging to avoid interruptions",
+        "Take the service permanently offline without assessing operational requirements"
+      ]
+    },
+    {
+      "id": "final-managed-runtime",
+      "objective": "3.1",
+      "prompt": "A provider owns the runtime of a managed platform, while its customer deploys the application. Which responsibility remains with the customer?",
+      "explanation": "Shared responsibility depends on the service contract. The customer still controls its application and data.",
+      "answers": [
+        "Secure the application’s code, permissions, and allowed data"
+      ],
+      "distractors": [
+        "Maintain the provider’s physical power supply",
+        "Patch every provider-managed hypervisor",
+        "Operate the provider’s regional network switches"
+      ]
+    },
+    {
+      "id": "final-inline-placement",
+      "objective": "3.2",
+      "prompt": "A network team needs alerts about matching traffic, but the equipment must not interrupt forwarding if the inspection system fails. What placement fits?",
+      "explanation": "A passive sensor reads a copy and sits outside the forwarding path. It can alert while traffic continues.",
+      "answers": [
+        "Passive IDS using copied traffic"
+      ],
+      "distractors": [
+        "Inline IPS with fail-closed behavior",
+        "Proxy inline as the only route",
+        "Gateway configured to drop traffic when the monitor fails"
+      ]
+    },
+    {
+      "id": "final-sensitive-surrogate",
+      "objective": "3.3",
+      "prompt": "A company needs to store a surrogate payment value that an authorized service can resolve for a refund. Which technique meets the requirement?",
+      "explanation": "Tokenization substitutes a value that an approved mechanism may resolve. Masking primarily changes what is visible.",
+      "answers": [
+        "Tokenization"
+      ],
+      "distractors": [
+        "Display masking",
+        "A public unsalted hash",
+        "An open ledger entry"
+      ]
+    },
+    {
+      "id": "final-restoration-test",
+      "objective": "3.4",
+      "prompt": "A storage replica immediately copies corrupted writes from the primary. Which control best supports restoring data from before the event?",
+      "explanation": "Independent recovery copies preserve earlier states. Replication can propagate corruption.",
+      "answers": [
+        "A verified independent backup with an appropriate recovery point"
+      ],
+      "distractors": [
+        "A second synchronous replica that copies the same writes",
+        "A health check that restarts the application",
+        "A higher load-balancing limit"
+      ]
+    },
+    {
+      "id": "final-recovery-constraints",
+      "objective": "3.4",
+      "prompt": "A service must restore within 90 minutes and can lose no more than 10 minutes of data. What should the recovery design target?",
+      "explanation": "RTO is the restoration target. RPO expresses the maximum tolerated data loss in time.",
+      "answers": [
+        "RTO 90 minutes and RPO 10 minutes"
+      ],
+      "distractors": [
+        "RPO 90 minutes and RTO 10 minutes",
+        "MTBF 90 minutes and RTO 10 minutes",
+        "RPO and RTO both 90 minutes"
+      ]
+    },
+    {
+      "id": "final-baseline-pilot",
+      "objective": "4.1",
+      "prompt": "An operating system baseline disables a port required by one essential application. What should the team do before deployment?",
+      "explanation": "A pilot and narrow exception preserve required behavior and support secure baseline management.",
+      "answers": [
+        "Pilot and validate a scoped rule or approved exception with the application owner"
+      ],
+      "distractors": [
+        "Remove the baseline from every system permanently",
+        "Deploy fleet-wide and test only after the change",
+        "Expose all ports for all production workloads"
+      ]
+    },
+    {
+      "id": "final-asset-retirement",
+      "objective": "4.2",
+      "prompt": "A department retires equipment that stored restricted information and requires a verified disposal record. Which evidence meets the need?",
+      "explanation": "Disposal evidence should tie the method and successful result to the identifiable asset.",
+      "answers": [
+        "An asset-linked record of the approved sanitization and verified outcome"
+      ],
+      "distractors": [
+        "A software purchase receipt",
+        "An inventory entry showing only the new owner",
+        "A photo showing the workstation was unplugged"
+      ]
+    },
+    {
+      "id": "final-triage-exposure",
+      "objective": "4.3",
+      "prompt": "A reachable production system is vulnerable and has corroborated exploitation indicators. An isolated training device has a higher severity score. Which should be prioritized?",
+      "explanation": "Severity and identifiers are inputs. Actual exposure, exploitation evidence, and business impact inform priority.",
+      "answers": [
+        "Investigate and remediate the reachable production issue first based on exposure and impact"
+      ],
+      "distractors": [
+        "Always prioritize the highest score regardless of context",
+        "Close the production issue because its score is lower",
+        "Treat both issues as equal because each has a CVE ID"
+      ]
+    },
+    {
+      "id": "final-correlation-tool",
+      "objective": "4.4",
+      "prompt": "An analyst must find related authentication and endpoint events across several systems. Which tool fits the investigation?",
+      "explanation": "A SIEM aggregates and correlates event data across sources for investigation.",
+      "answers": [
+        "SIEM"
+      ],
+      "distractors": [
+        "A sole power alarm",
+        "A benchmark document",
+        "A standalone media sanitization report"
+      ]
+    },
+    {
+      "id": "final-mail-alignment",
+      "objective": "4.5",
+      "prompt": "A message has an aligned passing DKIM signature but fails SPF after forwarding. What outcome is possible?",
+      "explanation": "A passing aligned DKIM identity can satisfy DMARC even when SPF fails.",
+      "answers": [
+        "DMARC can pass because a passing DKIM identity aligns with the visible From domain"
+      ],
+      "distractors": [
+        "DMARC always fails if SPF fails",
+        "The message cannot be delivered if it has any DKIM result",
+        "DKIM must be replaced with SSH for forwarded email"
+      ]
+    },
+    {
+      "id": "final-grant-attributes",
+      "objective": "4.6",
+      "prompt": "A reviewer may access a case only when the case and employee region match and the endpoint is managed. Which model matches the decision?",
+      "explanation": "The decision evaluates employee, resource, and device attributes, rather than depending on one role or ownership.",
+      "answers": [
+        "Attribute-based access control"
+      ],
+      "distractors": [
+        "Role-based access control using only a job role",
+        "Owner-based discretionary access alone",
+        "Mandatory label policy based solely on clearance"
+      ]
+    },
+    {
+      "id": "final-workflow-retry",
+      "objective": "4.7",
+      "prompt": "A conditioned playbook creates tickets from verified alerts. An integration times out after submitting a ticket. Which behavior reduces operational risk?",
+      "explanation": "A retry should preserve the intended single outcome and make failures visible through escalation.",
+      "answers": [
+        "Check whether the ticket already exists and resume or escalate under the approved workflow"
+      ],
+      "distractors": [
+        "Create new tickets repeatedly without checking results",
+        "Disable authentication for the ticket interface",
+        "Mark the alert fully remediated because the call failed"
+      ]
+    },
+    {
+      "id": "final-contain-next",
+      "objective": "4.8",
+      "prompt": "A compromised endpoint continues causing harmful activity on the network while investigation proceeds. Which response directly reduces ongoing spread?",
+      "explanation": "Containment limits immediate damage and can occur alongside analysis and preservation.",
+      "answers": [
+        "Apply approved containment and preserve relevant evidence"
+      ],
+      "distractors": [
+        "Treat restoration as complete before limiting the activity",
+        "Hold the lessons-learned meeting before any action",
+        "Close analysis because the endpoint is known"
+      ]
+    },
+    {
+      "id": "final-logs-best-source",
+      "objective": "4.9",
+      "prompt": "A firewall shows bytes sent after a reported account export. Which next evidence would best link the transfer to a particular export?",
+      "explanation": "A firewall shows permitted traffic and volume. Application and transfer records can link specific operations.",
+      "answers": [
+        "Application audit and transfer records sharing transaction identifiers"
+      ],
+      "distractors": [
+        "An uptime dashboard without activity details",
+        "A list of CVEs on the originating system",
+        "A link-state trap from an unrelated edge device"
+      ]
+    },
+    {
+      "id": "final-mandatory-doc",
+      "objective": "5.1",
+      "prompt": "Leadership’s policy requires secure data transport. Which document should state the mandatory protocols and minimum requirements?",
+      "explanation": "A standard makes a policy measurable by setting technical requirements.",
+      "answers": [
+        "An encryption standard"
+      ],
+      "distractors": [
+        "An optional guideline about passwords",
+        "A security incident timeline",
+        "A signed acknowledgement with no technical limits"
+      ]
+    },
+    {
+      "id": "final-annual-loss",
+      "objective": "5.2",
+      "prompt": "A service worth $80,000 could lose 30% of its value per event. One event is expected every two years. What is the estimated ALE?",
+      "explanation": "SLE is $80,000 × 0.30 = $24,000. ARO is 0.5, so ALE is $24,000 × 0.5 = $12,000 per year.",
+      "answers": [
+        "$12,000 per year"
+      ],
+      "distractors": [
+        "$24,000 per year",
+        "$40,000 per year",
+        "$48,000 per year"
+      ]
+    },
+    {
+      "id": "final-vendor-scope",
+      "objective": "5.3",
+      "prompt": "A master agreement is signed. The customer now needs milestones, acceptance criteria, and project-specific work. Which document fits?",
+      "explanation": "The SOW sets scope and deliverables for the particular engagement.",
+      "answers": [
+        "Statement of work"
+      ],
+      "distractors": [
+        "Service-level agreement covering uptime only",
+        "Non-disclosure agreement",
+        "A general statement of shared intentions"
+      ]
+    },
+    {
+      "id": "final-data-rights",
+      "objective": "5.4",
+      "prompt": "An erasure request reaches the service desk. One relevant set of records may have a required retention period. What action fits?",
+      "explanation": "Erasure scope and retention depend on applicable policy and law. Follow the authorized process before deleting records.",
+      "answers": [
+        "Route the scoped request to the authorized privacy process for evaluation"
+      ],
+      "distractors": [
+        "Delete all records before checking retention",
+        "Archive the request as automatically denied",
+        "Ask the processor to decide the organization’s purpose and retention obligations"
+      ]
+    },
+    {
+      "id": "final-audit-evidence",
+      "objective": "5.5",
+      "prompt": "A committee wants evidence that a process met specific criteria throughout the past year. Which option supplies the needed evidence?",
+      "explanation": "An audit evaluates evidence against defined criteria for a stated period. The other records do not provide that assurance.",
+      "answers": [
+        "An appropriately scoped independent audit based on records from the period"
+      ],
+      "distractors": [
+        "A manager’s acceptance of a new policy",
+        "An unverified vendor statement about the current day",
+        "A single training completion report with no control evidence"
+      ]
+    },
+    {
+      "id": "final-training-feedback",
+      "objective": "5.6",
+      "prompt": "A phishing exercise shows that few recipients use the report button even when they spot the suspicious message. What is the best improvement?",
+      "explanation": "Practice and measure the precise behavior that requires improvement.",
+      "answers": [
+        "Practice the approved reporting process and measure reporting in the next exercise"
+      ],
+      "distractors": [
+        "Track only training attendance and ignore report behavior",
+        "Use user lockouts to reduce the amount of reporting",
+        "Replace reporting guidance with more technical detail about intrusion tools"
+      ]
+    }
+  ],
+  "sources": [],
+  "comprehensive": {
+    "checklist": [
+      [
+        "review",
+        "I finished the instructional review and revisited the domains where I needed more practice."
+      ],
+      [
+        "domains",
+        "I can explain key security decisions across all five domains."
+      ],
+      [
+        "acronyms",
+        "I can recognize and expand relevant acronyms and explain their purpose."
+      ],
+      [
+        "distinctions",
+        "I can distinguish similar technologies and interpret a security scenario from its evidence."
+      ],
+      [
+        "calculations",
+        "I can calculate and interpret SLE, ARO, and ALE."
+      ],
+      [
+        "misses",
+        "I reviewed missed practice items and identified objectives for additional study."
+      ]
+    ]
+  }
+}

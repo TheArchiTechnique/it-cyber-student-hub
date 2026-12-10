@@ -1,0 +1,2761 @@
+{
+  "official": {
+    "AAA": [
+      "aaa"
+    ],
+    "ACL": [
+      "acl"
+    ],
+    "AES": [
+      "aes"
+    ],
+    "AES-256": [
+      "aes-256"
+    ],
+    "AH": [
+      "ah"
+    ],
+    "AI": [
+      "ai"
+    ],
+    "AIS": [
+      "ais"
+    ],
+    "ALE": [
+      "ale"
+    ],
+    "AP": [
+      "ap"
+    ],
+    "API": [
+      "api"
+    ],
+    "APT": [
+      "apt"
+    ],
+    "ARO": [
+      "aro"
+    ],
+    "ARP": [
+      "arp"
+    ],
+    "ASLR": [
+      "aslr"
+    ],
+    "ATT&CK": [
+      "att-and-ck"
+    ],
+    "AUP": [
+      "aup"
+    ],
+    "AV": [
+      "av"
+    ],
+    "BASH": [
+      "bash"
+    ],
+    "BCP": [
+      "bcp"
+    ],
+    "BGP": [
+      "bgp"
+    ],
+    "BIA": [
+      "bia"
+    ],
+    "BIOS": [
+      "bios"
+    ],
+    "BPA": [
+      "bpa"
+    ],
+    "BPDU": [
+      "bpdu"
+    ],
+    "BYOD": [
+      "byod"
+    ],
+    "CA": [
+      "ca"
+    ],
+    "CAPTCHA": [
+      "captcha"
+    ],
+    "CAR": [
+      "car"
+    ],
+    "CASB": [
+      "casb"
+    ],
+    "CBC": [
+      "cbc"
+    ],
+    "CCMP": [
+      "ccmp"
+    ],
+    "CCTV": [
+      "cctv"
+    ],
+    "CERT": [
+      "cert"
+    ],
+    "CFB": [
+      "cfb"
+    ],
+    "CHAP": [
+      "chap"
+    ],
+    "CIA": [
+      "cia"
+    ],
+    "CIO": [
+      "cio"
+    ],
+    "CIRT": [
+      "cirt"
+    ],
+    "CMS": [
+      "cms"
+    ],
+    "COOP": [
+      "coop"
+    ],
+    "COPE": [
+      "cope"
+    ],
+    "CP": [
+      "cp"
+    ],
+    "CRC": [
+      "crc"
+    ],
+    "CRL": [
+      "crl"
+    ],
+    "CSO": [
+      "cso"
+    ],
+    "CSP": [
+      "csp"
+    ],
+    "CSR": [
+      "csr"
+    ],
+    "CSRF": [
+      "csrf"
+    ],
+    "CSU": [
+      "csu"
+    ],
+    "CTM": [
+      "ctm"
+    ],
+    "CTO": [
+      "cto"
+    ],
+    "CVE": [
+      "cve"
+    ],
+    "CVSS": [
+      "cvss"
+    ],
+    "CYOD": [
+      "cyod"
+    ],
+    "DAC": [
+      "dac"
+    ],
+    "DBA": [
+      "dba"
+    ],
+    "DDoS": [
+      "ddos"
+    ],
+    "DEP": [
+      "dep"
+    ],
+    "DES": [
+      "des"
+    ],
+    "DHCP": [
+      "dhcp"
+    ],
+    "DHE": [
+      "dhe"
+    ],
+    "DKIM": [
+      "dkim"
+    ],
+    "DLL": [
+      "dll"
+    ],
+    "DLP": [
+      "dlp"
+    ],
+    "DMARC": [
+      "dmarc"
+    ],
+    "DNAT": [
+      "dnat"
+    ],
+    "DNS": [
+      "dns"
+    ],
+    "DoS": [
+      "dos"
+    ],
+    "DPO": [
+      "dpo"
+    ],
+    "DRP": [
+      "drp"
+    ],
+    "DSA": [
+      "dsa"
+    ],
+    "DSL": [
+      "dsl"
+    ],
+    "EAP": [
+      "eap"
+    ],
+    "ECB": [
+      "ecb"
+    ],
+    "ECC": [
+      "ecc"
+    ],
+    "ECDHE": [
+      "ecdhe"
+    ],
+    "ECDSA": [
+      "ecdsa"
+    ],
+    "EDR": [
+      "edr"
+    ],
+    "EFS": [
+      "efs"
+    ],
+    "ERP": [
+      "erp"
+    ],
+    "ESN": [
+      "esn"
+    ],
+    "ESP": [
+      "esp"
+    ],
+    "FACL": [
+      "facl"
+    ],
+    "FDE": [
+      "fde"
+    ],
+    "FIM": [
+      "fim"
+    ],
+    "FPGA": [
+      "fpga"
+    ],
+    "FRR": [
+      "frr"
+    ],
+    "FTP": [
+      "ftp"
+    ],
+    "FTPS": [
+      "ftps"
+    ],
+    "GCM": [
+      "gcm"
+    ],
+    "GDPR": [
+      "gdpr"
+    ],
+    "GPG": [
+      "gpg"
+    ],
+    "GPO": [
+      "gpo"
+    ],
+    "GPS": [
+      "gps"
+    ],
+    "GPU": [
+      "gpu"
+    ],
+    "GRE": [
+      "gre"
+    ],
+    "HA": [
+      "ha"
+    ],
+    "HDD": [
+      "hdd"
+    ],
+    "HIDS": [
+      "hids"
+    ],
+    "HIPS": [
+      "hips"
+    ],
+    "HMAC": [
+      "hmac"
+    ],
+    "HOTP": [
+      "hotp"
+    ],
+    "HSM": [
+      "hsm"
+    ],
+    "HTML": [
+      "html"
+    ],
+    "HTTP": [
+      "http"
+    ],
+    "HTTPS": [
+      "https"
+    ],
+    "HVAC": [
+      "hvac"
+    ],
+    "IaaS": [
+      "iaas"
+    ],
+    "IaC": [
+      "iac"
+    ],
+    "IAM": [
+      "iam"
+    ],
+    "ICMP": [
+      "icmp"
+    ],
+    "ICS": [
+      "ics"
+    ],
+    "IDEA": [
+      "idea"
+    ],
+    "IDF": [
+      "idf"
+    ],
+    "IdP": [
+      "idp"
+    ],
+    "IDS": [
+      "ids"
+    ],
+    "IEEE": [
+      "ieee"
+    ],
+    "IKE": [
+      "ike"
+    ],
+    "IM": [
+      "im"
+    ],
+    "IMAP": [
+      "imap"
+    ],
+    "IoC": [
+      "ioc"
+    ],
+    "IoT": [
+      "iot"
+    ],
+    "IP": [
+      "ip"
+    ],
+    "IPS": [
+      "ips"
+    ],
+    "IPSec": [
+      "ipsec"
+    ],
+    "IR": [
+      "ir"
+    ],
+    "IRC": [
+      "irc"
+    ],
+    "IRP": [
+      "irp"
+    ],
+    "ISO": [
+      "iso"
+    ],
+    "ISP": [
+      "isp"
+    ],
+    "ISSO": [
+      "isso"
+    ],
+    "IV": [
+      "iv"
+    ],
+    "KDC": [
+      "kdc"
+    ],
+    "KEK": [
+      "kek"
+    ],
+    "L2TP": [
+      "l2tp"
+    ],
+    "LAN": [
+      "lan"
+    ],
+    "LDAP": [
+      "ldap"
+    ],
+    "LEAP": [
+      "leap"
+    ],
+    "MaaS": [
+      "maas"
+    ],
+    "MAC": [
+      "mac",
+      "mac-media",
+      "mac-authentication"
+    ],
+    "MAN": [
+      "man"
+    ],
+    "MBR": [
+      "mbr"
+    ],
+    "MD5": [
+      "md5"
+    ],
+    "MDF": [
+      "mdf"
+    ],
+    "MDM": [
+      "mdm"
+    ],
+    "MFA": [
+      "mfa"
+    ],
+    "MFD": [
+      "mfd"
+    ],
+    "MFP": [
+      "mfp"
+    ],
+    "ML": [
+      "ml"
+    ],
+    "MMS": [
+      "mms"
+    ],
+    "MOA": [
+      "moa"
+    ],
+    "MOU": [
+      "mou"
+    ],
+    "MPLS": [
+      "mpls"
+    ],
+    "MSA": [
+      "msa"
+    ],
+    "MSCHAP": [
+      "mschap"
+    ],
+    "MSP": [
+      "msp"
+    ],
+    "MSSP": [
+      "mssp"
+    ],
+    "MTBF": [
+      "mtbf"
+    ],
+    "MTTF": [
+      "mttf"
+    ],
+    "MTTR": [
+      "mttr-recover"
+    ],
+    "MTU": [
+      "mtu"
+    ],
+    "NAC": [
+      "nac"
+    ],
+    "NAT": [
+      "nat"
+    ],
+    "NDA": [
+      "nda"
+    ],
+    "NFC": [
+      "nfc"
+    ],
+    "NGFW": [
+      "ngfw"
+    ],
+    "NIDS": [
+      "nids"
+    ],
+    "NIPS": [
+      "nips"
+    ],
+    "NIST": [
+      "nist"
+    ],
+    "NTFS": [
+      "ntfs"
+    ],
+    "NTLM": [
+      "ntlm"
+    ],
+    "NTP": [
+      "ntp"
+    ],
+    "OAUTH": [
+      "oauth"
+    ],
+    "OCSP": [
+      "ocsp"
+    ],
+    "OID": [
+      "oid"
+    ],
+    "OS": [
+      "os"
+    ],
+    "OSINT": [
+      "osint"
+    ],
+    "OSPF": [
+      "ospf"
+    ],
+    "OT": [
+      "ot"
+    ],
+    "OTA": [
+      "ota"
+    ],
+    "OVAL": [
+      "oval"
+    ],
+    "P12": [
+      "p12"
+    ],
+    "P2P": [
+      "p2p"
+    ],
+    "PaaS": [
+      "paas"
+    ],
+    "PAC": [
+      "pac"
+    ],
+    "PAM": [
+      "pam",
+      "pam-linux"
+    ],
+    "PAP": [
+      "pap"
+    ],
+    "PAT": [
+      "pat"
+    ],
+    "PBKDF2": [
+      "pbkdf2"
+    ],
+    "PBX": [
+      "pbx"
+    ],
+    "PCAP": [
+      "pcap"
+    ],
+    "PCI DSS": [
+      "pci-dss"
+    ],
+    "PDU": [
+      "pdu"
+    ],
+    "PEAP": [
+      "peap"
+    ],
+    "PED": [
+      "ped"
+    ],
+    "PEM": [
+      "pem"
+    ],
+    "PFS": [
+      "pfs"
+    ],
+    "PGP": [
+      "pgp"
+    ],
+    "PHI": [
+      "phi"
+    ],
+    "PII": [
+      "pii"
+    ],
+    "PIV": [
+      "piv"
+    ],
+    "PKCS": [
+      "pkcs"
+    ],
+    "PKI": [
+      "pki"
+    ],
+    "POP": [
+      "pop"
+    ],
+    "POTS": [
+      "pots"
+    ],
+    "PPP": [
+      "ppp"
+    ],
+    "PPTP": [
+      "pptp"
+    ],
+    "PSK": [
+      "psk"
+    ],
+    "PTZ": [
+      "ptz"
+    ],
+    "PUP": [
+      "pup"
+    ],
+    "RA": [
+      "ra-recovery",
+      "ra-registration"
+    ],
+    "RACE": [
+      "race"
+    ],
+    "RAD": [
+      "rad"
+    ],
+    "RADIUS": [
+      "radius"
+    ],
+    "RAID": [
+      "raid"
+    ],
+    "RAS": [
+      "ras"
+    ],
+    "RAT": [
+      "rat"
+    ],
+    "RBAC": [
+      "rbac",
+      "rbac-rule"
+    ],
+    "RC4": [
+      "rc4"
+    ],
+    "RDP": [
+      "rdp"
+    ],
+    "RFID": [
+      "rfid"
+    ],
+    "RIPEMD": [
+      "ripemd"
+    ],
+    "ROI": [
+      "roi"
+    ],
+    "RPO": [
+      "rpo"
+    ],
+    "RSA": [
+      "rsa"
+    ],
+    "RTBH": [
+      "rtbh"
+    ],
+    "RTO": [
+      "rto"
+    ],
+    "RTOS": [
+      "rtos"
+    ],
+    "RTP": [
+      "rtp"
+    ],
+    "S/MIME": [
+      "s-mime"
+    ],
+    "SaaS": [
+      "saas"
+    ],
+    "SAE": [
+      "sae"
+    ],
+    "SAML": [
+      "saml"
+    ],
+    "SAN": [
+      "san-storage",
+      "san"
+    ],
+    "SASE": [
+      "sase"
+    ],
+    "SCADA": [
+      "scada"
+    ],
+    "SCAP": [
+      "scap"
+    ],
+    "SCEP": [
+      "scep"
+    ],
+    "SD-WAN": [
+      "sd-wan"
+    ],
+    "SDK": [
+      "sdk"
+    ],
+    "SDLC": [
+      "sdlc"
+    ],
+    "SDLM": [
+      "sdlm"
+    ],
+    "SDN": [
+      "sdn"
+    ],
+    "SE Linux": [
+      "selinux"
+    ],
+    "SED": [
+      "sed"
+    ],
+    "SEH": [
+      "seh"
+    ],
+    "SFTP": [
+      "sftp"
+    ],
+    "SHA": [
+      "sha"
+    ],
+    "SHTTP": [
+      "shttp"
+    ],
+    "SIEM": [
+      "siem"
+    ],
+    "SIM": [
+      "sim"
+    ],
+    "SLA": [
+      "sla"
+    ],
+    "SLE": [
+      "sle"
+    ],
+    "SMS": [
+      "sms"
+    ],
+    "SMTP": [
+      "smtp"
+    ],
+    "SMTPS": [
+      "smtps"
+    ],
+    "SNMP": [
+      "snmp"
+    ],
+    "SOAP": [
+      "soap"
+    ],
+    "SOAR": [
+      "soar"
+    ],
+    "SoC": [
+      "soc-chip"
+    ],
+    "SOC": [
+      "soc-operations"
+    ],
+    "SOW": [
+      "sow"
+    ],
+    "SPF": [
+      "spf"
+    ],
+    "SPIM": [
+      "spim"
+    ],
+    "SQL": [
+      "sql"
+    ],
+    "SQLi": [
+      "sqli"
+    ],
+    "SRTP": [
+      "srtp"
+    ],
+    "SSD": [
+      "ssd"
+    ],
+    "SSH": [
+      "ssh"
+    ],
+    "SSL": [
+      "ssl"
+    ],
+    "SSO": [
+      "sso"
+    ],
+    "STIX": [
+      "stix"
+    ],
+    "SWG": [
+      "swg"
+    ],
+    "TACACS+": [
+      "tacacs-plus"
+    ],
+    "TAXII": [
+      "taxii"
+    ],
+    "TCP/IP": [
+      "tcp-ip"
+    ],
+    "TGT": [
+      "tgt"
+    ],
+    "TKIP": [
+      "tkip"
+    ],
+    "TLS": [
+      "tls"
+    ],
+    "TOC": [
+      "toc"
+    ],
+    "TOTP": [
+      "totp"
+    ],
+    "TOU": [
+      "tou"
+    ],
+    "TPM": [
+      "tpm"
+    ],
+    "TTP": [
+      "ttp"
+    ],
+    "TSIG": [
+      "tsig"
+    ],
+    "UAT": [
+      "uat"
+    ],
+    "UAV": [
+      "uav"
+    ],
+    "UDP": [
+      "udp"
+    ],
+    "UEFI": [
+      "uefi"
+    ],
+    "UEM": [
+      "uem"
+    ],
+    "UPS": [
+      "ups"
+    ],
+    "URI": [
+      "uri"
+    ],
+    "URL": [
+      "url"
+    ],
+    "USB": [
+      "usb"
+    ],
+    "USB OTG": [
+      "usb-otg"
+    ],
+    "UTM": [
+      "utm"
+    ],
+    "UTP": [
+      "utp"
+    ],
+    "VBA": [
+      "vba"
+    ],
+    "VDE": [
+      "vde"
+    ],
+    "VDI": [
+      "vdi"
+    ],
+    "VLAN": [
+      "vlan"
+    ],
+    "VLSM": [
+      "vlsm"
+    ],
+    "VM": [
+      "vm"
+    ],
+    "VoIP": [
+      "voip"
+    ],
+    "VPC": [
+      "vpc"
+    ],
+    "VPN": [
+      "vpn"
+    ],
+    "VTC": [
+      "vtc"
+    ],
+    "WAF": [
+      "waf"
+    ],
+    "WAP": [
+      "ap"
+    ],
+    "WEP": [
+      "wep"
+    ],
+    "WIDS": [
+      "wids"
+    ],
+    "WIPS": [
+      "wips"
+    ],
+    "WO": [
+      "wo"
+    ],
+    "WPA": [
+      "wpa"
+    ],
+    "WPS": [
+      "wps"
+    ],
+    "WTLS": [
+      "wtls"
+    ],
+    "XDR": [
+      "xdr"
+    ],
+    "XML": [
+      "xml"
+    ],
+    "XOR": [
+      "xor"
+    ],
+    "XSRF": [
+      "csrf"
+    ],
+    "XSS": [
+      "xss"
+    ]
+  },
+  "objectiveTerms": [
+    "abac",
+    "pep",
+    "qr",
+    "bec",
+    "dr",
+    "oidc",
+    "isac",
+    "uba",
+    "rca",
+    "ef",
+    "kri",
+    "mttr",
+    "roe",
+    "opsec"
+  ],
+  "contexts": {
+    "rbac": "when roles rather than individual rules determine permissions"
+  },
+  "entries": [
+    {
+      "id": "aes-256",
+      "objective": "1.4",
+      "topic": "primitives",
+      "abbreviation": "AES-256",
+      "expansion": "Advanced Encryption Standard with a 256-Bit Key",
+      "purpose": "Uses the AES block cipher with a 256-bit key for symmetric encryption.",
+      "aliases": {
+        "expansion": [
+          "Advanced Encryption Standard 256-Bit",
+          "Advanced Encryption Standard 256"
+        ]
+      }
+    },
+    {
+      "id": "ah",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "abbreviation": "AH",
+      "expansion": "Authentication Header",
+      "purpose": "Provides IPsec packet integrity and source authentication without encrypting the payload."
+    },
+    {
+      "id": "ai",
+      "objective": "4.7",
+      "topic": "security-workflows",
+      "abbreviation": "AI",
+      "expansion": "Artificial Intelligence",
+      "purpose": "Supports functions such as alert classification or summarization whose outputs need validation."
+    },
+    {
+      "id": "ais",
+      "objective": "4.3",
+      "topic": "vulnerability-management",
+      "abbreviation": "AIS",
+      "expansion": "Automated Indicator Sharing",
+      "purpose": "Automates exchange of machine-readable cyber threat indicators across participating organizations."
+    },
+    {
+      "id": "arp",
+      "objective": "3.2",
+      "topic": "network-zones",
+      "abbreviation": "ARP",
+      "expansion": "Address Resolution Protocol",
+      "purpose": "Maps an IPv4 address to a link-layer address on the local network."
+    },
+    {
+      "id": "aslr",
+      "objective": "4.1",
+      "topic": "hardening",
+      "abbreviation": "ASLR",
+      "expansion": "Address Space Layout Randomization",
+      "purpose": "Varies where process components are loaded in memory to make addresses less predictable."
+    },
+    {
+      "id": "att-and-ck",
+      "objective": "4.8",
+      "topic": "incident-response",
+      "abbreviation": "ATT&CK",
+      "expansion": "Adversarial Tactics, Techniques, and Common Knowledge",
+      "purpose": "Organizes observed adversary behavior into a knowledge base that supports detection and investigation."
+    },
+    {
+      "id": "bash",
+      "objective": "4.7",
+      "topic": "security-workflows",
+      "abbreviation": "BASH",
+      "expansion": "Bourne Again Shell",
+      "purpose": "Provides a Unix-style command shell and scripting language commonly used for administration."
+    },
+    {
+      "id": "bgp",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "abbreviation": "BGP",
+      "expansion": "Border Gateway Protocol",
+      "purpose": "Exchanges routing reachability between autonomous systems under network policy."
+    },
+    {
+      "id": "bios",
+      "objective": "4.1",
+      "topic": "hardening",
+      "abbreviation": "BIOS",
+      "expansion": "Basic Input/Output System",
+      "purpose": "Initializes a computer and begins boot on systems using traditional PC firmware."
+    },
+    {
+      "id": "bpdu",
+      "objective": "3.2",
+      "topic": "network-zones",
+      "abbreviation": "BPDU",
+      "expansion": "Bridge Protocol Data Unit",
+      "purpose": "Carries spanning-tree control information between bridges to maintain a loop-free Layer 2 topology."
+    },
+    {
+      "id": "captcha",
+      "objective": "4.6",
+      "topic": "auth-methods",
+      "abbreviation": "CAPTCHA",
+      "expansion": "Completely Automated Public Turing Test to Tell Computers and Humans Apart",
+      "purpose": "Presents a challenge intended to distinguish a human interaction from automated traffic."
+    },
+    {
+      "id": "car",
+      "objective": "5.5",
+      "topic": "assessments",
+      "abbreviation": "CAR",
+      "expansion": "Corrective Action Report",
+      "purpose": "Documents a finding, its corrective action, the responsible party, and closure evidence."
+    },
+    {
+      "id": "casb",
+      "objective": "4.5",
+      "topic": "enterprise-traffic",
+      "abbreviation": "CASB",
+      "expansion": "Cloud Access Security Broker",
+      "purpose": "Applies organizational visibility and security policy to use of cloud services."
+    },
+    {
+      "id": "cbc",
+      "objective": "1.4",
+      "topic": "primitives",
+      "abbreviation": "CBC",
+      "expansion": "Cipher Block Chaining",
+      "purpose": "Chains each plaintext block to the prior ciphertext in a block cipher and requires a suitable starting value and separate authentication."
+    },
+    {
+      "id": "ccmp",
+      "objective": "4.1",
+      "topic": "wireless-mobile",
+      "abbreviation": "CCMP",
+      "expansion": "Counter Mode with Cipher Block Chaining Message Authentication Code Protocol",
+      "purpose": "Protects wireless frames with the confidentiality and integrity mechanisms of an AES-based protocol.",
+      "aliases": {
+        "expansion": [
+          "Counter Mode/CBC-MAC Protocol",
+          "Counter Mode with CBC-MAC Protocol"
+        ]
+      }
+    },
+    {
+      "id": "cert",
+      "objective": "4.8",
+      "topic": "incident-response",
+      "abbreviation": "CERT",
+      "expansion": "Computer Emergency Response Team",
+      "purpose": "Coordinates computer security incident response and may publish guidance or advisories."
+    },
+    {
+      "id": "cfb",
+      "objective": "1.4",
+      "topic": "primitives",
+      "abbreviation": "CFB",
+      "expansion": "Cipher Feedback",
+      "purpose": "Uses a block cipher with encrypted feedback to process data in segments."
+    },
+    {
+      "id": "chap",
+      "objective": "4.6",
+      "topic": "auth-methods",
+      "abbreviation": "CHAP",
+      "expansion": "Challenge Handshake Authentication Protocol",
+      "purpose": "Verifies a shared secret using challenge-response in a legacy PPP authentication mechanism."
+    },
+    {
+      "id": "cio",
+      "objective": "5.1",
+      "topic": "governance",
+      "abbreviation": "CIO",
+      "expansion": "Chief Information Officer",
+      "purpose": "Leads organizational information technology strategy and delivery."
+    },
+    {
+      "id": "cirt",
+      "objective": "4.8",
+      "topic": "incident-response",
+      "abbreviation": "CIRT",
+      "expansion": "Computer Incident Response Team",
+      "purpose": "Coordinates investigation and response for security incidents."
+    },
+    {
+      "id": "cms",
+      "objective": "4.1",
+      "topic": "application-hardening",
+      "abbreviation": "CMS",
+      "expansion": "Content Management System",
+      "purpose": "Provides authoring, editing, and publication of web or digital content under controlled permissions."
+    },
+    {
+      "id": "cp",
+      "objective": "5.2",
+      "topic": "recovery-planning",
+      "abbreviation": "CP",
+      "expansion": "Contingency Planning",
+      "purpose": "Prepares alternate resources and procedures so systems can recover from disruptions."
+    },
+    {
+      "id": "crc",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "abbreviation": "CRC",
+      "expansion": "Cyclic Redundancy Check",
+      "purpose": "Detects accidental transmission errors by comparing a computed check value with the received value."
+    },
+    {
+      "id": "cso",
+      "objective": "5.1",
+      "topic": "governance",
+      "abbreviation": "CSO",
+      "expansion": "Chief Security Officer",
+      "purpose": "Leads the organization’s security strategy and oversight, with responsibilities defined by the organization."
+    },
+    {
+      "id": "csu",
+      "objective": "3.1",
+      "topic": "infrastructure",
+      "abbreviation": "CSU",
+      "expansion": "Channel Service Unit",
+      "purpose": "Terminates a legacy digital telecommunications circuit and interfaces to customer equipment."
+    },
+    {
+      "id": "ctm",
+      "objective": "1.4",
+      "topic": "primitives",
+      "abbreviation": "CTM",
+      "expansion": "Counter Mode",
+      "purpose": "Uses encrypted successive counter values to generate a keystream. The common engineering abbreviation is CTR."
+    },
+    {
+      "id": "cto",
+      "objective": "5.1",
+      "topic": "governance",
+      "abbreviation": "CTO",
+      "expansion": "Chief Technology Officer",
+      "purpose": "Leads technical strategy and technology design or engineering priorities."
+    },
+    {
+      "id": "dba",
+      "objective": "4.2",
+      "topic": "asset-lifecycle",
+      "abbreviation": "DBA",
+      "expansion": "Database Administrator",
+      "purpose": "Administers databases, including configured access, backups, maintenance, and availability."
+    },
+    {
+      "id": "dep",
+      "objective": "4.1",
+      "topic": "hardening",
+      "abbreviation": "DEP",
+      "expansion": "Data Execution Prevention",
+      "purpose": "Restricts execution from designated memory regions that should hold data rather than executable code."
+    },
+    {
+      "id": "des",
+      "objective": "1.4",
+      "topic": "primitives",
+      "abbreviation": "DES",
+      "expansion": "Digital Encryption Standard",
+      "purpose": "Uses an obsolete 56-bit symmetric key for block encryption and is primarily a legacy recognition term."
+    },
+    {
+      "id": "dhcp",
+      "objective": "3.2",
+      "topic": "network-zones",
+      "abbreviation": "DHCP",
+      "expansion": "Dynamic Host Configuration Protocol",
+      "purpose": "Automatically assigns network configuration such as leased IP addresses and resolver settings."
+    },
+    {
+      "id": "dhe",
+      "objective": "1.4",
+      "topic": "primitives",
+      "abbreviation": "DHE",
+      "expansion": "Diffie-Hellman Ephemeral",
+      "purpose": "Establishes a shared secret with temporary finite-field key exchange values."
+    },
+    {
+      "id": "dll",
+      "objective": "4.1",
+      "topic": "application-hardening",
+      "abbreviation": "DLL",
+      "expansion": "Dynamic Link Library",
+      "purpose": "Stores reusable code or resources that a Windows program can load at runtime."
+    },
+    {
+      "id": "dnat",
+      "objective": "3.2",
+      "topic": "network-zones",
+      "abbreviation": "DNAT",
+      "expansion": "Destination Network Address Translation",
+      "purpose": "Rewrites a packet’s destination address, commonly to direct approved traffic to an internal service."
+    },
+    {
+      "id": "dpo",
+      "objective": "5.4",
+      "topic": "privacy-compliance",
+      "abbreviation": "DPO",
+      "expansion": "Data Protection Officer",
+      "purpose": "Advises on privacy obligations and monitors compliance within the assigned role."
+    },
+    {
+      "id": "dsa",
+      "objective": "1.4",
+      "topic": "primitives",
+      "abbreviation": "DSA",
+      "expansion": "Digital Signature Algorithm",
+      "purpose": "Creates and verifies digital signatures using a public/private key algorithm."
+    },
+    {
+      "id": "dsl",
+      "objective": "3.1",
+      "topic": "infrastructure",
+      "abbreviation": "DSL",
+      "expansion": "Digital Subscriber Line",
+      "purpose": "Supplies broadband connectivity over existing telephone copper pairs."
+    },
+    {
+      "id": "ecb",
+      "objective": "1.4",
+      "topic": "primitives",
+      "abbreviation": "ECB",
+      "expansion": "Electronic Codebook",
+      "purpose": "Encrypts blocks independently, causing identical blocks under the same key to appear alike.",
+      "aliases": {
+        "expansion": [
+          "Electronic Code Book"
+        ]
+      }
+    },
+    {
+      "id": "efs",
+      "objective": "3.3",
+      "topic": "data-protection",
+      "abbreviation": "EFS",
+      "expansion": "Encrypting File System",
+      "purpose": "Provides per-file encryption for supported Windows file system volumes."
+    },
+    {
+      "id": "erp",
+      "objective": "4.2",
+      "topic": "asset-lifecycle",
+      "abbreviation": "ERP",
+      "expansion": "Enterprise Resource Planning",
+      "purpose": "Integrates business processes such as finance, inventory, purchasing, and planning."
+    },
+    {
+      "id": "esn",
+      "objective": "4.2",
+      "topic": "asset-lifecycle",
+      "abbreviation": "ESN",
+      "expansion": "Electronic Serial Number",
+      "purpose": "Identifies specific mobile equipment on certain legacy cellular systems."
+    },
+    {
+      "id": "esp",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "abbreviation": "ESP",
+      "expansion": "Encapsulated Security Payload",
+      "purpose": "Protects IPsec payloads with confidentiality and, depending on configuration, integrity and authentication."
+    },
+    {
+      "id": "facl",
+      "objective": "2.5",
+      "topic": "mitigations",
+      "abbreviation": "FACL",
+      "expansion": "File System Access Control List",
+      "purpose": "Lists what access identities have to a file or directory."
+    },
+    {
+      "id": "fpga",
+      "objective": "3.1",
+      "topic": "infrastructure",
+      "abbreviation": "FPGA",
+      "expansion": "Field Programmable Gate Array",
+      "purpose": "Implements reconfigurable hardware logic for embedded or specialized workloads."
+    },
+    {
+      "id": "frr",
+      "objective": "4.6",
+      "topic": "auth-methods",
+      "abbreviation": "FRR",
+      "expansion": "False Rejection Rate",
+      "purpose": "Measures how often an authentication system rejects a legitimate claimant."
+    },
+    {
+      "id": "ftp",
+      "objective": "4.5",
+      "topic": "enterprise-traffic",
+      "abbreviation": "FTP",
+      "expansion": "File Transfer Protocol",
+      "purpose": "Transfers files across the network. The base protocol does not encrypt commands or contents."
+    },
+    {
+      "id": "ftps",
+      "objective": "4.5",
+      "topic": "enterprise-traffic",
+      "abbreviation": "FTPS",
+      "expansion": "File Transfer Protocol Secure",
+      "purpose": "Uses TLS to protect FTP connections. It is distinct from the SSH file transfer protocol.",
+      "aliases": {
+        "expansion": [
+          "FTP over TLS",
+          "FTP Secure"
+        ]
+      }
+    },
+    {
+      "id": "gcm",
+      "objective": "1.4",
+      "topic": "primitives",
+      "abbreviation": "GCM",
+      "expansion": "Galois/Counter Mode",
+      "purpose": "Combines counter-mode encryption with an authentication tag for protected data.",
+      "aliases": {
+        "expansion": [
+          "Galois Counter Mode"
+        ]
+      }
+    },
+    {
+      "id": "gpg",
+      "objective": "1.4",
+      "topic": "primitives",
+      "abbreviation": "GPG",
+      "expansion": "GNU Privacy Guard",
+      "purpose": "Implements OpenPGP-compatible encryption and digital signatures for files and messages."
+    },
+    {
+      "id": "gps",
+      "objective": "3.1",
+      "topic": "infrastructure",
+      "abbreviation": "GPS",
+      "expansion": "Global Positioning System",
+      "purpose": "Provides satellite-based position and precise time information for specialized systems."
+    },
+    {
+      "id": "gpu",
+      "objective": "3.1",
+      "topic": "infrastructure",
+      "abbreviation": "GPU",
+      "expansion": "Graphics Processing Unit",
+      "purpose": "Accelerates parallel computation such as graphics rendering and some analytic workloads."
+    },
+    {
+      "id": "gre",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "abbreviation": "GRE",
+      "expansion": "Generic Routing Encapsulation",
+      "purpose": "Encapsulates network traffic in a tunnel without supplying encryption by itself."
+    },
+    {
+      "id": "hdd",
+      "objective": "4.2",
+      "topic": "asset-lifecycle",
+      "abbreviation": "HDD",
+      "expansion": "Hard Disk Drive",
+      "purpose": "Stores data on rotating magnetic media and requires media-appropriate sanitization at retirement."
+    },
+    {
+      "id": "hids",
+      "objective": "4.4",
+      "topic": "monitoring-tools",
+      "abbreviation": "HIDS",
+      "expansion": "Host-based Intrusion Detection System",
+      "purpose": "Monitors activity on individual systems and alerts on signs of intrusion."
+    },
+    {
+      "id": "hmac",
+      "objective": "1.4",
+      "topic": "primitives",
+      "abbreviation": "HMAC",
+      "expansion": "Hash-Based Message Authentication Code",
+      "purpose": "Combines a cryptographic hash and shared secret to authenticate data and detect tampering.",
+      "aliases": {
+        "expansion": [
+          "Hashed Message Authentication Code",
+          "Keyed-Hash Message Authentication Code"
+        ]
+      }
+    },
+    {
+      "id": "html",
+      "objective": "4.1",
+      "topic": "application-hardening",
+      "abbreviation": "HTML",
+      "expansion": "Hypertext Markup Language",
+      "purpose": "Defines the structure of web documents rendered by a browser."
+    },
+    {
+      "id": "http",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "abbreviation": "HTTP",
+      "expansion": "Hypertext Transfer Protocol",
+      "purpose": "Defines request and response semantics used by web clients and services."
+    },
+    {
+      "id": "https",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "abbreviation": "HTTPS",
+      "expansion": "Hypertext Transfer Protocol Secure",
+      "purpose": "Uses HTTP over a TLS-protected connection for endpoint authentication and transport protection."
+    },
+    {
+      "id": "hvac",
+      "objective": "3.4",
+      "topic": "resilience",
+      "abbreviation": "HVAC",
+      "expansion": "Heating, Ventilation, and Air Conditioning",
+      "purpose": "Maintains environmental conditions such as temperature and airflow for people and equipment."
+    },
+    {
+      "id": "icmp",
+      "objective": "3.2",
+      "topic": "network-zones",
+      "abbreviation": "ICMP",
+      "expansion": "Internet Control Message Protocol",
+      "purpose": "Communicates network diagnostic and error information, including reachability indicators."
+    },
+    {
+      "id": "idea",
+      "objective": "1.4",
+      "topic": "primitives",
+      "abbreviation": "IDEA",
+      "expansion": "International Data Encryption Algorithm",
+      "purpose": "Identifies a legacy symmetric block cipher found in older encryption tools and formats."
+    },
+    {
+      "id": "idf",
+      "objective": "3.1",
+      "topic": "infrastructure",
+      "abbreviation": "IDF",
+      "expansion": "Intermediate Distribution Frame",
+      "purpose": "Terminates and distributes building cabling closer to served areas in a structured cabling design."
+    },
+    {
+      "id": "idp",
+      "objective": "4.6",
+      "topic": "identity-federation",
+      "abbreviation": "IdP",
+      "expansion": "Identity Provider",
+      "purpose": "Authenticates users and provides identity information to services in a federation."
+    },
+    {
+      "id": "ieee",
+      "objective": "5.1",
+      "topic": "governance",
+      "abbreviation": "IEEE",
+      "expansion": "Institute of Electrical and Electronics Engineers",
+      "purpose": "Publishes technical standards including Ethernet, Wi-Fi, and port-based network access control standards."
+    },
+    {
+      "id": "ike",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "abbreviation": "IKE",
+      "expansion": "Internet Key Exchange",
+      "purpose": "Negotiates security associations and establishes keying material for IPsec peers."
+    },
+    {
+      "id": "imap",
+      "objective": "4.5",
+      "topic": "mail-data-controls",
+      "abbreviation": "IMAP",
+      "expansion": "Internet Message Access Protocol",
+      "purpose": "Lets clients access and synchronize mail stored on a server."
+    },
+    {
+      "id": "ip",
+      "objective": "3.2",
+      "topic": "network-zones",
+      "abbreviation": "IP",
+      "expansion": "Internet Protocol",
+      "purpose": "Provides addressing and delivery of packets between hosts over interconnected networks."
+    },
+    {
+      "id": "irc",
+      "objective": "4.5",
+      "topic": "enterprise-traffic",
+      "abbreviation": "IRC",
+      "expansion": "Internet Relay Chat",
+      "purpose": "Provides a chat protocol with channels and private messages whose use can be governed by network policy."
+    },
+    {
+      "id": "iso",
+      "objective": "5.1",
+      "topic": "governance",
+      "abbreviation": "ISO",
+      "expansion": "International Organization for Standardization",
+      "purpose": "Publishes international standards such as requirements for information security management systems."
+    },
+    {
+      "id": "isp",
+      "objective": "3.1",
+      "topic": "infrastructure",
+      "abbreviation": "ISP",
+      "expansion": "Internet Service Provider",
+      "purpose": "Provides Internet connectivity and may supply associated edge or routing services."
+    },
+    {
+      "id": "isso",
+      "objective": "5.1",
+      "topic": "governance",
+      "abbreviation": "ISSO",
+      "expansion": "Information Systems Security Officer",
+      "purpose": "Oversees security requirements and controls for assigned information systems."
+    },
+    {
+      "id": "iv",
+      "objective": "1.4",
+      "topic": "primitives",
+      "abbreviation": "IV",
+      "expansion": "Initialization Vector",
+      "purpose": "Supplies a starting value to a cryptographic mode under that mode’s uniqueness or unpredictability requirements."
+    },
+    {
+      "id": "kdc",
+      "objective": "4.6",
+      "topic": "identity-federation",
+      "abbreviation": "KDC",
+      "expansion": "Key Distribution Center",
+      "purpose": "Serves as the trusted Kerberos service that issues tickets to authenticated clients."
+    },
+    {
+      "id": "kek",
+      "objective": "1.4",
+      "topic": "keys",
+      "abbreviation": "KEK",
+      "expansion": "Key Encryption Key",
+      "purpose": "Wraps or protects other cryptographic keys during storage or transport."
+    },
+    {
+      "id": "l2tp",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "abbreviation": "L2TP",
+      "expansion": "Layer 2 Tunneling Protocol",
+      "purpose": "Tunnels Layer 2 traffic over a packet network and is often paired with IPsec for protection."
+    },
+    {
+      "id": "lan",
+      "objective": "3.1",
+      "topic": "infrastructure",
+      "abbreviation": "LAN",
+      "expansion": "Local Area Network",
+      "purpose": "Connects devices within a limited physical or logical area such as an office."
+    },
+    {
+      "id": "leap",
+      "objective": "4.6",
+      "topic": "auth-methods",
+      "abbreviation": "LEAP",
+      "expansion": "Lightweight Extensible Authentication Protocol",
+      "purpose": "Identifies a legacy Cisco EAP method that should be recognized separately from modern enterprise authentication."
+    },
+    {
+      "id": "maas",
+      "objective": "4.4",
+      "topic": "monitoring-tools",
+      "abbreviation": "MaaS",
+      "expansion": "Monitoring as a Service",
+      "purpose": "Outsources collection and monitoring of systems or security telemetry to a managed service."
+    },
+    {
+      "id": "mac-media",
+      "objective": "3.2",
+      "topic": "network-zones",
+      "abbreviation": "MAC",
+      "expansion": "Media Access Control",
+      "purpose": "Controls use of a shared data-link medium and names the addressing layer commonly used for Ethernet switching.",
+      "context": "in Ethernet networking"
+    },
+    {
+      "id": "mac-authentication",
+      "objective": "1.4",
+      "topic": "primitives",
+      "abbreviation": "MAC",
+      "expansion": "Message Authentication Code",
+      "purpose": "Uses a shared secret to verify a message’s integrity and authenticity.",
+      "context": "in cryptographic message authentication"
+    },
+    {
+      "id": "man",
+      "objective": "3.1",
+      "topic": "infrastructure",
+      "abbreviation": "MAN",
+      "expansion": "Metropolitan Area Network",
+      "purpose": "Interconnects networks across a metropolitan area."
+    },
+    {
+      "id": "mbr",
+      "objective": "4.1",
+      "topic": "hardening",
+      "abbreviation": "MBR",
+      "expansion": "Master Boot Record",
+      "purpose": "Stores boot code and partition information in a legacy disk layout."
+    },
+    {
+      "id": "md5",
+      "objective": "1.4",
+      "topic": "primitives",
+      "abbreviation": "MD5",
+      "expansion": "Message Digest 5",
+      "purpose": "Produces a 128-bit digest and is unsafe for uses requiring collision resistance."
+    },
+    {
+      "id": "mdf",
+      "objective": "3.1",
+      "topic": "infrastructure",
+      "abbreviation": "MDF",
+      "expansion": "Main Distribution Frame",
+      "purpose": "Provides the primary distribution and termination point for structured telecommunications cabling."
+    },
+    {
+      "id": "mfd",
+      "objective": "4.2",
+      "topic": "asset-lifecycle",
+      "abbreviation": "MFD",
+      "expansion": "Multifunction Device",
+      "purpose": "Names the broader office-device category that can combine imaging and document functions.",
+      "context": "when managing shared office equipment"
+    },
+    {
+      "id": "mfp",
+      "objective": "4.2",
+      "topic": "asset-lifecycle",
+      "abbreviation": "MFP",
+      "expansion": "Multifunction Printer",
+      "purpose": "Names a printer-centered device that also scans, copies, or faxes and may store sensitive print data."
+    },
+    {
+      "id": "ml",
+      "objective": "4.4",
+      "topic": "monitoring-tools",
+      "abbreviation": "ML",
+      "expansion": "Machine Learning",
+      "purpose": "Fits models from data to detect patterns such as deviations from a usual activity baseline."
+    },
+    {
+      "id": "mms",
+      "objective": "2.2",
+      "topic": "vectors",
+      "abbreviation": "MMS",
+      "expansion": "Multimedia Message Service",
+      "purpose": "Delivers media such as images or videos in a carrier message and can be an exposure channel."
+    },
+    {
+      "id": "mpls",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "abbreviation": "MPLS",
+      "expansion": "Multi-protocol Label Switching",
+      "purpose": "Uses labels to forward traffic across a provider or enterprise network."
+    },
+    {
+      "id": "mschap",
+      "objective": "4.6",
+      "topic": "auth-methods",
+      "abbreviation": "MSCHAP",
+      "expansion": "Microsoft Challenge Handshake Authentication Protocol",
+      "purpose": "Identifies Microsoft’s legacy challenge-response extension to CHAP, whose deployment should be assessed."
+    },
+    {
+      "id": "mssp",
+      "objective": "5.3",
+      "topic": "vendor-risk",
+      "abbreviation": "MSSP",
+      "expansion": "Managed Security Service Provider",
+      "purpose": "Outsources functions such as security monitoring, incident support, or control administration."
+    },
+    {
+      "id": "mttf",
+      "objective": "5.2",
+      "topic": "recovery-planning",
+      "abbreviation": "MTTF",
+      "expansion": "Mean Time to Failure",
+      "purpose": "Estimates expected operating time until a nonrepairable component fails."
+    },
+    {
+      "id": "mttr-recover",
+      "objective": "5.2",
+      "topic": "recovery-planning",
+      "abbreviation": "MTTR",
+      "expansion": "Mean Time to Recover",
+      "purpose": "Averages elapsed time to restore an operational service after disruption under the defined measurement rules.",
+      "context": "when measuring total service recovery rather than repair time alone"
+    },
+    {
+      "id": "mtu",
+      "objective": "3.2",
+      "topic": "network-zones",
+      "abbreviation": "MTU",
+      "expansion": "Maximum Transmission Unit",
+      "purpose": "Defines the largest unit of data a network interface or link can carry without fragmentation at that layer."
+    },
+    {
+      "id": "nat",
+      "objective": "3.2",
+      "topic": "network-zones",
+      "abbreviation": "NAT",
+      "expansion": "Network Address Translation",
+      "purpose": "Rewrites IP addresses as traffic crosses a gateway."
+    },
+    {
+      "id": "nfc",
+      "objective": "4.1",
+      "topic": "wireless-mobile",
+      "abbreviation": "NFC",
+      "expansion": "Near Field Communication",
+      "purpose": "Supports short-range contactless communication such as badge reads or payment taps."
+    },
+    {
+      "id": "nids",
+      "objective": "4.4",
+      "topic": "monitoring-tools",
+      "abbreviation": "NIDS",
+      "expansion": "Network-based Intrusion Detection System",
+      "purpose": "Inspects network traffic and alerts on suspicious patterns at an observation point."
+    },
+    {
+      "id": "nips",
+      "objective": "4.5",
+      "topic": "enterprise-traffic",
+      "abbreviation": "NIPS",
+      "expansion": "Network-based Intrusion Prevention System",
+      "purpose": "Detects and can block suspicious activity while placed in a network forwarding path."
+    },
+    {
+      "id": "nist",
+      "objective": "5.1",
+      "topic": "governance",
+      "abbreviation": "NIST",
+      "expansion": "National Institute of Standards and Technology",
+      "purpose": "Publishes US standards and guidance for cybersecurity, identity, cryptography, and risk management."
+    },
+    {
+      "id": "ntfs",
+      "objective": "3.3",
+      "topic": "data-protection",
+      "abbreviation": "NTFS",
+      "expansion": "New Technology File System",
+      "purpose": "Provides a Windows file system supporting permissions, auditing, and other storage features."
+    },
+    {
+      "id": "ntlm",
+      "objective": "4.6",
+      "topic": "auth-methods",
+      "abbreviation": "NTLM",
+      "expansion": "NT LAN Manager",
+      "purpose": "Identifies a legacy Windows challenge-response authentication protocol suite."
+    },
+    {
+      "id": "ntp",
+      "objective": "4.9",
+      "topic": "investigation-sources",
+      "abbreviation": "NTP",
+      "expansion": "Network Time Protocol",
+      "purpose": "Synchronizes clocks to support consistent event correlation across sources."
+    },
+    {
+      "id": "oid",
+      "objective": "1.4",
+      "topic": "certificates",
+      "abbreviation": "OID",
+      "expansion": "Object Identifier",
+      "purpose": "Identifies a named element in a standard hierarchy, such as an algorithm or certificate extension."
+    },
+    {
+      "id": "os",
+      "objective": "4.1",
+      "topic": "hardening",
+      "abbreviation": "OS",
+      "expansion": "Operating System",
+      "purpose": "Manages hardware resources, programs, privileges, and system services."
+    },
+    {
+      "id": "ospf",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "abbreviation": "OSPF",
+      "expansion": "Open Shortest Path First",
+      "purpose": "Exchanges internal network routes using a link-state method."
+    },
+    {
+      "id": "ota",
+      "objective": "4.1",
+      "topic": "wireless-mobile",
+      "abbreviation": "OTA",
+      "expansion": "Over the Air",
+      "purpose": "Delivers updates or configuration remotely through a wireless network."
+    },
+    {
+      "id": "oval",
+      "objective": "4.3",
+      "topic": "vulnerability-management",
+      "abbreviation": "OVAL",
+      "expansion": "Open Vulnerability Assessment Language",
+      "purpose": "Represents system state and assessment checks in machine-readable definitions."
+    },
+    {
+      "id": "p12",
+      "objective": "1.4",
+      "topic": "certificates",
+      "abbreviation": "P12",
+      "expansion": "Public Key Cryptography Standards #12",
+      "purpose": "Identifies a container format that can bundle certificates and their corresponding private keys.",
+      "aliases": {
+        "expansion": [
+          "PKCS #12"
+        ]
+      }
+    },
+    {
+      "id": "p2p",
+      "objective": "3.1",
+      "topic": "infrastructure",
+      "abbreviation": "P2P",
+      "expansion": "Peer-to-Peer",
+      "purpose": "Permits peers to exchange resources directly rather than relying on one central service.",
+      "context": "in a network distribution model"
+    },
+    {
+      "id": "pac",
+      "objective": "4.5",
+      "topic": "enterprise-traffic",
+      "abbreviation": "PAC",
+      "expansion": "Proxy Auto-Configuration",
+      "purpose": "Lets a client select a proxy according to approved connection and destination rules."
+    },
+    {
+      "id": "pam-linux",
+      "objective": "4.6",
+      "topic": "auth-methods",
+      "abbreviation": "PAM",
+      "expansion": "Pluggable Authentication Modules",
+      "purpose": "Provides a modular authentication framework used by Linux and other Unix-like services.",
+      "context": "when configuring a Linux authentication stack"
+    },
+    {
+      "id": "pap",
+      "objective": "4.6",
+      "topic": "auth-methods",
+      "abbreviation": "PAP",
+      "expansion": "Password Authentication Protocol",
+      "purpose": "Sends a reusable password in a basic legacy PPP authentication method without protecting the secret itself."
+    },
+    {
+      "id": "pat",
+      "objective": "3.2",
+      "topic": "network-zones",
+      "abbreviation": "PAT",
+      "expansion": "Port Address Translation",
+      "purpose": "Translates transport ports as well as addresses so connections can share a translated address."
+    },
+    {
+      "id": "pbx",
+      "objective": "3.1",
+      "topic": "infrastructure",
+      "abbreviation": "PBX",
+      "expansion": "Private Branch Exchange",
+      "purpose": "Routes calls for an organization’s internal telephone extensions and external lines."
+    },
+    {
+      "id": "pci-dss",
+      "objective": "5.4",
+      "topic": "privacy-compliance",
+      "abbreviation": "PCI DSS",
+      "expansion": "Payment Card Industry Data Security Standard",
+      "purpose": "Specifies security requirements for payment card account data and the environments handling it."
+    },
+    {
+      "id": "pdu",
+      "objective": "3.4",
+      "topic": "resilience",
+      "abbreviation": "PDU",
+      "expansion": "Power Distribution Unit",
+      "purpose": "Distributes electrical power to equipment such as devices mounted in a rack."
+    },
+    {
+      "id": "peap",
+      "objective": "4.6",
+      "topic": "auth-methods",
+      "abbreviation": "PEAP",
+      "expansion": "Protected Extensible Authentication Protocol",
+      "purpose": "Uses a TLS tunnel to protect an inner EAP authentication method in enterprise networks."
+    },
+    {
+      "id": "ped",
+      "objective": "4.1",
+      "topic": "wireless-mobile",
+      "abbreviation": "PED",
+      "expansion": "Personal Electronic Device",
+      "purpose": "Describes a personally carried device that can be governed by workplace access and use policies."
+    },
+    {
+      "id": "pem",
+      "objective": "1.4",
+      "topic": "certificates",
+      "abbreviation": "PEM",
+      "expansion": "Privacy-Enhanced Mail",
+      "purpose": "Originally described protected email and now commonly labels the text encoding of certificates and keys."
+    },
+    {
+      "id": "pfs",
+      "objective": "1.4",
+      "topic": "primitives",
+      "abbreviation": "PFS",
+      "expansion": "Perfect Forward Secrecy",
+      "purpose": "Limits retrospective disclosure of past session data if a long-term key is compromised later."
+    },
+    {
+      "id": "pgp",
+      "objective": "1.4",
+      "topic": "primitives",
+      "abbreviation": "PGP",
+      "expansion": "Pretty Good Privacy",
+      "purpose": "Provides a model and tools for encrypting and signing files or messages with key pairs."
+    },
+    {
+      "id": "piv",
+      "objective": "4.6",
+      "topic": "auth-methods",
+      "abbreviation": "PIV",
+      "expansion": "Personal Identity Verification",
+      "purpose": "Identifies a US federal credential and identity verification framework used for physical or logical access."
+    },
+    {
+      "id": "pkcs",
+      "objective": "1.4",
+      "topic": "certificates",
+      "abbreviation": "PKCS",
+      "expansion": "Public Key Cryptography Standards",
+      "purpose": "Names a family of specifications for public-key formats, operations, and credential containers."
+    },
+    {
+      "id": "pop",
+      "objective": "4.5",
+      "topic": "mail-data-controls",
+      "abbreviation": "POP",
+      "expansion": "Post Office Protocol",
+      "purpose": "Retrieves messages from a mail server for local handling, commonly through POP3."
+    },
+    {
+      "id": "pots",
+      "objective": "3.1",
+      "topic": "infrastructure",
+      "abbreviation": "POTS",
+      "expansion": "Plain Old Telephone Service",
+      "purpose": "Provides traditional analog telephone service on a subscriber line."
+    },
+    {
+      "id": "ppp",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "abbreviation": "PPP",
+      "expansion": "Point-to-Point Protocol",
+      "purpose": "Encapsulates network traffic and negotiates options on a direct link."
+    },
+    {
+      "id": "pptp",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "abbreviation": "PPTP",
+      "expansion": "Point-to-Point Tunneling Protocol",
+      "purpose": "Identifies an obsolete VPN tunneling technology with security limitations."
+    },
+    {
+      "id": "psk",
+      "objective": "4.6",
+      "topic": "auth-methods",
+      "abbreviation": "PSK",
+      "expansion": "Pre-shared Key",
+      "purpose": "Authenticates parties using a secret distributed before a connection starts."
+    },
+    {
+      "id": "ptz",
+      "objective": "1.2",
+      "topic": "physical",
+      "abbreviation": "PTZ",
+      "expansion": "Pan, Tilt, and Zoom",
+      "purpose": "Allows a camera to turn horizontally, tilt vertically, and change magnification.",
+      "aliases": {
+        "expansion": [
+          "Pan-Tilt-Zoom"
+        ]
+      }
+    },
+    {
+      "id": "pup",
+      "objective": "2.4",
+      "topic": "malware",
+      "abbreviation": "PUP",
+      "expansion": "Potentially Unwanted Program",
+      "purpose": "Describes software that may be unwanted or risky despite falling outside a strict malware classification."
+    },
+    {
+      "id": "ra-recovery",
+      "objective": "1.4",
+      "topic": "keys",
+      "abbreviation": "RA",
+      "expansion": "Recovery Agent",
+      "purpose": "Uses designated authorization to recover protected data or key material.",
+      "context": "when recovering encrypted data"
+    },
+    {
+      "id": "ra-registration",
+      "objective": "1.4",
+      "topic": "certificates",
+      "abbreviation": "RA",
+      "expansion": "Registration Authority",
+      "purpose": "Verifies information for certificate enrollment on behalf of a certificate authority.",
+      "context": "when verifying certificate applicants"
+    },
+    {
+      "id": "race",
+      "objective": "1.4",
+      "topic": "primitives",
+      "abbreviation": "RACE",
+      "expansion": "Research and Development in Advanced Communications Technologies in Europe",
+      "purpose": "Names a historic European research program linked to the development of the RIPEMD hash family."
+    },
+    {
+      "id": "rad",
+      "objective": "5.1",
+      "topic": "governance",
+      "abbreviation": "RAD",
+      "expansion": "Rapid Application Development",
+      "purpose": "Uses rapid prototyping, iteration, and stakeholder feedback in software development."
+    },
+    {
+      "id": "raid",
+      "objective": "3.4",
+      "topic": "resilience",
+      "abbreviation": "RAID",
+      "expansion": "Redundant Array of Inexpensive Disks",
+      "purpose": "Combines storage drives for performance, redundancy, or both depending on the selected level."
+    },
+    {
+      "id": "ras",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "abbreviation": "RAS",
+      "expansion": "Remote Access Server",
+      "purpose": "Accepts authenticated offsite connections and gives users access to authorized resources."
+    },
+    {
+      "id": "rat",
+      "objective": "2.4",
+      "topic": "malware",
+      "abbreviation": "RAT",
+      "expansion": "Remote Access Trojan",
+      "purpose": "Describes malicious software that silently enables unauthorized remote control of an endpoint."
+    },
+    {
+      "id": "rbac-rule",
+      "objective": "4.6",
+      "topic": "access-policy",
+      "abbreviation": "RBAC",
+      "expansion": "Rule-based Access Control",
+      "purpose": "Applies policy conditions such as approved network origin or a connection window.",
+      "context": "when system rules govern access rather than job roles"
+    },
+    {
+      "id": "rc4",
+      "objective": "1.4",
+      "topic": "primitives",
+      "abbreviation": "RC4",
+      "expansion": "Rivest Cipher 4",
+      "purpose": "Identifies a legacy stream cipher with known weaknesses and modern protocol restrictions.",
+      "aliases": {
+        "expansion": [
+          "Rivest Cipher Version 4"
+        ]
+      }
+    },
+    {
+      "id": "rdp",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "abbreviation": "RDP",
+      "expansion": "Remote Desktop Protocol",
+      "purpose": "Provides interactive access to a remote desktop session through a controlled network path."
+    },
+    {
+      "id": "ripemd",
+      "objective": "1.4",
+      "topic": "primitives",
+      "abbreviation": "RIPEMD",
+      "expansion": "RACE Integrity Primitives Evaluation Message Digest",
+      "purpose": "Names a hash function family that produces fixed-length message digests."
+    },
+    {
+      "id": "roi",
+      "objective": "5.2",
+      "topic": "risk-governance",
+      "abbreviation": "ROI",
+      "expansion": "Return on Investment",
+      "purpose": "Compares expected benefits with investment costs to inform a decision."
+    },
+    {
+      "id": "rtbh",
+      "objective": "2.5",
+      "topic": "mitigations",
+      "abbreviation": "RTBH",
+      "expansion": "Remotely Triggered Black Hole",
+      "purpose": "Uses routing policy to discard traffic as a defensive measure during a severe network disruption."
+    },
+    {
+      "id": "rtp",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "abbreviation": "RTP",
+      "expansion": "Real-time Transport Protocol",
+      "purpose": "Carries real-time audio or video streams, commonly over UDP."
+    },
+    {
+      "id": "s-mime",
+      "objective": "4.5",
+      "topic": "mail-data-controls",
+      "abbreviation": "S/MIME",
+      "expansion": "Secure/Multipurpose Internet Mail Extensions",
+      "purpose": "Supports certificate-based encryption and signing of email content."
+    },
+    {
+      "id": "sae",
+      "objective": "4.1",
+      "topic": "wireless-mobile",
+      "abbreviation": "SAE",
+      "expansion": "Simultaneous Authentication of Equals",
+      "purpose": "Establishes password-authenticated key agreement in WPA3-Personal networks."
+    },
+    {
+      "id": "san-storage",
+      "objective": "3.1",
+      "topic": "infrastructure",
+      "abbreviation": "SAN",
+      "expansion": "Storage Area Network",
+      "purpose": "Provides a dedicated network that connects servers to shared block storage.",
+      "context": "when connecting servers to shared storage"
+    },
+    {
+      "id": "scep",
+      "objective": "1.4",
+      "topic": "certificates",
+      "abbreviation": "SCEP",
+      "expansion": "Simple Certificate Enrollment Protocol",
+      "purpose": "Automates requesting and enrolling certificates for supported managed devices."
+    },
+    {
+      "id": "sdk",
+      "objective": "4.7",
+      "topic": "security-workflows",
+      "abbreviation": "SDK",
+      "expansion": "Software Development Kit",
+      "purpose": "Provides libraries, tools, and examples for developing against a platform or service."
+    },
+    {
+      "id": "sdlm",
+      "objective": "5.1",
+      "topic": "governance",
+      "abbreviation": "SDLM",
+      "expansion": "Software Development Life Cycle Methodology",
+      "purpose": "Specifies the development methods and practices used across a software life cycle."
+    },
+    {
+      "id": "sed",
+      "objective": "3.3",
+      "topic": "data-protection",
+      "abbreviation": "SED",
+      "expansion": "Self-Encrypting Drive",
+      "purpose": "Encrypts data on the drive itself and depends on correct authentication and key management policy.",
+      "aliases": {
+        "expansion": [
+          "Self-Encrypting Drives"
+        ]
+      }
+    },
+    {
+      "id": "seh",
+      "objective": "2.3",
+      "topic": "vulnerabilities",
+      "abbreviation": "SEH",
+      "expansion": "Structured Exception Handling",
+      "purpose": "Handles runtime exceptions using a structured Windows mechanism. Corruption in this area can affect process integrity."
+    },
+    {
+      "id": "sftp",
+      "objective": "4.5",
+      "topic": "enterprise-traffic",
+      "abbreviation": "SFTP",
+      "expansion": "SSH File Transfer Protocol",
+      "purpose": "Transfers and manages files over SSH and differs from FTP protected with TLS."
+    },
+    {
+      "id": "shttp",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "abbreviation": "SHTTP",
+      "expansion": "Secure Hypertext Transfer Protocol",
+      "purpose": "Identifies a historical scheme that protected individual HTTP messages, distinct from HTTPS."
+    },
+    {
+      "id": "sim",
+      "objective": "4.1",
+      "topic": "wireless-mobile",
+      "abbreviation": "SIM",
+      "expansion": "Subscriber Identity Module",
+      "purpose": "Holds cellular subscription identity and authentication information."
+    },
+    {
+      "id": "smtp",
+      "objective": "4.5",
+      "topic": "mail-data-controls",
+      "abbreviation": "SMTP",
+      "expansion": "Simple Mail Transfer Protocol",
+      "purpose": "Transfers email between servers and supports submission under appropriate policy."
+    },
+    {
+      "id": "smtps",
+      "objective": "4.5",
+      "topic": "mail-data-controls",
+      "abbreviation": "SMTPS",
+      "expansion": "Simple Mail Transfer Protocol Secure",
+      "purpose": "Refers to SMTP protected with implicit TLS, commonly used for secure submission."
+    },
+    {
+      "id": "soap",
+      "objective": "4.1",
+      "topic": "application-hardening",
+      "abbreviation": "SOAP",
+      "expansion": "Simple Object Access Protocol",
+      "purpose": "Exchanges structured XML messages between services."
+    },
+    {
+      "id": "soc-chip",
+      "objective": "3.1",
+      "topic": "infrastructure",
+      "abbreviation": "SoC",
+      "expansion": "System on Chip",
+      "purpose": "Integrates processing and system components on one chip for devices such as embedded systems.",
+      "context": "in embedded hardware design"
+    },
+    {
+      "id": "soc-operations",
+      "objective": "4.4",
+      "topic": "monitoring-tools",
+      "abbreviation": "SOC",
+      "expansion": "Security Operations Center",
+      "purpose": "Centralizes security monitoring, alert triage, and incident coordination staff and processes.",
+      "context": "in organizational monitoring and incident operations"
+    },
+    {
+      "id": "spim",
+      "objective": "2.2",
+      "topic": "social",
+      "abbreviation": "SPIM",
+      "expansion": "Spam over Internet Messaging",
+      "purpose": "Describes unwanted or deceptive messages delivered through instant messaging."
+    },
+    {
+      "id": "sqli",
+      "objective": "2.3",
+      "topic": "vulnerabilities",
+      "abbreviation": "SQLi",
+      "expansion": "SQL Injection",
+      "purpose": "Describes a database command being altered by incorrectly handled untrusted input.",
+      "aliases": {
+        "expansion": [
+          "Structured Query Language Injection"
+        ]
+      }
+    },
+    {
+      "id": "srtp",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "abbreviation": "SRTP",
+      "expansion": "Secure Real-Time Protocol",
+      "purpose": "Protects real-time media streams using cryptographic confidentiality, integrity, and replay protection."
+    },
+    {
+      "id": "ssd",
+      "objective": "4.2",
+      "topic": "asset-lifecycle",
+      "abbreviation": "SSD",
+      "expansion": "Solid State Drive",
+      "purpose": "Stores data in nonvolatile solid-state memory and requires an appropriate sanitization method."
+    },
+    {
+      "id": "ssh",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "abbreviation": "SSH",
+      "expansion": "Secure Shell",
+      "purpose": "Provides authenticated and encrypted remote administration, file transfer support, and tunneling."
+    },
+    {
+      "id": "ssl",
+      "objective": "1.4",
+      "topic": "primitives",
+      "abbreviation": "SSL",
+      "expansion": "Secure Sockets Layer",
+      "purpose": "Names a retired predecessor of TLS that should not be used to protect modern connections."
+    },
+    {
+      "id": "stix",
+      "objective": "4.3",
+      "topic": "vulnerability-management",
+      "abbreviation": "STIX",
+      "expansion": "Structured Threat Information Expression",
+      "purpose": "Represents cyber threat intelligence in a structured format for exchange and analysis."
+    },
+    {
+      "id": "swg",
+      "objective": "4.5",
+      "topic": "enterprise-traffic",
+      "abbreviation": "SWG",
+      "expansion": "Secure Web Gateway",
+      "purpose": "Applies policy to web access using filtering, inspection, and threat controls."
+    },
+    {
+      "id": "tacacs-plus",
+      "objective": "4.6",
+      "topic": "privileged-access",
+      "abbreviation": "TACACS+",
+      "expansion": "Terminal Access Controller Access-Control System Plus",
+      "purpose": "Provides centralized authentication, authorization, and accounting commonly used for network device administration.",
+      "aliases": {
+        "expansion": [
+          "Terminal Access Controller Access Control System Plus",
+          "Terminal Access Controller Access Control System"
+        ],
+        "abbreviation": [
+          "TACACS Plus"
+        ]
+      }
+    },
+    {
+      "id": "taxii",
+      "objective": "4.3",
+      "topic": "vulnerability-management",
+      "abbreviation": "TAXII",
+      "expansion": "Trusted Automated Exchange of Intelligence Information",
+      "purpose": "Defines an application protocol for exchanging structured cyber threat intelligence."
+    },
+    {
+      "id": "tcp-ip",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "abbreviation": "TCP/IP",
+      "expansion": "Transmission Control Protocol/Internet Protocol",
+      "purpose": "Names the protocol suite supporting communication and routing across interconnected networks.",
+      "aliases": {
+        "expansion": [
+          "Transmission Control Protocol and Internet Protocol"
+        ]
+      }
+    },
+    {
+      "id": "tgt",
+      "objective": "4.6",
+      "topic": "identity-federation",
+      "abbreviation": "TGT",
+      "expansion": "Ticket Granting Ticket",
+      "purpose": "Lets a Kerberos client obtain service tickets without authenticating with its password for each service."
+    },
+    {
+      "id": "tkip",
+      "objective": "4.1",
+      "topic": "wireless-mobile",
+      "abbreviation": "TKIP",
+      "expansion": "Temporal Key Integrity Protocol",
+      "purpose": "Identifies a legacy Wi-Fi protection protocol that should be replaced by supported modern protections."
+    },
+    {
+      "id": "tsig",
+      "objective": "1.4",
+      "topic": "primitives",
+      "abbreviation": "TSIG",
+      "expansion": "Transaction Signature",
+      "purpose": "Authenticates certain DNS exchanges such as zone transfers using a shared secret."
+    },
+    {
+      "id": "uat",
+      "objective": "4.7",
+      "topic": "security-workflows",
+      "abbreviation": "UAT",
+      "expansion": "User Acceptance Testing",
+      "purpose": "Checks whether a change or release satisfies agreed user and business requirements."
+    },
+    {
+      "id": "uav",
+      "objective": "1.2",
+      "topic": "physical",
+      "abbreviation": "UAV",
+      "expansion": "Unmanned Aerial Vehicle",
+      "purpose": "Describes a flying device operated without an onboard pilot and relevant to physical site awareness."
+    },
+    {
+      "id": "udp",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "abbreviation": "UDP",
+      "expansion": "User Datagram Protocol",
+      "purpose": "Delivers connectionless transport datagrams without built-in ordering or retransmission."
+    },
+    {
+      "id": "uefi",
+      "objective": "4.1",
+      "topic": "hardening",
+      "abbreviation": "UEFI",
+      "expansion": "Unified Extensible Firmware Interface",
+      "purpose": "Provides modern platform firmware interfaces and can support boot integrity controls."
+    },
+    {
+      "id": "uem",
+      "objective": "4.1",
+      "topic": "wireless-mobile",
+      "abbreviation": "UEM",
+      "expansion": "Unified Endpoint Management",
+      "purpose": "Manages security and configuration across endpoints such as desktops, laptops, and mobile devices."
+    },
+    {
+      "id": "uri",
+      "objective": "4.5",
+      "topic": "enterprise-traffic",
+      "abbreviation": "URI",
+      "expansion": "Uniform Resource Identifier",
+      "purpose": "Identifies a resource. A locator is one kind that also identifies where or how to access it."
+    },
+    {
+      "id": "usb-otg",
+      "objective": "2.2",
+      "topic": "vectors",
+      "abbreviation": "USB OTG",
+      "expansion": "Universal Serial Bus On-The-Go",
+      "purpose": "Allows supported USB devices to change host and peripheral roles and affects device connection policy.",
+      "aliases": {
+        "expansion": [
+          "USB On The Go"
+        ]
+      }
+    },
+    {
+      "id": "utp",
+      "objective": "3.1",
+      "topic": "infrastructure",
+      "abbreviation": "UTP",
+      "expansion": "Unshielded Twisted Pair",
+      "purpose": "Provides twisted-pair cabling without an overall shield, commonly used for office Ethernet."
+    },
+    {
+      "id": "vba",
+      "objective": "2.2",
+      "topic": "vectors",
+      "abbreviation": "VBA",
+      "expansion": "Visual Basic for Applications",
+      "purpose": "Runs Microsoft Office automation macros and is relevant to controls on untrusted document code."
+    },
+    {
+      "id": "vde",
+      "objective": "3.1",
+      "topic": "cloud",
+      "abbreviation": "VDE",
+      "expansion": "Virtual Desktop Environment",
+      "purpose": "Names the virtual desktop setting presented to users, including the workspace and application experience."
+    },
+    {
+      "id": "vdi",
+      "objective": "3.1",
+      "topic": "cloud",
+      "abbreviation": "VDI",
+      "expansion": "Virtual Desktop Infrastructure",
+      "purpose": "Provides managed infrastructure that delivers virtual desktop instances over a network."
+    },
+    {
+      "id": "vlsm",
+      "objective": "3.2",
+      "topic": "network-zones",
+      "abbreviation": "VLSM",
+      "expansion": "Variable Length Subnet Masking",
+      "purpose": "Allocates subnet prefixes of different sizes to fit distinct address and segmentation needs."
+    },
+    {
+      "id": "voip",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "abbreviation": "VoIP",
+      "expansion": "Voice over IP",
+      "purpose": "Carries voice traffic over IP networks and requires appropriate signaling and media protection."
+    },
+    {
+      "id": "vpc",
+      "objective": "3.1",
+      "topic": "cloud",
+      "abbreviation": "VPC",
+      "expansion": "Virtual Private Cloud",
+      "purpose": "Provides logically isolated networking for cloud resources under tenant-controlled policies."
+    },
+    {
+      "id": "vtc",
+      "objective": "3.1",
+      "topic": "infrastructure",
+      "abbreviation": "VTC",
+      "expansion": "Video Teleconferencing",
+      "purpose": "Supports live video meetings whose clients, channels, and privacy settings require protection."
+    },
+    {
+      "id": "wep",
+      "objective": "4.1",
+      "topic": "wireless-mobile",
+      "abbreviation": "WEP",
+      "expansion": "Wired Equivalent Privacy",
+      "purpose": "Identifies obsolete early Wi-Fi protection whose weaknesses make it unsuitable for protecting access."
+    },
+    {
+      "id": "wids",
+      "objective": "4.4",
+      "topic": "monitoring-tools",
+      "abbreviation": "WIDS",
+      "expansion": "Wireless Intrusion Detection System",
+      "purpose": "Observes wireless activity and alerts on rogue or suspicious behavior."
+    },
+    {
+      "id": "wips",
+      "objective": "4.5",
+      "topic": "enterprise-traffic",
+      "abbreviation": "WIPS",
+      "expansion": "Wireless Intrusion Prevention System",
+      "purpose": "Detects suspicious wireless activity and can enforce approved prevention actions."
+    },
+    {
+      "id": "wps",
+      "objective": "4.1",
+      "topic": "wireless-mobile",
+      "abbreviation": "WPS",
+      "expansion": "Wi-Fi Protected Setup",
+      "purpose": "Simplifies enrollment of Wi-Fi devices. Weak legacy enrollment methods can add exposure."
+    },
+    {
+      "id": "wtls",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "abbreviation": "WTLS",
+      "expansion": "Wireless Transport Layer Security",
+      "purpose": "Identifies historical transport security for Wireless Application Protocol environments."
+    },
+    {
+      "id": "xml",
+      "objective": "4.1",
+      "topic": "application-hardening",
+      "abbreviation": "XML",
+      "expansion": "Extensible Markup Language",
+      "purpose": "Represents structured data using elements and attributes in documents and protocols."
+    },
+    {
+      "id": "xor",
+      "objective": "1.4",
+      "topic": "primitives",
+      "abbreviation": "XOR",
+      "expansion": "Exclusive Or",
+      "purpose": "Produces a true result when its two bits differ and is used as a basic operation in algorithms."
+    }
+  ],
+  "expansionAliases": {
+    "ap": [
+      "Wireless Access Point"
+    ],
+    "rsa": [
+      "Rivest, Shamir, and Adleman"
+    ],
+    "sha": [
+      "Secure Hashing Algorithm"
+    ]
+  },
+  "comparisons": [
+    {
+      "id": "ipsec-header-v-payload",
+      "answer": "esp",
+      "options": [
+        "esp",
+        "ah",
+        "ike"
+      ],
+      "prompt": "Which IPsec component can protect the confidentiality of the traffic payload?",
+      "explanation": "ESP provides payload confidentiality when configured to encrypt. AH provides integrity without encryption, and IKE negotiates security associations."
+    },
+    {
+      "id": "transfer-tls-v-ssh",
+      "answer": "sftp",
+      "options": [
+        "sftp",
+        "ftps",
+        "ftp"
+      ],
+      "prompt": "Which file transfer protocol uses an SSH-protected connection?",
+      "explanation": "SFTP runs over SSH. FTPS protects FTP with TLS, while basic FTP lacks transport encryption."
+    },
+    {
+      "id": "identity-ticket-source",
+      "answer": "kdc",
+      "options": [
+        "kdc",
+        "tgt",
+        "idp"
+      ],
+      "prompt": "Which Kerberos component issues tickets to clients?",
+      "explanation": "KDC names the Kerberos ticket-issuing service. A TGT is a ticket it issues, and an IdP is an identity role."
+    },
+    {
+      "id": "threat-format-v-exchange",
+      "answer": "stix",
+      "options": [
+        "stix",
+        "taxii",
+        "ais"
+      ],
+      "prompt": "Which specifies the structured data format used to represent cyber threat intelligence?",
+      "explanation": "STIX defines the data representation. TAXII is a protocol for sharing it, and AIS is an indicator-sharing initiative."
+    },
+    {
+      "id": "cloud-visibility-v-web",
+      "answer": "casb",
+      "options": [
+        "casb",
+        "swg",
+        "waf"
+      ],
+      "prompt": "Which control focuses on visibility and policy for organizational use of cloud services?",
+      "explanation": "A CASB governs cloud service usage. An SWG addresses web access, and a WAF protects web applications and their requests."
+    },
+    {
+      "id": "secure-mail-content-v-transfer",
+      "answer": "s-mime",
+      "options": [
+        "s-mime",
+        "smtps",
+        "dkim"
+      ],
+      "prompt": "Which standard can encrypt email message content for the intended recipients?",
+      "explanation": "S/MIME protects message content. SMTPS protects a transport connection, and DKIM verifies a domain’s signature over selected content."
+    },
+    {
+      "id": "local-storage-v-continuity",
+      "answer": "raid",
+      "options": [
+        "raid",
+        "ups",
+        "drp"
+      ],
+      "prompt": "Which technology combines disks to provide storage performance or redundancy?",
+      "explanation": "RAID combines disks. A UPS supplies temporary power, and a DRP describes service restoration after disruption."
+    },
+    {
+      "id": "monitor-v-interrupt",
+      "answer": "wips",
+      "options": [
+        "wips",
+        "wids",
+        "ngfw"
+      ],
+      "prompt": "Which capability can directly apply approved wireless intrusion prevention actions?",
+      "explanation": "A WIPS enforces approved prevention actions. A WIDS observes and alerts, and an NGFW applies broader network security policy."
+    }
+  ]
+}

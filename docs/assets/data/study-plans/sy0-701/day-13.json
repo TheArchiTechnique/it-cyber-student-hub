@@ -1,0 +1,645 @@
+{
+  "minutes": {
+    "reading": 20,
+    "cards": 20,
+    "acronyms": 15,
+    "quiz": 25,
+    "application": 5
+  },
+  "review": [
+    {
+      "objective": "5.3",
+      "title": "Evaluate the vendor and verify the evidence",
+      "text": "Identify the data and services the vendor will handle and trace critical subcontractors, components, and update channels. A questionnaire gathers claims. Compare them with recent independent assessments, relevant internal audit evidence, and remediation records. Assess access, continuity, and how findings will be reported. Disclose conflicts of interest and separate selection decisions from personal interests. A right-to-audit clause defines access to evidence under the agreement. Use authorized testing evidence where relevant and confirm the exercise’s scope, permission, and limitations. Vendor selection is a point-in-time decision. Ongoing monitoring revisits service performance, incidents, subcontractor or access changes, unresolved exceptions, and renewal evidence."
+    },
+    {
+      "objective": "5.3",
+      "title": "Match agreements to the decision",
+      "text": "Read the actual terms. A document title alone does not determine its legal effect. Check the relationship, measurable obligations, scope, evidence requirements, notification responsibilities, and who can authorize changes.",
+      "table": {
+        "caption": "Recognize common agreement purposes",
+        "headers": [
+          "Agreement",
+          "Common purpose"
+        ],
+        "rows": [
+          [
+            "Service-level agreement (SLA)",
+            "Set performance targets, measurement methods, and remedies or escalation."
+          ],
+          [
+            "Memorandum of understanding (MOU)",
+            "Record a shared understanding about how parties expect to cooperate."
+          ],
+          [
+            "Memorandum of agreement (MOA)",
+            "Record more specific commitments and responsibilities for a joint effort."
+          ],
+          [
+            "Master service agreement (MSA)",
+            "Establish common terms governing multiple engagements."
+          ],
+          [
+            "Statement of work (SOW)",
+            "Define project scope, deliverables, milestones, and acceptance criteria."
+          ],
+          [
+            "Work order (WO)",
+            "Authorize or request a specific task under existing terms."
+          ],
+          [
+            "Non-disclosure agreement (NDA)",
+            "Limit use or disclosure of confidential information."
+          ],
+          [
+            "Business partners agreement (BPA)",
+            "Set duties and expectations within a business partnership."
+          ]
+        ]
+      }
+    },
+    {
+      "objective": "5.5",
+      "title": "Choose an audit, assessment, or attestation",
+      "text": "An audit systematically compares evidence with defined criteria and documents findings. An assessment evaluates posture, implementation, or readiness for a stated purpose. An attestation is a formal assertion about a condition or control. A self-assessment gives internal visibility, while an internal audit should be independent of the work examined. An audit committee oversees the program, reviews results, and tracks corrective action. External work may include an independent third-party audit, an assessment for a customer, or a regulatory examination. Review the scope, dates, covered systems, evidence, and independence before relying on a report."
+    },
+    {
+      "objective": "5.5",
+      "title": "Identify what an authorized assessment is meant to establish",
+      "text": "Physical testing evaluates physical safeguards such as access procedures. Offensive testing assesses whether scoped controls withstand authorized adversarial activity. Defensive testing evaluates detection and response. Integrated testing coordinates both perspectives. A known environment provides broad information to testers, a partially known environment provides limited details, and an unknown environment begins with little information about target internals. Passive reconnaissance relies on information already available without directly interacting with the assessed target. Active reconnaissance directly interacts with it. Rules of engagement define authorization, scope, permitted activity, time constraints, contacts, evidence handling, stop conditions, and reporting. Use the least disruptive means suitable for the authorized objective."
+    },
+    {
+      "objective": "5.6",
+      "title": "Recognize risk and use the reporting process",
+      "text": "Look for unexpected payment or permission requests, identity inconsistencies, unsolicited attachments, and attempts to move work away from approved channels. Verify through known contacts and use the reporting function. Preserve the original message and context as policy directs. Correlate unusual behavior before attributing intent. Risky behavior increases exposure, unexpected behavior differs from a normal pattern, and unintentional actions can result from error or unclear guidance. Awareness should cover insider risk, password managers, unknown removable media and cables, social engineering, and operational security such as limiting sensitive details shared publicly. Remote workers should use approved access and devices, protect screens and conversations, and know how to report lost devices or suspicious requests."
+    },
+    {
+      "objective": "5.6",
+      "title": "Develop and improve an awareness program",
+      "text": "Tie learning outcomes to actual risks and job roles. Publish clear guidance in policies or handbooks. Provide initial training, recurring practice, and targeted refreshers after changes. A controlled phishing simulation tests recognition, reporting, and triage procedures using authorized content and scope. Monitor report rate, time to report, common errors, and completion by cohort. Increase reporting confidence through feedback that explains the expected action. Review outcomes periodically and revise unclear instructions or weak reporting channels. A click rate alone does not show whether the reporting and response process works."
+    }
+  ],
+  "cards": [
+    {
+      "id": "vendor-questionnaire-evidence",
+      "objective": "5.3",
+      "topic": "vendor-risk",
+      "type": "comparison",
+      "prompt": "How does a completed vendor questionnaire differ from a recent independent assessment?",
+      "answer": "A questionnaire records claims. An independent assessment provides evidence within a stated scope and time."
+    },
+    {
+      "id": "vendor-interest",
+      "objective": "5.3",
+      "topic": "vendor-risk",
+      "type": "scenario",
+      "prompt": "A selection committee member has a financial interest in a bidder. What should happen?",
+      "answer": "Disclose the conflict and apply the organization’s recusal or review process."
+    },
+    {
+      "id": "vendor-dependency-chain",
+      "objective": "5.3",
+      "topic": "vendor-risk",
+      "type": "scenario",
+      "prompt": "A supplier entrusts sensitive hosting to a subcontractor. What area needs additional assessment?",
+      "answer": "Supply chain risk, including the subcontractor’s access, controls, contracts, and continuity."
+    },
+    {
+      "id": "audit-right-clause",
+      "objective": "5.3",
+      "topic": "vendor-risk",
+      "type": "definition",
+      "prompt": "Which clause lets a customer request or obtain verification evidence under defined terms?",
+      "answer": "A right-to-audit clause."
+    },
+    {
+      "id": "vendor-after-selection",
+      "objective": "5.3",
+      "topic": "vendor-risk",
+      "type": "comparison",
+      "prompt": "How does vendor monitoring differ from initial evaluation?",
+      "answer": "Evaluation informs selection. Monitoring reviews performance, changes, and risk after approval and throughout the relationship."
+    },
+    {
+      "id": "rules-scope-purpose",
+      "objective": "5.3",
+      "topic": "vendor-risk",
+      "type": "term",
+      "prompt": "Why require written rules of engagement before reviewing a vendor’s technical testing?",
+      "answer": "They define authorized scope, constraints, reporting, and stop or escalation conditions."
+    },
+    {
+      "id": "sla-target",
+      "objective": "5.3",
+      "topic": "agreements",
+      "type": "scenario",
+      "prompt": "A customer needs a measurable availability requirement and service credits. Which document typically records them?",
+      "answer": "A service-level agreement."
+    },
+    {
+      "id": "mou-moa-purpose",
+      "objective": "5.3",
+      "topic": "agreements",
+      "type": "comparison",
+      "prompt": "How do a typical MOU and MOA differ in their emphasis?",
+      "answer": "An MOU records a shared understanding. An MOA more often sets out specific commitments and responsibilities."
+    },
+    {
+      "id": "msa-sow-scope",
+      "objective": "5.3",
+      "topic": "agreements",
+      "type": "comparison",
+      "prompt": "How does an MSA differ from a SOW?",
+      "answer": "The MSA establishes reusable relationship terms. The SOW describes one engagement’s scope, work, and deliverables."
+    },
+    {
+      "id": "work-order-approval",
+      "objective": "5.3",
+      "topic": "agreements",
+      "type": "definition",
+      "prompt": "Which document authorizes a particular task under existing terms?",
+      "answer": "A work order."
+    },
+    {
+      "id": "nda-disclosure",
+      "objective": "5.3",
+      "topic": "agreements",
+      "type": "scenario",
+      "prompt": "Two organizations will share confidential designs during evaluation. Which agreement defines disclosure restrictions?",
+      "answer": "A non-disclosure agreement."
+    },
+    {
+      "id": "bpa-relationship",
+      "objective": "5.3",
+      "topic": "agreements",
+      "type": "term",
+      "prompt": "What is the usual purpose of a business partners agreement?",
+      "answer": "Define responsibilities and expectations for the partnership."
+    },
+    {
+      "id": "audit-assess-attest",
+      "objective": "5.5",
+      "topic": "assessments",
+      "type": "comparison",
+      "prompt": "How do an audit, an assessment, and an attestation differ?",
+      "answer": "An audit tests evidence against criteria. An assessment evaluates a condition or posture. An attestation is a formal assertion."
+    },
+    {
+      "id": "internal-audit-role",
+      "objective": "5.5",
+      "topic": "assessments",
+      "type": "term",
+      "prompt": "What helps an internal audit remain credible when it evaluates a department’s control?",
+      "answer": "Use reviewers independent of the work being examined and document scope, criteria, and evidence."
+    },
+    {
+      "id": "audit-committee",
+      "objective": "5.5",
+      "topic": "assessments",
+      "type": "definition",
+      "prompt": "What body typically oversees audit coverage, tracks findings, and raises unresolved concerns to leadership?",
+      "answer": "An audit committee."
+    },
+    {
+      "id": "external-evidence-review",
+      "objective": "5.5",
+      "topic": "assessments",
+      "type": "scenario",
+      "prompt": "An independent audit report only covers one location. What should a customer verify before applying it to all services?",
+      "answer": "Confirm which systems, locations, periods, and controls were within scope."
+    },
+    {
+      "id": "regulatory-examination",
+      "objective": "5.5",
+      "topic": "assessments",
+      "type": "scenario",
+      "prompt": "An authorized supervisory body examines evidence for regulatory compliance. Which activity fits?",
+      "answer": "An external regulatory examination."
+    },
+    {
+      "id": "known-access-engagement",
+      "objective": "5.5",
+      "topic": "assessments",
+      "type": "comparison",
+      "prompt": "How do known, partially known, and unknown environments differ?",
+      "answer": "They provide extensive, limited, or little internal information to the testers respectively."
+    },
+    {
+      "id": "passive-active-rec",
+      "objective": "5.5",
+      "topic": "assessments",
+      "type": "comparison",
+      "prompt": "How does passive reconnaissance differ from active reconnaissance?",
+      "answer": "Passive reconnaissance reviews available information without direct target interaction. Active reconnaissance interacts with the target."
+    },
+    {
+      "id": "defensive-integrated-test",
+      "objective": "5.5",
+      "topic": "assessments",
+      "type": "comparison",
+      "prompt": "What distinguishes defensive testing from integrated testing?",
+      "answer": "Defensive testing evaluates detection or response. Integrated testing coordinates authorized adversarial and defensive perspectives."
+    },
+    {
+      "id": "physical-test-purpose",
+      "objective": "5.5",
+      "topic": "assessments",
+      "type": "definition",
+      "prompt": "Which assessment type evaluates controls protecting access to sites and equipment?",
+      "answer": "Authorized physical penetration testing."
+    },
+    {
+      "id": "test-stop-condition",
+      "objective": "5.5",
+      "topic": "assessments",
+      "type": "scenario",
+      "prompt": "A security assessment begins to affect a service outside its approved limits. What should the team do?",
+      "answer": "Follow the rules of engagement’s stop and escalation procedure."
+    },
+    {
+      "id": "campaign-metric",
+      "objective": "5.6",
+      "topic": "security-awareness",
+      "type": "scenario",
+      "prompt": "A phishing exercise has few clicks but almost nobody reports the message. What should the program examine?",
+      "answer": "Check ease of reporting and time to report, and reinforce the expected reporting workflow."
+    },
+    {
+      "id": "suspicious-reporting",
+      "objective": "5.6",
+      "topic": "security-awareness",
+      "type": "scenario",
+      "prompt": "A message requests urgent new payment details through an unexpected channel. What should the recipient do?",
+      "answer": "Use the approved reporting route and verify the request through a known contact."
+    },
+    {
+      "id": "anomaly-intent",
+      "objective": "5.6",
+      "topic": "security-awareness",
+      "type": "comparison",
+      "prompt": "Does an unexpected employee action establish malicious intent?",
+      "answer": "An unexpected action signals deviation. Investigate whether it was authorized, accidental, risky, or intentional."
+    },
+    {
+      "id": "opsec-disclosure",
+      "objective": "5.6",
+      "topic": "security-awareness",
+      "type": "scenario",
+      "prompt": "An employee plans to share a photo showing visible customer data and a badge. What awareness topic addresses this?",
+      "answer": "Operational security. Limit inadvertent disclosure of sensitive details and follow publication policy."
+    },
+    {
+      "id": "portable-device-policy",
+      "objective": "5.6",
+      "topic": "security-awareness",
+      "type": "scenario",
+      "prompt": "A worker finds an unfamiliar charging cable beside a shared workstation. What action reinforces security awareness?",
+      "answer": "Avoid connecting it and report it under the organization’s device handling process."
+    },
+    {
+      "id": "hybrid-training",
+      "objective": "5.6",
+      "topic": "security-awareness",
+      "type": "term",
+      "prompt": "What should remote work guidance cover beyond use of approved connections?",
+      "answer": "Protection of screens, devices, and conversations and clear steps to report lost devices or suspicious requests."
+    },
+    {
+      "id": "training-initial-recurring",
+      "objective": "5.6",
+      "topic": "security-awareness",
+      "type": "comparison",
+      "prompt": "Why does an awareness program need both initial and recurring training?",
+      "answer": "Initial training establishes expected behavior. Recurring practice reinforces it and responds to changing risks and findings."
+    },
+    {
+      "id": "awareness-iterative",
+      "objective": "5.6",
+      "topic": "security-awareness",
+      "type": "scenario",
+      "prompt": "Reports from one location show staff misunderstand the incident reporting channel. What improvement is appropriate?",
+      "answer": "Update role-specific guidance, practice the channel, and measure whether accurate and timely reporting improves."
+    }
+  ],
+  "acronyms": [
+    {
+      "id": "sla",
+      "objective": "5.3",
+      "topic": "agreements",
+      "abbreviation": "SLA",
+      "expansion": "Service-Level Agreement",
+      "purpose": "Defines measurable service targets and related reporting or remedies.",
+      "clue": "Which agreement defines measurable availability and support targets?"
+    },
+    {
+      "id": "mou",
+      "objective": "5.3",
+      "topic": "agreements",
+      "abbreviation": "MOU",
+      "expansion": "Memorandum of Understanding",
+      "purpose": "Records a shared understanding about collaboration or broad intentions.",
+      "clue": "Which document commonly records a shared understanding about how parties intend to work together?"
+    },
+    {
+      "id": "moa",
+      "objective": "5.3",
+      "topic": "agreements",
+      "abbreviation": "MOA",
+      "expansion": "Memorandum of Agreement",
+      "purpose": "Records concrete responsibilities and commitments for a shared effort.",
+      "clue": "Which document commonly records concrete responsibilities and commitments for a shared initiative?"
+    },
+    {
+      "id": "msa",
+      "objective": "5.3",
+      "topic": "agreements",
+      "abbreviation": "MSA",
+      "expansion": "Master Service Agreement",
+      "purpose": "Sets reusable terms for multiple engagements between the same parties.",
+      "clue": "Which agreement establishes baseline terms for multiple service engagements?"
+    },
+    {
+      "id": "sow",
+      "objective": "5.3",
+      "topic": "agreements",
+      "abbreviation": "SOW",
+      "expansion": "Statement of Work",
+      "purpose": "Sets a specific engagement’s scope, deliverables, schedule, and acceptance criteria.",
+      "clue": "Which agreement defines what one project must deliver and how its results will be accepted?"
+    },
+    {
+      "id": "wo",
+      "objective": "5.3",
+      "topic": "agreements",
+      "abbreviation": "WO",
+      "expansion": "Work Order",
+      "purpose": "Requests or authorizes a specific task under existing terms.",
+      "clue": "Which document authorizes a particular job following already agreed terms?",
+      "context": "in a vendor agreement"
+    },
+    {
+      "id": "nda",
+      "objective": "5.3",
+      "topic": "agreements",
+      "abbreviation": "NDA",
+      "expansion": "Non-Disclosure Agreement",
+      "purpose": "Restricts the handling and disclosure of confidential information.",
+      "clue": "Which agreement sets restrictions on disclosing confidential test or design information?"
+    },
+    {
+      "id": "bpa",
+      "objective": "5.3",
+      "topic": "agreements",
+      "abbreviation": "BPA",
+      "expansion": "Business Partners Agreement",
+      "purpose": "Defines responsibilities and expectations in a business partnership.",
+      "clue": "Which agreement defines partner responsibilities and the terms of the business relationship?",
+      "aliases": {
+        "expansion": [
+          "Business Partnership Agreement"
+        ]
+      }
+    },
+    {
+      "id": "roe",
+      "objective": "5.5",
+      "topic": "assessments",
+      "abbreviation": "ROE",
+      "expansion": "Rules of Engagement",
+      "purpose": "Defines authority, scope, limitations, reporting, and escalation in an authorized assessment. The term appears in the objectives.",
+      "clue": "Which document bounds what an authorized assessment may do and establishes stop conditions?",
+      "context": "in an authorized security assessment"
+    },
+    {
+      "id": "opsec",
+      "objective": "5.6",
+      "topic": "security-awareness",
+      "abbreviation": "OPSEC",
+      "expansion": "Operations Security",
+      "purpose": "Identifies and protects sensitive aspects of operations from inadvertent disclosure. Operational security is a common equivalent.",
+      "clue": "Which discipline reduces disclosure of sensitive operational details such as schedules or internal identifiers?",
+      "aliases": {
+        "expansion": [
+          "Operational Security"
+        ]
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "services-v-scope-document",
+      "answer": "sla",
+      "options": [
+        "sla",
+        "msa",
+        "sow"
+      ],
+      "prompt": "Which agreement defines a measurable uptime target and remedies when the target is missed?",
+      "explanation": "An SLA defines measurable service levels. An MSA sets general engagement terms and a SOW defines a particular project."
+    },
+    {
+      "id": "general-v-project",
+      "answer": "sow",
+      "options": [
+        "sow",
+        "msa",
+        "wo"
+      ],
+      "prompt": "Which document defines the deliverables, scope, and acceptance criteria for one engagement?",
+      "explanation": "A SOW defines the project work. An MSA applies common terms, and a work order authorizes a task."
+    },
+    {
+      "id": "shared-understanding-v-commitment",
+      "answer": "moa",
+      "options": [
+        "moa",
+        "mou",
+        "nda"
+      ],
+      "prompt": "Which document commonly records the specific commitments made by each organization in a shared initiative?",
+      "explanation": "An MOA commonly records concrete commitments. An MOU describes shared understanding, and an NDA protects confidential information."
+    },
+    {
+      "id": "assessment-guardrails",
+      "answer": "roe",
+      "options": [
+        "roe",
+        "sow",
+        "nda"
+      ],
+      "prompt": "Which document specifies the authorized assessment boundaries, contacts, and conditions for stopping?",
+      "explanation": "ROE specifies test authorization and constraints. A SOW defines deliverables, and an NDA defines confidentiality obligations."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "claims-before-award",
+      "objective": "5.3",
+      "prompt": "A vendor says its backups are tested, but the procurement team has only a questionnaire response. What provides stronger evidence before selection?",
+      "explanation": "The questionnaire is a claim. A relevant test record or scoped independent assessment provides evidence of the control’s operation.",
+      "answers": [
+        "A recent scoped independent assessment or documented restore test results"
+      ],
+      "distractors": [
+        "A service marketing page describing cloud storage",
+        "A verbal guarantee with no dates or scope",
+        "A revised NDA with no backup evidence"
+      ]
+    },
+    {
+      "id": "vendor-ongoing-change",
+      "objective": "5.3",
+      "prompt": "A selected supplier introduces a subcontractor with access to sensitive data. What is the best next step?",
+      "explanation": "Supply chain and data access changes can affect risk during the relationship. Reassess under contract and policy.",
+      "answers": [
+        "Reassess the changed access and subcontractor controls under the ongoing monitoring process"
+      ],
+      "distractors": [
+        "Treat the original selection as approval for all future subcontractors",
+        "Only check whether the SLA uptime target changed",
+        "Wait for contract renewal before recording the new access"
+      ]
+    },
+    {
+      "id": "vendor-availability-terms",
+      "objective": "5.3",
+      "prompt": "A provider must meet a measured restoration window and report when service falls below target. Which agreement should contain those performance terms?",
+      "explanation": "An SLA defines measurable expectations and reporting or remedies. Other documents can be referenced but have different primary purposes.",
+      "answers": [
+        "Service-level agreement"
+      ],
+      "distractors": [
+        "Non-disclosure agreement",
+        "Master service agreement covering general legal terms only",
+        "Work order requesting an individual installation"
+      ]
+    },
+    {
+      "id": "deliverables-acceptance",
+      "objective": "5.3",
+      "prompt": "A vendor’s master agreement is already signed. Which document should describe delivery milestones and acceptance tests for a particular migration?",
+      "explanation": "The SOW specifies the work, deliverables, and acceptance for the migration. An MSA provides common terms for multiple engagements.",
+      "answers": [
+        "Statement of work"
+      ],
+      "distractors": [
+        "Business partners agreement",
+        "Non-disclosure agreement",
+        "Memorandum of understanding about general cooperation"
+      ]
+    },
+    {
+      "id": "audit-independence",
+      "objective": "5.5",
+      "prompt": "A department wants independent evidence that its access reviews met defined criteria. Which work provides that evidence?",
+      "explanation": "An audit tests evidence against criteria. A formal assertion or self-assessment can support review but serves a different purpose.",
+      "answers": [
+        "An audit by a reviewer independent of the access review process"
+      ],
+      "distractors": [
+        "The department’s unchecked assertion alone",
+        "An informal awareness survey",
+        "A draft incident response procedure"
+      ]
+    },
+    {
+      "id": "partial-test-context",
+      "objective": "5.5",
+      "prompt": "Testers are given an architectural overview and a normal user role but little other internal information. What type of environment is this?",
+      "explanation": "The provided information is limited but substantial enough to distinguish the engagement from an unknown environment.",
+      "answers": [
+        "Partially known"
+      ],
+      "distractors": [
+        "Fully known",
+        "Unknown",
+        "Physical only"
+      ]
+    },
+    {
+      "id": "already-available-info",
+      "objective": "5.5",
+      "prompt": "An authorized assessor reviews publicly released company disclosures without contacting the assessed systems. Which reconnaissance type is illustrated?",
+      "explanation": "Using existing information without direct interaction is passive. Active reconnaissance directly interacts with the assessed target.",
+      "answers": [
+        "Passive reconnaissance"
+      ],
+      "distractors": [
+        "Active reconnaissance",
+        "Integrated response testing",
+        "Internal control attestation"
+      ]
+    },
+    {
+      "id": "stop-assessment",
+      "objective": "5.5",
+      "prompt": "During an exercise a service outside the authorized scope starts failing. What should the tester do first?",
+      "explanation": "The rules of engagement govern unexpected impact and escalation. Scope changes require the agreed authorization process.",
+      "answers": [
+        "Follow the stop condition and notify the designated contact"
+      ],
+      "distractors": [
+        "Continue until the full scheduled duration expires",
+        "Expand scope to investigate the outside service without approval",
+        "Gather additional production data before reporting the failure"
+      ]
+    },
+    {
+      "id": "unexpected-invoice",
+      "objective": "5.6",
+      "prompt": "A familiar display name asks an employee to send a new payment to a different account immediately. Which action should awareness training teach?",
+      "explanation": "Independent verification and reporting address both the immediate business risk and detection opportunities.",
+      "answers": [
+        "Report the message through the approved channel and confirm the request using a known contact"
+      ],
+      "distractors": [
+        "Reply to the same sender and treat a second reply as verification",
+        "Send a partial payment to test the request",
+        "Delete the message and omit reporting to avoid a duplicate ticket"
+      ]
+    },
+    {
+      "id": "found-media",
+      "objective": "5.6",
+      "prompt": "A remote worker receives an unexpected USB device purportedly from procurement. What should they do?",
+      "explanation": "Avoid introducing an unverified device. Use approved handling and verification rather than making contact with work systems.",
+      "answers": [
+        "Leave it disconnected, verify through known channels, and report it under policy"
+      ],
+      "distractors": [
+        "Connect it to a managed computer because endpoint protection is installed",
+        "Send it to another worker to see whether their device recognizes it",
+        "Copy whatever is visible before reporting it"
+      ]
+    },
+    {
+      "id": "training-results",
+      "objective": "5.6",
+      "prompt": "A phishing simulation improves click rates, but the time to report remains high. What improvement directly addresses the gap?",
+      "explanation": "The gap concerns reporting behavior. Practice and measurement indicate whether the revised guidance helps.",
+      "answers": [
+        "Practice the approved reporting mechanism and measure time to report in the next exercise"
+      ],
+      "distractors": [
+        "Drop reporting metrics and use training completion as the only measure",
+        "Treat every delayed reporter as a confirmed insider threat",
+        "Increase reminder email volume without changing the reporting process"
+      ]
+    },
+    {
+      "id": "remote-conversation",
+      "objective": "5.6",
+      "prompt": "A hybrid employee regularly discusses restricted client records in a public workspace. Which awareness guidance addresses the exposure?",
+      "explanation": "Operational security includes reducing accidental disclosure of conversations. Passwords and encryption address other exposure paths.",
+      "answers": [
+        "Use an approved private setting for sensitive calls and follow information handling policy"
+      ],
+      "distractors": [
+        "Extend screen timeout to make sharing easier",
+        "Rely on device encryption to prevent overhearing",
+        "Use a stronger password while keeping the same conversations public"
+      ]
+    }
+  ],
+  "sources": []
+}

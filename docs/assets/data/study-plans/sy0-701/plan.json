@@ -327,7 +327,16 @@
     "security-workflows": "Security automation and orchestration",
     "incident-response": "Incident response operations",
     "digital-evidence": "Digital evidence and forensics",
-    "investigation-sources": "Investigation data sources and correlation"
+    "investigation-sources": "Investigation data sources and correlation",
+    "governance": "Governance and accountability",
+    "risk-governance": "Risk assessment and treatment",
+    "risk-calculations": "Risk calculations",
+    "recovery-planning": "Business impact and recovery planning",
+    "privacy-compliance": "Compliance and privacy",
+    "vendor-risk": "Vendor due diligence and monitoring",
+    "agreements": "Vendor agreements and responsibilities",
+    "assessments": "Audits and security assessments",
+    "security-awareness": "Security awareness and reporting"
   },
   "resources": {
     "objectives": [
@@ -552,7 +561,8 @@
       "recall": "Explain how a documented risk decision affects ownership, controls, and reporting.",
       "resources": [
         "objectives"
-      ]
+      ],
+      "session": "day-12.json"
     },
     {
       "number": 13,
@@ -566,8 +576,10 @@
       "goal": "Assess provider risk and distinguish audits, assessments, and awareness activities.",
       "recall": "Choose evidence to validate a vendor control and a response to a reported suspicious message.",
       "resources": [
-        "objectives"
-      ]
+        "objectives",
+        "phishing"
+      ],
+      "session": "day-13.json"
     },
     {
       "number": 14,
@@ -607,7 +619,9 @@
       "recall": "Explain your reasoning for missed or uncertain items and choose a focused follow-up activity.",
       "resources": [
         "objectives"
-      ]
+      ],
+      "session": "day-14.json"
     }
-  ]
+  ],
+  "acronymReference": "acronym-reference.json"
 }

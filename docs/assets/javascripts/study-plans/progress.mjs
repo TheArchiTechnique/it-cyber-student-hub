@@ -40,13 +40,18 @@ export function summary(session, state) {
   if (state.lastQuiz) {
     for (const q of session.quiz) if (!correct.includes(q)) flags.add(q.objective);
   }
-  const activities = {
+  const activities = session.comprehensive ? {
+    review: session.comprehensive.checklist.every(([id]) => state.responses[id] === true),
+    quiz: Boolean(state.lastQuiz)
+  } : {
     review: state.read,
     cards: marked.length === session.cards.length,
     quiz: Boolean(state.lastQuiz) && (Boolean(session.acronyms) || !state.retry)
   };
-  if (session.acronyms) activities.acronyms = session.acronyms.every(entry => acronymAttempts(entry).length);
-  else activities.worksheet = state.reviewed;
+  if (!session.comprehensive) {
+    if (session.acronyms) activities.acronyms = session.acronyms.every(entry => acronymAttempts(entry).length);
+    else activities.worksheet = state.reviewed;
+  }
   const count = Object.values(activities).filter(Boolean).length;
   const complete = count === Object.keys(activities).length;
   const started = count || marked.length || Object.keys(state.acronyms || {}).length || Object.values(state.drafts).some(Boolean) || Object.values(state.responses).some(Boolean);

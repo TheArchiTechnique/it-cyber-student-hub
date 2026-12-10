@@ -1,7 +1,7 @@
 import { shuffle } from '../practice-tests/engine.mjs';
 import { node, link, button, panel } from './ui.mjs';
 import { cardOrder, matches, summary } from './progress.mjs';
-import { acronymModes, acronymQuestions, matchesAcronym } from './recall.mjs';
+import { acronymEntries, acronymModes, acronymQuestions, matchesAcronym } from './recall.mjs';
 
 export const recallLinks = {
   cards: 'Flashcard review',
@@ -54,28 +54,34 @@ function selectField(container, name, title, values, selected) {
     option.value = key;
     select.append(option);
   }
-  select.value = selected;
+  if (values.some(([key]) => key === selected)) select.value = selected;
   field.append(label, select);
   container.append(field);
   return select;
 }
 
-function filters(section, plan, day, items, complete) {
+function filters(section, plan, day, items, complete, params) {
   const fields = node('div', undefined, 'study-filters');
   const available = plan.days.filter(entry => items.some(item => item.day === entry.number));
+  const hasReference = items.some(item => item.day === 'reference');
   const collections = [
-    ['all', 'All available days'],
+    ['all', hasReference ? 'All study days and reference terms' : 'All available days'],
     ['completed', 'Completed days'],
     ...available.map(entry => [String(entry.number), 'Day ' + entry.number])
   ];
+  if (hasReference) collections.push(['reference', 'Reference-only terms']);
   if (day > 1) collections.splice(1, 0, ['through', 'Days 1–' + day]);
-  const collection = selectField(fields, 'practice-collection', 'Study days', collections, day ? String(day) : 'all');
+  const collection = selectField(fields, 'practice-collection', 'Study collection', collections, day ? String(day) : 'all');
   const domains = plan.domains.filter(domain => items.some(item => plan.objectives[item.objective].domain === domain.id));
   const domain = selectField(fields, 'practice-domain', 'Exam domain', [
     ['', 'All domains'], ...domains.map(domain => [domain.id, domain.name])
-  ], '');
+  ], params.get('domain') || '');
   const topics = Object.entries(plan.topics).filter(([key]) => items.some(item => item.topic === key));
-  const topic = selectField(fields, 'practice-topic', 'Topic', [['', 'All topics'], ...topics], '');
+  const topic = selectField(fields, 'practice-topic', 'Topic', [['', 'All topics'], ...topics], params.get('topic') || '');
+  const origins = [...new Set(items.map(item => item.origin).filter(Boolean))];
+  const origin = origins.length ? selectField(fields, 'practice-origin', 'Acronym source', [
+    ['', 'All sources'], ...origins.map(value => [value, value])
+  ], '') : null;
   section.append(fields);
   return {
     fields,
@@ -83,11 +89,11 @@ function filters(section, plan, day, items, complete) {
     entries() {
       return items.filter(item => {
         const inCollection = collection.value === 'all' ||
-          (collection.value === 'completed' && complete(item.day)) ||
+          (collection.value === 'completed' && Number.isInteger(item.day) && complete(item.day)) ||
           (collection.value === 'through' && item.day <= day) ||
-          Number(collection.value) === item.day;
+          collection.value === String(item.day);
         return inCollection && (!domain.value || plan.objectives[item.objective].domain === domain.value) &&
-          (!topic.value || item.topic === topic.value);
+          (!topic.value || item.topic === topic.value) && (!origin?.value || origin.value === item.origin);
       });
     }
   };
@@ -105,10 +111,10 @@ function focusable(tag, text, className) {
   return element;
 }
 
-function flashcards(section, filter, state, target) {
+function flashcards(section, filter, state, target, params) {
   const queueFilter = selectField(filter.fields, 'card-set', 'Card set', [
     ['all', 'All cards'], ['unreviewed', 'Unreviewed cards'], ['review', 'Needs review'], ['known', 'Known']
-  ], 'all');
+  ], params.get('set') || 'all');
   const body = node('div');
   section.append(body);
   let queue = [];
@@ -211,11 +217,11 @@ function choices(group, name, options, selected, locked) {
   }
 }
 
-function acronyms(section, filter, state, pool, comparisons) {
+function acronyms(section, filter, state, pool, comparisons, params) {
   const mode = selectField(filter.fields, 'acronym-mode', 'Recall mode', Object.entries(acronymModes), 'expand');
   const questionSet = selectField(filter.fields, 'acronym-set', 'Question set', [
     ['all', 'Selected mode'], ['missed', 'Missed prompts from all modes']
-  ], 'all');
+  ], params.get('set') || 'all');
   const body = node('div');
   section.append(body);
   let queue = [];
@@ -241,10 +247,15 @@ function acronyms(section, filter, state, pool, comparisons) {
     const sessionActions = node('div', undefined, 'inline-controls');
     sessionActions.append(button('Restart session', () => start(true)),
       button('Review missed acronyms', () => { questionSet.value = 'missed'; start(true); }),
-      button('Clear saved acronym results for selected days', () => {
-        const days = [...new Set(filter.entries().map(entry => entry.day))];
-        if (!days.length || !confirm('Clear all saved acronym results for Days ' + days.sort((a, b) => a - b).join(', ') + '?')) return;
-        for (const day of days) state.change(day, progress => { delete progress.acronyms; });
+      button('Clear saved results for matching acronyms', () => {
+        const entries = filter.entries();
+        if (!entries.length || !confirm('Clear saved results for the ' + entries.length + ' acronyms matching these filters?')) return;
+        const groups = Map.groupBy(entries, entry => entry.day);
+        for (const [day, group] of groups) state.change(day, progress => {
+          if (!progress.acronyms) return;
+          for (const item of group) delete progress.acronyms[item.id];
+          if (!Object.keys(progress.acronyms).length) delete progress.acronyms;
+        });
         state.update();
         start(true);
       }));
@@ -259,7 +270,8 @@ function acronyms(section, filter, state, pool, comparisons) {
     const form = node('form', undefined, 'card-face');
     const prompt = focusable('h3', question.prompt);
     prompt.id = 'acronym-prompt';
-    form.append(node('p', 'Question ' + (index + 1) + ' of ' + queue.length + ' · Day ' + question.entry.day, 'muted'), prompt);
+    const location = question.entry.day === 'reference' ? 'Reference collection' : 'Day ' + question.entry.day;
+    form.append(node('p', 'Question ' + (index + 1) + ' of ' + queue.length + ' · ' + location, 'muted'), prompt);
     let input;
     if (question.typed) {
       input = node('input');
@@ -323,13 +335,15 @@ function reference(section, filter, plan) {
   section.append(label, input, list);
   function show() {
     const query = input.value.trim().toLowerCase();
-    const entries = filter.entries().filter(entry => [entry.abbreviation, entry.expansion, entry.purpose, plan.topics[entry.topic]]
+    const entries = filter.entries().filter(entry => [entry.abbreviation, entry.expansion, entry.purpose, plan.topics[entry.topic],
+      ...(entry.alternateLabels || []), ...(entry.aliases?.expansion || [])]
       .some(value => value.toLowerCase().includes(query))).sort((a, b) => a.abbreviation.localeCompare(b.abbreviation));
     list.replaceChildren(status(entries.length + (entries.length === 1 ? ' match' : ' matches')));
     if (entries.length) list.append(reviewTable({
       headers: ['Acronym', 'Expansion', 'Technical purpose', 'Topic'],
-      rows: entries.map(entry => [entry.abbreviation, entry.expansion, entry.purpose,
-        plan.topics[entry.topic] + ' · ' + entry.objective + ' · Day ' + entry.day])
+      rows: entries.map(entry => [[entry.abbreviation, ...(entry.alternateLabels || [])].join(' / '), entry.expansion, entry.purpose,
+        [plan.topics[entry.topic], entry.objective, entry.day === 'reference' ? 'Reference collection' : 'Day ' + entry.day,
+          entry.origin].filter(Boolean).join(' · ')])
     }));
   }
   input.addEventListener('input', show);
@@ -337,17 +351,18 @@ function reference(section, filter, plan) {
   show();
 }
 
-export function renderRecall(kind, { plan, sessions, read, change, update }, day, target) {
+export function renderRecall(kind, { plan, sessions, read, change, update, acronymReference, params }, day, target) {
   const section = day ? panel(recallLinks[kind]) : node('section', undefined, 'panel');
-  const key = kind === 'cards' ? 'cards' : 'acronyms';
-  const entries = plan.days.flatMap(({ number }) =>
-    (sessions.get(number)?.[key] || []).map(item => ({ ...item, day: number })));
+  const entries = kind === 'cards'
+    ? plan.days.flatMap(({ number }) => (sessions.get(number)?.cards || []).map(item => ({ ...item, day: number })))
+    : acronymEntries(plan, sessions, acronymReference);
   const complete = number => summary(sessions.get(number), read(number)).complete;
-  const filter = filters(section, plan, day, entries, complete);
+  const collectionDay = sessions.get(day)?.comprehensive ? undefined : day;
+  const filter = filters(section, plan, collectionDay, entries, complete, params);
   const state = { read, change, update };
-  if (kind === 'cards') flashcards(section, filter, state, target);
+  if (kind === 'cards') flashcards(section, filter, state, target, params);
   else if (kind === 'acronyms') acronyms(section, filter, state, entries,
-    [...sessions.values()].flatMap(session => session.comparisons || []));
+    [...sessions.values()].flatMap(session => session.comparisons || []).concat(acronymReference?.comparisons || []), params);
   else reference(section, filter, plan);
   return section;
 }
