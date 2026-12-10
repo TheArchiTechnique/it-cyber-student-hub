@@ -26,6 +26,7 @@ export function summary(session, state) {
   if (session.type) {
     const last = state.records?.at(-1);
     return {
+      complete: Boolean(last),
       status: last ? 'Completed' : state.capstoneDraft ? 'In progress' : 'Not started',
       flags: last?.objectives || []
     };
@@ -33,6 +34,8 @@ export function summary(session, state) {
   const flags = new Set(Object.keys(state.flags).filter(id => state.flags[id]));
   const marked = session.cards.filter(card => state.cards[card.id]);
   for (const card of marked) if (state.cards[card.id] === 'review') flags.add(card.objective);
+  const acronymAttempts = entry => Object.values(state.acronyms?.[entry.id] || {});
+  for (const entry of session.acronyms || []) if (acronymAttempts(entry).includes(false)) flags.add(entry.objective);
   const correct = session.quiz.filter(q => state.lastQuiz && matches(q, state.lastQuiz[q.id] || ''));
   if (state.lastQuiz) {
     for (const q of session.quiz) if (!correct.includes(q)) flags.add(q.objective);
@@ -40,15 +43,17 @@ export function summary(session, state) {
   const activities = {
     review: state.read,
     cards: marked.length === session.cards.length,
-    quiz: Boolean(state.lastQuiz) && !state.retry,
-    worksheet: state.reviewed
+    quiz: Boolean(state.lastQuiz) && (Boolean(session.acronyms) || !state.retry)
   };
+  if (session.acronyms) activities.acronyms = session.acronyms.every(entry => acronymAttempts(entry).length);
+  else activities.worksheet = state.reviewed;
   const count = Object.values(activities).filter(Boolean).length;
-  const started = count || marked.length || Object.values(state.drafts).some(Boolean) || Object.values(state.responses).some(Boolean);
+  const complete = count === Object.keys(activities).length;
+  const started = count || marked.length || Object.keys(state.acronyms || {}).length || Object.values(state.drafts).some(Boolean) || Object.values(state.responses).some(Boolean);
   let status = started ? 'In progress' : 'Not started';
-  if (count === 4) status = 'Completed';
-  if (flags.size) status = 'Needs review';
-  return { activities, count, status, flags: [...flags], score: correct.length };
+  if (complete) status = 'Completed';
+  if (flags.size) status = session.acronyms && complete ? 'Completed · Review recommended' : 'Needs review';
+  return { activities, count, complete, status, flags: [...flags], score: correct.length };
 }
 
 // Each objective keeps the evidence used to recommend it. Domain weight breaks ties.

@@ -1,0 +1,551 @@
+{
+  "certification": "CompTIA Security+",
+  "exam": "SY0-701",
+  "series": "V7",
+  "revision": "5.0",
+  "source": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf",
+  "intro": "Use this calendar after coursework. Review the day’s concepts, retrieve them from memory, then apply them to a knowledge check. Revisit saved review items as new topics build on earlier material.",
+  "recallPractice": true,
+  "domains": [
+    {
+      "id": "1.0",
+      "name": "General Security Concepts",
+      "weight": 12
+    },
+    {
+      "id": "2.0",
+      "name": "Threats, Vulnerabilities, and Mitigations",
+      "weight": 22
+    },
+    {
+      "id": "3.0",
+      "name": "Security Architecture",
+      "weight": 18
+    },
+    {
+      "id": "4.0",
+      "name": "Security Operations",
+      "weight": 28
+    },
+    {
+      "id": "5.0",
+      "name": "Security Program Management and Oversight",
+      "weight": 20
+    }
+  ],
+  "objectives": {
+    "1.1": {
+      "id": "1.1",
+      "domain": "1.0",
+      "name": "Security control categories and functions",
+      "skill": "Compare",
+      "workload": "Moderate",
+      "scope": "Classify safeguards by implementation category and function.",
+      "reading": "../../objective-breakdown/#11-security-control-categories-and-functions"
+    },
+    "1.2": {
+      "id": "1.2",
+      "domain": "1.0",
+      "name": "How organizations establish and enforce trust",
+      "skill": "Explain",
+      "workload": "High",
+      "scope": "Explain security goals, access decisions, Zero Trust, physical controls, and deception.",
+      "reading": "../../objective-breakdown/#12-how-organizations-establish-and-enforce-trust"
+    },
+    "1.3": {
+      "id": "1.3",
+      "domain": "1.0",
+      "name": "Change management and security impact",
+      "skill": "Explain",
+      "workload": "Moderate",
+      "scope": "Evaluate approval, testing, rollback, and documentation for secure changes.",
+      "reading": "../../objective-breakdown/#13-change-management-and-security-impact"
+    },
+    "1.4": {
+      "id": "1.4",
+      "domain": "1.0",
+      "name": "Cryptography, keys, and certificates",
+      "skill": "Select",
+      "workload": "High",
+      "scope": "Choose cryptographic primitives, encryption scope, key protections, and certificate checks.",
+      "reading": "../../objective-breakdown/#14-cryptography-keys-and-certificates"
+    },
+    "2.1": {
+      "id": "2.1",
+      "domain": "2.0",
+      "name": "Threat actors, capabilities, and motives",
+      "skill": "Compare",
+      "workload": "Moderate",
+      "scope": "Distinguish actor types, motivations, capabilities, resources, and access.",
+      "reading": "../../objective-breakdown/#21-threat-actors-capabilities-and-motives"
+    },
+    "2.2": {
+      "id": "2.2",
+      "domain": "2.0",
+      "name": "Threat vectors, exposure, and social engineering",
+      "skill": "Explain",
+      "workload": "High",
+      "scope": "Identify exposure and recognize message, network, software, supply chain, and social engineering vectors.",
+      "reading": "../../objective-breakdown/#22-threat-vectors-exposure-and-social-engineering"
+    },
+    "2.3": {
+      "id": "2.3",
+      "domain": "2.0",
+      "name": "Vulnerabilities across systems and applications",
+      "skill": "Explain",
+      "workload": "High",
+      "scope": "Recognize weaknesses across applications, operating systems, hardware, virtualized and cloud environments, and the supply chain.",
+      "reading": "../../objective-breakdown/#23-vulnerabilities-across-systems-and-applications"
+    },
+    "2.4": {
+      "id": "2.4",
+      "domain": "2.0",
+      "name": "Indicators of malicious activity",
+      "skill": "Analyze",
+      "workload": "High",
+      "scope": "Interpret malware, physical, network, application, and cryptographic indicators in context.",
+      "reading": "../../objective-breakdown/#24-indicators-of-malicious-activity"
+    },
+    "2.5": {
+      "id": "2.5",
+      "domain": "2.0",
+      "name": "Mitigations and enterprise hardening",
+      "skill": "Select",
+      "workload": "High",
+      "scope": "Match segmentation, access restrictions, isolation, and hardening to enterprise risk.",
+      "reading": "../../objective-breakdown/#25-mitigations-and-enterprise-hardening"
+    },
+    "3.1": {
+      "id": "3.1",
+      "domain": "3.0",
+      "name": "Architecture models and their security tradeoffs",
+      "skill": "Compare",
+      "workload": "High",
+      "scope": "Evaluate infrastructure, virtualization, cloud, specialized systems, and network models.",
+      "reading": "../../objective-breakdown/#31-architecture-models-and-their-security-tradeoffs"
+    },
+    "3.2": {
+      "id": "3.2",
+      "domain": "3.0",
+      "name": "Infrastructure placement and secure access",
+      "skill": "Apply",
+      "workload": "High",
+      "scope": "Choose device placement, secure access methods, connectivity, and failure behavior.",
+      "reading": "../../objective-breakdown/#32-infrastructure-placement-and-secure-access"
+    },
+    "3.3": {
+      "id": "3.3",
+      "domain": "3.0",
+      "name": "Classifying and protecting data",
+      "skill": "Compare",
+      "workload": "High",
+      "scope": "Identify data types, classification, states, sovereignty, and protective methods.",
+      "reading": "../../objective-breakdown/#33-classifying-and-protecting-data"
+    },
+    "3.4": {
+      "id": "3.4",
+      "domain": "3.0",
+      "name": "Availability, resilience, and recovery",
+      "skill": "Explain",
+      "workload": "High",
+      "scope": "Plan availability, recovery sites, testing, backups, and power.",
+      "reading": "../../objective-breakdown/#34-availability-resilience-and-recovery"
+    },
+    "4.1": {
+      "id": "4.1",
+      "domain": "4.0",
+      "name": "Securing computing resources",
+      "skill": "Apply",
+      "workload": "High",
+      "scope": "Secure baselines, endpoints, infrastructure, wireless, mobile devices, and applications.",
+      "reading": "../../objective-breakdown/#41-securing-computing-resources"
+    },
+    "4.2": {
+      "id": "4.2",
+      "domain": "4.0",
+      "name": "Asset ownership and life cycle",
+      "skill": "Explain",
+      "workload": "Moderate",
+      "scope": "Track ownership and protect assets throughout acquisition, use, and disposal.",
+      "reading": "../../objective-breakdown/#42-asset-ownership-and-life-cycle"
+    },
+    "4.3": {
+      "id": "4.3",
+      "domain": "4.0",
+      "name": "Vulnerability management and remediation",
+      "skill": "Explain",
+      "workload": "High",
+      "scope": "Find, validate, prioritize, remediate, and report weaknesses.",
+      "reading": "../../objective-breakdown/#43-vulnerability-management-and-remediation"
+    },
+    "4.4": {
+      "id": "4.4",
+      "domain": "4.0",
+      "name": "Monitoring, alerting, and response",
+      "skill": "Explain",
+      "workload": "High",
+      "scope": "Collect telemetry and respond to, validate, report, and tune alerts.",
+      "reading": "../../objective-breakdown/#44-monitoring-alerting-and-response"
+    },
+    "4.5": {
+      "id": "4.5",
+      "domain": "4.0",
+      "name": "Adjusting enterprise defensive controls",
+      "skill": "Apply",
+      "workload": "High",
+      "scope": "Choose or adjust enterprise network, host, mail, data, and endpoint controls.",
+      "reading": "../../objective-breakdown/#45-adjusting-enterprise-defensive-controls"
+    },
+    "4.6": {
+      "id": "4.6",
+      "domain": "4.0",
+      "name": "Identity and access management",
+      "skill": "Apply",
+      "workload": "High",
+      "scope": "Manage accounts, federation, access models, authentication, passwords, and privilege.",
+      "reading": "../../objective-breakdown/#46-identity-and-access-management"
+    },
+    "4.7": {
+      "id": "4.7",
+      "domain": "4.0",
+      "name": "Automation and orchestration",
+      "skill": "Explain",
+      "workload": "Moderate",
+      "scope": "Identify safe automation use cases, benefits, dependencies, and tradeoffs.",
+      "reading": "../../objective-breakdown/#47-automation-and-orchestration"
+    },
+    "4.8": {
+      "id": "4.8",
+      "domain": "4.0",
+      "name": "Incident response and digital forensics",
+      "skill": "Explain",
+      "workload": "High",
+      "scope": "Sequence incident response, test the plan, and preserve digital evidence.",
+      "reading": "../../objective-breakdown/#48-incident-response-and-digital-forensics"
+    },
+    "4.9": {
+      "id": "4.9",
+      "domain": "4.0",
+      "name": "Logs and evidence in investigations",
+      "skill": "Analyze",
+      "workload": "High",
+      "scope": "Select and correlate logs, captures, application records, and reports.",
+      "reading": "../../objective-breakdown/#49-logs-and-evidence-in-investigations"
+    },
+    "5.1": {
+      "id": "5.1",
+      "domain": "5.0",
+      "name": "Security governance and accountability",
+      "skill": "Summarize",
+      "workload": "Moderate",
+      "scope": "Apply governance documentation and distinguish oversight and data roles.",
+      "reading": "../../objective-breakdown/#51-security-governance-and-accountability"
+    },
+    "5.2": {
+      "id": "5.2",
+      "domain": "5.0",
+      "name": "Risk assessment, treatment, and business impact",
+      "skill": "Explain",
+      "workload": "High",
+      "scope": "Assess and treat risk, estimate loss, track risk, and conduct business impact analysis.",
+      "reading": "../../objective-breakdown/#52-risk-assessment-treatment-and-business-impact"
+    },
+    "5.3": {
+      "id": "5.3",
+      "domain": "5.0",
+      "name": "Third-party and supply chain risk",
+      "skill": "Explain",
+      "workload": "Moderate",
+      "scope": "Assess, select, contract with, and monitor external providers.",
+      "reading": "../../objective-breakdown/#53-third-party-and-supply-chain-risk"
+    },
+    "5.4": {
+      "id": "5.4",
+      "domain": "5.0",
+      "name": "Compliance monitoring and privacy",
+      "skill": "Summarize",
+      "workload": "Moderate",
+      "scope": "Explain compliance reporting, consequences, monitoring, and data privacy responsibilities.",
+      "reading": "../../objective-breakdown/#54-compliance-monitoring-and-privacy"
+    },
+    "5.5": {
+      "id": "5.5",
+      "domain": "5.0",
+      "name": "Audits, attestation, and security assessments",
+      "skill": "Explain",
+      "workload": "Moderate",
+      "scope": "Distinguish attestations, internal and external audits, and assessment approaches.",
+      "reading": "../../objective-breakdown/#55-audits-attestation-and-security-assessments"
+    },
+    "5.6": {
+      "id": "5.6",
+      "domain": "5.0",
+      "name": "Security awareness and behavior",
+      "skill": "Apply",
+      "workload": "Moderate",
+      "scope": "Recognize and report suspicious behavior and build an awareness program.",
+      "reading": "../../objective-breakdown/#56-security-awareness-and-behavior"
+    }
+  },
+  "topics": {
+    "controls": "Control categories and functions",
+    "trust": "Trust and access",
+    "physical": "Physical protection and deception",
+    "changes": "Change management",
+    "primitives": "Cryptographic primitives",
+    "keys": "Key storage and encryption scope",
+    "certificates": "Certificates and PKI",
+    "concealment": "Concealment and ledgers",
+    "actors": "Threat actors and motivations",
+    "vectors": "Attack vectors and exposure",
+    "social": "Social engineering"
+  },
+  "resources": {
+    "objectives": [
+      "Security+ Objective Breakdown",
+      "certifications/comptia/security-plus/objective-breakdown/"
+    ],
+    "ports": [
+      "Ports & Protocols Reference",
+      "reference/ports-and-protocols/"
+    ],
+    "phishing": [
+      "Phishing Email Investigation PBQ",
+      "practice/pbqs/a-plus-core-2/phishing-email-investigation/app/index.html"
+    ]
+  },
+  "days": [
+    {
+      "number": 1,
+      "title": "Security Foundations",
+      "objectives": [
+        "1.1",
+        "1.2",
+        "1.3"
+      ],
+      "minutes": 75,
+      "goal": "Classify safeguards, explain security goals and access decisions, and assess the risk of a proposed change.",
+      "recall": "Explain how a single safeguard can have both a category and a function.",
+      "resources": [
+        "objectives"
+      ],
+      "session": "day-1.json"
+    },
+    {
+      "number": 2,
+      "title": "Cryptographic Solutions",
+      "objectives": [
+        "1.4"
+      ],
+      "minutes": 80,
+      "goal": "Select mechanisms for confidentiality, integrity, authenticity, and safer key handling. Explain how clients evaluate certificate trust.",
+      "recall": "Given a signed, encrypted, or masked value, explain which protection the technique provides.",
+      "resources": [
+        "objectives",
+        "ports"
+      ],
+      "session": "day-2.json"
+    },
+    {
+      "number": 3,
+      "title": "Threat Actors and Attack Vectors",
+      "objectives": [
+        "2.1",
+        "2.2"
+      ],
+      "minutes": 75,
+      "goal": "Distinguish common actors and motives, map exposure to a plausible vector, and recognize social engineering in context.",
+      "recall": "Describe what the evidence establishes about a vector and what you still need to verify about the actor.",
+      "resources": [
+        "objectives",
+        "phishing"
+      ],
+      "session": "day-3.json"
+    },
+    {
+      "number": 4,
+      "title": "Vulnerabilities, Malware, and Malicious Activity",
+      "objectives": [
+        "2.3",
+        "2.4"
+      ],
+      "minutes": 80,
+      "goal": "Recognize common weaknesses and interpret evidence of malicious activity.",
+      "recall": "Use observations to separate an indicator, a weakness, and a confirmed incident.",
+      "resources": [
+        "objectives"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Mitigation and System Hardening",
+      "objectives": [
+        "2.5",
+        "4.1"
+      ],
+      "minutes": 90,
+      "goal": "Reduce exposure through segmentation, access restrictions, and secure configurations.",
+      "recall": "Match safeguards and secure baselines to the risk of an enterprise system.",
+      "resources": [
+        "objectives"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Infrastructure and Network Security",
+      "objectives": [
+        "3.1",
+        "3.2"
+      ],
+      "minutes": 85,
+      "goal": "Compare architecture and infrastructure choices for secure connectivity and isolation.",
+      "recall": "Explain device placement and failure behavior in a proposed network.",
+      "resources": [
+        "objectives",
+        "ports"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Cloud, Data Protection, and Resilience",
+      "objectives": [
+        "3.1",
+        "3.3",
+        "3.4"
+      ],
+      "minutes": 85,
+      "goal": "Protect data across cloud, virtual, and on-premises environments and plan for recovery.",
+      "recall": "Choose controls based on data state and test how services recover from a disruption.",
+      "resources": [
+        "objectives"
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Identity and Access Management",
+      "objectives": [
+        "4.6"
+      ],
+      "minutes": 75,
+      "goal": "Choose access models, authentication mechanisms, federation, and privileged access practices.",
+      "recall": "Trace how identity, credentials, permissions, and privilege change across an account life cycle.",
+      "resources": [
+        "objectives"
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Vulnerability Management and Security Monitoring",
+      "objectives": [
+        "4.3",
+        "4.4"
+      ],
+      "minutes": 90,
+      "goal": "Prioritize vulnerabilities and interpret security telemetry and alerts.",
+      "recall": "Use asset context, exposure, and observed activity to decide what to investigate or remediate.",
+      "resources": [
+        "objectives"
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Enterprise Security Operations and Tools",
+      "objectives": [
+        "4.2",
+        "4.5",
+        "4.7"
+      ],
+      "minutes": 95,
+      "goal": "Apply enterprise controls, protect assets over their life cycle, and evaluate security automation.",
+      "recall": "Choose a control and describe how to verify that it reduced risk.",
+      "resources": [
+        "objectives",
+        "ports"
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Incident Response and Digital Investigations",
+      "objectives": [
+        "4.8",
+        "4.9"
+      ],
+      "minutes": 85,
+      "goal": "Select an incident response action, preserve evidence, and use data sources to reconstruct events.",
+      "recall": "Distinguish containment from eradication and choose evidence that can verify a timeline.",
+      "resources": [
+        "objectives"
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Governance, Risk, and Compliance",
+      "objectives": [
+        "5.1",
+        "5.2",
+        "5.4"
+      ],
+      "minutes": 90,
+      "goal": "Connect oversight, business impact, risk decisions, and compliance obligations.",
+      "recall": "Explain how a documented risk decision affects ownership, controls, and reporting.",
+      "resources": [
+        "objectives"
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Third-Party Risk, Assessments, and Security Awareness",
+      "objectives": [
+        "5.3",
+        "5.5",
+        "5.6"
+      ],
+      "minutes": 85,
+      "goal": "Assess provider risk and distinguish audits, assessments, and awareness activities.",
+      "recall": "Choose evidence to validate a vendor control and a response to a reported suspicious message.",
+      "resources": [
+        "objectives"
+      ]
+    },
+    {
+      "number": 14,
+      "title": "Comprehensive Certification Review",
+      "objectives": [
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "2.5",
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4",
+        "4.1",
+        "4.2",
+        "4.3",
+        "4.4",
+        "4.5",
+        "4.6",
+        "4.7",
+        "4.8",
+        "4.9",
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6"
+      ],
+      "minutes": 90,
+      "goal": "Use cumulative practice to identify gaps and set priorities across the five exam domains.",
+      "recall": "Explain your reasoning for missed or uncertain items and choose a focused follow-up activity.",
+      "resources": [
+        "objectives"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,673 @@
+{
+  "minutes": {
+    "reading": 20,
+    "cards": 20,
+    "acronyms": 15,
+    "quiz": 15,
+    "application": 5
+  },
+  "review": [
+    {
+      "objective": "1.1",
+      "title": "Classify a control in two steps",
+      "text": "Ask first how the control is implemented, then what it accomplishes in the scenario. A security policy is managerial. Checking compliance by hand is operational, and a software rule that blocks unauthorized connections is technical. A locked equipment cage is physical. A single control can perform more than one function. When a camera records evidence and a visible sign warns visitors about it, the recording is detective and the sign is deterrent.",
+      "table": {
+        "caption": "Control functions and examples",
+        "headers": [
+          "Function",
+          "Use it to",
+          "Example"
+        ],
+        "rows": [
+          [
+            "Preventive",
+            "Stop an unwanted action",
+            "A gate blocks unauthorized entry."
+          ],
+          [
+            "Deterrent",
+            "Discourage an attempt",
+            "A visible warning sign increases perceived consequences."
+          ],
+          [
+            "Detective",
+            "Discover activity or a condition",
+            "An alert reports a door opened outside normal hours."
+          ],
+          [
+            "Corrective",
+            "Restore a system or address damage",
+            "Restore a clean copy after records are corrupted."
+          ],
+          [
+            "Compensating",
+            "Cover a gap when the preferred safeguard is infeasible",
+            "A protected gateway enforces stronger access for a legacy service."
+          ],
+          [
+            "Directive",
+            "Specify required behavior",
+            "An escort policy defines what visitors must do."
+          ]
+        ]
+      }
+    },
+    {
+      "objective": "1.2",
+      "title": "Define the security outcome",
+      "text": "Use the CIA triad to identify the impact of a failure. Unauthorized viewing compromises confidentiality. Unauthorized edits compromise integrity. Loss of access at the required time affects availability. A hospital could meet one goal and fail another if its records remain confidential while a system outage prevents clinicians from reading them. Defense in depth combines independent layers so a failure at one layer leaves other protections in place. A digital signature tied to a trusted identity can support non-repudiation when key custody and evidence are reliable."
+    },
+    {
+      "objective": "1.2",
+      "title": "Trace an access request",
+      "text": "Authentication establishes who or what is requesting access. A person may present a passkey and an application may prove possession of the private key associated with a service certificate. Authorization checks whether that identity can act on a resource. Accounting records usage for later review. Least privilege limits the authorized actions to those the job requires. Role-based access uses assigned duties, attribute-based access evaluates properties such as device posture, mandatory access uses enforced labels, and discretionary access gives owners control over permissions within policy."
+    },
+    {
+      "objective": "1.2",
+      "title": "Follow a Zero Trust access decision",
+      "text": "For a request to an internal payroll app, the policy engine evaluates policy and signals such as identity, device health, and request context. The policy administrator translates that decision into instructions to establish or end access. The policy enforcement point permits, monitors, or blocks the connection. Decision and configuration belong to the control plane, while application traffic crosses the data plane. Adaptive identity uses changes in risk to require stronger proof or deny access. Per-resource decisions and segmentation reduce the scope of a compromise by limiting the implicit trust that network location might otherwise confer."
+    },
+    {
+      "objective": "1.2",
+      "title": "Choose physical safeguards and decoys",
+      "text": "Combine barriers such as fencing and bollards with access badges, staffed entrances, and vestibules that control passage. Lighting and visible surveillance can deter unwanted activity, while recordings support review. Pressure sensors detect weight. Passive infrared sensors respond to changes in infrared energy, while microwave and ultrasonic motion sensors use reflected energy or sound. A honeypot is a monitored decoy service or host. A honeynet is a decoy network, a honeyfile is a decoy document, and a honeytoken is a planted value such as a non-privileged marker whose use raises an alert. Isolate decoys from production resources and investigate the alert in context."
+    },
+    {
+      "objective": "1.2",
+      "title": "Use a gap analysis before selecting controls",
+      "text": "Compare the current state with a baseline or required condition. For example, a policy may require strong authentication for every administrator while an inventory shows three exceptions. Record the specific gap, owners, affected systems, and remediation priority. A gap describes the difference from the target. A risk assessment evaluates likelihood and impact so the team can prioritize its response."
+    },
+    {
+      "objective": "1.3",
+      "title": "Plan and verify a firewall rule change",
+      "text": "Identify the change owner, approver, and affected stakeholders. Trace dependencies such as name resolution, identity, and upstream services. Compare the planned allow or deny rules with the expected traffic and check which activities are restricted. Test both permitted and denied paths and capture the results. Use the maintenance window to limit the impact of downtime or service and application restarts. Include legacy applications in the test plan if they have special dependencies. Write a backout trigger, prepare a known-good prior configuration, and verify service after rollback if it is needed. Follow the standard operating procedure and update diagrams, policies, procedures, and version history so the next change starts from the deployed state."
+    }
+  ],
+  "cards": [
+    {
+      "id": "technical",
+      "objective": "1.1",
+      "topic": "controls",
+      "type": "definition",
+      "prompt": "Which control category describes a software rule that blocks unsigned applications?",
+      "answer": "Technical. Hardware or software implements the safeguard."
+    },
+    {
+      "id": "managerial",
+      "objective": "1.1",
+      "topic": "controls",
+      "type": "scenario",
+      "prompt": "Leadership requires a documented risk assessment before approving new systems. What category describes that requirement?",
+      "answer": "Managerial. It governs planning and oversight."
+    },
+    {
+      "id": "operational",
+      "objective": "1.1",
+      "topic": "controls",
+      "type": "scenario",
+      "prompt": "An employee reconciles badge records against an approved visitor log each morning. What category describes the review?",
+      "answer": "Operational. People carry out an established process."
+    },
+    {
+      "id": "physical",
+      "objective": "1.1",
+      "topic": "controls",
+      "type": "definition",
+      "prompt": "What makes a locked equipment cage a physical control?",
+      "answer": "A barrier directly limits physical access to the equipment."
+    },
+    {
+      "id": "preventive-detective",
+      "objective": "1.1",
+      "topic": "controls",
+      "type": "comparison",
+      "prompt": "How does blocking an action differ from raising an alert after it occurs?",
+      "answer": "Blocking is preventive. Alerting is detective."
+    },
+    {
+      "id": "deterrent",
+      "objective": "1.1",
+      "topic": "controls",
+      "type": "scenario",
+      "prompt": "A clearly displayed message tells visitors that a parking lot is monitored. Which control function does the warning serve?",
+      "answer": "Deterrent. It discourages attempts by making monitoring visible."
+    },
+    {
+      "id": "corrective",
+      "objective": "1.1",
+      "topic": "controls",
+      "type": "term",
+      "prompt": "What is the function of a corrective control?",
+      "answer": "It remediates a problem or restores operation after an event."
+    },
+    {
+      "id": "compensating",
+      "objective": "1.1",
+      "topic": "controls",
+      "type": "scenario",
+      "prompt": "A required feature is unavailable in a legacy app, so a controlled gateway addresses the same access risk. What is the gateway's role?",
+      "answer": "Compensating control. It provides alternative protection."
+    },
+    {
+      "id": "directive",
+      "objective": "1.1",
+      "topic": "controls",
+      "type": "scenario",
+      "prompt": "An approved rule requires all guests to stay with an employee. Which function does the rule serve?",
+      "answer": "Directive. It states the required behavior."
+    },
+    {
+      "id": "confidentiality",
+      "objective": "1.2",
+      "topic": "trust",
+      "type": "scenario",
+      "prompt": "An unauthorized employee views an unchanged report. Which CIA objective has been violated?",
+      "answer": "Confidentiality. Someone without permission read the report."
+    },
+    {
+      "id": "integrity",
+      "objective": "1.2",
+      "topic": "trust",
+      "type": "definition",
+      "prompt": "Which security objective is concerned with the accuracy of records and unauthorized edits?",
+      "answer": "Integrity."
+    },
+    {
+      "id": "availability",
+      "objective": "1.2",
+      "topic": "trust",
+      "type": "scenario",
+      "prompt": "Inventory records are intact, but a system outage prevents warehouse staff from viewing them. Which objective is affected?",
+      "answer": "Availability. Authorized staff cannot access the data when needed."
+    },
+    {
+      "id": "nonrepudiation",
+      "objective": "1.2",
+      "topic": "trust",
+      "type": "term",
+      "prompt": "What does non-repudiation support?",
+      "answer": "Credible evidence linking an action to a party so that party cannot easily deny it."
+    },
+    {
+      "id": "authn-authz",
+      "objective": "1.2",
+      "topic": "trust",
+      "type": "comparison",
+      "prompt": "How does proving possession of a registered key differ from checking whether the holder can edit a file?",
+      "answer": "The key proof is authentication. The edit permission check is authorization."
+    },
+    {
+      "id": "accounting",
+      "objective": "1.2",
+      "topic": "trust",
+      "type": "scenario",
+      "prompt": "The VPN records the authenticated user's session start and end. Which AAA function is this?",
+      "answer": "Accounting. It records activity or resource use."
+    },
+    {
+      "id": "least-privilege",
+      "objective": "1.2",
+      "topic": "trust",
+      "type": "definition",
+      "prompt": "Which principle limits an employee's permissions to the actions required by an assigned task?",
+      "answer": "Least privilege."
+    },
+    {
+      "id": "defense-depth",
+      "objective": "1.2",
+      "topic": "trust",
+      "type": "term",
+      "prompt": "How does defense in depth reduce reliance on a single safeguard?",
+      "answer": "Use complementary layers so that a failure in one layer leaves other protections in place."
+    },
+    {
+      "id": "gap",
+      "objective": "1.2",
+      "topic": "trust",
+      "type": "comparison",
+      "prompt": "What does a gap analysis establish before a risk assessment prioritizes action?",
+      "answer": "Where the current state differs from a required or desired state."
+    },
+    {
+      "id": "zero-trust",
+      "objective": "1.2",
+      "topic": "trust",
+      "type": "term",
+      "prompt": "How does Zero Trust treat a request from inside the company network?",
+      "answer": "Evaluate the request against policy and context without granting automatic trust based on location."
+    },
+    {
+      "id": "zt-engine",
+      "objective": "1.2",
+      "topic": "trust",
+      "type": "scenario",
+      "prompt": "Which Zero Trust component decides whether a device with outdated security settings may connect to an application?",
+      "answer": "The policy engine evaluates signals and makes the decision."
+    },
+    {
+      "id": "zt-administrator",
+      "objective": "1.2",
+      "topic": "trust",
+      "type": "definition",
+      "prompt": "Which component translates a Zero Trust policy decision into instructions to establish or end a session?",
+      "answer": "The policy administrator."
+    },
+    {
+      "id": "zt-enforcement",
+      "objective": "1.2",
+      "topic": "trust",
+      "type": "scenario",
+      "prompt": "A gateway receives a decision from the control plane and terminates the outgoing connection. Which Zero Trust role does the gateway perform?",
+      "answer": "Policy enforcement point."
+    },
+    {
+      "id": "bollard",
+      "objective": "1.2",
+      "topic": "physical",
+      "type": "scenario",
+      "prompt": "What physical control most directly keeps vehicles from driving into a pedestrian entrance?",
+      "answer": "Bollards or equivalent vehicle barriers."
+    },
+    {
+      "id": "vestibule",
+      "objective": "1.2",
+      "topic": "physical",
+      "type": "term",
+      "prompt": "Why use an access control vestibule at a restricted entrance?",
+      "answer": "It controls passage between doors and can limit unauthorized entry behind a credentialed person."
+    },
+    {
+      "id": "infrared",
+      "objective": "1.2",
+      "topic": "physical",
+      "type": "comparison",
+      "prompt": "How does a passive infrared sensor differ from an ultrasonic motion sensor?",
+      "answer": "Passive infrared detects changes in infrared energy. Ultrasonic motion sensing emits sound and measures reflections."
+    },
+    {
+      "id": "honeynet",
+      "objective": "1.2",
+      "topic": "physical",
+      "type": "comparison",
+      "prompt": "How does a honeynet differ from a honeypot?",
+      "answer": "A honeynet is a decoy network. A honeypot is a monitored decoy host or service."
+    },
+    {
+      "id": "honeyfile",
+      "objective": "1.2",
+      "topic": "physical",
+      "type": "scenario",
+      "prompt": "A fake set of quarterly forecasts is planted and monitored for access. What is the decoy called?",
+      "answer": "A honeyfile."
+    },
+    {
+      "id": "honeytoken",
+      "objective": "1.2",
+      "topic": "physical",
+      "type": "scenario",
+      "prompt": "A marker value is planted in a record solely so its use outside the system triggers an alert. What is it?",
+      "answer": "A honeytoken."
+    },
+    {
+      "id": "impact-analysis",
+      "objective": "1.3",
+      "topic": "changes",
+      "type": "scenario",
+      "prompt": "A team traces a proposed DNS change through login, backups, and inventory reporting before deployment. What process is this?",
+      "answer": "Impact analysis. It finds dependencies and downstream effects."
+    },
+    {
+      "id": "maintenance",
+      "objective": "1.3",
+      "topic": "changes",
+      "type": "term",
+      "prompt": "Why schedule a service restart inside an approved maintenance window?",
+      "answer": "To coordinate expected interruption and reduce impact on users and dependent services."
+    },
+    {
+      "id": "backout",
+      "objective": "1.3",
+      "topic": "changes",
+      "type": "definition",
+      "prompt": "What part of a change plan specifies when and how to revert a failed deployment?",
+      "answer": "The backout or rollback plan."
+    },
+    {
+      "id": "version-control",
+      "objective": "1.3",
+      "topic": "changes",
+      "type": "comparison",
+      "prompt": "What does version control provide that a current network diagram alone does not?",
+      "answer": "A record of prior versions and what changed, supporting comparison and controlled rollback."
+    }
+  ],
+  "acronyms": [
+    {
+      "id": "cia",
+      "objective": "1.2",
+      "topic": "trust",
+      "abbreviation": "CIA",
+      "expansion": "Confidentiality, Integrity, and Availability",
+      "purpose": "Frames the three primary security outcomes for information and systems.",
+      "clue": "Which framework distinguishes unauthorized disclosure, unauthorized modification, and loss of access?"
+    },
+    {
+      "id": "aaa",
+      "objective": "1.2",
+      "topic": "trust",
+      "abbreviation": "AAA",
+      "expansion": "Authentication, Authorization, and Accounting",
+      "purpose": "Verifies identity, applies permissions, and records use.",
+      "clue": "Which framework separates identity proof, permission decisions, and usage records?",
+      "aliases": {
+        "expansion": [
+          "Authentication Authorization Accounting"
+        ]
+      }
+    },
+    {
+      "id": "acl",
+      "objective": "1.2",
+      "topic": "trust",
+      "abbreviation": "ACL",
+      "expansion": "Access Control List",
+      "purpose": "Specifies which identities or traffic match permit or deny rules.",
+      "clue": "Which list can specify that a subnet may reach one service while another subnet is denied?"
+    },
+    {
+      "id": "mfa",
+      "objective": "1.2",
+      "topic": "trust",
+      "abbreviation": "MFA",
+      "expansion": "Multifactor Authentication",
+      "purpose": "Requires evidence from at least two distinct authentication factor categories.",
+      "clue": "What requires an authenticator device and a separate memorized secret as distinct forms of evidence?",
+      "aliases": {
+        "expansion": [
+          "Multi-Factor Authentication"
+        ]
+      }
+    },
+    {
+      "id": "sso",
+      "objective": "1.2",
+      "topic": "trust",
+      "abbreviation": "SSO",
+      "expansion": "Single Sign-On",
+      "purpose": "Lets users access multiple applications after one sign-in, within the applicable trust and session policy.",
+      "clue": "Which sign-in arrangement allows a user to open several applications from one authenticated session?"
+    },
+    {
+      "id": "rbac",
+      "objective": "1.2",
+      "topic": "trust",
+      "abbreviation": "RBAC",
+      "expansion": "Role-Based Access Control",
+      "purpose": "Assigns permissions through roles associated with job functions.",
+      "clue": "Which access model grants scheduling permissions through a receptionist role?"
+    },
+    {
+      "id": "abac",
+      "objective": "1.2",
+      "topic": "trust",
+      "abbreviation": "ABAC",
+      "expansion": "Attribute-Based Access Control",
+      "purpose": "Evaluates attributes of identities, resources, actions, and context against rules.",
+      "clue": "Which access model explicitly evaluates classification, device posture, and location in a decision?"
+    },
+    {
+      "id": "mac",
+      "objective": "1.2",
+      "topic": "trust",
+      "abbreviation": "MAC",
+      "expansion": "Mandatory Access Control",
+      "purpose": "Applies centrally enforced labels and clearances to access decisions.",
+      "clue": "Which model prevents an owner from sharing a classified record when centrally enforced clearance rules forbid it?",
+      "context": "in the access-control model"
+    },
+    {
+      "id": "dac",
+      "objective": "1.2",
+      "topic": "trust",
+      "abbreviation": "DAC",
+      "expansion": "Discretionary Access Control",
+      "purpose": "Permits an object owner to grant access within system rules.",
+      "clue": "Which access model lets a document owner decide who may read the document?"
+    },
+    {
+      "id": "pep",
+      "objective": "1.2",
+      "topic": "trust",
+      "abbreviation": "PEP",
+      "expansion": "Policy Enforcement Point",
+      "purpose": "Enforces an access decision at the connection or resource boundary.",
+      "clue": "Which component permits or terminates a connection after receiving a policy decision?"
+    },
+    {
+      "id": "cctv",
+      "objective": "1.2",
+      "topic": "physical",
+      "abbreviation": "CCTV",
+      "expansion": "Closed-Circuit Television",
+      "purpose": "Uses cameras and a restricted viewing system to monitor an area and record evidence.",
+      "clue": "Which system records camera footage for a restricted security desk?"
+    },
+    {
+      "id": "sop",
+      "objective": "1.3",
+      "topic": "changes",
+      "abbreviation": "SOP",
+      "expansion": "Standard Operating Procedure",
+      "purpose": "Documents an approved, repeatable process for an operation.",
+      "clue": "Which document gives staff the established steps for completing an approved routine change?"
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "roles-v-attributes",
+      "answer": "rbac",
+      "options": [
+        "rbac",
+        "abac",
+        "dac",
+        "mac"
+      ],
+      "prompt": "Which model grants purchasing rights based on the procurement analyst role rather than device, time, or resource attributes?",
+      "explanation": "RBAC grants rights through assigned job roles. ABAC evaluates contextual attributes. DAC leaves sharing to owners, while MAC enforces labels and clearances."
+    },
+    {
+      "id": "labels-v-ownership",
+      "answer": "mac",
+      "options": [
+        "rbac",
+        "abac",
+        "dac",
+        "mac"
+      ],
+      "prompt": "A record owner cannot override a central clearance requirement. Which model is illustrated?",
+      "explanation": "MAC enforces central classification rules. DAC delegates sharing decisions to owners within the system's policy."
+    },
+    {
+      "id": "factors-v-session",
+      "answer": "mfa",
+      "options": [
+        "mfa",
+        "sso",
+        "acl"
+      ],
+      "prompt": "What directly strengthens a sign-in by requiring proof from more than one factor category?",
+      "explanation": "MFA strengthens identity proof. SSO reuses a sign-in across apps, and an ACL defines permissions or traffic rules."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "firewall",
+      "objective": "1.1",
+      "prompt": "A firewall drops connection attempts from an unauthorized subnet. How should that function be classified?",
+      "explanation": "Software enforces the rule, which makes it technical. Dropping the traffic prevents access. Logging the attempt would be a separate detective function.",
+      "answers": [
+        "Technical and preventive"
+      ],
+      "distractors": [
+        "Technical and detective",
+        "Operational and preventive",
+        "Physical and deterrent"
+      ]
+    },
+    {
+      "id": "precedent",
+      "objective": "1.1",
+      "prompt": "A legacy instrument cannot support a required endpoint agent. A separately approved gateway enforces comparable access restrictions. What function does the gateway serve in this decision?",
+      "explanation": "The gateway addresses the control gap when the preferred safeguard is infeasible. A corrective control would remediate damage after an event.",
+      "answers": [
+        "Compensating"
+      ],
+      "distractors": [
+        "Directive",
+        "Deterrent",
+        "Corrective"
+      ]
+    },
+    {
+      "id": "restoration",
+      "objective": "1.2",
+      "prompt": "A database permits only authorized reads, but it is unreachable while the standby service starts. Which objective failed during that interval?",
+      "explanation": "Authorized access was interrupted. The facts describe neither disclosure nor incorrect data.",
+      "answers": [
+        "Availability"
+      ],
+      "distractors": [
+        "Integrity",
+        "Confidentiality",
+        "Non-repudiation"
+      ]
+    },
+    {
+      "id": "certificate-identity",
+      "objective": "1.2",
+      "prompt": "A payroll service validates a client certificate and verifies that the requesting service controls its private key. Which AAA function is being performed?",
+      "explanation": "Verifying the client service's identity is authentication. Authorization separately determines which payroll operations it may perform.",
+      "answers": [
+        "Authentication"
+      ],
+      "distractors": [
+        "Authorization",
+        "Accounting",
+        "Gap analysis"
+      ]
+    },
+    {
+      "id": "audit-record",
+      "objective": "1.2",
+      "prompt": "A user denies authorizing an approval. Which evidence best supports non-repudiation?",
+      "explanation": "A verified signature ties the approval to a signing key. Identity binding, timing, and key custody make the evidence stronger.",
+      "answers": [
+        "A signed approval tied to the identity, with trustworthy key custody and a verified timestamp"
+      ],
+      "distractors": [
+        "A hash anyone could replace alongside the record",
+        "A backup of the unsigned approval",
+        "A permission list showing that the user could approve"
+      ]
+    },
+    {
+      "id": "terminate",
+      "objective": "1.2",
+      "prompt": "A Zero Trust policy engine decides that a session must end after a posture change. What component directly terminates that connection?",
+      "explanation": "The enforcement point controls the connection. The administrator relays instructions based on the engine's decision.",
+      "answers": [
+        "Policy enforcement point"
+      ],
+      "distractors": [
+        "Policy administrator",
+        "Trust anchor",
+        "Identity directory"
+      ]
+    },
+    {
+      "id": "decoy",
+      "objective": "1.2",
+      "prompt": "A monitoring team wants to alert when a planted document in a restricted file share is opened. Which decoy is the closest fit?",
+      "explanation": "A honeyfile is a decoy document. A honeypot and honeynet imitate systems or networks.",
+      "answers": [
+        "Honeyfile"
+      ],
+      "distractors": [
+        "Honeynet",
+        "Honeypot service",
+        "Access control vestibule"
+      ]
+    },
+    {
+      "id": "cabinet",
+      "objective": "1.2",
+      "prompt": "A data center needs protection against vehicles reaching exterior equipment. Which control addresses that threat most directly?",
+      "explanation": "Bollards physically block vehicle access. The other options help manage or detect people and movement.",
+      "answers": [
+        "Bollards"
+      ],
+      "distractors": [
+        "Badge readers",
+        "Ultrasonic motion sensors",
+        "Visitor escort policy"
+      ]
+    },
+    {
+      "id": "baseline",
+      "objective": "1.2",
+      "prompt": "An inventory shows six administrator accounts without the authentication required by policy. Which activity identifies this difference?",
+      "explanation": "Gap analysis measures the current state against the target. A later risk analysis can prioritize the exceptions.",
+      "answers": [
+        "Gap analysis"
+      ],
+      "distractors": [
+        "Authorization",
+        "Threat hunting",
+        "Certificate validation"
+      ]
+    },
+    {
+      "id": "change",
+      "objective": "1.3",
+      "prompt": "A routing update has an approved window and recorded connectivity tests. Which missing artifact tells staff how to recover if production users lose access?",
+      "explanation": "A backout plan defines when and how staff should restore the prior service. Approval and testing alone do not supply rollback steps.",
+      "answers": [
+        "A backout plan with a rollback trigger and known-good configuration"
+      ],
+      "distractors": [
+        "A stakeholder list",
+        "A proposed application inventory",
+        "A new user onboarding procedure"
+      ]
+    },
+    {
+      "id": "testing",
+      "objective": "1.3",
+      "prompt": "A rule should allow the support subnet and reject the guest subnet. What is the strongest predeployment test result?",
+      "explanation": "Both paths need verification. A single success could also occur with an overly broad rule.",
+      "answers": [
+        "A permitted support connection and a denied guest connection"
+      ],
+      "distractors": [
+        "A permitted support connection alone",
+        "A successful device restart",
+        "A configuration export without traffic tests"
+      ]
+    },
+    {
+      "id": "documentation",
+      "objective": "1.3",
+      "prompt": "An approved change moves a service behind a new gateway. What should the owner record after validating production?",
+      "explanation": "Current diagrams and procedures guide later work, and version history provides a traceable record of the deployed configuration.",
+      "answers": [
+        "Update the diagram and operating procedure and version the deployed configuration"
+      ],
+      "distractors": [
+        "Replace the old diagram during the next audit only",
+        "Record the window without recording the implemented path",
+        "Store a screenshot of the approval and discard the configuration history"
+      ]
+    }
+  ],
+  "sources": []
+}
