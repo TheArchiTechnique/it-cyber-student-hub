@@ -312,7 +312,22 @@
     "secure-connectivity": "Secure connectivity and port access",
     "cloud": "Cloud and virtualization",
     "data-protection": "Data classification and protection",
-    "resilience": "Resilience and recovery"
+    "resilience": "Resilience and recovery",
+    "identity-lifecycle": "Identity life cycle and provisioning",
+    "identity-federation": "Identity federation and directory services",
+    "access-policy": "Access policy and authorization models",
+    "auth-methods": "Authentication factors and mechanisms",
+    "privileged-access": "Privileged access management",
+    "vulnerability-management": "Vulnerability management and remediation",
+    "monitoring-tools": "Security monitoring and telemetry",
+    "asset-lifecycle": "Asset management and retirement",
+    "enterprise-traffic": "Enterprise traffic and web controls",
+    "endpoint-controls": "Endpoint and operating system controls",
+    "mail-data-controls": "Email and data protection",
+    "security-workflows": "Security automation and orchestration",
+    "incident-response": "Incident response operations",
+    "digital-evidence": "Digital evidence and forensics",
+    "investigation-sources": "Investigation data sources and correlation"
   },
   "resources": {
     "objectives": [
@@ -468,8 +483,10 @@
       "goal": "Choose access models, authentication mechanisms, federation, and privileged access practices.",
       "recall": "Trace how identity, credentials, permissions, and privilege change across an account life cycle.",
       "resources": [
-        "objectives"
-      ]
+        "objectives",
+        "ports"
+      ],
+      "session": "day-8.json"
     },
     {
       "number": 9,
@@ -482,8 +499,10 @@
       "goal": "Prioritize vulnerabilities and interpret security telemetry and alerts.",
       "recall": "Use asset context, exposure, and observed activity to decide what to investigate or remediate.",
       "resources": [
-        "objectives"
-      ]
+        "objectives",
+        "wireshark"
+      ],
+      "session": "day-9.json"
     },
     {
       "number": 10,
@@ -498,8 +517,10 @@
       "recall": "Choose a control and describe how to verify that it reduced risk.",
       "resources": [
         "objectives",
-        "ports"
-      ]
+        "ports",
+        "phishing"
+      ],
+      "session": "day-10.json"
     },
     {
       "number": 11,
@@ -512,8 +533,11 @@
       "goal": "Select an incident response action, preserve evidence, and use data sources to reconstruct events.",
       "recall": "Distinguish containment from eradication and choose evidence that can verify a timeline.",
       "resources": [
-        "objectives"
-      ]
+        "objectives",
+        "malware-pbq",
+        "wireshark"
+      ],
+      "session": "day-11.json"
     },
     {
       "number": 12,

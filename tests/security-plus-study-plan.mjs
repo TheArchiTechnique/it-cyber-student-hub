@@ -15,10 +15,13 @@ assert.deepEqual(Object.keys(plan.objectives), ids);
 assert.deepEqual(plan.domains.map(domain => domain.weight), [12, 22, 18, 28, 20]);
 assert.deepEqual(plan.days.map(day => day.number), Array.from({ length: 14 }, (_, i) => i + 1));
 assert.deepEqual(new Set(plan.days.slice(0, 13).flatMap(day => day.objectives)), new Set(ids));
-assert.deepEqual(days.map(day => day.number), [1, 2, 3, 4, 5, 6, 7]);
+assert.deepEqual(days.map(day => day.number), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
 assert.deepEqual(days.slice(3).map(day => [day.minutes, day.objectives]), [
-  [80, ['2.3', '2.4']], [90, ['2.5', '4.1']], [85, ['3.1', '3.2']], [85, ['3.1', '3.3', '3.4']]
+  [80, ['2.3', '2.4']], [90, ['2.5', '4.1']], [85, ['3.1', '3.2']], [85, ['3.1', '3.3', '3.4']],
+  [75, ['4.6']], [90, ['4.3', '4.4']], [95, ['4.2', '4.5', '4.7']], [85, ['4.8', '4.9']]
 ]);
+assert.deepEqual(new Set(sessions.flatMap(session => session.review.map(item => item.objective)).filter(id => id.startsWith('4.'))),
+  new Set(ids.filter(id => id.startsWith('4.'))));
 const pool = sessions.flatMap((session, index) => session.acronyms.map(entry => ({ ...entry, day: days[index].number })));
 const comparisons = sessions.flatMap(session => session.comparisons);
 const cards = sessions.flatMap(session => session.cards);
@@ -28,6 +31,7 @@ unique(cards, 'prompt');
 unique(pool, 'id');
 unique(pool, 'abbreviation');
 unique(comparisons, 'id');
+unique(sessions.flatMap(session => session.quiz), 'id');
 for (const [i, session] of sessions.entries()) {
   const day = days[i];
   assert.equal(Object.values(session.minutes).reduce((total, value) => total + value, 0), day.minutes);
@@ -39,7 +43,9 @@ for (const [i, session] of sessions.entries()) {
   for (const item of [...session.cards, ...session.acronyms]) {
     assert.ok(day.objectives.includes(item.objective) && plan.topics[item.topic], item.id);
   }
-  unique(session.quiz, 'id');
+  for (const { table } of session.review) {
+    if (table) assert.ok(table.rows.every(row => row.length === table.headers.length && row.every(cell => cell.trim())));
+  }
   for (const q of session.quiz) assert.equal(new Set([...q.answers, ...q.distractors]).size, 4);
   for (const { answer, options } of session.comparisons) {
     assert.ok(options.includes(answer));
@@ -94,6 +100,17 @@ assert.ok(matchesAcronym(term('cope'), 'corporate owned and personally enabled')
 assert.ok(matchesAcronym(term('ipsec', 'typed-abbreviation'), 'IP-sec'));
 assert.ok(matchesAcronym(term('coop'), 'Continuity of Operation Planning'));
 assert.ok(!matchesAcronym(term('rpo'), 'Recovery Time Objective'));
+assert.ok(matchesAcronym(term('totp'), 'Time-based one-time password algorithm'));
+assert.ok(!matchesAcronym(term('hotp'), 'Time-based one-time password'));
+assert.ok(!matchesAcronym(term('pam'), 'Pluggable Authentication Modules'));
+assert.ok(!matchesAcronym(term('oauth'), 'Open Authentication'));
+assert.ok(!matchesAcronym(term('cvss'), 'Common Vulnerabilities and Exposures'));
+assert.ok(!matchesAcronym(term('siem'), 'Security Orchestration, Automation, and Response'));
+assert.ok(matchesAcronym(term('dmarc'), 'Domain based Message Authentication, Reporting & Conformance'));
+assert.ok(matchesAcronym(term('ci-cd'), 'Continuous integration AND continuous deployment'));
+assert.ok(matchesAcronym(term('ci-cd', 'typed-abbreviation'), 'ci cd'));
+assert.ok(!matchesAcronym(term('ci-cd'), 'Continuous delivery'));
+assert.ok(!matchesAcronym(term('irp'), 'Incident Response'));
 console.log('Passed SY0-701 objective schedule, content relationships, acronym modes, and typed validation.');
 
 if (!process.argv[2]) process.exit(0);
@@ -121,9 +138,9 @@ try {
   await page.locator('.plan-grid').waitFor();
   assert.equal(await page.locator('.plan-grid article').count(), 14);
   assert.equal(await page.locator('.plan-grid a.open').count(), days.length);
-  await open('day-8/review');
+  await open('day-12/review');
   await page.getByRole('heading', { name: 'Study calendar' }).waitFor();
-  await page.getByRole('link', { name: 'Open Day 1' }).press('Enter');
+  await page.getByRole('link', { name: 'Open Day 1', exact: true }).press('Enter');
   for (const objective of Object.values(plan.objectives)) {
     const url = new URL(objective.reading, app);
     const response = await page.request.get(url.href);
@@ -192,6 +209,29 @@ try {
     assert.match(await page.locator('.card-face .feedback').innerText(), wrong ? /^Correct answer:/ : /^Correct\./);
     return q;
   };
+  const completePractice = async (day, missedMode) => {
+    const session = sessions[day - 1];
+    await btn('Mark review complete').press('Enter');
+    await nav('Flashcards').press('Enter');
+    for (let index = 0; index < session.cards.length; index++) {
+      await btn('Reveal answer').click();
+      if (index === 0) await btn('Mark as needs review').click();
+      else if (index + 1 < session.cards.length) await btn('Next card').click();
+    }
+    await nav('Acronym practice').press('Enter');
+    await page.locator('#acronym-mode').selectOption(missedMode);
+    const missed = await answerMode(missedMode, true, day);
+    await page.reload();
+    await btn('Review missed acronyms').click();
+    assert.equal(await acronymPrompt.innerText(), missed.prompt);
+    await answerMode(missedMode, false, day);
+    await btn('Finish session').click();
+    await page.locator('#acronym-set').selectOption('all');
+    for (let index = 0; index < session.acronyms.length; index++) {
+      await answerMode('expand', false, day);
+      await btn(index + 1 < session.acronyms.length ? 'Next question' : 'Finish session').click();
+    }
+  };
   const missed = await answerMode('expand', true);
   await page.reload();
   await btn('Review missed acronyms').click();
@@ -234,56 +274,46 @@ try {
   await page.locator('#practice-collection').selectOption('through');
   await page.getByText('32 of 66 reviewed', { exact: false }).waitFor();
 
-  // Finish the first newly published day from its normal route and keep Day 1's stored work.
+  // Finish representative days alongside existing progress, then grade every subsequent quiz.
   const earlierProgress = await state(1);
   await page.getByRole('link', { name: 'Next: Day 3' }).press('Enter');
   await page.getByRole('link', { name: 'Next: Day 4' }).press('Enter');
-  await btn('Mark review complete').press('Enter');
-  await nav('Flashcards').press('Enter');
-  const dayFour = sessions[3];
-  for (let index = 0; index < dayFour.cards.length; index++) {
-    await btn('Reveal answer').click();
-    if (index === 0) await btn('Mark as needs review').click();
-    else if (index + 1 < dayFour.cards.length) await btn('Next card').click();
-  }
-  await nav('Acronym practice').press('Enter');
-  const fourthDayMiss = await answerMode('expand', true, 4);
-  await page.reload();
-  await btn('Review missed acronyms').click();
-  assert.equal(await acronymPrompt.innerText(), fourthDayMiss.prompt);
-  await answerMode('expand', false, 4);
-  await btn('Finish session').click();
-  await page.locator('#acronym-set').selectOption('all');
-  for (let index = 0; index < dayFour.acronyms.length; index++) {
-    await answerMode('expand', false, 4);
-    await btn(index + 1 < dayFour.acronyms.length ? 'Next question' : 'Finish session').click();
-  }
   for (const day of days.slice(3)) {
     await page.getByRole('heading', { name: 'Day ' + day.number + ' · ' + day.title }).waitFor();
+    if (day.number === 4) await completePractice(4, 'expand');
+    if (day.number === 8) await completePractice(8, 'typed');
     await nav('Knowledge check').press('Enter');
     const { quiz } = sessions[day.number - 1];
     for (const question of quiz) await page.locator('#answer-' + question.id).getByRole('radio', { name: question.answers[0], exact: true }).check();
     await btn('Check answers').press('Enter');
     assert.equal(await page.locator('#quiz-score').innerText(), 'Last attempt: ' + quiz.length + ' of ' + quiz.length + ' correct');
-    if (day.number === 4) {
+    if ([4, 8].includes(day.number)) {
       await page.reload();
       await page.locator('#day-progress').getByText('Completed · Review recommended · 4 of 4 activities completed').waitFor();
     }
     if (day.number < days.length) await page.getByRole('link', { name: 'Next: Day ' + (day.number + 1), exact: true }).press('Enter');
   }
-  assert.equal(await page.getByRole('link', { name: 'Next: Day 8', exact: true }).count(), 0);
+  assert.equal(await page.getByRole('link', { name: 'Next: Day 12', exact: true }).count(), 0);
   assert.deepEqual(await state(1), earlierProgress);
   await nav('Flashcards').click();
   await page.locator('#practice-collection').selectOption('through');
+  await page.getByText('of ' + cards.length + ' reviewed', { exact: false }).waitFor();
   await page.locator('#practice-domain').selectOption('2.0');
   await page.locator('#practice-topic').selectOption('vulnerabilities');
   await btn('Review difficult cards').click();
-  assert.equal(await card.innerText(), dayFour.cards[0].prompt);
+  assert.equal(await card.innerText(), sessions[3].cards[0].prompt);
+  await page.locator('#practice-domain').selectOption('4.0');
+  await page.locator('#practice-topic').selectOption('identity-lifecycle');
+  assert.equal(await card.innerText(), sessions[7].cards[0].prompt);
   await nav('Acronym practice').click();
-  await page.locator('#practice-domain').selectOption('3.0');
-  await page.locator('#practice-topic').selectOption('resilience');
+  await page.locator('#practice-domain').selectOption('4.0');
+  await page.locator('#practice-topic').selectOption('incident-response');
   await page.locator('#acronym-mode').selectOption('compare');
-  await answerMode('compare', false, 7);
+  await answerMode('compare', false, 11);
+  await nav('Topic review').click();
+  const logExhibit = page.getByRole('table', { name: 'Synthetic investigation records' });
+  await logExhibit.waitFor();
+  assert.equal(await logExhibit.locator('tbody tr').count(), 4);
 
   await page.getByRole('link', { name: 'Acronym reference', exact: true }).click();
   await page.locator('#acronym-search').waitFor();
@@ -297,12 +327,13 @@ try {
   await page.locator('#practice-domain').selectOption('');
   await page.locator('#practice-collection').selectOption('completed');
   await page.locator('#acronym-search').fill('');
-  assert.equal(await reference.locator('tbody tr').count(), sessions[0].acronyms.length + dayFour.acronyms.length);
+  assert.equal(await reference.locator('tbody tr').count(), [0, 3, 7].reduce((total, index) => total + sessions[index].acronyms.length, 0));
 
   for (const [hash, selector] of [
     ['calendar', '.plan-grid'], ['day-1/review', '.study-table'], ['day-2/cards', '#card-prompt'],
     ['day-3/acronyms', '#acronym-prompt'], ['day-2/quiz', '.study-choices'], ['practice/reference', '.study-table'],
-    ['day-4/review', '.study-table'], ['day-5/review', '.study-table'], ['day-6/review', '.study-table'], ['day-7/review', '.study-table']
+    ['day-4/review', '.study-table'], ['day-5/review', '.study-table'], ['day-6/review', '.study-table'], ['day-7/review', '.study-table'],
+    ['day-8/review', '.study-table'], ['day-9/review', '.study-table'], ['day-10/review', '.study-table'], ['day-11/review', '.study-table']
   ]) {
     await open(hash);
     await page.locator(selector).first().waitFor();
