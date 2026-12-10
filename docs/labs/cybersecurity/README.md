@@ -5,11 +5,11 @@ hub:
 ---
 # Cybersecurity Labs
 
-Apply security tools and techniques.
+Apply security tools and techniques through guided hands-on activities.
 
-<!-- hub:placeholder
-No labs published yet.
-hub:placeholder -->
+- [Cryptography and Honeytoken Detection Lab](cryptography-and-honeytokens/README.md)
+
+    Compare encoding, hashing, salting, and symmetric encryption using CyberChef; optionally trigger a honeytoken in your own browser.
 
 - [Browse Tools](../../tools/README.md)
 
