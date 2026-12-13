@@ -1,0 +1,750 @@
+{
+  "minutes": {
+    "reading": 25,
+    "cards": 25,
+    "acronyms": 20,
+    "quiz": 20,
+    "application": 5
+  },
+  "review": [
+    {
+      "objective": "4.2",
+      "title": "Track assets from procurement to retirement",
+      "text": "During acquisition, assess supplier support, update procedures, licensing, data handling, and acceptance criteria. Assign an owner, a custodian or user as appropriate, and a classification to hardware, software, and data. Record identifiers, location, deployed version, purpose, and support status. An inventory records known assets. Enumeration discovers what is currently observable. Reconcile the two and investigate discrepancies. When retiring an asset, revoke credentials and network paths, recover licenses, transfer required records, and follow the retention schedule and any legal hold. Evaluate what remains in backups, replicas, and managed services. Sanitization makes data recovery infeasible for the required assurance and threat model. Physical destruction is one method when suitable or required. Record asset identity, method, evidence of completion, and certification of destruction where applicable."
+    },
+    {
+      "objective": "4.5",
+      "title": "Design and validate enterprise traffic controls",
+      "text": "Limit rules to the required source, destination, protocol, and port. Review processing order and default behavior and test both allowed and denied flows. A screened subnet partitions a public service from internal resources and limits what can cross each boundary. An IDS detects and alerts. An inline IPS can also enforce a block. A signature recognizes a known pattern and a trend-based detection looks for meaningful deviations across time or baseline. Tune narrowly and validate legitimate traffic and security coverage. Select protocols and transport for security and service compatibility. SSH over TCP for approved administration protects a session compared with a cleartext protocol. A familiar port number alone gives no assurance about the bound service or its encryption."
+    },
+    {
+      "objective": "4.5",
+      "title": "Choose filtering and operating system controls by what they see",
+      "text": "DNS filtering blocks or redirects resolution through an approved resolver. URL scanning evaluates addresses or links and may use a browser, agent, or approved proxy to see deeper request context. Web filters use reputation, categories, and explicit block rules. An endpoint agent can apply policy when a device roams, while a centralized proxy applies policy to traffic sent through it. Verify coverage and application visibility, including TLS termination as required. Group Policy applies managed Windows settings and should be checked against resultant policy. Security-Enhanced Linux (SELinux) uses mandatory policy and labels in addition to discretionary permissions. Review denials to distinguish an incorrect label from a legitimately blocked operation. Application control limits what may run."
+    },
+    {
+      "objective": "4.5",
+      "title": "Understand what email authentication demonstrates",
+      "text": "A mail gateway combines controls such as attachment inspection, link checks, filtering, and quarantine. SPF and DKIM validate distinct identities. DMARC evaluates whether a passing SPF or DKIM domain aligns with the visible From domain. The domain can request monitoring, quarantine, or rejection for failures and receive reports. A forwarder can change the SPF result, and a message modification can break a DKIM signature. A DMARC pass does not establish that the business request is legitimate. Verify sensitive requests through the normal approval process.",
+      "table": {
+        "caption": "Email authentication checks",
+        "headers": [
+          "Control",
+          "What it checks",
+          "What to examine"
+        ],
+        "rows": [
+          [
+            "SPF",
+            "Whether an authorized sending host can send for an envelope identity",
+            "Check the evaluated domain and result. A DMARC SPF check depends on the envelope sender domain."
+          ],
+          [
+            "DKIM",
+            "Whether a domain’s signature over covered message content and headers validates",
+            "Check the signing domain and the integrity of signed content."
+          ],
+          [
+            "DMARC",
+            "Whether a passing SPF or DKIM identity aligns with the visible From domain",
+            "Check alignment and the domain’s requested policy for failures."
+          ]
+        ]
+      }
+    },
+    {
+      "objective": "4.5",
+      "title": "Compare controls for endpoints, access, data, and changes",
+      "text": "Endpoint protection can prevent recognized malicious behavior. EDR records endpoint activity and supports actions such as host isolation. XDR extends correlation and response across sources such as endpoint, email, and identity. User behavior analytics compares activity with user or peer baselines. User and entity behavior analytics (UEBA) is supplemental shorthand that explicitly considers entities such as devices and services. File integrity monitoring (FIM) identifies changes to monitored files or metadata. CompTIA’s acronym list calls it File Integrity Management, while the objective uses monitoring. A change needs validation against authorized work. DLP controls sensitive data handling. Network access control (NAC) restricts admission or assigns a remediation zone using identity or posture."
+    },
+    {
+      "objective": "4.7",
+      "title": "Choose when a task or a workflow should be automated",
+      "text": "Automation performs a repeatable task, such as creating a ticket from a validated event. Orchestration coordinates tasks and tools in a workflow. A defensive workflow can gather context, open a ticket, require approval before disruptive isolation, and record the result. SOAR supports such workflows. Automation can provision users or resources, enforce security groups or guardrails, route escalations, and enable or disable services or access under policy. Application programming interfaces connect tools. A continuous integration and delivery (CI/CD) pipeline can enforce checks and record approvals. CI/CD is broader industry shorthand related to the objective's continuous integration and testing. Automation reduces manual errors, supports standard baselines and secure scaling, and shortens response time. Reducing repetitive work can free staff for investigations and support employee retention. Plan for tool outages, unexpected side effects, cost, complexity, technical debt, staff training, and ongoing ownership. Use narrowly scoped credentials, audit logs, human approval where appropriate, and recovery paths. Verify a retry does not duplicate actions or exceed the originally approved scope."
+    }
+  ],
+  "cards": [
+    {
+      "id": "procurement-check",
+      "objective": "4.2",
+      "topic": "asset-lifecycle",
+      "type": "scenario",
+      "prompt": "A department plans to buy a networked appliance. Which evidence should security request before approval?",
+      "answer": "Support and update commitments, licensing, integration and data requirements, and an acceptance plan."
+    },
+    {
+      "id": "asset-ownership",
+      "objective": "4.2",
+      "topic": "asset-lifecycle",
+      "type": "definition",
+      "prompt": "Which asset role is accountable for who may use the asset and how it is handled?",
+      "answer": "An assigned asset owner acting under organizational policy."
+    },
+    {
+      "id": "classify-inventory",
+      "objective": "4.2",
+      "topic": "asset-lifecycle",
+      "type": "scenario",
+      "prompt": "A newly purchased server stores regulated records. How should classification affect asset handling?",
+      "answer": "Record the asset’s ownership and data classification and apply appropriate access, backup, retention, and disposal rules."
+    },
+    {
+      "id": "enumeration-v-inventory",
+      "objective": "4.2",
+      "topic": "asset-lifecycle",
+      "type": "comparison",
+      "prompt": "How do asset enumeration and an inventory complement one another?",
+      "answer": "Enumeration discovers observable assets. The inventory records approved assets, details, and ownership for comparison."
+    },
+    {
+      "id": "software-accounting",
+      "objective": "4.2",
+      "topic": "asset-lifecycle",
+      "type": "term",
+      "prompt": "Why track installed software versions and entitlements along with hardware serial numbers?",
+      "answer": "Versions identify affected deployments and supported releases. Entitlements help manage allowed use and licensing at retirement."
+    },
+    {
+      "id": "verified-sanitization",
+      "objective": "4.2",
+      "topic": "asset-lifecycle",
+      "type": "comparison",
+      "prompt": "How does sanitization differ from an ordinary file deletion?",
+      "answer": "A suitable sanitization process makes recovery infeasible at the required assurance. Deletion can leave recoverable content."
+    },
+    {
+      "id": "destroy-certificate",
+      "objective": "4.2",
+      "topic": "asset-lifecycle",
+      "type": "scenario",
+      "prompt": "A vendor destroys retired devices under contract. What record helps demonstrate which media were treated?",
+      "answer": "A certificate of destruction that identifies the assets and records the method and completion."
+    },
+    {
+      "id": "retention-decommission",
+      "objective": "4.2",
+      "topic": "asset-lifecycle",
+      "type": "scenario",
+      "prompt": "A service is retired while some records are subject to retention. What must the team verify?",
+      "answer": "Required records remain accessible under policy while service accounts, secrets, licenses, and connections are removed."
+    },
+    {
+      "id": "screened-subnet",
+      "objective": "4.5",
+      "topic": "enterprise-traffic",
+      "type": "definition",
+      "prompt": "Which architecture places a public service in an intermediate zone separated from the internal network?",
+      "answer": "A screened subnet with controlled traffic across each boundary."
+    },
+    {
+      "id": "rules-verification",
+      "objective": "4.5",
+      "topic": "enterprise-traffic",
+      "type": "scenario",
+      "prompt": "A firewall change should permit internal administrators and block equivalent connections from guest devices. How should it be validated?",
+      "answer": "Test both the authorized source and a denied source and confirm the intended rules and logs match."
+    },
+    {
+      "id": "trend-v-signature",
+      "objective": "4.5",
+      "topic": "enterprise-traffic",
+      "type": "comparison",
+      "prompt": "What distinguishes a signature from a trend-based detection rule?",
+      "answer": "A signature matches a known pattern. A trend-based rule compares activity with timing or baseline behavior."
+    },
+    {
+      "id": "inline-tuning",
+      "objective": "4.5",
+      "topic": "enterprise-traffic",
+      "type": "scenario",
+      "prompt": "An inline IPS begins blocking an approved application release. What is a suitable response if the traffic is verified legitimate?",
+      "answer": "Tune the implicated condition narrowly, keep other protections, and retest both allowed and suspicious cases."
+    },
+    {
+      "id": "roaming-filter",
+      "objective": "4.5",
+      "topic": "enterprise-traffic",
+      "type": "comparison",
+      "prompt": "Why might an organization need endpoint filtering in addition to a centralized web proxy?",
+      "answer": "An endpoint agent can enforce policy off-network where traffic may not use the centralized proxy."
+    },
+    {
+      "id": "url-v-dns",
+      "objective": "4.5",
+      "topic": "enterprise-traffic",
+      "type": "comparison",
+      "prompt": "Why can a DNS filter typically block a domain but not a single path on an allowed site?",
+      "answer": "DNS evaluates domain resolution. Path-level policy needs visibility into the URL at an approved inspection point."
+    },
+    {
+      "id": "web-reputation",
+      "objective": "4.5",
+      "topic": "enterprise-traffic",
+      "type": "term",
+      "prompt": "How does using website reputation differ from applying a block rule to a named domain?",
+      "answer": "Reputation estimates risk from known signals. A block rule explicitly denies a specified domain, URL, or category."
+    },
+    {
+      "id": "port-security-protocol",
+      "objective": "4.5",
+      "topic": "enterprise-traffic",
+      "type": "scenario",
+      "prompt": "A management service listens on a port normally used for a secure protocol. What must the administrator verify before approving access?",
+      "answer": "Verify the actual application, protocol protection, permitted identities, and source paths. A port number is only a routing clue."
+    },
+    {
+      "id": "policy-result",
+      "objective": "4.5",
+      "topic": "endpoint-controls",
+      "type": "scenario",
+      "prompt": "An administrator deploys a Windows Group Policy Object but one unit shows different settings. What evidence helps?",
+      "answer": "Check resultant policy and scope, inheritance, and precedence on an affected device."
+    },
+    {
+      "id": "selinux-check",
+      "objective": "4.5",
+      "topic": "endpoint-controls",
+      "type": "scenario",
+      "prompt": "Linux file permissions permit a service to read a file, but a mandatory policy label blocks it. What should you examine?",
+      "answer": "Check SELinux context and denial records before changing the expected label or rule."
+    },
+    {
+      "id": "endpoint-app-control",
+      "objective": "4.5",
+      "topic": "endpoint-controls",
+      "type": "definition",
+      "prompt": "Which endpoint control restricts execution to authorized applications or code?",
+      "answer": "Application control, such as a policy allowlist."
+    },
+    {
+      "id": "fim-change",
+      "objective": "4.5",
+      "topic": "endpoint-controls",
+      "type": "scenario",
+      "prompt": "A server reports an unexpected change to the hash of a monitored configuration. Which capability raises that alert?",
+      "answer": "File integrity monitoring. Compare the change with approved deployment records."
+    },
+    {
+      "id": "edr-xdr-scope",
+      "objective": "4.5",
+      "topic": "endpoint-controls",
+      "type": "comparison",
+      "prompt": "How do EDR and XDR differ in telemetry scope?",
+      "answer": "EDR focuses on endpoint activity and response. XDR extends correlation and response across multiple security sources."
+    },
+    {
+      "id": "behavior-baseline",
+      "objective": "4.5",
+      "topic": "endpoint-controls",
+      "type": "scenario",
+      "prompt": "An identity’s transfer volume deviates sharply from its historical behavior and from similar users. Which capability surfaces this for review?",
+      "answer": "User behavior analytics. Confirm the work context before deciding whether it is malicious."
+    },
+    {
+      "id": "admission-remediation",
+      "objective": "4.5",
+      "topic": "endpoint-controls",
+      "type": "scenario",
+      "prompt": "A device fails a network compliance check and needs software updates. How can access policy limit harm while allowing repair?",
+      "answer": "Use NAC to restrict it to the remediation services required by policy."
+    },
+    {
+      "id": "sender-host",
+      "objective": "4.5",
+      "topic": "mail-data-controls",
+      "type": "definition",
+      "prompt": "Which email authentication mechanism checks whether a sending host is allowed for the envelope domain?",
+      "answer": "Sender Policy Framework."
+    },
+    {
+      "id": "message-signature",
+      "objective": "4.5",
+      "topic": "mail-data-controls",
+      "type": "definition",
+      "prompt": "Which mechanism verifies a domain’s signature over covered email headers and message content?",
+      "answer": "DomainKeys Identified Mail."
+    },
+    {
+      "id": "from-alignment",
+      "objective": "4.5",
+      "topic": "mail-data-controls",
+      "type": "scenario",
+      "prompt": "A message has valid DKIM from one domain but the visible From domain is unrelated. SPF also fails. How will DMARC interpret this?",
+      "answer": "DMARC fails because neither passing identity aligns with the visible From domain."
+    },
+    {
+      "id": "mail-gateway-scope",
+      "objective": "4.5",
+      "topic": "mail-data-controls",
+      "type": "term",
+      "prompt": "What can a mail gateway do that DMARC alone does not do?",
+      "answer": "Inspect attachments or links, apply content rules, and quarantine mail under local policy."
+    },
+    {
+      "id": "dlp-v-fim",
+      "objective": "4.5",
+      "topic": "mail-data-controls",
+      "type": "comparison",
+      "prompt": "What separates data loss prevention from monitoring a file’s integrity?",
+      "answer": "DLP detects or restricts sensitive data movement. File integrity monitoring checks whether selected files or attributes changed."
+    },
+    {
+      "id": "automation-v-orchestration",
+      "objective": "4.7",
+      "topic": "security-workflows",
+      "type": "comparison",
+      "prompt": "How does automatically creating a ticket differ from coordinating a whole incident workflow?",
+      "answer": "Automation performs one task. Orchestration coordinates steps, systems, conditions, and human handoffs."
+    },
+    {
+      "id": "guardrail-purpose",
+      "objective": "4.7",
+      "topic": "security-workflows",
+      "type": "scenario",
+      "prompt": "A cloud team requires every provisioned resource to inherit an approved network restriction. Which pattern fits?",
+      "answer": "A security guardrail enforced during resource provisioning with validation of the effective rule."
+    },
+    {
+      "id": "workflow-retry",
+      "objective": "4.7",
+      "topic": "security-workflows",
+      "type": "scenario",
+      "prompt": "A ticket creation request times out after a response tool submits it. What should be checked before retrying?",
+      "answer": "Check for an existing ticket tied to the event so a retry preserves the intended single action."
+    },
+    {
+      "id": "automation-api",
+      "objective": "4.7",
+      "topic": "security-workflows",
+      "type": "term",
+      "prompt": "What role does an API play in a security workflow across tools?",
+      "answer": "It offers a defined interface for exchanging authorized data and requesting permitted actions."
+    },
+    {
+      "id": "cicd-pipeline",
+      "objective": "4.7",
+      "topic": "security-workflows",
+      "type": "scenario",
+      "prompt": "Every proposed infrastructure change runs checks before it can reach a managed environment. Which workflow uses this pattern?",
+      "answer": "Continuous integration and delivery or deployment with policy validation integrated into the pipeline."
+    },
+    {
+      "id": "escalation-approval",
+      "objective": "4.7",
+      "topic": "security-workflows",
+      "type": "scenario",
+      "prompt": "An automated containment workflow may interrupt production. What control should govern the disruptive step?",
+      "answer": "Use policy-based approval or escalation, record who approved it, and verify the result."
+    },
+    {
+      "id": "orchestration-failure",
+      "objective": "4.7",
+      "topic": "security-workflows",
+      "type": "scenario",
+      "prompt": "Every automated account action depends on one orchestration service. What operational risk should the design address?",
+      "answer": "It is a single point of failure. Plan redundancy or a tested manual fallback and preserve auditability."
+    },
+    {
+      "id": "workforce-automation",
+      "objective": "4.7",
+      "topic": "security-workflows",
+      "type": "term",
+      "prompt": "What workforce benefit can automation provide when repetitive policy checks are reliable?",
+      "answer": "Reduce manual toil and allow analysts to spend more time on investigations and validation."
+    },
+    {
+      "id": "workflow-support",
+      "objective": "4.7",
+      "topic": "security-workflows",
+      "type": "scenario",
+      "prompt": "A workflow relies on an obsolete connector and only its original author knows how to support it. What risks does that expose?",
+      "answer": "Technical debt and poor ongoing supportability. Assign durable ownership, documentation, and maintenance."
+    }
+  ],
+  "acronyms": [
+    {
+      "id": "edr",
+      "objective": "4.5",
+      "topic": "endpoint-controls",
+      "abbreviation": "EDR",
+      "expansion": "Endpoint Detection and Response",
+      "purpose": "Collects endpoint evidence and supports actions such as investigating process activity or isolating a device.",
+      "clue": "Which tool category focuses on endpoint process activity and response actions such as host isolation?"
+    },
+    {
+      "id": "xdr",
+      "objective": "4.5",
+      "topic": "endpoint-controls",
+      "abbreviation": "XDR",
+      "expansion": "Extended Detection and Response",
+      "purpose": "Combines detection and response across multiple security sources such as endpoint, email, and identity.",
+      "clue": "Which approach extends integrated detection and response across endpoint, email, and identity telemetry?"
+    },
+    {
+      "id": "uba",
+      "objective": "4.5",
+      "topic": "endpoint-controls",
+      "abbreviation": "UBA",
+      "expansion": "User Behavior Analytics",
+      "purpose": "Models typical activity by users and peers to flag meaningful deviations.",
+      "clue": "Which analytics term names analysis specifically centered on patterns in users’ behavior?"
+    },
+    {
+      "id": "ueba",
+      "objective": "4.5",
+      "topic": "endpoint-controls",
+      "abbreviation": "UEBA",
+      "expansion": "User and Entity Behavior Analytics",
+      "purpose": "Explicitly extends behavioral analytics to entities such as devices and service accounts as well as users.",
+      "clue": "Which term explicitly includes non-human entities alongside users in behavioral analytics?"
+    },
+    {
+      "id": "fim",
+      "objective": "4.5",
+      "topic": "endpoint-controls",
+      "abbreviation": "FIM",
+      "expansion": "File Integrity Monitoring",
+      "purpose": "Detects changes to monitored file contents or attributes relative to a known baseline.",
+      "clue": "Which control alerts when the hash or monitored attributes of a critical configuration file change?",
+      "context": "when detecting changes to files"
+    },
+    {
+      "id": "gpo",
+      "objective": "4.5",
+      "topic": "endpoint-controls",
+      "abbreviation": "GPO",
+      "expansion": "Group Policy Object",
+      "purpose": "Contains settings applied to selected Windows users and computers through Group Policy.",
+      "clue": "What object holds managed Windows user or computer settings applied through Group Policy?"
+    },
+    {
+      "id": "selinux",
+      "objective": "4.5",
+      "topic": "endpoint-controls",
+      "abbreviation": "SELinux",
+      "expansion": "Security-Enhanced Linux",
+      "purpose": "Enforces mandatory Linux policy using labels and rules in addition to ordinary permissions.",
+      "clue": "Which Linux security system can deny a process access based on label policy even when file permissions allow it?"
+    },
+    {
+      "id": "url",
+      "objective": "4.5",
+      "topic": "enterprise-traffic",
+      "abbreviation": "URL",
+      "expansion": "Uniform Resource Locator",
+      "purpose": "Identifies how and where to locate a resource. CompTIA uses Universal Resource Locator in its objectives.",
+      "clue": "What kind of address can include the protocol, hostname, and path that a web filter evaluates?"
+    },
+    {
+      "id": "spf",
+      "objective": "4.5",
+      "topic": "mail-data-controls",
+      "abbreviation": "SPF",
+      "expansion": "Sender Policy Framework",
+      "purpose": "Validates whether a sending server is authorized for an envelope identity.",
+      "clue": "Which email control checks a sending server’s authorization for the envelope sender domain?"
+    },
+    {
+      "id": "dkim",
+      "objective": "4.5",
+      "topic": "mail-data-controls",
+      "abbreviation": "DKIM",
+      "expansion": "DomainKeys Identified Mail",
+      "purpose": "Validates a signing domain’s signature over covered email content and headers.",
+      "clue": "Which email control validates a signing domain’s cryptographic signature on covered message content?",
+      "aliases": {
+        "expansion": [
+          "Domain Keys Identified Mail"
+        ]
+      }
+    },
+    {
+      "id": "dmarc",
+      "objective": "4.5",
+      "topic": "mail-data-controls",
+      "abbreviation": "DMARC",
+      "expansion": "Domain-Based Message Authentication, Reporting, and Conformance",
+      "purpose": "Checks alignment of the visible From domain with a passing SPF or DKIM identity and provides policy and reporting.",
+      "clue": "Which email control applies domain alignment to passing SPF or DKIM and supports disposition policies and reports?"
+    },
+    {
+      "id": "soar",
+      "objective": "4.7",
+      "topic": "security-workflows",
+      "abbreviation": "SOAR",
+      "expansion": "Security Orchestration, Automation, and Response",
+      "purpose": "Coordinates security tools and approved response steps through workflows and playbooks.",
+      "clue": "Which platform coordinates playbook actions and human approvals across several response tools?",
+      "aliases": {
+        "expansion": [
+          "Security Orchestration Automation Response"
+        ]
+      }
+    },
+    {
+      "id": "api",
+      "objective": "4.7",
+      "topic": "security-workflows",
+      "abbreviation": "API",
+      "expansion": "Application Programming Interface",
+      "purpose": "Provides a defined interface through which authorized software can exchange data or request an action.",
+      "clue": "Which interface lets a security workflow request a supported action or exchange data with another application?"
+    },
+    {
+      "id": "ci-cd",
+      "objective": "4.7",
+      "topic": "security-workflows",
+      "abbreviation": "CI/CD",
+      "expansion": "Continuous Integration and Continuous Delivery",
+      "purpose": "Uses automated integration and delivery checks. In continuous deployment, qualifying releases proceed automatically to production.",
+      "clue": "Which practice combines frequent integration and automated testing with a continuous release pipeline?",
+      "context": "in a software delivery pipeline",
+      "aliases": {
+        "expansion": [
+          "Continuous Integration and Continuous Deployment"
+        ],
+        "abbreviation": [
+          "CI CD",
+          "CICD"
+        ]
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "header-alignment",
+      "answer": "dmarc",
+      "options": [
+        "dmarc",
+        "spf",
+        "dkim"
+      ],
+      "prompt": "Which email control evaluates whether an authenticated SPF or DKIM identity aligns with the message’s visible From domain?",
+      "explanation": "DMARC checks alignment. SPF authorizes sending hosts and DKIM validates a domain’s signature."
+    },
+    {
+      "id": "signing-domain",
+      "answer": "dkim",
+      "options": [
+        "dkim",
+        "spf",
+        "dmarc"
+      ],
+      "prompt": "Which mechanism checks whether covered mail content and headers validate against a domain’s cryptographic signature?",
+      "explanation": "DKIM validates the signature. SPF authorizes a sender and DMARC checks whether a passing domain aligns with the visible From."
+    },
+    {
+      "id": "endpoint-v-multisource",
+      "answer": "xdr",
+      "options": [
+        "xdr",
+        "edr",
+        "fim"
+      ],
+      "prompt": "Which tool explicitly extends integrated detection and response to multiple security sources such as endpoint, identity, and email?",
+      "explanation": "XDR extends across sources. EDR centers on endpoint activity and FIM monitors changes to files."
+    },
+    {
+      "id": "workflow-v-correlation",
+      "answer": "soar",
+      "options": [
+        "soar",
+        "siem",
+        "edr"
+      ],
+      "prompt": "Which platform coordinates a multi-tool response workflow with ticketing and an approval before action?",
+      "explanation": "SOAR coordinates the playbook. SIEM aggregates and correlates events, while EDR provides endpoint investigation and response."
+    },
+    {
+      "id": "entity-v-user",
+      "answer": "ueba",
+      "options": [
+        "ueba",
+        "uba",
+        "fim"
+      ],
+      "prompt": "Which term explicitly models the activity of devices or services as well as users?",
+      "explanation": "UEBA explicitly includes other entities. UBA emphasizes users, and FIM monitors changes to files."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "enumeration-gap",
+      "objective": "4.2",
+      "prompt": "An approved inventory has no entry for a managed switch seen during a routine network assessment. What is the best first step?",
+      "explanation": "Enumeration can find assets omitted from records. Verify ownership, installation, and authorization before deciding what to do.",
+      "answers": [
+        "Reconcile the observed identifier with purchasing, ownership, and assignment records"
+      ],
+      "distractors": [
+        "Record it as destroyed because it is not listed",
+        "Change the device’s classification without checking its owner",
+        "Delete all observations for assets outside the inventory"
+      ]
+    },
+    {
+      "id": "asset-disposal-evidence",
+      "objective": "4.2",
+      "prompt": "A company will retire equipment used for confidential records. Its policy requires physical destruction for the affected media. Which evidence verifies completion?",
+      "explanation": "A certificate connects each asset to the completed destruction action. Pickup or deletion does not establish that requirement was met.",
+      "answers": [
+        "A certificate identifying the media and approved destruction method"
+      ],
+      "distractors": [
+        "A work order to schedule pickup only",
+        "An assignment record naming the last user",
+        "An operating system log that files were deleted"
+      ]
+    },
+    {
+      "id": "shared-screened-path",
+      "objective": "4.5",
+      "prompt": "A public web proxy belongs in a screened subnet. Only the proxy should forward to one approved internal application. Which rule set fits?",
+      "explanation": "Define distinct public and internal boundaries. Restrict the forwarded flow by approved source, destination, protocol, and port.",
+      "answers": [
+        "Permit public access to the proxy and a narrowly defined flow from the proxy to the application"
+      ],
+      "distractors": [
+        "Permit all screened subnet devices to access all internal services",
+        "Expose the application and its management endpoint directly",
+        "Permit only guest access to both management and database services"
+      ]
+    },
+    {
+      "id": "observed-false-block",
+      "objective": "4.5",
+      "prompt": "After a rollout, an IPS blocks a newly approved finance transaction. The application owner validates the transaction and its origin. What is the best adjustment?",
+      "explanation": "Narrow tuning restores legitimate traffic while preserving coverage. Verify both the allowed transaction and representative detections.",
+      "answers": [
+        "Tune the specific rule for the approved condition and retest other matching traffic"
+      ],
+      "distractors": [
+        "Disable the entire prevention engine indefinitely",
+        "Allow all traffic from the finance network regardless of service",
+        "Drop all sessions from the approved application and postpone analysis"
+      ]
+    },
+    {
+      "id": "at-home-policy",
+      "objective": "4.5",
+      "prompt": "Managed laptops need web filtering when they work remotely and do not send web traffic through the central proxy. Which control directly meets the requirement?",
+      "explanation": "An endpoint agent can apply policy where the laptop connects. A central policy has visibility only into traffic that reaches it.",
+      "answers": [
+        "A managed endpoint-based web filter"
+      ],
+      "distractors": [
+        "A proxy policy that only applies to office traffic",
+        "An IDS sensor limited to the data center",
+        "A switch rule on desktop ports at headquarters"
+      ]
+    },
+    {
+      "id": "label-denial",
+      "objective": "4.5",
+      "prompt": "An approved Linux service can read a directory under normal file permissions, but a mandatory control denies it after migration. Which evidence should be checked first?",
+      "explanation": "SELinux adds mandatory decisions based on labels and policy. Its denial record helps distinguish incorrect labeling from intended policy.",
+      "answers": [
+        "SELinux audit records and effective file and process labels"
+      ],
+      "distractors": [
+        "Only the Windows Group Policy password setting",
+        "The DMARC policy of the server’s email domain",
+        "The subnet mask of an unrelated workstation"
+      ]
+    },
+    {
+      "id": "mail-forwarding",
+      "objective": "4.5",
+      "prompt": "A forwarding service changes the sending host. SPF fails at receipt, but DKIM validates for a domain aligned with the visible From domain. What does DMARC conclude about alignment?",
+      "explanation": "A single passing and aligned DMARC-relevant identity is sufficient. Forwarding can change SPF while a valid DKIM signature remains intact.",
+      "answers": [
+        "DMARC can pass on aligned DKIM"
+      ],
+      "distractors": [
+        "DMARC always fails when either mechanism fails",
+        "Only SPF alignment counts across forwarding",
+        "A DKIM pass is ignored if a mail gateway also inspected attachments"
+      ]
+    },
+    {
+      "id": "unstable-endpoints",
+      "objective": "4.5",
+      "prompt": "An analyst sees an endpoint alert paired with related identity and mail telemetry and needs coordinated response across those sources. Which capability is the best fit?",
+      "explanation": "XDR integrates detection and response across multiple telemetry sources. A single-source control does not provide that cross-source response context.",
+      "answers": [
+        "XDR"
+      ],
+      "distractors": [
+        "A file integrity monitor alone",
+        "A static endpoint image inventory",
+        "An email gateway report by itself"
+      ]
+    },
+    {
+      "id": "managed-file-check",
+      "objective": "4.5",
+      "prompt": "An administrator must detect unapproved changes to a monitored system’s startup configuration regardless of whether data leaves the host. Which control fits?",
+      "explanation": "FIM checks the file or its attributes against a known state. DLP evaluates sensitive data handling, and mail and web controls address other paths.",
+      "answers": [
+        "File integrity monitoring"
+      ],
+      "distractors": [
+        "Data loss prevention alone",
+        "Email authentication alignment",
+        "Web address reputation filtering"
+      ]
+    },
+    {
+      "id": "approved-new-user",
+      "objective": "4.7",
+      "prompt": "A validated HR request should create a user, place them in an approved security group, open an audit ticket, and escalate if a step fails. Which design fits?",
+      "explanation": "Orchestration manages several related steps and their failure paths. Apply minimal API permissions and ensure failed steps are visible.",
+      "answers": [
+        "An orchestrated workflow with scoped permissions and recorded outcomes"
+      ],
+      "distractors": [
+        "An isolated script that only sends an email",
+        "A SIEM dashboard that passively displays logins only",
+        "A global admin account with no ticket or error handling"
+      ]
+    },
+    {
+      "id": "single-dependency",
+      "objective": "4.7",
+      "prompt": "A shared orchestration platform fails and no approved fallback exists for account revocation. What concern should the team address first?",
+      "explanation": "A single dependency can prevent time-sensitive revocation. A tested manual or redundant path maintains authorized operation.",
+      "answers": [
+        "A single point of failure in a security-critical workflow"
+      ],
+      "distractors": [
+        "Low physical inventory precision for laptop serial numbers",
+        "Too much endpoint log retention",
+        "A false positive in email alignment"
+      ]
+    },
+    {
+      "id": "pipeline-check",
+      "objective": "4.7",
+      "prompt": "An infrastructure template accidentally grants public access to a test resource. Where can a repeatable check detect the issue before deployment?",
+      "explanation": "Integration checks can evaluate proposed configuration and prevent it from reaching an environment before review. Physical acquisition and disposal controls operate at different stages.",
+      "answers": [
+        "An automated policy test in the CI/CD pipeline"
+      ],
+      "distractors": [
+        "A manual asset disposal form after production",
+        "A quarterly email review for every project",
+        "The physical hardware receiving process alone"
+      ]
+    }
+  ],
+  "sources": [
+    [
+      "NIST guidance on media sanitization",
+      "https://csrc.nist.gov/pubs/sp/800/88/r2/final"
+    ],
+    [
+      "DMARC protocol specification",
+      "https://www.rfc-editor.org/rfc/rfc9989.html"
+    ]
+  ]
+}

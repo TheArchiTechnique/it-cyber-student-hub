@@ -1,0 +1,761 @@
+{
+  "minutes": {
+    "reading": 25,
+    "cards": 20,
+    "acronyms": 15,
+    "quiz": 25,
+    "application": 5
+  },
+  "review": [
+    {
+      "objective": "5.1",
+      "title": "Translate governance into decisions and evidence",
+      "text": "A policy sets direction and accountability. A standard specifies mandatory requirements that make policy testable. A procedure gives the steps and roles to perform a task, while a guideline gives recommended options. Acceptable use governs user behavior. Information security, continuity, disaster recovery, incident response, the software development life cycle, and change management policies establish responsibilities across their respective areas. Standards can specify password, access, physical, or encryption requirements. Onboarding and offboarding procedures and incident playbooks tell staff how to act. Laws, regulation, industry rules, and contracts can affect obligations locally, regionally, nationally, and internationally. Assign an owner to monitor applicability and revise documents when obligations, risks, or operations change.",
+      "table": {
+        "caption": "Governance documents in practice",
+        "headers": [
+          "Document",
+          "Purpose",
+          "Example"
+        ],
+        "rows": [
+          [
+            "Policy",
+            "States a mandatory direction",
+            "Production changes require review and authorization."
+          ],
+          [
+            "Standard",
+            "Makes the requirement specific and measurable",
+            "All production changes must have a recorded independent approval."
+          ],
+          [
+            "Procedure",
+            "Prescribes steps and roles",
+            "Open the change record, collect the approval, verify deployment, and record the outcome."
+          ],
+          [
+            "Guideline",
+            "Recommends an approach",
+            "Schedule routine changes during periods of low use when possible."
+          ]
+        ]
+      }
+    },
+    {
+      "objective": "5.1",
+      "title": "Assign accountability for systems and data",
+      "text": "A governance board sets direction and accepts responsibility for oversight. Committees can review evidence and decisions within a mandate. Government entities can impose or enforce requirements. Centralized governance promotes consistent decisions, while decentralized governance gives business units local decision authority under shared requirements. A data owner is accountable for classification and authorized use. A custodian operates controls, and a steward helps maintain data quality, definitions, or handling practices. In privacy roles, the controller determines why and how personal data is processed. A processor acts on the controller’s behalf under authorized instructions. Assigning operational work leaves the owner or controller’s accountability in place."
+    },
+    {
+      "objective": "5.2",
+      "title": "Identify, assess, and quantify risk",
+      "text": "Risk identification records what can go wrong, the affected assets, and possible consequences. Assessment evaluates likelihood and impact. A qualitative analysis uses categories and judgment. A quantitative analysis uses numerical estimates, and probability represents how likely an event is within stated conditions. Percent likelihood, an occurrence rate, and impact in dollars are different quantities. Establish assumptions and uncertainty. A one-time assessment covers a particular point or decision. Recurring assessments follow a schedule. Ad hoc assessments are triggered by a change or event. Continuous assessment uses ongoing indicators and revisits conclusions as conditions change.",
+      "table": {
+        "caption": "Worked example: service disruption",
+        "headers": [
+          "Measure",
+          "Calculation or input",
+          "Meaning"
+        ],
+        "rows": [
+          [
+            "Exposure factor",
+            "25% of a $120,000 asset",
+            "Estimated fraction of value lost per event."
+          ],
+          [
+            "SLE",
+            "$120,000 × 0.25 = $30,000",
+            "Expected loss for one occurrence."
+          ],
+          [
+            "ARO",
+            "Once every five years = 0.2 per year",
+            "Estimated annual frequency."
+          ],
+          [
+            "ALE",
+            "$30,000 × 0.2 = $6,000 per year",
+            "Estimated average annual loss under the stated assumptions."
+          ]
+        ]
+      }
+    },
+    {
+      "objective": "5.2",
+      "title": "Treat and track risk within approved limits",
+      "text": "Inherent risk describes exposure before controls. Residual risk remains after the controls considered. A risk register keeps the description, owner, treatment, status, and review date. Risk appetite is the general amount and type of risk leadership is willing to take, which can be conservative, neutral, or expansionary. Risk tolerance describes an approved variation or limit for a specific objective. A threshold triggers action. A key risk indicator (KRI) tracks exposure and can trigger an escalation when it crosses that threshold. Avoid by stopping the risky activity, mitigate with controls, transfer defined consequences through an agreement or insurance, or accept documented residual risk under proper authority. Record exceptions and exemptions with their scope, rationale, authority, and review criteria. Report overdue actions and changes in exposure to decision makers."
+    },
+    {
+      "objective": "5.2",
+      "title": "Prioritize recovery based on business impact",
+      "text": "A business impact analysis (BIA) identifies essential processes, outage consequences at different times, dependencies, and recovery order. Day 7 introduced recovery objectives and continuity. The recovery time objective (RTO) is the target time to restore service. The recovery point objective (RPO) describes tolerated data loss measured backward in time. Mean time to repair (MTTR) tracks average repair time across comparable incidents. CompTIA’s acronym appendix also uses MTTR for Mean Time to Recover, which can include additional restoration steps depending on how the metric is defined. Mean time between failures (MTBF) estimates operating time between failures for a repairable asset. Check whether an upstream identity or network dependency can meet the recovery objective for the dependent service."
+    },
+    {
+      "objective": "5.4",
+      "title": "Demonstrate compliance and handle personal data",
+      "text": "Due diligence gathers and evaluates relevant facts before a decision. Due care applies reasonable safeguards and follows through on their maintenance. Compliance teams monitor controls, retain evidence, and report to internal leaders or authorized external parties under applicable requirements. Automation can collect configuration evidence and report exceptions. Validate evidence quality and have authorized reviewers assess gaps. Attestation records a formal assertion, while acknowledgement records receipt or understanding. Noncompliance can lead to fines, sanctions, reputation loss, license impacts, or contract remedies. Maintain an inventory of personal data and its purpose, owner, processing parties, location, and retention. The data subject is the person the data concerns. Privacy obligations can depend on jurisdiction, processing activities, and legal retention duties. Route erasure requests to the authorized privacy team and check applicable grounds and exceptions before deleting personal data."
+    }
+  ],
+  "cards": [
+    {
+      "id": "governance-policy-standard",
+      "objective": "5.1",
+      "topic": "governance",
+      "type": "comparison",
+      "prompt": "How does a security policy differ from a standard?",
+      "answer": "A policy sets direction and accountability. A standard supplies mandatory, testable requirements to implement that direction."
+    },
+    {
+      "id": "governance-procedure-guideline",
+      "objective": "5.1",
+      "topic": "governance",
+      "type": "comparison",
+      "prompt": "What separates a procedure from a guideline?",
+      "answer": "A procedure specifies the steps and roles to follow. A guideline recommends practices and allows judgment."
+    },
+    {
+      "id": "governance-usage",
+      "objective": "5.1",
+      "topic": "governance",
+      "type": "scenario",
+      "prompt": "An organization wants documented limits for personal use of its systems. Which policy should address this?",
+      "answer": "The acceptable use policy."
+    },
+    {
+      "id": "governance-change-route",
+      "objective": "5.1",
+      "topic": "governance",
+      "type": "scenario",
+      "prompt": "An intern needs the exact approvals and steps to deploy a configuration change. Which document answers that question?",
+      "answer": "The change management procedure, supported by policy and standards."
+    },
+    {
+      "id": "governance-document-revision",
+      "objective": "5.1",
+      "topic": "governance",
+      "type": "term",
+      "prompt": "What should trigger a review of governance documents?",
+      "answer": "Changes in laws, requirements, risks, operations, incidents, or monitoring results."
+    },
+    {
+      "id": "governance-central-local",
+      "objective": "5.1",
+      "topic": "governance",
+      "type": "comparison",
+      "prompt": "How can a decentralized governance model operate under shared standards?",
+      "answer": "Business units exercise delegated local authority while following enterprise requirements and reporting expectations."
+    },
+    {
+      "id": "governance-board-duty",
+      "objective": "5.1",
+      "topic": "governance",
+      "type": "definition",
+      "prompt": "What oversight body can set security direction and delegate review to committees?",
+      "answer": "A governance board."
+    },
+    {
+      "id": "governance-owner-custodian",
+      "objective": "5.1",
+      "topic": "governance",
+      "type": "comparison",
+      "prompt": "What differs between a data owner and a custodian?",
+      "answer": "The owner is accountable for classification and authorized use. The custodian administers and safeguards data under policy."
+    },
+    {
+      "id": "governance-steward",
+      "objective": "5.1",
+      "topic": "governance",
+      "type": "scenario",
+      "prompt": "One role maintains consistent data definitions and quality practices across departments. Which role commonly performs that work?",
+      "answer": "Data steward."
+    },
+    {
+      "id": "risk-identify-assess",
+      "objective": "5.2",
+      "topic": "risk-governance",
+      "type": "comparison",
+      "prompt": "How do risk identification and assessment differ?",
+      "answer": "Identification surfaces risk scenarios. Assessment considers their likelihood and impact."
+    },
+    {
+      "id": "risk-assessment-frequency",
+      "objective": "5.2",
+      "topic": "risk-governance",
+      "type": "comparison",
+      "prompt": "What differs between recurring and ad hoc risk assessments?",
+      "answer": "Recurring assessments are scheduled. Ad hoc assessments respond to a specific event, finding, or change."
+    },
+    {
+      "id": "risk-assessment-ongoing",
+      "objective": "5.2",
+      "topic": "risk-governance",
+      "type": "definition",
+      "prompt": "Which assessment approach consumes signals over time and revisits risk as conditions change?",
+      "answer": "Continuous assessment."
+    },
+    {
+      "id": "risk-qualitative-quantitative",
+      "objective": "5.2",
+      "topic": "risk-governance",
+      "type": "comparison",
+      "prompt": "What distinguishes qualitative and quantitative analysis?",
+      "answer": "Qualitative analysis uses categories and judgment. Quantitative analysis estimates measurable values such as frequency and loss."
+    },
+    {
+      "id": "risk-inherent-residual",
+      "objective": "5.2",
+      "topic": "risk-governance",
+      "type": "comparison",
+      "prompt": "How does residual risk differ from inherent risk?",
+      "answer": "Residual risk remains after accounting for controls. Inherent risk is evaluated before considering those controls."
+    },
+    {
+      "id": "risk-appetite-tolerance",
+      "objective": "5.2",
+      "topic": "risk-governance",
+      "type": "comparison",
+      "prompt": "How does risk appetite differ from risk tolerance?",
+      "answer": "Appetite describes the broad amount and type of risk leadership will consider. Tolerance sets an approved limit or acceptable variation for a specific objective."
+    },
+    {
+      "id": "risk-kri-threshold",
+      "objective": "5.2",
+      "topic": "risk-governance",
+      "type": "scenario",
+      "prompt": "An escalation is required when over 10% of critical devices miss a patch deadline. What roles do the percentage and the limit play?",
+      "answer": "The overdue percentage is a KRI. The 10% limit is the threshold that triggers action."
+    },
+    {
+      "id": "risk-register-owner",
+      "objective": "5.2",
+      "topic": "risk-governance",
+      "type": "definition",
+      "prompt": "What tracking record holds risk scenarios, owners, treatments, and review dates?",
+      "answer": "A risk register."
+    },
+    {
+      "id": "risk-acceptance",
+      "objective": "5.2",
+      "topic": "risk-governance",
+      "type": "scenario",
+      "prompt": "Leadership approves retaining a stated residual risk and schedules periodic review. Which strategy is this?",
+      "answer": "Risk acceptance."
+    },
+    {
+      "id": "risk-avoidance",
+      "objective": "5.2",
+      "topic": "risk-governance",
+      "type": "scenario",
+      "prompt": "A team withdraws an optional service because it generates exposure outside approved limits. What treatment did it use?",
+      "answer": "Risk avoidance by stopping the activity."
+    },
+    {
+      "id": "risk-mitigation-transfer",
+      "objective": "5.2",
+      "topic": "risk-governance",
+      "type": "comparison",
+      "prompt": "How does adding a protective control differ from buying insurance?",
+      "answer": "A control mitigates likelihood or impact. Insurance transfers specified financial consequences under its terms."
+    },
+    {
+      "id": "risk-exception",
+      "objective": "5.2",
+      "topic": "risk-governance",
+      "type": "scenario",
+      "prompt": "A vendor patch can only be applied at a scheduled outage. What keeps the approved temporary deviation accountable?",
+      "answer": "A time-bound exception with a risk owner, compensating controls, review date, and authorization."
+    },
+    {
+      "id": "loss-factor-example",
+      "objective": "5.2",
+      "topic": "risk-calculations",
+      "type": "scenario",
+      "prompt": "A $60,000 asset is expected to lose 20% of its value in one event. What is SLE?",
+      "answer": "$12,000 per occurrence, calculated as $60,000 × 0.20."
+    },
+    {
+      "id": "loss-annual-example",
+      "objective": "5.2",
+      "topic": "risk-calculations",
+      "type": "scenario",
+      "prompt": "Single loss expectancy is $9,000 and the annualized rate of occurrence is 0.5. What does this imply?",
+      "answer": "ALE is $4,500 per year on average under those assumptions."
+    },
+    {
+      "id": "loss-aro-meaning",
+      "objective": "5.2",
+      "topic": "risk-calculations",
+      "type": "term",
+      "prompt": "What does an ARO of 2 represent?",
+      "answer": "An estimated average of two occurrences per year. It is a frequency, not a probability of 200%."
+    },
+    {
+      "id": "bia-dependency",
+      "objective": "5.2",
+      "topic": "recovery-planning",
+      "type": "scenario",
+      "prompt": "A critical ordering service cannot recover before its identity provider. What should the BIA do with that relationship?",
+      "answer": "Record the dependency and prioritize recovering identity before the ordering service."
+    },
+    {
+      "id": "repair-v-failures",
+      "objective": "5.2",
+      "topic": "recovery-planning",
+      "type": "comparison",
+      "prompt": "What is the difference between mean time to repair and mean time between failures?",
+      "answer": "MTTR describes average repair duration in this context. MTBF estimates average operating time between failures."
+    },
+    {
+      "id": "due-diligence-care",
+      "objective": "5.4",
+      "topic": "privacy-compliance",
+      "type": "comparison",
+      "prompt": "How does due diligence differ from due care?",
+      "answer": "Due diligence evaluates relevant facts and risks. Due care takes and maintains reasonable protective actions."
+    },
+    {
+      "id": "attest-v-acknowledge",
+      "objective": "5.4",
+      "topic": "privacy-compliance",
+      "type": "comparison",
+      "prompt": "What differs between signing that a policy was received and formally asserting a control operates?",
+      "answer": "The first is acknowledgement. The second is attestation and should be supported by evidence."
+    },
+    {
+      "id": "compliance-monitoring",
+      "objective": "5.4",
+      "topic": "privacy-compliance",
+      "type": "scenario",
+      "prompt": "A tool reports a configuration variation against a compliance baseline. What should the reviewer do before reporting a violation?",
+      "answer": "Validate applicability, scope, and evidence, then record or escalate the finding under the reporting process."
+    },
+    {
+      "id": "controller-processor",
+      "objective": "5.4",
+      "topic": "privacy-compliance",
+      "type": "comparison",
+      "prompt": "What separates a data controller from a data processor?",
+      "answer": "The controller determines processing purposes and means. A processor handles data on the controller’s behalf under instructions."
+    },
+    {
+      "id": "inventory-retention",
+      "objective": "5.4",
+      "topic": "privacy-compliance",
+      "type": "scenario",
+      "prompt": "A privacy team needs to apply a retention decision across several systems. What record helps locate relevant copies?",
+      "answer": "An accurate data inventory that maps personal data to purposes, owners, locations, processors, and retention."
+    },
+    {
+      "id": "erasure-request",
+      "objective": "5.4",
+      "topic": "privacy-compliance",
+      "type": "scenario",
+      "prompt": "A person requests erasure, but some records might have a legal retention obligation. What should happen?",
+      "answer": "Escalate to the authorized privacy process to determine applicability, retention duties, and permitted deletion."
+    }
+  ],
+  "acronyms": [
+    {
+      "id": "aup",
+      "objective": "5.1",
+      "topic": "governance",
+      "abbreviation": "AUP",
+      "expansion": "Acceptable Use Policy",
+      "purpose": "Defines permitted and prohibited use of organizational systems and information.",
+      "clue": "Which policy states how staff may use work devices and network services?"
+    },
+    {
+      "id": "sdlc",
+      "objective": "5.1",
+      "topic": "governance",
+      "abbreviation": "SDLC",
+      "expansion": "Software Development Life Cycle",
+      "purpose": "Organizes software planning, development, security checks, deployment, maintenance, and retirement.",
+      "clue": "Which framework describes the stages a software product goes through from planning to retirement?",
+      "aliases": {
+        "expansion": [
+          "Software Development Life Cycle"
+        ]
+      }
+    },
+    {
+      "id": "grc",
+      "objective": "5.1",
+      "topic": "governance",
+      "abbreviation": "GRC",
+      "expansion": "Governance, Risk, and Compliance",
+      "purpose": "Coordinates oversight, risk decisions, and compliance work. This is supplemental industry shorthand.",
+      "clue": "Which shorthand groups oversight, risk management, and compliance work?"
+    },
+    {
+      "id": "sle",
+      "objective": "5.2",
+      "topic": "risk-calculations",
+      "abbreviation": "SLE",
+      "expansion": "Single Loss Expectancy",
+      "purpose": "Estimates the loss from one occurrence by multiplying asset value by exposure factor.",
+      "clue": "Which risk measure estimates dollar loss from one occurrence?"
+    },
+    {
+      "id": "ale",
+      "objective": "5.2",
+      "topic": "risk-calculations",
+      "abbreviation": "ALE",
+      "expansion": "Annualized Loss Expectancy",
+      "purpose": "Estimates average annual loss by multiplying the per-event loss by the annual rate of occurrence.",
+      "clue": "Which measure expresses expected loss in dollars per year?"
+    },
+    {
+      "id": "aro",
+      "objective": "5.2",
+      "topic": "risk-calculations",
+      "abbreviation": "ARO",
+      "expansion": "Annualized Rate of Occurrence",
+      "purpose": "Estimates the average number of times a risk event occurs per year.",
+      "clue": "Which metric expresses expected event frequency per year?"
+    },
+    {
+      "id": "ef",
+      "objective": "5.2",
+      "topic": "risk-calculations",
+      "abbreviation": "EF",
+      "expansion": "Exposure Factor",
+      "purpose": "Represents the estimated fraction of an asset’s value lost in one event. EF is shorthand for the objective’s named measure.",
+      "clue": "What fraction or percentage of an asset’s value is expected to be lost in one event?",
+      "context": "in the single-loss expectancy calculation",
+      "aliases": {
+        "expansion": [
+          "Exposure Factor"
+        ]
+      }
+    },
+    {
+      "id": "kri",
+      "objective": "5.2",
+      "topic": "risk-governance",
+      "abbreviation": "KRI",
+      "expansion": "Key Risk Indicator",
+      "purpose": "Tracks a signal of changing risk and can be compared with escalation thresholds.",
+      "clue": "Which kind of metric tracks rising risk and can trigger a response above its threshold?"
+    },
+    {
+      "id": "bia",
+      "objective": "5.2",
+      "topic": "recovery-planning",
+      "abbreviation": "BIA",
+      "expansion": "Business Impact Analysis",
+      "purpose": "Estimates disruption impacts and identifies recovery priorities and dependencies.",
+      "clue": "Which analysis examines how outages affect business processes over time and sets recovery priorities?"
+    },
+    {
+      "id": "bcp",
+      "objective": "5.2",
+      "topic": "recovery-planning",
+      "abbreviation": "BCP",
+      "expansion": "Business Continuity Plan",
+      "purpose": "Organizes people, resources, and alternate workflows to keep critical business functions operating.",
+      "clue": "Which plan describes how essential functions continue during disruption?",
+      "aliases": {
+        "expansion": [
+          "Business Continuity Planning"
+        ]
+      }
+    },
+    {
+      "id": "drp",
+      "objective": "5.2",
+      "topic": "recovery-planning",
+      "abbreviation": "DRP",
+      "expansion": "Disaster Recovery Plan",
+      "purpose": "Documents restoration of technology services and data after a major disruption.",
+      "clue": "Which plan guides technical restoration after a major outage?"
+    },
+    {
+      "id": "mttr",
+      "objective": "5.2",
+      "topic": "recovery-planning",
+      "abbreviation": "MTTR",
+      "expansion": "Mean Time to Repair",
+      "purpose": "Measures average time to repair a failed asset under a stated measurement boundary.",
+      "clue": "Which metric averages repair duration rather than the length of operation between failures?",
+      "context": "when measuring repair time rather than total service recovery"
+    },
+    {
+      "id": "mtbf",
+      "objective": "5.2",
+      "topic": "recovery-planning",
+      "abbreviation": "MTBF",
+      "expansion": "Mean Time Between Failures",
+      "purpose": "Estimates average operating time between failure events for a repairable asset.",
+      "clue": "Which metric reports operating time between failures for a repairable system?"
+    },
+    {
+      "id": "pii",
+      "objective": "5.4",
+      "topic": "privacy-compliance",
+      "abbreviation": "PII",
+      "expansion": "Personally Identifiable Information",
+      "purpose": "Covers information that identifies an individual or can identify one when combined with other data.",
+      "clue": "Which term describes information that can identify a specific person?"
+    },
+    {
+      "id": "phi",
+      "objective": "5.4",
+      "topic": "privacy-compliance",
+      "abbreviation": "PHI",
+      "expansion": "Protected Health Information",
+      "purpose": "Describes individually identifiable health information protected under the applicable rules. CompTIA spells this Personal Health Information.",
+      "clue": "Which term applies to identifiable health records subject to health privacy protections?",
+      "aliases": {
+        "expansion": [
+          "Personal Health Information"
+        ]
+      }
+    },
+    {
+      "id": "gdpr",
+      "objective": "5.4",
+      "topic": "privacy-compliance",
+      "abbreviation": "GDPR",
+      "expansion": "General Data Protection Regulation",
+      "purpose": "Sets requirements for personal data processing within its scope and grants specified rights to people.",
+      "clue": "Which European regulation addresses personal data processing and related individual rights?"
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "risk-annual-v-single",
+      "answer": "ale",
+      "options": [
+        "ale",
+        "sle",
+        "aro",
+        "ef"
+      ],
+      "prompt": "Which value is expressed in dollars per year rather than dollars per event, a fraction, or events per year?",
+      "explanation": "ALE is expected annual loss. SLE is per event, EF is a fraction, and ARO is annual frequency."
+    },
+    {
+      "id": "risk-exposure-v-frequency",
+      "answer": "ef",
+      "options": [
+        "ef",
+        "aro",
+        "sle"
+      ],
+      "prompt": "Which measure represents the portion of asset value lost if an event occurs?",
+      "explanation": "The exposure factor estimates that fraction. SLE expresses its dollar impact and ARO reflects annual frequency."
+    },
+    {
+      "id": "continuity-plan-v-recovery-plan",
+      "answer": "bcp",
+      "options": [
+        "bcp",
+        "drp",
+        "bia"
+      ],
+      "prompt": "Which plan keeps essential business work running using approved alternatives during an outage?",
+      "explanation": "A BCP guides continuation of functions. A DRP restores technology and a BIA identifies impacts and priorities."
+    },
+    {
+      "id": "failure-v-repair-metric",
+      "answer": "mtbf",
+      "options": [
+        "mtbf",
+        "mttr",
+        "rto"
+      ],
+      "prompt": "Which metric averages operating time between failures on a repairable system?",
+      "explanation": "MTBF tracks intervals between failures. MTTR tracks repair duration here, while RTO is a restoration target."
+    },
+    {
+      "id": "impact-v-objective",
+      "answer": "bia",
+      "options": [
+        "bia",
+        "rto",
+        "rpo"
+      ],
+      "prompt": "Which is the process that assesses outage impacts and dependencies to inform recovery priorities?",
+      "explanation": "A BIA assesses impacts and priorities. RTO and RPO are specific objectives it can help establish."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "policy-operations",
+      "objective": "5.1",
+      "prompt": "A policy says production access must be reviewed regularly. Which document should specify the mandatory review interval?",
+      "explanation": "A standard translates policy into a measurable requirement. A procedure would explain how to perform the review.",
+      "answers": [
+        "An access control standard"
+      ],
+      "distractors": [
+        "A guideline recommending optional reading",
+        "A privacy notice for customers",
+        "A record showing that one review occurred"
+      ]
+    },
+    {
+      "id": "custody-accountability",
+      "objective": "5.1",
+      "prompt": "A data owner approves how records are classified. Who typically operates the backup and access controls under that direction?",
+      "explanation": "A custodian manages safeguards within policy. The owner retains responsibility for classification and authorized uses.",
+      "answers": [
+        "A data custodian"
+      ],
+      "distractors": [
+        "The data subject",
+        "The audit committee alone",
+        "An external processor by default for all systems"
+      ]
+    },
+    {
+      "id": "governance-trigger",
+      "objective": "5.1",
+      "prompt": "A company enters a market with additional health-data rules. What is the first governance action?",
+      "explanation": "Governance identifies which obligations apply and turns them into actionable requirements and ownership.",
+      "answers": [
+        "Review jurisdiction and applicability, assign an owner, and update relevant requirements"
+      ],
+      "distractors": [
+        "Treat existing local guidance as automatically sufficient",
+        "Replicate all records into the new market before review",
+        "Remove evidence retention to simplify audits"
+      ]
+    },
+    {
+      "id": "risk-math-sle",
+      "objective": "5.2",
+      "prompt": "A $240,000 records system is estimated to lose 15% of value in one incident. What is its SLE?",
+      "explanation": "SLE equals asset value multiplied by exposure factor. $240,000 × 0.15 = $36,000 per event.",
+      "answers": [
+        "$36,000"
+      ],
+      "distractors": [
+        "$16,000",
+        "$204,000",
+        "$240,000"
+      ]
+    },
+    {
+      "id": "risk-math-ale",
+      "objective": "5.2",
+      "prompt": "One outage costs $28,000. A comparable outage is estimated once every four years. What is the ALE?",
+      "explanation": "The annualized rate is 0.25. Multiply $28,000 × 0.25 to obtain $7,000 in expected average annual loss.",
+      "answers": [
+        "$7,000 per year"
+      ],
+      "distractors": [
+        "$28,000 per year",
+        "$112,000 per year",
+        "$4,000 per year"
+      ]
+    },
+    {
+      "id": "risk-math-combined",
+      "objective": "5.2",
+      "prompt": "A $150,000 service could lose 40% of its value per incident. Two incidents per year are expected. What annual loss should be recorded under these assumptions?",
+      "explanation": "SLE is $150,000 × 0.40 = $60,000. ALE is $60,000 × 2 = $120,000 per year.",
+      "answers": [
+        "$120,000 per year"
+      ],
+      "distractors": [
+        "$60,000 per year",
+        "$75,000 per year",
+        "$300,000 per year"
+      ]
+    },
+    {
+      "id": "risk-threshold-action",
+      "objective": "5.2",
+      "prompt": "A KRI tracking unsupported Internet-facing services passes its approved limit. What is the right action?",
+      "explanation": "A threshold signals when action or escalation is required. It does not by itself approve exposure.",
+      "answers": [
+        "Escalate under the risk reporting procedure and update risk treatment ownership"
+      ],
+      "distractors": [
+        "Treat the indicator as formal acceptance",
+        "Reclassify the threshold as an insurance policy",
+        "Wait for a compliance audit before recording it"
+      ]
+    },
+    {
+      "id": "risk-transfer-example",
+      "objective": "5.2",
+      "prompt": "A contract shifts portions of loss from a disruption to an insurer. The technical weakness remains. Which risk treatment is illustrated?",
+      "explanation": "Insurance can transfer stated financial consequences. Evaluate the remaining exposure separately.",
+      "answers": [
+        "Risk transfer"
+      ],
+      "distractors": [
+        "Risk avoidance",
+        "Risk mitigation through a technical safeguard",
+        "Risk acceptance with no transfer"
+      ]
+    },
+    {
+      "id": "bia-critical-dependency",
+      "objective": "5.2",
+      "prompt": "An order portal must recover within two hours, but the identity service it needs has a four-hour restoration target. What should the BIA team do?",
+      "explanation": "The upstream identity service can prevent the portal from recovering. Align the dependency with business recovery requirements.",
+      "answers": [
+        "Review the identity dependency and align recovery priorities or provide an approved fallback"
+      ],
+      "distractors": [
+        "Increase the portal’s backup frequency alone",
+        "Use MTBF to order service logins",
+        "Assume the portal can operate as soon as its web servers restart"
+      ]
+    },
+    {
+      "id": "compliance-external-report",
+      "objective": "5.4",
+      "prompt": "An internal evidence review identifies a reportable control gap. Who should transmit the requested report to the regulator?",
+      "explanation": "Internal discovery and external reporting have different audiences and ownership. Route the evidence through the approved process.",
+      "answers": [
+        "The role authorized by the organization’s reporting procedure"
+      ],
+      "distractors": [
+        "Any team member with access to the dashboard",
+        "The system custodian automatically in every jurisdiction",
+        "The vendor whose service appears in the finding"
+      ]
+    },
+    {
+      "id": "data-processing-role",
+      "objective": "5.4",
+      "prompt": "A retailer decides why customer addresses are collected and contracts a service to process them under instruction. Which role does the retailer hold in that arrangement?",
+      "explanation": "The retailer determines the purpose and relevant means of processing. The provider processes the data on its behalf.",
+      "answers": [
+        "Data controller"
+      ],
+      "distractors": [
+        "Data processor only",
+        "Data subject",
+        "Infrastructure custodian only"
+      ]
+    },
+    {
+      "id": "review-retention-request",
+      "objective": "5.4",
+      "prompt": "A customer asks to erase records held in multiple systems. Some are retained under a legal obligation. Which approach fits?",
+      "explanation": "The authorized process must establish the scope and applicable duties. Some records may be eligible for erasure even if others must be retained.",
+      "answers": [
+        "Identify in-scope records and have the authorized privacy team evaluate retention and erasure before acting"
+      ],
+      "distractors": [
+        "Erase all retained information as soon as the request arrives",
+        "Reject the request simply because multiple systems are involved",
+        "Hand the decision to a system administrator without data ownership context"
+      ]
+    }
+  ],
+  "sources": [
+    [
+      "General Data Protection Regulation text",
+      "https://eur-lex.europa.eu/eli/reg/2016/679"
+    ]
+  ]
+}

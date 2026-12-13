@@ -41,3 +41,11 @@
 .cap-field textarea { min-height: 4rem; resize: vertical; }
 .cap-check input { width: auto; margin-right: .4rem; }
 .capstone dd { margin: .2rem 0 .65rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.study-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .5rem 1rem; margin-bottom: 1rem; }
+.study-choices { margin: 1rem 0; }
+.study-choices .answer-choice:last-child { margin-bottom: 0; }
+#acronym-response, #acronym-search { width: 100%; min-height: 44px; padding: .55rem .7rem; margin-bottom: 1rem; border: 1px solid var(--hub-card-border); border-radius: 7px; color: inherit; background: var(--hub-card-bg); }
+.study-table table { width: 100%; border-collapse: collapse; }
+.study-table caption { text-align: left; font-weight: 650; padding-bottom: .4rem; }
+.study-table th, .study-table td { text-align: left; vertical-align: top; padding: .55rem; border-bottom: 1px solid var(--hub-card-border); }
+.study-table th { background: var(--hub-card-hover-bg); }

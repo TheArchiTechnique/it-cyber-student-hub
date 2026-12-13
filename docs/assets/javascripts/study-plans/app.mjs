@@ -1,17 +1,20 @@
 import { node, link, button, panel } from './ui.mjs';
 import { renderCapstone } from './capstone.mjs';
 import { freshDay, storageKey, matches, cardOrder, summary } from './progress.mjs';
+import { knowledgeCheck, recallLinks, recallNav, renderRecall, reviewTable } from './recall-ui.mjs';
+import { renderComprehensive } from './comprehensive.mjs';
 
 const view = document.querySelector('#view');
 const heading = document.querySelector('#heading');
 const paper = document.querySelector('#print-sheet');
 const planURL = new URL(document.body.dataset.plan, document.baseURI);
-const activities = { review: 'Topic review', cards: 'Flashcards', quiz: 'Recall quiz', worksheet: 'Worksheet' };
+let activities = { review: 'Topic review', cards: 'Flashcards', quiz: 'Recall quiz', worksheet: 'Worksheet' };
 const sessions = new Map();
 const memory = new Map();
 // Keep the original stored value so retrying a failed write cannot overwrite a newer tab.
 const unsavedDays = new Map();
 let plan;
+let acronymReference;
 let printMode = 'blank';
 
 function route(day, activity = 'review', id = '') {
@@ -84,9 +87,11 @@ function coverage() {
         const session = sessions.get(day.number);
         if (session?.type) line.append(link(day.title, route(day.number)));
         else if (session) {
-          for (const kind of ['cards', 'quiz', 'worksheet']) {
+          if (session.comprehensive) line.append(link('Domain review', route(day.number)), ' ');
+          for (const kind of ['cards', 'acronyms', 'quiz', 'worksheet'].filter(key => session[key])) {
             const items = session[kind].filter(item => item.objective === obj.id);
-            if (items.length) line.append(link(activities[kind] + ' (' + items.length + ')', route(day.number, kind, items[0].id)), ' ');
+            if (items.length) line.append(link(activities[kind] + ' (' + items.length + ')',
+              route(day.number, kind, kind === 'acronyms' ? '' : items[0].id)), ' ');
           }
         } else line.append('Scheduled only.');
         detail.append(line);
@@ -99,12 +104,13 @@ function coverage() {
 function calendar() {
   heading.textContent = '14-Day Study Plan';
   const intro = panel('Study calendar');
-  const completed = [...sessions].filter(([day, session]) => summary(session, read(day)).status === 'Completed').length;
+  const completed = [...sessions].filter(([day, session]) => summary(session, read(day)).complete).length;
   const flagged = new Set([...sessions].flatMap(([day, session]) => summary(session, read(day)).flags));
-  intro.append(node('p', 'Use this two-week review after coursework. Start with the objectives, recall each topic without notes, then apply it to a support decision.'),
+  intro.append(node('p', plan.intro || 'Use this two-week review after coursework. Start with the objectives, recall each topic without notes, then apply it to a support decision.'),
     node('p', completed + ' of ' + plan.days.length + ' days completed · ' + sessions.size + ' interactive sessions available', 'status'),
     node('p', flagged.size ? 'Objectives to revisit: ' + [...flagged].join(', ') : 'Your quiz misses, unfamiliar cards and flagged objectives will appear here.'),
     link('Official objectives · document ' + plan.revision, plan.source));
+  if (plan.recallPractice) intro.append(recallNav());
   const grid = node('div', undefined, 'plan-grid');
   for (const day of plan.days) {
     const session = sessions.get(day.number);
@@ -113,7 +119,7 @@ function calendar() {
       node('p', objectivesLabel(day), 'muted'), node('p', day.goal), node('p', day.recall));
     if (session) {
       section.append(node('p', summary(session, read(day.number)).status, 'status'),
-        node('p', session.type === 'rehearsal' ? 'Timed exam · Error analysis' : session.type === 'readiness' ? 'Targeted recall · Practical exercise · Readiness review' : 'Topic review · Flashcards · Recall quiz · Worksheet', 'muted'));
+        node('p', session.type === 'rehearsal' ? 'Timed exam · Error analysis' : session.type === 'readiness' ? 'Targeted recall · Practical exercise · Readiness review' : Object.values(activities).join(' · '), 'muted'));
       const open = link('Open Day ' + day.number, route(day.number));
       open.className = 'open';
       section.append(open);
@@ -130,7 +136,9 @@ function calendar() {
 function reviewDay(day, session) {
   const section = panel('Review the objectives');
   for (const item of session.review) {
-    section.append(node('h3', item.title), node('p', item.text), reading(item.objective), node('hr'));
+    section.append(node('h3', item.title), node('p', item.text));
+    if (item.table) section.append(reviewTable(item.table));
+    section.append(reading(item.objective), node('hr'));
   }
   const mark = button(read(day.number).read ? 'Mark review unread' : 'Mark review complete', () => {
     change(day.number, s => { s.read = !s.read; });
@@ -320,12 +328,35 @@ function worksheet(day, session) {
 function progress(day, session) {
   const section = document.querySelector('#day-progress');
   const current = summary(session, read(day.number));
-  section.replaceChildren(node('h2', 'Daily progress'), node('p', current.status + ' · ' + current.count + ' of 4 activities completed', 'status'));
-  for (const [key, done] of Object.entries(current.activities)) {
-    section.append(node('span', activities[key] + (done ? ' ✓' : ' ○') + '   '));
+  const count = Object.keys(current.activities).length;
+  section.replaceChildren(node('h2', 'Daily progress'), node('p', current.status + ' · ' + current.count + ' of ' + count + ' activities completed', 'status'));
+  for (const [key, label] of Object.entries(activities).filter(([key]) => Object.hasOwn(current.activities, key))) {
+    const name = session.comprehensive && key === 'review' ? 'Final study checklist' : label;
+    section.append(node('span', name + (current.activities[key] ? ' ✓' : ' ○') + '   '));
   }
-  section.append(node('p', current.flags.length ? 'Revisit objectives ' + current.flags.join(', ') + '. Retry missed questions or rate reviewed cards again.' : 'You can flag an objective for another study session.'));
-  for (const id of day.objectives) {
+  if (session.comprehensive) {
+    const status = read(day.number).lastQuiz ? current.score + ' of ' + session.quiz.length + ' correct' : 'awaiting submission';
+    section.append(node('p', 'Knowledge check · ' + status));
+  } else if (session.acronyms) {
+    const touched = session.acronyms.filter(entry => Object.keys(read(day.number).acronyms?.[entry.id] || {}).length).length;
+    const reviewed = session.cards.filter(card => read(day.number).cards[card.id]).length;
+    const quizScore = read(day.number).lastQuiz ? current.score + ' of ' + session.quiz.length + ' correct' : 'awaiting submission';
+    section.append(node('p', reviewed + ' of ' + session.cards.length + ' flashcards reviewed · ' + touched + ' of ' +
+      session.acronyms.length + ' acronyms practiced · Knowledge check: ' + quizScore));
+    if (current.count < 4) section.append(node('p', 'To complete this day, mark the topic review complete, reveal every card, try one prompt per acronym, and submit the knowledge check.', 'muted'));
+    if (current.flags.length) {
+      const list = node('ul');
+      for (const id of current.flags) {
+        const item = node('li');
+        item.append(reading(id));
+        list.append(item);
+      }
+      section.append(node('p', 'Revisit these objectives, then retry the missed acronyms or knowledge check.'), list);
+    } else section.append(node('p', 'Flag an objective if you want to revisit it later.'));
+  } else {
+    section.append(node('p', current.flags.length ? 'Revisit objectives ' + current.flags.join(', ') + '. Retry missed questions or rate reviewed cards again.' : 'You can flag an objective for another study session.'));
+  }
+  for (const id of session.comprehensive ? [] : day.objectives) {
     const marked = Boolean(read(day.number).flags[id]);
     const flag = button((marked ? 'Clear my flag for ' : 'Flag ') + id, () => {
       change(day.number, s => { s.flags[id] = !s.flags[id]; });
@@ -338,16 +369,23 @@ function progress(day, session) {
   }
   section.append(button('Reset this day', () => {
     if (!confirm('Erase all saved answers, ratings and progress for Day ' + day.number + '?')) return;
-    change(day.number, s => Object.assign(s, freshDay()));
+    change(day.number, s => { Object.assign(s, freshDay()); delete s.acronyms; });
     render('heading');
   }));
 }
 function render(focusId) {
-  paper.replaceChildren();
+  paper?.replaceChildren();
   view.replaceChildren();
-  const parts = location.hash.match(/^#day-(\d+)\/(review|cards|quiz|worksheet)(?:\/([\w-]+))?$/);
-  const day = parts && plan.days.find(d => d.number === Number(parts[1]));
-  if (!day || !sessions.has(day.number)) {
+  const [hash, query] = location.hash.split('?');
+  const params = new URLSearchParams(query);
+  const parts = hash.match(/^#day-(\d+)\/([a-z]+)(?:\/([\w-]+))?$/);
+  const day = parts && Object.hasOwn(activities, parts[2]) && plan.days.find(d => d.number === Number(parts[1]));
+  const practice = plan.recallPractice && hash.match(/^#practice\/(cards|acronyms|reference)$/)?.[1];
+  if (practice) {
+    heading.textContent = recallLinks[practice];
+    view.append(recallNav(practice), renderRecall(practice, { plan, sessions, read, change, update() {}, acronymReference, params }),
+      link('Return to study calendar', '#calendar'));
+  } else if (!day || !sessions.has(day.number)) {
     calendar();
   } else if (sessions.get(day.number).type) {
     heading.textContent = 'Day ' + day.number + ' · ' + day.title;
@@ -356,14 +394,22 @@ function render(focusId) {
     const [, , kind, target] = parts;
     const session = sessions.get(day.number);
     heading.textContent = 'Day ' + day.number + ' · ' + day.title;
-    const overview = panel('Today’s objectives');
+    const overview = panel(session.comprehensive ? 'Study sequence' : 'Today’s objectives');
     overview.append(node('p', day.minutes + ' minutes · ' + day.goal));
-    for (const id of day.objectives) overview.append(reading(id), node('br'));
+    if (!session.comprehensive) for (const id of day.objectives) overview.append(reading(id), node('br'));
     overview.append(node('p', day.recall));
+    if (session.acronyms && session.cards.length) {
+      const topics = [...new Set(session.cards.map(card => plan.topics[card.topic]))];
+      overview.append(node('p', topics.join(' · '), 'muted'));
+    }
     const m = session.minutes;
-    overview.append(node('p', 'Suggested timing: reading ' + m.reading + ' min, flashcards ' + m.cards +
-      ', quiz ' + m.quiz + ', worksheet ' + m.worksheet + ', then ' + m.application +
-      ' min for practical review or weak topics.', 'muted'));
+    overview.append(node('p', session.acronyms
+      ? 'Suggested sequence: topic review (' + m.reading + ' min), flashcards (' + m.cards +
+        ' min), acronym practice (' + m.acronyms + ' min), knowledge check (' + m.quiz +
+        ' min), then revisit weak topics (' + m.application + ' min).'
+      : 'Suggested timing: reading ' + m.reading + ' min, flashcards ' + m.cards +
+        ', quiz ' + m.quiz + ', worksheet ' + m.worksheet + ', then ' + m.application +
+        ' min for practical review or weak topics.', 'muted'));
     const nav = node('nav', undefined, 'study-nav');
     nav.setAttribute('aria-label', 'Daily activities');
     for (const [key, label] of Object.entries(activities)) {
@@ -373,12 +419,31 @@ function render(focusId) {
     }
     overview.append(nav);
     view.append(overview);
-    ({ review: reviewDay, cards: flashcards, quiz, worksheet })[kind](day, session, target);
+    const update = () => progress(day, session);
+    if (session.comprehensive && kind === 'review') {
+      view.append(...renderComprehensive(day, session, { plan, sessions, read, change, update, route, reading, acronymReference }));
+    } else if (session.acronyms && kind === 'quiz') view.append(knowledgeCheck(day, session, { read, change, render }));
+    else if (session.acronyms && ['cards', 'acronyms'].includes(kind)) {
+      view.append(renderRecall(kind, { plan, sessions, read, change, update, acronymReference, params }, day.number, target));
+    } else ({ review: reviewDay, cards: flashcards, quiz, worksheet })[kind](day, session, target);
     const daily = node('section', undefined, 'panel');
     daily.id = 'day-progress';
-    view.append(daily, link('Return to study calendar', '#calendar'));
+    view.append(daily);
     progress(day, session);
+    if (session.acronyms) {
+      const dayNav = node('nav', undefined, 'study-nav');
+      dayNav.setAttribute('aria-label', 'Study day navigation');
+      const available = plan.days.filter(entry => sessions.has(entry.number));
+      const index = available.findIndex(entry => entry.number === day.number);
+      const previous = available[index - 1];
+      const next = available[index + 1];
+      if (previous) dayNav.append(link('Previous: Day ' + previous.number, route(previous.number)));
+      if (next) dayNav.append(link('Next: Day ' + next.number, route(next.number)));
+      dayNav.append(link('Return to study calendar', '#calendar'), link('Acronym reference', '#practice/reference'));
+      view.append(dayNav);
+    } else view.append(link('Return to study calendar', '#calendar'));
     if (target && (!focusId || focusId === 'heading') && ['quiz', 'worksheet'].includes(kind)) focusId = 'answer-' + target;
+    if (target && session.acronyms && kind === 'cards') focusId = 'card-prompt';
   }
   if (focusId) (document.getElementById(focusId) || heading).focus();
 }
@@ -389,21 +454,30 @@ async function json(url) {
 }
 async function start() {
   plan = await json(planURL);
-  await Promise.all(plan.days.filter(day => day.session).map(async day => {
+  if (plan.recallPractice) activities = { review: 'Topic review', cards: 'Flashcards', acronyms: 'Acronym practice', quiz: 'Knowledge check' };
+  const loads = plan.days.filter(day => day.session).map(async day => {
     sessions.set(day.number, await json(new URL(day.session, planURL)));
-  }));
+  });
+  if (plan.acronymReference) loads.push(json(new URL(plan.acronymReference, planURL)).then(data => { acronymReference = data; }));
+  await Promise.all(loads);
   document.querySelector('#edition').textContent = plan.certification + ' · ' + plan.exam + ' · ' + plan.series;
   render();
   window.addEventListener('hashchange', () => render('heading'));
   window.addEventListener('storage', event => {
-    const day = plan.days.find(d => storageKey(plan, d.number) === event.key);
-    if (!day && event.key !== null) return;
-    if (day && unsavedDays.has(day.number)) return;
-    if (day) memory.delete(day.number);
+    const day = plan.days.find(d => storageKey(plan, d.number) === event.key)?.number;
+    const referenceChanged = acronymReference && storageKey(plan, 'reference') === event.key;
+    const key = referenceChanged ? 'reference' : day;
+    if (!key && event.key !== null) return;
+    if (key && unsavedDays.has(key)) return;
+    if (key) memory.delete(key);
     else for (const number of memory.keys()) if (!unsavedDays.has(number)) memory.delete(number);
 
     const active = Number(location.hash.match(/^#day-(\d+)/)?.[1]);
-    if (!day || !active || active === day.number || sessions.get(active)?.type === 'readiness') render();
+    if (plan.recallPractice && (active || location.hash.startsWith('#practice/'))) {
+      if (active && sessions.has(active) && document.getElementById('day-progress')) progress(plan.days.find(d => d.number === active), sessions.get(active));
+      return;
+    }
+    if (!day || !active || active === day || sessions.get(active)?.type === 'readiness') render();
   });
   window.addEventListener('beforeprint', () => {
     const day = plan.days.find(d => location.hash.split('/')[0] === '#day-' + d.number);
@@ -411,7 +485,7 @@ async function start() {
   });
   window.addEventListener('afterprint', () => {
     printMode = 'blank';
-    paper.replaceChildren();
+    paper?.replaceChildren();
   });
 }
 document.querySelector('.skip-link').addEventListener('click', event => {

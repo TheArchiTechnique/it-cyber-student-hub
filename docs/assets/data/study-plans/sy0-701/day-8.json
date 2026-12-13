@@ -1,0 +1,682 @@
+{
+  "minutes": {
+    "reading": 20,
+    "cards": 20,
+    "acronyms": 15,
+    "quiz": 15,
+    "application": 5
+  },
+  "review": [
+    {
+      "objective": "4.6",
+      "title": "Trace a person’s access from onboarding to departure",
+      "text": "Identity proofing connects a claimed identity to verified evidence before enrollment. Authentication checks a later sign-in. Authorization determines which operations the authenticated identity can perform. Provision accounts and only approved access from an authoritative source. When roles change, remove old permissions as well as granting new ones. Review inherited group access and separation of duties. Deprovision by disabling sign-in, removing access and active sessions as appropriate, and reassigning owned assets and service responsibilities. Access reviews compare grants with present duties. Attestation records the reviewer’s confirmation or required corrections."
+    },
+    {
+      "objective": "4.6",
+      "title": "Select the access decision model",
+      "text": "Determine which information controls the decision. A policy may combine a role with a separate time restriction. ABAC can also evaluate time as an environmental attribute, so identify which policy actually grants access in the scenario. Least privilege limits the available actions, resources, scope, and duration. A time window alone does not make an account’s permissions minimal.",
+      "table": {
+        "caption": "Basis for permission decisions",
+        "headers": [
+          "Model or constraint",
+          "Basis",
+          "Recognition example"
+        ],
+        "rows": [
+          [
+            "Mandatory access control",
+            "Central labels and clearances a user cannot override",
+            "A folder owner cannot grant access above the recipient’s clearance."
+          ],
+          [
+            "Discretionary access control",
+            "Owner or delegated grantor sets allowed access within policy",
+            "A document owner shares read access with a colleague."
+          ],
+          [
+            "Role-based access control",
+            "Permissions are assigned through a defined role",
+            "A payroll clerk role can enter time records."
+          ],
+          [
+            "Rule-based access control",
+            "A system rule applies to relevant requests",
+            "A gateway rejects logins from outside the approved management network."
+          ],
+          [
+            "Attribute-based access control",
+            "Policy evaluates subject, resource, action, and environmental attributes",
+            "A caseworker sees records assigned to their region from a compliant device."
+          ],
+          [
+            "Time-of-day restriction",
+            "Access is constrained to an approved schedule",
+            "A batch account can connect only during the overnight processing window."
+          ]
+        ]
+      }
+    },
+    {
+      "objective": "4.6",
+      "title": "Separate cross-organization trust from repeated sign-in",
+      "text": "Single sign-on (SSO) lets a user access multiple applications through one sign-in. Federation establishes trust across separate security domains, for example when a partner accepts sign-in evidence from an employer. Federation can support SSO. Interoperability requires both sides to agree on identity claims, identifiers, trusted issuers, and acceptance conditions. Test attribute mapping and account removal across the services. CompTIA describes OAuth as Open Authorization in the acronym list. OpenID Connect (OIDC) is a supplemental identity protocol that helps distinguish signing in from granting an application scoped API access.",
+      "table": {
+        "caption": "Directory, federation, and delegated access",
+        "headers": [
+          "Technology",
+          "Primary function",
+          "Recognition clue"
+        ],
+        "rows": [
+          [
+            "LDAP",
+            "Queries and manages directory entries and can support authentication",
+            "A service reads membership in a directory group over a protected connection."
+          ],
+          [
+            "SAML",
+            "Exchanges signed XML-based identity assertions in common federation deployments",
+            "A partner portal accepts the organization’s authentication assertion."
+          ],
+          [
+            "OAuth 2.0",
+            "Delegates scoped authorization to a client via access tokens",
+            "A scheduling app receives limited access to a calendar API."
+          ],
+          [
+            "OpenID Connect",
+            "Adds authentication and identity claims on top of OAuth 2.0",
+            "The application verifies the signed ID token during sign-in."
+          ]
+        ]
+      }
+    },
+    {
+      "objective": "4.6",
+      "title": "Identify the factors behind an authentication mechanism",
+      "text": "Knowledge includes a memorized secret, possession includes a hardware key or a software-held token secret, and inherence includes a biometric. An observed location can add context or impose a location restriction under policy. CompTIA lists somewhere you are, while location alone usually provides weaker identity evidence than a distinct authenticator. A password and a PIN are both knowledge. One-time passwords can be time-based (TOTP) or counter-based (HOTP). A security key can prove possession with a cryptographic challenge and can require local user verification. Passwordless sign-in can use public-key credentials. The number of factors depends on how the authenticator and its verification are configured."
+    },
+    {
+      "objective": "4.6",
+      "title": "Set password policy and limit standing privilege",
+      "text": "Prefer long, unique passwords. A password manager can generate and store strong values and reduce reuse. CompTIA includes complexity, age, and expiration as policy considerations. Current NIST guidance favors length and blocking common or compromised values, without arbitrary composition rules or periodic changes in the absence of compromise. Organizations can apply additional policy obligations, and suspected compromise requires action. Privileged access management (PAM) inventories privileged identities and limits their use. Vaulting restricts retrieval and can rotate protected passwords. Just-in-time access grants approved privileges for a specific task and time. Ephemeral credentials expire quickly. Require independent approval where appropriate and verify administrative sessions and permissions are revoked when the work is complete."
+    }
+  ],
+  "cards": [
+    {
+      "id": "identity-proofing-v-login",
+      "objective": "4.6",
+      "topic": "identity-lifecycle",
+      "type": "comparison",
+      "prompt": "What distinguishes identity proofing from authentication?",
+      "answer": "Proofing verifies a claimed identity for enrollment. Authentication checks that an account holder controls an approved authenticator at sign-in."
+    },
+    {
+      "id": "provision-source",
+      "objective": "4.6",
+      "topic": "identity-lifecycle",
+      "type": "scenario",
+      "prompt": "A new analyst needs the standard permissions for their approved role. What identity process should assign the account and starting access?",
+      "answer": "Provisioning based on an authoritative identity and approved role."
+    },
+    {
+      "id": "mover-access",
+      "objective": "4.6",
+      "topic": "identity-lifecycle",
+      "type": "scenario",
+      "prompt": "A former payroll clerk joins procurement. What must happen besides granting the new role?",
+      "answer": "Remove payroll permissions and verify the user’s effective access after the move."
+    },
+    {
+      "id": "offboard-sessions",
+      "objective": "4.6",
+      "topic": "identity-lifecycle",
+      "type": "scenario",
+      "prompt": "An employee leaves while several browser sessions remain active. What should deprovisioning address?",
+      "answer": "Disable the account, remove assigned entitlements, and revoke active sessions and tokens as appropriate."
+    },
+    {
+      "id": "review-attestation",
+      "objective": "4.6",
+      "topic": "identity-lifecycle",
+      "type": "comparison",
+      "prompt": "How does access attestation differ from assigning access?",
+      "answer": "Attestation records a reviewer's confirmation or required correction. Assignment grants the access in the first place."
+    },
+    {
+      "id": "ownership-transfer",
+      "objective": "4.6",
+      "topic": "identity-lifecycle",
+      "type": "scenario",
+      "prompt": "A departing employee owns an identity group and a recurring automation. What should happen before handoff is complete?",
+      "answer": "Reassign ownership to authorized staff or service identities and verify the necessary operation continues without the former account."
+    },
+    {
+      "id": "federation-v-sso",
+      "objective": "4.6",
+      "topic": "identity-federation",
+      "type": "comparison",
+      "prompt": "What does federation establish that single sign-on by itself does not require?",
+      "answer": "Federation establishes trust between independent identity domains. SSO describes a sign-in experience across applications."
+    },
+    {
+      "id": "federation-interop",
+      "objective": "4.6",
+      "topic": "identity-federation",
+      "type": "scenario",
+      "prompt": "A partner accepts the company’s sign-in but maps employees to the wrong roles. What interoperability issue should be checked?",
+      "answer": "Verify claim names, identifiers, accepted values, and how the receiving service maps them to local permissions."
+    },
+    {
+      "id": "directory-lookup",
+      "objective": "4.6",
+      "topic": "identity-federation",
+      "type": "definition",
+      "prompt": "Which protocol is commonly used to query users and groups in a directory?",
+      "answer": "LDAP."
+    },
+    {
+      "id": "assertion-trust",
+      "objective": "4.6",
+      "topic": "identity-federation",
+      "type": "scenario",
+      "prompt": "A portal receives a signed XML assertion carrying a user identity from another organization. Which federation protocol fits?",
+      "answer": "SAML. The portal must validate the trusted issuer and the assertion under the deployment’s profile."
+    },
+    {
+      "id": "delegated-calendar",
+      "objective": "4.6",
+      "topic": "identity-federation",
+      "type": "scenario",
+      "prompt": "A scheduling tool should get permission to read only a user’s calendar through an API. Which framework fits that purpose?",
+      "answer": "OAuth 2.0 scoped authorization."
+    },
+    {
+      "id": "oidc-token",
+      "objective": "4.6",
+      "topic": "identity-federation",
+      "type": "definition",
+      "prompt": "Which protocol adds an ID token for application sign-in to the OAuth 2.0 framework?",
+      "answer": "OpenID Connect."
+    },
+    {
+      "id": "authn-authz-review",
+      "objective": "4.6",
+      "topic": "access-policy",
+      "type": "comparison",
+      "prompt": "A signed-in help desk employee can view a record but cannot edit it. Which decision distinguishes the two actions?",
+      "answer": "Authorization. The identity was authenticated previously, and policy allows one action while denying the other."
+    },
+    {
+      "id": "mac-dac-policy",
+      "objective": "4.6",
+      "topic": "access-policy",
+      "type": "comparison",
+      "prompt": "How does centrally enforced clearance differ from allowing the owner to share a file?",
+      "answer": "Mandatory access control enforces central labels and clearance. Discretionary access control delegates sharing decisions within policy."
+    },
+    {
+      "id": "role-attribute-choice",
+      "objective": "4.6",
+      "topic": "access-policy",
+      "type": "comparison",
+      "prompt": "What suggests ABAC rather than a role-based access decision alone?",
+      "answer": "The policy evaluates attributes such as device compliance, assigned region, or resource classification alongside identity."
+    },
+    {
+      "id": "rule-based-policy",
+      "objective": "4.6",
+      "topic": "access-policy",
+      "type": "scenario",
+      "prompt": "An administrative gateway refuses requests from unapproved source networks regardless of job role. What kind of authorization rule is illustrated?",
+      "answer": "Rule-based access control through a system-wide network condition."
+    },
+    {
+      "id": "window-limit",
+      "objective": "4.6",
+      "topic": "access-policy",
+      "type": "scenario",
+      "prompt": "A backup service account can connect only between 01:00 and 03:00. What restriction is enforced?",
+      "answer": "Time-of-day access."
+    },
+    {
+      "id": "task-minimum",
+      "objective": "4.6",
+      "topic": "access-policy",
+      "type": "scenario",
+      "prompt": "An operator needs to restart one application service. What authorization fits least privilege?",
+      "answer": "Grant restart on that service for the required time rather than general administration."
+    },
+    {
+      "id": "factor-v-mechanism",
+      "objective": "4.6",
+      "topic": "auth-methods",
+      "type": "comparison",
+      "prompt": "How does a factor differ from an authentication mechanism?",
+      "answer": "A factor is the kind of evidence, such as possession. A mechanism is how it is proven, such as a security key answering a challenge."
+    },
+    {
+      "id": "knowledge-factor-count",
+      "objective": "4.6",
+      "topic": "auth-methods",
+      "type": "scenario",
+      "prompt": "A system asks for both a password and the user’s memorized PIN. How many distinct factor categories are used?",
+      "answer": "One. Both are knowledge factors."
+    },
+    {
+      "id": "biometric-factor",
+      "objective": "4.6",
+      "topic": "auth-methods",
+      "type": "definition",
+      "prompt": "Which factor category is a fingerprint comparison intended to verify?",
+      "answer": "Inherence, or something you are."
+    },
+    {
+      "id": "hard-soft-token",
+      "objective": "4.6",
+      "topic": "auth-methods",
+      "type": "comparison",
+      "prompt": "What distinguishes a hardware authentication token from a software token?",
+      "answer": "A hardware device holds or produces authentication evidence. A software token uses an application and its stored secret or credential."
+    },
+    {
+      "id": "location-context",
+      "objective": "4.6",
+      "topic": "auth-methods",
+      "type": "scenario",
+      "prompt": "A sign-in rule prompts for additional proof outside the usual region. What role does the location play?",
+      "answer": "It provides contextual risk or policy input. The added authenticator supplies distinct identity evidence."
+    },
+    {
+      "id": "totp-hotp",
+      "objective": "4.6",
+      "topic": "auth-methods",
+      "type": "comparison",
+      "prompt": "What distinguishes TOTP from HOTP as implemented in common OTP schemes?",
+      "answer": "TOTP uses a time step as the moving factor. Counter-based HOTP advances with events."
+    },
+    {
+      "id": "passwordless-factor",
+      "objective": "4.6",
+      "topic": "auth-methods",
+      "type": "scenario",
+      "prompt": "A user signs in using a public-key credential and verifies locally with a PIN. Does passwordless mean the PIN was sent to the service?",
+      "answer": "No. Local verification can unlock the credential without transmitting a reusable account password to the service."
+    },
+    {
+      "id": "password-age",
+      "objective": "4.6",
+      "topic": "auth-methods",
+      "type": "term",
+      "prompt": "What should a password policy consider before forcing an expiration for every account?",
+      "answer": "Review actual compromise or policy obligations. Favor length, unique values, and blocking common or compromised passwords."
+    },
+    {
+      "id": "password-manager-purpose",
+      "objective": "4.6",
+      "topic": "auth-methods",
+      "type": "term",
+      "prompt": "How does a password manager reduce reuse across services?",
+      "answer": "It can generate and store distinct passwords so users do not need one memorized value across accounts."
+    },
+    {
+      "id": "jit-admin",
+      "objective": "4.6",
+      "topic": "privileged-access",
+      "type": "scenario",
+      "prompt": "An administrator’s production change is approved for thirty minutes. Which access approach limits standing privileges?",
+      "answer": "Just-in-time elevation for that task and duration, with activity logged and access ended automatically."
+    },
+    {
+      "id": "vault-v-ephemeral",
+      "objective": "4.6",
+      "topic": "privileged-access",
+      "type": "comparison",
+      "prompt": "What distinguishes password vaulting from using ephemeral credentials?",
+      "answer": "Vaulting controls storage and retrieval of protected secrets. Ephemeral credentials are short-lived and expire automatically."
+    },
+    {
+      "id": "approval-duties",
+      "objective": "4.6",
+      "topic": "privileged-access",
+      "type": "scenario",
+      "prompt": "One technician can request, approve, and execute their own elevation. What safeguard would address the approval risk?",
+      "answer": "Separation of duties through independent review and approval for sensitive elevation."
+    }
+  ],
+  "acronyms": [
+    {
+      "id": "iam",
+      "objective": "4.6",
+      "topic": "identity-lifecycle",
+      "abbreviation": "IAM",
+      "expansion": "Identity and Access Management",
+      "purpose": "Manages identities and permissions from enrollment through deprovisioning.",
+      "clue": "Which discipline manages identities, their access, and their life cycle across services?"
+    },
+    {
+      "id": "pam",
+      "objective": "4.6",
+      "topic": "privileged-access",
+      "abbreviation": "PAM",
+      "expansion": "Privileged Access Management",
+      "purpose": "Controls use of administrative and other privileged accounts and credentials.",
+      "clue": "Which discipline limits standing administrative privileges and audits use of elevated access?",
+      "context": "when controlling administrative privileges"
+    },
+    {
+      "id": "saml",
+      "objective": "4.6",
+      "topic": "identity-federation",
+      "abbreviation": "SAML",
+      "expansion": "Security Assertion Markup Language",
+      "purpose": "Exchanges XML-based assertions between identity providers and relying services.",
+      "clue": "Which federation protocol commonly delivers XML-based authentication assertions to an application?"
+    },
+    {
+      "id": "ldap",
+      "objective": "4.6",
+      "topic": "identity-federation",
+      "abbreviation": "LDAP",
+      "expansion": "Lightweight Directory Access Protocol",
+      "purpose": "Queries and manages directory entries and can support authentication through a bind.",
+      "clue": "Which protocol retrieves users and groups from a directory service?"
+    },
+    {
+      "id": "oauth",
+      "objective": "4.6",
+      "topic": "identity-federation",
+      "abbreviation": "OAuth",
+      "expansion": "Open Authorization",
+      "purpose": "Provides scoped delegated authorization through access tokens. The standards name is OAuth 2.0.",
+      "clue": "Which framework gives a client scoped access to an API without giving it the resource owner’s password?",
+      "context": "in delegated API authorization"
+    },
+    {
+      "id": "oidc",
+      "objective": "4.6",
+      "topic": "identity-federation",
+      "abbreviation": "OIDC",
+      "expansion": "OpenID Connect",
+      "purpose": "Adds an authentication and identity layer on top of OAuth 2.0.",
+      "clue": "Which identity protocol uses an ID token to let a client verify who signed in through a provider?"
+    },
+    {
+      "id": "otp",
+      "objective": "4.6",
+      "topic": "auth-methods",
+      "abbreviation": "OTP",
+      "expansion": "One-Time Password",
+      "purpose": "Provides a passcode intended to be accepted once under the applicable authentication scheme.",
+      "clue": "What is the general term for a passcode intended for a single authentication use?"
+    },
+    {
+      "id": "totp",
+      "objective": "4.6",
+      "topic": "auth-methods",
+      "abbreviation": "TOTP",
+      "expansion": "Time-Based One-Time Password",
+      "purpose": "Derives a one-time password using a time step and a shared secret.",
+      "clue": "Which kind of one-time password changes according to a time step?",
+      "aliases": {
+        "expansion": [
+          "Time-Based One-Time Password Algorithm"
+        ]
+      }
+    },
+    {
+      "id": "hotp",
+      "objective": "4.6",
+      "topic": "auth-methods",
+      "abbreviation": "HOTP",
+      "expansion": "HMAC-Based One-Time Password",
+      "purpose": "Derives a one-time password using HMAC with an event counter and a shared secret.",
+      "clue": "Which one-time password algorithm uses a counter rather than a time step as the moving factor?",
+      "aliases": {
+        "expansion": [
+          "HMAC-Based One-Time Password Algorithm"
+        ]
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "browser-assertion",
+      "answer": "saml",
+      "options": [
+        "saml",
+        "ldap",
+        "oauth",
+        "oidc"
+      ],
+      "prompt": "Which protocol commonly delivers a signed XML assertion to a partner web portal?",
+      "explanation": "SAML exchanges XML-based assertions. LDAP provides directory access. OAuth delegates API access and OIDC adds identity using ID tokens."
+    },
+    {
+      "id": "delegated-api-scope",
+      "answer": "oauth",
+      "options": [
+        "oauth",
+        "oidc",
+        "saml",
+        "ldap"
+      ],
+      "prompt": "Which framework delegates access to a calendar API through a limited scope?",
+      "explanation": "OAuth 2.0 delegates scoped API access. OIDC adds identity, while SAML commonly passes federation assertions and LDAP accesses a directory."
+    },
+    {
+      "id": "verified-id-token",
+      "answer": "oidc",
+      "options": [
+        "oidc",
+        "oauth",
+        "saml"
+      ],
+      "prompt": "Which protocol specifically defines the ID token used to identify an authenticated user in an OAuth-based sign-in?",
+      "explanation": "OIDC adds authentication and ID tokens. OAuth access tokens convey scoped authorization, and SAML commonly carries XML assertions."
+    },
+    {
+      "id": "time-v-counter",
+      "answer": "totp",
+      "options": [
+        "totp",
+        "hotp",
+        "otp"
+      ],
+      "prompt": "Which specific mechanism uses time steps to determine the current one-time password?",
+      "explanation": "TOTP uses time steps. HOTP is counter-based and OTP is the general category."
+    },
+    {
+      "id": "admin-v-lifecycle",
+      "answer": "pam",
+      "options": [
+        "pam",
+        "iam",
+        "sso"
+      ],
+      "prompt": "Which discipline governs short-lived administrator elevation and access to vaulted privileged accounts?",
+      "explanation": "PAM specializes in privileged access. IAM covers the broader identity life cycle and SSO describes a shared sign-in experience."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "approval-account-life",
+      "objective": "4.6",
+      "prompt": "A user transfers from finance to purchasing. The new entitlements are correct, but a finance group still grants access to payroll. What should the owner do?",
+      "explanation": "A role change requires removing obsolete grants. A password reset leaves the effective permissions intact.",
+      "answers": [
+        "Remove the obsolete finance role and verify effective permissions"
+      ],
+      "distractors": [
+        "Attest that access is correct because the new role is authorized",
+        "Disable only the user’s purchasing account",
+        "Reset the password and retain both group memberships"
+      ]
+    },
+    {
+      "id": "attested-role-scope",
+      "objective": "4.6",
+      "prompt": "A quarterly access review shows a contractor with a valid account but access beyond the active project. What is the appropriate review outcome?",
+      "explanation": "The access review assesses current authorization. Proofing and authentication establish identity at different points.",
+      "answers": [
+        "Document the excess access, remove it, and record the corrected grant"
+      ],
+      "distractors": [
+        "Pass the review because the contractor can authenticate",
+        "Increase access duration to avoid another review",
+        "Treat identity proofing as a substitute for reviewing the grants"
+      ]
+    },
+    {
+      "id": "cross-domain-trust",
+      "objective": "4.6",
+      "prompt": "A partner portal is configured to accept identities from a separately managed corporate provider. Which concept governs that trust relationship?",
+      "explanation": "Federation lets one identity domain rely on assertions from another. SSO may be a result of that relationship.",
+      "answers": [
+        "Federation"
+      ],
+      "distractors": [
+        "A password vault",
+        "Discretionary file permissions",
+        "An account lockout policy"
+      ]
+    },
+    {
+      "id": "signed-xml-portal",
+      "objective": "4.6",
+      "prompt": "A web portal is configured to accept a trusted provider’s signed XML authentication assertion. Which technology is being used?",
+      "explanation": "An XML assertion from an identity provider is characteristic of SAML. LDAP queries a directory and OAuth delegates access.",
+      "answers": [
+        "SAML"
+      ],
+      "distractors": [
+        "LDAP",
+        "OAuth 2.0 scoped access alone",
+        "A hardware one-time password algorithm"
+      ]
+    },
+    {
+      "id": "api-permission",
+      "objective": "4.6",
+      "prompt": "A vendor app needs permission to read one document API but does not need a separate service password or ID token for sign-in. Which framework addresses the authorization requirement?",
+      "explanation": "OAuth 2.0 supports scoped delegated authorization. An identity assertion or OTP addresses authentication rather than this API scope.",
+      "answers": [
+        "OAuth 2.0"
+      ],
+      "distractors": [
+        "LDAP bind",
+        "SAML authentication assertion",
+        "Time-based one-time passwords"
+      ]
+    },
+    {
+      "id": "claims-sign-in",
+      "objective": "4.6",
+      "prompt": "An application is using an OAuth-based sign-in system and must verify an ID token that names the user. Which protocol supplies this layer?",
+      "explanation": "OIDC adds an identity layer and defines the ID token. An OAuth access token authorizes API access.",
+      "answers": [
+        "OpenID Connect"
+      ],
+      "distractors": [
+        "LDAP",
+        "Direct password vault retrieval",
+        "A generic access token by itself"
+      ]
+    },
+    {
+      "id": "labels-unoverrideable",
+      "objective": "4.6",
+      "prompt": "A report owner cannot share a restricted file with a recipient who lacks the centrally required clearance. Which access model is decisive?",
+      "explanation": "Central labels and clearance rules control access even when the owner would grant it. This is the key distinction from discretionary access.",
+      "answers": [
+        "Mandatory access control"
+      ],
+      "distractors": [
+        "Discretionary access control",
+        "Role-based access control using a job title alone",
+        "An SSO federation decision"
+      ]
+    },
+    {
+      "id": "regional-case",
+      "objective": "4.6",
+      "prompt": "A policy allows an authenticated caseworker to view a case only when the case’s region matches the employee’s region and the device is compliant. Which model best matches the whole decision?",
+      "explanation": "The policy evaluates subject, resource, and device attributes. A caseworker role alone cannot enforce those conditions.",
+      "answers": [
+        "Attribute-based access control"
+      ],
+      "distractors": [
+        "Discretionary access control",
+        "A job-role assignment alone",
+        "An access rule based only on time of day"
+      ]
+    },
+    {
+      "id": "distinct-evidence",
+      "objective": "4.6",
+      "prompt": "A service asks for the employee’s account password and a company-issued security key. Which factor pairing applies?",
+      "explanation": "The password is a memorized secret. A security key proves control of an authenticator the employee has.",
+      "answers": [
+        "Knowledge and possession"
+      ],
+      "distractors": [
+        "Knowledge and inherence",
+        "Possession and location",
+        "Two knowledge factors"
+      ]
+    },
+    {
+      "id": "short-elevation",
+      "objective": "4.6",
+      "prompt": "A technician needs elevated access to one diagnostic service for an approved task. Which control best minimizes standing access?",
+      "explanation": "A scoped, time-bound grant supports the task and ends afterward. Vaulting or password changes alone do not remove standing permissions.",
+      "answers": [
+        "Just-in-time access scoped to the service and set to expire"
+      ],
+      "distractors": [
+        "Permanent membership in the server administrators group",
+        "An annual password change for a shared administrator account",
+        "Discretionary control given to every service user"
+      ]
+    },
+    {
+      "id": "unique-password",
+      "objective": "4.6",
+      "prompt": "An organization wants to reduce password reuse across its approved applications. Which measure directly helps users maintain separate lengthy passwords?",
+      "explanation": "A manager can generate and retain distinct passwords. Expiration schedules do not prevent reuse.",
+      "answers": [
+        "A managed password manager with password generation"
+      ],
+      "distractors": [
+        "Synchronized expiration dates alone",
+        "One complex password shared among all work apps",
+        "A minimum-age rule with no uniqueness support"
+      ]
+    },
+    {
+      "id": "bind-and-query",
+      "objective": "4.6",
+      "prompt": "An inventory tool needs to look up directory groups to map staff to asset roles. Which choice directly supports the lookup?",
+      "explanation": "LDAP supports querying directory entries and group membership. A token may carry claims or grant access, but does not itself retrieve directory entries.",
+      "answers": [
+        "LDAP over a protected connection with limited query rights"
+      ],
+      "distractors": [
+        "An ID token used as a substitute for all directory queries",
+        "A password vault used as the directory",
+        "An OAuth token without any service that provides directory data"
+      ]
+    }
+  ],
+  "sources": [
+    [
+      "Password and authenticator guidance from NIST",
+      "https://pages.nist.gov/800-63-4/sp800-63b/authenticators/"
+    ],
+    [
+      "How OpenID Connect works",
+      "https://openid.net/developers/how-connect-works/"
+    ]
+  ]
+}

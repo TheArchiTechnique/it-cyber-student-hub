@@ -1,0 +1,695 @@
+{
+  "minutes": {
+    "reading": 25,
+    "cards": 25,
+    "acronyms": 15,
+    "quiz": 20,
+    "application": 5
+  },
+  "review": [
+    {
+      "objective": "2.5",
+      "title": "Choose the control that changes the risk",
+      "text": "Start with the weakness, required traffic, and business impact. A patch removes a supported defect. Hardening also removes unnecessary services and software, changes default credentials, limits ports, and applies safeguards such as encryption, endpoint protection, a host firewall, or a host-based intrusion prevention system (HIPS). Patching and configuration changes require testing and validation. Where a system cannot be patched safely, restrict access, segment it, monitor it, and plan replacement.",
+      "table": {
+        "caption": "Match controls to conditions",
+        "headers": [
+          "Condition",
+          "Control",
+          "Validation"
+        ],
+        "rows": [
+          [
+            "One endpoint may be compromised",
+            "Isolate it, with only approved management and evidence paths if needed",
+            "Confirm routine network access is blocked."
+          ],
+          [
+            "Separate business tiers need limited communication",
+            "Segment and use an access control list (ACL)",
+            "Check both permitted and denied traffic."
+          ],
+          [
+            "A role has more access than its job requires",
+            "Reduce effective permissions using least privilege",
+            "Review inherited and direct permissions."
+          ],
+          [
+            "Unauthorized software runs",
+            "Use application allowlisting",
+            "Verify required software still runs under the enforced policy."
+          ],
+          [
+            "Drives or traffic might be exposed",
+            "Encrypt data and manage keys",
+            "Verify protected media or connections and key recovery."
+          ],
+          [
+            "An unneeded service is being retired",
+            "Decommission it and revoke access, secrets, and dependencies",
+            "Check asset, DNS, and network records and handle stored data according to policy."
+          ]
+        ]
+      }
+    },
+    {
+      "objective": "4.1",
+      "title": "Establish, deploy, and maintain a baseline",
+      "text": "Establish the approved configuration for a class of systems and record owners and exceptions. Deploy in stages to confirm necessary functions remain available. Maintain by checking drift, revising the version when requirements change, and monitoring for unexpected behavior. Configuration enforcement can prevent or remediate unauthorized drift. Monitoring produces evidence for investigation and validation. Compare a change against its approved exception before reversing it."
+    },
+    {
+      "objective": "4.1",
+      "title": "Harden the asset that actually runs the workload",
+      "text": "A workstation or server needs a supported patch level, reduced local privileges, appropriate endpoint controls, and only required services. For switches and routers, restrict administration, disable unused ports and unnecessary management protocols, and review approved configurations. In cloud infrastructure, narrow service roles, disable unintended public access, and assign responsibility for guest and platform updates. For IoT and embedded devices, change factory credentials, check firmware support, disable unnecessary connectivity, and restrict management access. For industrial control systems and SCADA, coordinate with operators to preserve safety and availability. A real-time operating system (RTOS) depends on predictable deadlines, so test resource and timing effects before introducing a new agent or update."
+    },
+    {
+      "objective": "4.1",
+      "title": "Install wireless coverage and authenticate devices",
+      "text": "Use a site survey to measure coverage, interference, placement, and roaming needs. A heat map visualizes readings such as signal strength and coverage outside intended spaces. Validate results after installation with realistic devices. Use supported Wi-Fi Protected Access 3 (WPA3) settings. For enterprise wireless, authentication methods such as certificate-based EAP authenticate users or devices, while the network forwards AAA requests to a RADIUS server or service. WPA3 protects wireless traffic, and AAA covers identity, policy, and usage. Validate trusted certificates where the authentication method requires them and keep guest and managed networks separate."
+    },
+    {
+      "objective": "4.1",
+      "title": "Apply policy to mobile connections and ownership",
+      "text": "Mobile device management (MDM) deploys policy and checks device posture, encryption, managed apps, and access eligibility. For cellular, restrict untrusted access paths with policy and use a protected application connection. For Wi-Fi, require an approved network and authentic server identity when applicable. For Bluetooth, disable unnecessary discovery, control pairing, and remove unneeded devices. Ownership models affect how far monitoring and remote removal can go.",
+      "table": {
+        "caption": "Mobile deployment models",
+        "headers": [
+          "Model",
+          "Ownership and selection",
+          "Policy consideration"
+        ],
+        "rows": [
+          [
+            "BYOD",
+            "The user owns the device",
+            "Separate organizational data and set enrollment and removal requirements."
+          ],
+          [
+            "COPE",
+            "The organization owns the device and permits personal use",
+            "Set personal-use boundaries and clarify what remote removal affects."
+          ],
+          [
+            "CYOD",
+            "The user chooses from an approved device catalog",
+            "Supported choices simplify maintenance. Confirm ownership under the organization’s policy."
+          ]
+        ]
+      }
+    },
+    {
+      "objective": "4.1",
+      "title": "Keep application controls tied to their purpose",
+      "text": "Validate input at the trusted boundary using expected type, range, and structure. For session cookies, Secure limits transmission to protected connections, HttpOnly restricts normal script access, and SameSite can restrict cross-site sending. Static code analysis examines source or artifacts without running them. Code signing verifies software publisher identity and integrity under a trust policy. Sandboxing restricts a process or application’s access while it runs. Monitor performance and security activity for abnormal behavior, including unexpected requests, errors, or configuration changes."
+    }
+  ],
+  "cards": [
+    {
+      "id": "patch-hardening",
+      "objective": "2.5",
+      "topic": "mitigations",
+      "type": "comparison",
+      "prompt": "How does patching differ from broader system hardening?",
+      "answer": "A patch addresses a known defect. Hardening also reduces attack surface and limits what the system allows."
+    },
+    {
+      "id": "network-tier",
+      "objective": "2.5",
+      "topic": "mitigations",
+      "type": "scenario",
+      "prompt": "Reporting clients should reach an application tier but never its database directly. Which mitigation organizes this boundary?",
+      "answer": "Network segmentation with an enforced rule allowing only required tier-to-tier traffic."
+    },
+    {
+      "id": "acl-permissions",
+      "objective": "2.5",
+      "topic": "mitigations",
+      "type": "comparison",
+      "prompt": "What does an ACL describe, and what does a permission specify?",
+      "answer": "An ACL lists rules identifying allowed or denied subjects or traffic. A permission specifies an allowed action on a resource."
+    },
+    {
+      "id": "allowlist",
+      "objective": "2.5",
+      "topic": "mitigations",
+      "type": "definition",
+      "prompt": "Which policy restricts application execution to approved code or publishers?",
+      "answer": "Application allowlisting."
+    },
+    {
+      "id": "quarantine",
+      "objective": "2.5",
+      "topic": "mitigations",
+      "type": "scenario",
+      "prompt": "An endpoint may be compromised and is transmitting unexpectedly. What mitigation reduces immediate exposure while allowing investigation?",
+      "answer": "Isolate it from routine traffic and retain only authorized investigation access if required."
+    },
+    {
+      "id": "encryption-fit",
+      "objective": "2.5",
+      "topic": "mitigations",
+      "type": "scenario",
+      "prompt": "A device stores confidential records and could be lost while powered off. Which control directly reduces offline disclosure?",
+      "answer": "Appropriate storage encryption with guarded key release and audited recovery."
+    },
+    {
+      "id": "least-privilege-role",
+      "objective": "2.5",
+      "topic": "mitigations",
+      "type": "scenario",
+      "prompt": "A report account can also delete records. Which control principle addresses the excess?",
+      "answer": "Least privilege. Remove delete access and confirm the report still runs."
+    },
+    {
+      "id": "drift-response",
+      "objective": "2.5",
+      "topic": "mitigations",
+      "type": "comparison",
+      "prompt": "How does configuration enforcement differ from monitoring?",
+      "answer": "Enforcement maintains the approved settings. Monitoring provides evidence of deviations or events."
+    },
+    {
+      "id": "retirement",
+      "objective": "2.5",
+      "topic": "mitigations",
+      "type": "term",
+      "prompt": "What should decommissioning remove in addition to the service itself?",
+      "answer": "Unneeded access paths, identities, secrets, and dependencies. Handle retained data under policy."
+    },
+    {
+      "id": "host-traffic",
+      "objective": "2.5",
+      "topic": "mitigations",
+      "type": "scenario",
+      "prompt": "A server should accept an approved service connection only from its management tier. Which local safeguard applies that traffic rule?",
+      "answer": "A host-based firewall controlled by an approved rule set."
+    },
+    {
+      "id": "hips-control",
+      "objective": "2.5",
+      "topic": "mitigations",
+      "type": "comparison",
+      "prompt": "How does a host intrusion prevention system differ from a simple host firewall rule?",
+      "answer": "HIPS can block suspicious behavior on the host. A host firewall primarily applies network traffic policy."
+    },
+    {
+      "id": "default-services",
+      "objective": "2.5",
+      "topic": "mitigations",
+      "type": "scenario",
+      "prompt": "A new endpoint image includes an unused listener and vendor utilities. What change shrinks its exposure?",
+      "answer": "Disable the unnecessary service and remove unused software after confirming dependencies."
+    },
+    {
+      "id": "baseline-first",
+      "objective": "4.1",
+      "topic": "hardening",
+      "type": "definition",
+      "prompt": "What approved configuration describes how a class of systems should be secured and operated?",
+      "answer": "A secure baseline."
+    },
+    {
+      "id": "pilot-rollout",
+      "objective": "4.1",
+      "topic": "hardening",
+      "type": "scenario",
+      "prompt": "A new workstation baseline could interrupt an older line-of-business application. How can the team validate it?",
+      "answer": "Pilot the baseline with representative workloads, check expected functionality, and record exceptions."
+    },
+    {
+      "id": "maintenance-drift",
+      "objective": "4.1",
+      "topic": "hardening",
+      "type": "term",
+      "prompt": "What belongs to baseline maintenance after rollout?",
+      "answer": "Detect and review drift, control version updates, and reconcile or document approved exceptions."
+    },
+    {
+      "id": "network-admin",
+      "objective": "4.1",
+      "topic": "hardening",
+      "type": "scenario",
+      "prompt": "A branch router allows administrative connections from user networks. Which hardening control directly addresses this exposure?",
+      "answer": "Restrict management to approved identities and separate or authorized management paths."
+    },
+    {
+      "id": "cloud-policy",
+      "objective": "4.1",
+      "topic": "hardening",
+      "type": "scenario",
+      "prompt": "A newly created cloud storage service inherits unintended public-read access. What hardening priority fits?",
+      "answer": "Remove unintended public access and verify minimum required permissions against the cloud baseline."
+    },
+    {
+      "id": "industrial-windows",
+      "objective": "4.1",
+      "topic": "hardening",
+      "type": "scenario",
+      "prompt": "A controller’s update requires a restart that would interrupt a safety-critical process. What should guide a change?",
+      "answer": "Coordinate with plant operators, validate the update and fallback, and use an approved safe window or compensating isolation."
+    },
+    {
+      "id": "rtos-deadline",
+      "objective": "4.1",
+      "topic": "hardening",
+      "type": "term",
+      "prompt": "Why should endpoint software be tested before installing it on an RTOS-controlled device?",
+      "answer": "Additional compute or latency could prevent the device from meeting timing deadlines."
+    },
+    {
+      "id": "iot-segment",
+      "objective": "4.1",
+      "topic": "hardening",
+      "type": "scenario",
+      "prompt": "Managed cameras need only a recorder and a vendor-approved update service. Which design reduces their exposure?",
+      "answer": "Separate them into a device zone and restrict connectivity, privileges, and management to required functions."
+    },
+    {
+      "id": "survey-v-map",
+      "objective": "4.1",
+      "topic": "wireless-mobile",
+      "type": "comparison",
+      "prompt": "How is a wireless survey different from the heat map it produces?",
+      "answer": "The survey measures coverage and conditions. The heat map visualizes measurements across the site."
+    },
+    {
+      "id": "wpa3-radius",
+      "objective": "4.1",
+      "topic": "wireless-mobile",
+      "type": "comparison",
+      "prompt": "How do WPA3 and RADIUS serve different purposes in an enterprise WLAN?",
+      "answer": "WPA3 defines wireless protection. RADIUS carries centralized authentication, authorization, and accounting information."
+    },
+    {
+      "id": "mdm-posture",
+      "objective": "4.1",
+      "topic": "wireless-mobile",
+      "type": "scenario",
+      "prompt": "A mobile client loses access when its encryption and patch status no longer meet policy. Which system can enforce enrollment and device requirements?",
+      "answer": "Mobile device management, working with access policy."
+    },
+    {
+      "id": "mobile-owner",
+      "objective": "4.1",
+      "topic": "wireless-mobile",
+      "type": "comparison",
+      "prompt": "What distinguishes BYOD from COPE?",
+      "answer": "BYOD uses user-owned devices. COPE uses organization-owned devices configured to permit personal use."
+    },
+    {
+      "id": "cyod-choice",
+      "objective": "4.1",
+      "topic": "wireless-mobile",
+      "type": "definition",
+      "prompt": "Which model lets users select a device from a supported set rather than bringing any device they own?",
+      "answer": "Choose your own device, or CYOD."
+    },
+    {
+      "id": "bluetooth-policy",
+      "objective": "4.1",
+      "topic": "wireless-mobile",
+      "type": "scenario",
+      "prompt": "A shared tablet pairs with unknown nearby peripherals. What policy directly narrows that exposure?",
+      "answer": "Allow required pairings only and limit unnecessary Bluetooth discovery."
+    },
+    {
+      "id": "cellular-wifi",
+      "objective": "4.1",
+      "topic": "wireless-mobile",
+      "type": "comparison",
+      "prompt": "Why apply a protected application connection on cellular as well as Wi-Fi?",
+      "answer": "Both networks carry data beyond the endpoint. A protected application connection authenticates its peer and protects data across the path."
+    },
+    {
+      "id": "input-trust",
+      "objective": "4.1",
+      "topic": "application-hardening",
+      "type": "definition",
+      "prompt": "Which safeguard checks incoming data for permitted type, range, and structure at a trusted boundary?",
+      "answer": "Input validation."
+    },
+    {
+      "id": "secure-cookie",
+      "objective": "4.1",
+      "topic": "application-hardening",
+      "type": "scenario",
+      "prompt": "A web application must prevent a session cookie from being sent on ordinary unencrypted HTTP. Which attribute directly addresses this?",
+      "answer": "The Secure attribute restricts the browser to sending the cookie over protected connections."
+    },
+    {
+      "id": "static-analysis-scope",
+      "objective": "4.1",
+      "topic": "application-hardening",
+      "type": "comparison",
+      "prompt": "How does static code analysis differ from monitoring a running application?",
+      "answer": "Static analysis examines code or artifacts without execution. Monitoring observes runtime activity."
+    },
+    {
+      "id": "signer-identity",
+      "objective": "4.1",
+      "topic": "application-hardening",
+      "type": "term",
+      "prompt": "What does a validated code signature establish for a software release?",
+      "answer": "A trusted signing identity and evidence that the signed content has not changed since signing."
+    },
+    {
+      "id": "sandbox-limit",
+      "objective": "4.1",
+      "topic": "application-hardening",
+      "type": "definition",
+      "prompt": "What confines a running application so it has restricted access to host resources?",
+      "answer": "Sandboxing using an isolated execution policy."
+    },
+    {
+      "id": "application-signal",
+      "objective": "4.1",
+      "topic": "application-hardening",
+      "type": "scenario",
+      "prompt": "A release passes review but begins generating unusual requests and errors in production. What ongoing control supplies evidence?",
+      "answer": "Application monitoring with logs, metrics, and defined escalation paths."
+    }
+  ],
+  "acronyms": [
+    {
+      "id": "hips",
+      "objective": "2.5",
+      "topic": "mitigations",
+      "abbreviation": "HIPS",
+      "expansion": "Host-Based Intrusion Prevention System",
+      "purpose": "Prevents suspicious behavior or activity at an individual endpoint or server.",
+      "clue": "Which prevention system runs on the host and can block suspicious local behavior?"
+    },
+    {
+      "id": "mdm",
+      "objective": "4.1",
+      "topic": "wireless-mobile",
+      "abbreviation": "MDM",
+      "expansion": "Mobile Device Management",
+      "purpose": "Enforces device enrollment, policy, application controls, and compliance reporting.",
+      "clue": "Which management platform can verify whether an enrolled phone complies with organizational policy?"
+    },
+    {
+      "id": "byod",
+      "objective": "4.1",
+      "topic": "wireless-mobile",
+      "abbreviation": "BYOD",
+      "expansion": "Bring Your Own Device",
+      "purpose": "Allows staff to use a personally owned device under organizational access and data policies.",
+      "clue": "Which deployment model places device ownership with the individual employee?"
+    },
+    {
+      "id": "cope",
+      "objective": "4.1",
+      "topic": "wireless-mobile",
+      "abbreviation": "COPE",
+      "expansion": "Corporate-Owned, Personally Enabled",
+      "purpose": "Uses an organization-owned device on which policy permits personal use.",
+      "clue": "Which model supplies company-owned equipment while explicitly permitting personal use?",
+      "aliases": {
+        "expansion": [
+          "Corporate-Owned and Personally Enabled"
+        ]
+      }
+    },
+    {
+      "id": "cyod",
+      "objective": "4.1",
+      "topic": "wireless-mobile",
+      "abbreviation": "CYOD",
+      "expansion": "Choose Your Own Device",
+      "purpose": "Offers a selection from an organization-approved set of supported devices.",
+      "clue": "Which model lets a user choose a supported device from a predefined list?"
+    },
+    {
+      "id": "wpa",
+      "objective": "4.1",
+      "topic": "wireless-mobile",
+      "abbreviation": "WPA",
+      "expansion": "Wi-Fi Protected Access",
+      "purpose": "Names a Wi-Fi security family. WPA3 is the generation emphasized in this objective.",
+      "clue": "Which wireless security family includes a third generation with modern authentication and encryption requirements?"
+    },
+    {
+      "id": "radius",
+      "objective": "4.1",
+      "topic": "wireless-mobile",
+      "abbreviation": "RADIUS",
+      "expansion": "Remote Authentication Dial-In User Service",
+      "purpose": "Carries requests and responses for centralized AAA, including enterprise wireless access.",
+      "clue": "Which protocol carries enterprise Wi-Fi access requests to a centralized AAA service?"
+    },
+    {
+      "id": "iot",
+      "objective": "4.1",
+      "topic": "hardening",
+      "abbreviation": "IoT",
+      "expansion": "Internet of Things",
+      "purpose": "Connects physical devices such as sensors, appliances, and cameras to a network for data or control.",
+      "clue": "What category encompasses many network-connected physical objects such as sensors and smart cameras?"
+    },
+    {
+      "id": "ics",
+      "objective": "4.1",
+      "topic": "hardening",
+      "abbreviation": "ICS",
+      "expansion": "Industrial Control Systems",
+      "purpose": "Monitor and control physical or industrial processes. SCADA is one type of system used in this environment.",
+      "clue": "Which umbrella category includes systems that manage physical industrial processes?"
+    },
+    {
+      "id": "scada",
+      "objective": "4.1",
+      "topic": "hardening",
+      "abbreviation": "SCADA",
+      "expansion": "Supervisory Control and Data Acquisition",
+      "purpose": "Provides supervisory monitoring and control of equipment and collects telemetry, often across distributed sites.",
+      "clue": "Which approach gathers status from distributed equipment and enables supervisory control?"
+    },
+    {
+      "id": "rtos",
+      "objective": "4.1",
+      "topic": "hardening",
+      "abbreviation": "RTOS",
+      "expansion": "Real-Time Operating System",
+      "purpose": "Runs tasks with predictable timing for systems such as embedded controllers.",
+      "clue": "Which system prioritizes predictable task deadlines in a controller?"
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "wireless-protocol-v-model",
+      "answer": "radius",
+      "options": [
+        "radius",
+        "aaa",
+        "wpa"
+      ],
+      "prompt": "Which is the protocol commonly used to carry authentication and accounting messages between enterprise wireless infrastructure and a central service?",
+      "explanation": "RADIUS carries these messages. AAA is the general model, and WPA is the wireless security family."
+    },
+    {
+      "id": "deployment-ownership",
+      "answer": "cope",
+      "options": [
+        "cope",
+        "byod",
+        "cyod"
+      ],
+      "prompt": "Which deployment choice specifically combines corporate ownership with explicitly allowed personal use?",
+      "explanation": "COPE defines that combination. BYOD is personal ownership, while CYOD defines how a device is chosen."
+    },
+    {
+      "id": "wireless-management",
+      "answer": "mdm",
+      "options": [
+        "mdm",
+        "wpa",
+        "hips"
+      ],
+      "prompt": "Which system distributes mobile enrollment and compliance policies across devices?",
+      "explanation": "MDM manages fleet policy. WPA secures wireless access and HIPS protects behavior on one host."
+    },
+    {
+      "id": "industrial-supervision",
+      "answer": "scada",
+      "options": [
+        "scada",
+        "ics",
+        "rtos"
+      ],
+      "prompt": "Which more specific term applies to a system collecting telemetry from remote valves and providing supervisory control?",
+      "explanation": "SCADA describes that particular function. ICS is the broader category, and RTOS describes timing behavior of an operating system."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quarantine-host",
+      "objective": "2.5",
+      "prompt": "An analyst finds one accounting laptop initiating connections outside its normal role and needs evidence from it. Which action best limits spread while supporting investigation?",
+      "explanation": "Targeted isolation limits communication while keeping an approved investigation path. A patch later addresses a defect, and clearing logs loses evidence.",
+      "answers": [
+        "Isolate the laptop with restricted evidence and management access"
+      ],
+      "distractors": [
+        "Leave all connectivity until tomorrow’s patch window",
+        "Remove a shared firewall policy for the accounting VLAN",
+        "Delete its logs and allow it to reconnect"
+      ]
+    },
+    {
+      "id": "tier-boundary",
+      "objective": "2.5",
+      "prompt": "Only the inventory application should reach the database port. Which control limits other zones while retaining the required path?",
+      "explanation": "Segmentation creates an enforceable boundary, and the restrictive rule preserves the required connection.",
+      "answers": [
+        "Enforced segmentation with rules permitting only the application tier"
+      ],
+      "distractors": [
+        "Full disk encryption on the database alone",
+        "Additional network dashboards without traffic enforcement",
+        "Application allowlisting on unrelated workstations"
+      ]
+    },
+    {
+      "id": "allowing-code",
+      "objective": "2.5",
+      "prompt": "A fixed-purpose workstation should run only approved software even when a user downloads another well-known signed program. Which control is the best fit?",
+      "explanation": "An allowlist enforces the specific approval policy. A valid signature from a reputable publisher does not itself authorize execution for that role.",
+      "answers": [
+        "An application allowlist scoped to approved code or publishers"
+      ],
+      "distractors": [
+        "A general requirement that any application be signed",
+        "A network segmentation rule between departments",
+        "A login audit report reviewed monthly"
+      ]
+    },
+    {
+      "id": "old-server",
+      "objective": "2.5",
+      "prompt": "A public service has migrated, but its original host still accepts traffic and has active credentials. What closes this exposure?",
+      "explanation": "Decommissioning removes the operational exposure and checks for surviving access paths and credentials.",
+      "answers": [
+        "Decommission the original service, revoke credentials, and verify remaining routes and dependencies"
+      ],
+      "distractors": [
+        "Disable monitoring for the original host only",
+        "Encrypt a copy of its logs but leave the service active",
+        "Update the documentation without touching deployed access"
+      ]
+    },
+    {
+      "id": "validated-baseline",
+      "objective": "4.1",
+      "prompt": "A hardened server baseline is ready for deployment to a fleet with mixed workloads. What supports reliable rollout?",
+      "explanation": "A representative pilot checks that security settings coexist with required services. Continued monitoring catches later deviation.",
+      "answers": [
+        "Pilot representative systems, record exceptions, then check ongoing drift"
+      ],
+      "distractors": [
+        "Apply to every server and document impact only after disruption",
+        "Set logging to quiet mode before comparing configurations",
+        "Replace the baseline with one employee’s manual setup"
+      ]
+    },
+    {
+      "id": "cloud-minimum",
+      "objective": "4.1",
+      "prompt": "A cloud workload role was copied from an admin template. The workload only writes logs to one bucket. What should the team do?",
+      "explanation": "An exact scoped grant avoids access to unrelated resources and actions. Disk encryption does not narrow authorization.",
+      "answers": [
+        "Replace broad privileges with bucket-scoped log write and verify effective access"
+      ],
+      "distractors": [
+        "Require full device encryption and leave the role unchanged",
+        "Turn off DNS resolution for the administrators",
+        "Keep the admin role and review use once per year"
+      ]
+    },
+    {
+      "id": "control-system",
+      "objective": "4.1",
+      "prompt": "A patch is available for an industrial controller, but an immediate restart would violate process safety requirements. What is the best approach?",
+      "explanation": "Industrial hardening must preserve safe and timely operation. Isolation, restricted access, and monitoring can reduce risk while a validated change is scheduled.",
+      "answers": [
+        "Review with operators, plan a safe test and maintenance window, and restrict exposure in the meantime"
+      ],
+      "distractors": [
+        "Apply the patch immediately without checking plant operations",
+        "Disable all control network security to preserve timing",
+        "Keep the current exposure indefinitely because the controller is embedded"
+      ]
+    },
+    {
+      "id": "wireless-survey",
+      "objective": "4.1",
+      "prompt": "After an office AP installation, coverage complaints come from roaming users despite good signal at desks. Which action produces the most relevant evidence?",
+      "explanation": "Surveying measures real coverage, interference, and transitions. The heat map visualizes where changes are justified.",
+      "answers": [
+        "Run an on-site roaming and interference survey and update the heat map"
+      ],
+      "distractors": [
+        "Only read the vendor’s advertised range",
+        "Increase every AP to maximum power without measurements",
+        "Replace authentication certificates based on the complaints"
+      ]
+    },
+    {
+      "id": "per-user-wireless",
+      "objective": "4.1",
+      "prompt": "A company wants secured Wi-Fi with individually revocable identities and centralized access records. Which design meets those goals?",
+      "explanation": "Enterprise authentication can apply policy per user or device and provide accounting. A shared passphrase does not provide the same identity controls.",
+      "answers": [
+        "WPA3-Enterprise with suitable EAP and a RADIUS service"
+      ],
+      "distractors": [
+        "A single shared passphrase across all users",
+        "An open network with an SSID that is rarely advertised",
+        "Guest Wi-Fi with no individual access decisions"
+      ]
+    },
+    {
+      "id": "ownership-policy",
+      "objective": "4.1",
+      "prompt": "A business buys support phones and allows personal use on the phones under a documented management policy. Which deployment model fits?",
+      "explanation": "Corporate ownership plus approved personal use defines COPE. CYOD concerns selection from approved devices, so a management policy can address both characteristics separately.",
+      "answers": [
+        "COPE"
+      ],
+      "distractors": [
+        "BYOD",
+        "CYOD solely because users have accounts",
+        "An unmanaged guest network"
+      ]
+    },
+    {
+      "id": "cookie-script",
+      "objective": "4.1",
+      "prompt": "A session cookie must remain unavailable to normal client-side JavaScript. Which attribute directly addresses that requirement?",
+      "explanation": "HttpOnly restricts normal script access. Secure concerns protected transport, while SameSite concerns cross-site sending and Path scopes eligible request URLs.",
+      "answers": [
+        "HttpOnly"
+      ],
+      "distractors": [
+        "Secure",
+        "SameSite",
+        "Path"
+      ]
+    },
+    {
+      "id": "review-before-run",
+      "objective": "4.1",
+      "prompt": "A developer needs to review a proposed change for unsafe input handling before executing the application. Which technique fits?",
+      "explanation": "Static analysis inspects source or artifacts without execution. Sandboxing and monitoring apply at runtime, and signing establishes provenance and integrity.",
+      "answers": [
+        "Static code analysis"
+      ],
+      "distractors": [
+        "Runtime application monitoring",
+        "Sandboxing of a running copy",
+        "Code signing alone"
+      ]
+    }
+  ],
+  "sources": []
+}

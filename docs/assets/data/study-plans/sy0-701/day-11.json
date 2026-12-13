@@ -1,0 +1,669 @@
+{
+  "minutes": {
+    "reading": 25,
+    "cards": 20,
+    "acronyms": 15,
+    "quiz": 20,
+    "application": 5
+  },
+  "review": [
+    {
+      "objective": "4.8",
+      "title": "Match the response action to the situation",
+      "text": "Use the incident response plan to coordinate roles, escalation, evidence preservation, and business continuity. Detection identifies activity worth investigating. Analysis checks scope, confidence, impact, and urgency. For a confirmed or high-confidence threat, containment limits harm while preserving investigation options. Eradication removes the cause and affected persistence where confirmed. Recovery restores trusted service and verifies normal operation. Lessons learned produces owned changes to controls, process, and training. Responders may revisit analysis as evidence arrives, or contain an urgent threat while analysis continues.",
+      "table": {
+        "caption": "Recognize the primary purpose of an action",
+        "headers": [
+          "Phase",
+          "Example",
+          "Decision clue"
+        ],
+        "rows": [
+          [
+            "Preparation",
+            "Assign roles, supply trusted contacts, and exercise the plan",
+            "Before events occur, make roles and resources available."
+          ],
+          [
+            "Detection",
+            "Identify an alert associated with unusual service behavior",
+            "Something needs examination."
+          ],
+          [
+            "Analysis",
+            "Correlate identity, endpoint, and network events",
+            "Establish what happened and what scope is supported."
+          ],
+          [
+            "Containment",
+            "Isolate an affected host or revoke an active session",
+            "Limit present spread or harm."
+          ],
+          [
+            "Eradication",
+            "Remove confirmed malicious persistence and remediate the exploited weakness",
+            "Address causes and footholds."
+          ],
+          [
+            "Recovery",
+            "Restore verified data or service and watch for recurrence",
+            "Return a trusted capability to use."
+          ],
+          [
+            "Lessons learned",
+            "Revise alert coverage and assign owners to follow-up actions",
+            "Improve the next response."
+          ]
+        ]
+      }
+    },
+    {
+      "objective": "4.8",
+      "title": "Practice the response and investigate root causes",
+      "text": "Training teaches responders how to act and whom to contact. A tabletop tests decisions and coordination through discussion. A simulation adds realistic events in a controlled exercise and can test workflows and tools. Root cause analysis looks for the direct cause and contributing conditions behind an incident, such as an approved exception that never expired. Threat hunting starts with a hypothesis and searches for hidden activity even when there is no current alert. A supported hunt finding can trigger incident response. Document both evidence and remaining uncertainties."
+    },
+    {
+      "objective": "4.8",
+      "title": "Preserve evidence and make its handling traceable",
+      "text": "Follow the incident plan and authorized directions for evidence collection. A legal hold suspends scheduled deletion for identified material while the hold applies. Preservation protects originals and relevant volatile artifacts from loss or alteration, and may need to occur alongside containment. Acquisition collects a documented forensic image or other appropriate copy of the material within scope. An ordinary file copy or backup may omit metadata, volatile data, or other required artifacts. Use an appropriate method to protect the source. Record identifiers, collection method, relevant timestamps, and integrity checks such as hashes when suitable. Chain of custody records each transfer, custodian, time, and purpose. A matching hash can support integrity and does not establish who handled the evidence. E-discovery identifies, preserves, collects, reviews, and produces relevant electronic information with authorized legal direction. Reports explain findings, methods, limits, and the chain of custody."
+    },
+    {
+      "objective": "4.9",
+      "title": "Choose the source that can support the claim",
+      "text": "Start with a narrow question and select independent evidence. Firewall logs show policy decisions and flow fields. Application logs show user actions or transactions as seen by the service. Endpoint logs show process, file, and device activity, while OS security logs show sign-ins, privilege events, and system audit activity. IDS and IPS events show what a detection rule identified and may indicate the action taken. Network logs show records such as name resolution, address assignment, or traffic summaries. Metadata supplies context such as identifiers, timestamps, and file attributes. A vulnerability scan supports exposure assessment. An automated report or dashboard summarizes signals and may omit context. A packet capture records traffic visible at a capture point. Encryption and capture scope limit what it can show."
+    },
+    {
+      "objective": "4.9",
+      "title": "Correlate timestamps, identities, and observations",
+      "text": "These synthetic records use coordinated timestamps. The firewall shows a permitted connection and byte count. The endpoint record associates a process with an export, and the application event reports what the account did. To verify scope or whether the transfer contained those records, check approved job schedules, identity and device mappings, and the destination’s application records. Similar timing and usernames warrant investigation and do not prove intent. Normalize source time zones and clock drift before ordering events, and account for missing or delayed logs.",
+      "table": {
+        "caption": "Synthetic investigation records",
+        "headers": [
+          "Time (UTC)",
+          "Source",
+          "Observed event"
+        ],
+        "rows": [
+          [
+            "09:14:02",
+            "Application",
+            "user=report-svc action=export dataset=inventory result=success"
+          ],
+          [
+            "09:14:07",
+            "Endpoint",
+            "host=WS-23 user=report-svc process=report-worker file=inventory.csv"
+          ],
+          [
+            "09:14:09",
+            "Network DNS",
+            "host=WS-23 query=archive.example result=192.0.2.40"
+          ],
+          [
+            "09:14:12",
+            "Firewall",
+            "host=WS-23 dst=192.0.2.40 decision=allow bytes_out=28000"
+          ]
+        ]
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "prepare-owners",
+      "objective": "4.8",
+      "topic": "incident-response",
+      "type": "term",
+      "prompt": "What does incident response preparation establish before an incident?",
+      "answer": "Roles, contacts, playbooks, tooling, evidence procedures, and practiced escalation paths."
+    },
+    {
+      "id": "detect-v-analysis",
+      "objective": "4.8",
+      "topic": "incident-response",
+      "type": "comparison",
+      "prompt": "What separates detection from incident analysis?",
+      "answer": "Detection surfaces suspicious activity. Analysis validates the evidence and establishes scope, impact, and priority."
+    },
+    {
+      "id": "contain-v-eradicate",
+      "objective": "4.8",
+      "topic": "incident-response",
+      "type": "comparison",
+      "prompt": "How does containment differ from eradication?",
+      "answer": "Containment limits current harm or spread. Eradication removes confirmed malicious components and the relevant cause."
+    },
+    {
+      "id": "eradicate-v-recover",
+      "objective": "4.8",
+      "topic": "incident-response",
+      "type": "comparison",
+      "prompt": "How does eradication differ from recovery?",
+      "answer": "Eradication removes the threat and cause. Recovery verifies and restores trusted operations."
+    },
+    {
+      "id": "recover-v-retro",
+      "objective": "4.8",
+      "topic": "incident-response",
+      "type": "comparison",
+      "prompt": "What does lessons learned accomplish after a recovered service returns to use?",
+      "answer": "Review response effectiveness and assign improvements with ownership and follow-up."
+    },
+    {
+      "id": "contain-overlap",
+      "objective": "4.8",
+      "topic": "incident-response",
+      "type": "scenario",
+      "prompt": "An affected host is actively threatening service availability while its exact role in the incident is still being investigated. What can responders do?",
+      "answer": "Apply an approved containment action while analysis and evidence preservation continue."
+    },
+    {
+      "id": "detect-trigger",
+      "objective": "4.8",
+      "topic": "incident-response",
+      "type": "scenario",
+      "prompt": "A monitoring rule alerts on activity requiring investigation, but the alert has not been validated. Which phase does that signal represent?",
+      "answer": "Detection. Analysis determines whether there is an incident and its scope."
+    },
+    {
+      "id": "safe-service-return",
+      "objective": "4.8",
+      "topic": "incident-response",
+      "type": "scenario",
+      "prompt": "A compromised service was rebuilt and its vulnerability fixed. What should responders do before returning it to regular use?",
+      "answer": "Verify controls and service behavior using trusted data and monitor for recurrence during recovery."
+    },
+    {
+      "id": "tabletop-v-sim",
+      "objective": "4.8",
+      "topic": "incident-response",
+      "type": "comparison",
+      "prompt": "How does a tabletop differ from a technical simulation?",
+      "answer": "A tabletop discusses decisions and coordination. A simulation exercises realistic actions with controlled events and potentially tools."
+    },
+    {
+      "id": "train-v-test",
+      "objective": "4.8",
+      "topic": "incident-response",
+      "type": "comparison",
+      "prompt": "How does responder training differ from testing a response plan?",
+      "answer": "Training builds individual and team skills. Testing exposes how well the plan, staffing, and tools work under an exercise."
+    },
+    {
+      "id": "hunt-v-response",
+      "objective": "4.8",
+      "topic": "incident-response",
+      "type": "comparison",
+      "prompt": "What distinguishes hunting from responding to a known incident?",
+      "answer": "Hunting proactively seeks hidden activity from a hypothesis. Incident response handles suspected or confirmed incidents."
+    },
+    {
+      "id": "root-cause-v-symptom",
+      "objective": "4.8",
+      "topic": "incident-response",
+      "type": "scenario",
+      "prompt": "After a breach is contained, analysts find a temporary grant was never removed. What activity investigates why that control failed?",
+      "answer": "Root cause analysis. Identify the direct cause and any contributing lifecycle or process failures."
+    },
+    {
+      "id": "custody-record",
+      "objective": "4.8",
+      "topic": "digital-evidence",
+      "type": "definition",
+      "prompt": "What documents who received or held evidence, when it changed hands, and for what purpose?",
+      "answer": "Chain of custody."
+    },
+    {
+      "id": "legal-hold-retention",
+      "objective": "4.8",
+      "topic": "digital-evidence",
+      "type": "scenario",
+      "prompt": "A scheduled cleanup would delete case-related records covered by an approved legal hold. What should the custodian do?",
+      "answer": "Suspend deletion of the identified records under the hold and record preservation actions."
+    },
+    {
+      "id": "preserve-v-acquire",
+      "objective": "4.8",
+      "topic": "digital-evidence",
+      "type": "comparison",
+      "prompt": "What is the difference between preserving evidence and acquiring it?",
+      "answer": "Preservation protects the evidence from loss or alteration. Acquisition collects and documents an appropriate evidentiary copy or artifact."
+    },
+    {
+      "id": "forensics-v-copy",
+      "objective": "4.8",
+      "topic": "digital-evidence",
+      "type": "comparison",
+      "prompt": "Why might an ordinary file copy be insufficient for forensic acquisition?",
+      "answer": "It may omit metadata, volatile data, or other relevant artifacts. A forensic acquisition follows a documented scope and integrity procedure."
+    },
+    {
+      "id": "evidence-hash",
+      "objective": "4.8",
+      "topic": "digital-evidence",
+      "type": "scenario",
+      "prompt": "An examiner creates a verified copy of a storage image and records its digest. What does comparing that digest later help establish?",
+      "answer": "Whether the copy has remained unchanged relative to the recorded state, assuming the integrity check is appropriate."
+    },
+    {
+      "id": "custody-v-integrity",
+      "objective": "4.8",
+      "topic": "digital-evidence",
+      "type": "comparison",
+      "prompt": "Can a matching hash replace the chain-of-custody record?",
+      "answer": "No. A hash supports integrity, while chain of custody tracks handling and accountability."
+    },
+    {
+      "id": "court-electronic",
+      "objective": "4.8",
+      "topic": "digital-evidence",
+      "type": "definition",
+      "prompt": "What term describes identifying, preserving, and preparing relevant electronically stored information for a legal matter?",
+      "answer": "Electronic discovery, or e-discovery."
+    },
+    {
+      "id": "evidence-report",
+      "objective": "4.8",
+      "topic": "digital-evidence",
+      "type": "term",
+      "prompt": "What should a forensic report document beyond its conclusions?",
+      "answer": "Evidence, acquisition and analysis methods, relevant times, integrity checks, and limitations."
+    },
+    {
+      "id": "firewall-allow-clue",
+      "objective": "4.9",
+      "topic": "investigation-sources",
+      "type": "scenario",
+      "prompt": "A firewall shows an allowed connection and 28,000 bytes sent. What does the record establish about the exact content?",
+      "answer": "It reports allowed traffic and volume. It does not establish which file or records were sent."
+    },
+    {
+      "id": "application-operation",
+      "objective": "4.9",
+      "topic": "investigation-sources",
+      "type": "definition",
+      "prompt": "Which log source is best for verifying whether an application recorded a successful invoice export?",
+      "answer": "The application’s transactions or audit logs."
+    },
+    {
+      "id": "endpoint-parentage",
+      "objective": "4.9",
+      "topic": "investigation-sources",
+      "type": "scenario",
+      "prompt": "A workstation’s process created an unexpected file. What source helps identify the process and its parent?",
+      "answer": "Endpoint process and file telemetry."
+    },
+    {
+      "id": "security-audit-account",
+      "objective": "4.9",
+      "topic": "investigation-sources",
+      "type": "scenario",
+      "prompt": "An analyst needs to confirm that an operating system recorded an administrator group membership change. Which data source fits?",
+      "answer": "OS security or audit logs recording account and privilege changes."
+    },
+    {
+      "id": "ids-alert-action",
+      "objective": "4.9",
+      "topic": "investigation-sources",
+      "type": "scenario",
+      "prompt": "A network detection record reports a matching signature. What does the analyst need to determine whether traffic was blocked?",
+      "answer": "Check the sensor role and recorded action, then corroborate with network or downstream evidence."
+    },
+    {
+      "id": "dns-v-session",
+      "objective": "4.9",
+      "topic": "investigation-sources",
+      "type": "comparison",
+      "prompt": "What can a DNS query record establish compared with a completed connection?",
+      "answer": "It records a lookup or answer. A firewall or flow record can support whether a connection occurred."
+    },
+    {
+      "id": "metadata-artifact",
+      "objective": "4.9",
+      "topic": "investigation-sources",
+      "type": "term",
+      "prompt": "How can file or message metadata help an investigation?",
+      "answer": "Metadata can connect events using identifiers, associated accounts, times, and file attributes. Validate the source and time basis."
+    },
+    {
+      "id": "scan-context",
+      "objective": "4.9",
+      "topic": "investigation-sources",
+      "type": "scenario",
+      "prompt": "A dashboard shows an affected server with an unpatched service. Can this prove the service was exploited?",
+      "answer": "No. Confirm the scan and combine it with relevant endpoint, application, or network activity."
+    },
+    {
+      "id": "dashboard-report",
+      "objective": "4.9",
+      "topic": "investigation-sources",
+      "type": "comparison",
+      "prompt": "How do automated reports or dashboards complement raw records?",
+      "answer": "They summarize activity and point to leads. Use original records for authoritative event detail, timing, and context."
+    },
+    {
+      "id": "packet-visibility",
+      "objective": "4.9",
+      "topic": "investigation-sources",
+      "type": "scenario",
+      "prompt": "A PCAP shows a TLS connection from a workstation. What can and cannot be concluded from an ordinary encrypted capture?",
+      "answer": "It can show observable endpoints and transport behavior. It cannot normally reveal the encrypted application content."
+    },
+    {
+      "id": "normalized-timeline",
+      "objective": "4.9",
+      "topic": "investigation-sources",
+      "type": "scenario",
+      "prompt": "Endpoint times are local and firewall times are UTC. What should be done before reconstructing the order?",
+      "answer": "Normalize time zones and check clock offsets so the records can be compared reliably."
+    },
+    {
+      "id": "identity-device-link",
+      "objective": "4.9",
+      "topic": "investigation-sources",
+      "type": "scenario",
+      "prompt": "One alert identifies a user and the other supplies a workstation address. What helps link them accurately?",
+      "answer": "Correlate identity, session, host or address-assignment records, and timestamps."
+    },
+    {
+      "id": "linkage-limit",
+      "objective": "4.9",
+      "topic": "investigation-sources",
+      "type": "scenario",
+      "prompt": "An approved account exported records at the same time as an outward connection occurred. What additional evidence supports whether the records actually left?",
+      "answer": "Correlate application export identifiers, file or endpoint activity, and destination or transfer logs that identify the payload or transaction."
+    }
+  ],
+  "acronyms": [
+    {
+      "id": "ir",
+      "objective": "4.8",
+      "topic": "incident-response",
+      "abbreviation": "IR",
+      "expansion": "Incident Response",
+      "purpose": "Coordinates actions to investigate, limit, remediate, and recover from security incidents.",
+      "clue": "Which activity coordinates the handling of suspected or confirmed security incidents?",
+      "context": "in security operations"
+    },
+    {
+      "id": "irp",
+      "objective": "4.8",
+      "topic": "incident-response",
+      "abbreviation": "IRP",
+      "expansion": "Incident Response Plan",
+      "purpose": "Sets roles, procedures, communications, and decisions for responding to incidents.",
+      "clue": "Which document establishes incident response roles, contacts, and procedures before an incident?"
+    },
+    {
+      "id": "rca",
+      "objective": "4.8",
+      "topic": "incident-response",
+      "abbreviation": "RCA",
+      "expansion": "Root Cause Analysis",
+      "purpose": "Identifies the underlying cause and contributing conditions after a fault or incident. RCA is supplemental shorthand for the objective’s named activity.",
+      "clue": "Which analysis seeks to explain why an incident occurred and which contributing controls failed?"
+    },
+    {
+      "id": "ttp",
+      "objective": "4.8",
+      "topic": "incident-response",
+      "abbreviation": "TTP",
+      "expansion": "Tactics, Techniques, and Procedures",
+      "purpose": "Describes adversary objectives, methods, and characteristic patterns of behavior.",
+      "clue": "Which shorthand refers to an adversary’s goals, methods, and observed ways of carrying them out?"
+    },
+    {
+      "id": "esi",
+      "objective": "4.8",
+      "topic": "digital-evidence",
+      "abbreviation": "ESI",
+      "expansion": "Electronically Stored Information",
+      "purpose": "Describes electronic records within an e-discovery scope. ESI is supplemental terminology.",
+      "clue": "What term describes material such as electronic messages and files within an e-discovery scope?"
+    },
+    {
+      "id": "pcap",
+      "objective": "4.9",
+      "topic": "investigation-sources",
+      "abbreviation": "PCAP",
+      "expansion": "Packet Capture",
+      "purpose": "Records packets visible at a capture point for traffic analysis.",
+      "clue": "Which record preserves observed network packets rather than aggregating only flow summaries?"
+    },
+    {
+      "id": "utc",
+      "objective": "4.9",
+      "topic": "investigation-sources",
+      "abbreviation": "UTC",
+      "expansion": "Coordinated Universal Time",
+      "purpose": "Supplies a common time reference for correlating records from systems in different time zones.",
+      "clue": "Which common time reference helps compare events logged in different geographical time zones?"
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "response-v-document",
+      "answer": "irp",
+      "options": [
+        "irp",
+        "ir",
+        "rca"
+      ],
+      "prompt": "Which term identifies the approved document specifying contacts and response procedures?",
+      "explanation": "An IRP is the plan. IR is the coordinated response activity, and RCA investigates underlying causes."
+    },
+    {
+      "id": "cause-v-containment",
+      "answer": "rca",
+      "options": [
+        "rca",
+        "irp",
+        "ttp"
+      ],
+      "prompt": "Which activity traces an incident to a privilege that was never revoked and determines why that happened?",
+      "explanation": "RCA finds causes and contributing conditions. An IRP guides response, and TTPs describe observed methods and behavior."
+    },
+    {
+      "id": "packet-v-detection-source",
+      "answer": "pcap",
+      "options": [
+        "pcap",
+        "ids",
+        "siem"
+      ],
+      "prompt": "Which abbreviated evidence type stores the packets actually observed at a network interface rather than only an alert or correlated log?",
+      "explanation": "A PCAP stores recorded packets. An IDS reports detection, and a SIEM correlates event records."
+    },
+    {
+      "id": "behavior-v-clue",
+      "answer": "ttp",
+      "options": [
+        "ttp",
+        "ioc",
+        "cve"
+      ],
+      "prompt": "Which shorthand groups a threat actor’s goals, techniques, and characteristic behavior?",
+      "explanation": "TTPs describe actor behavior. An IOC is an observable clue, while a CVE record identifies a disclosed vulnerability."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "alarm-v-evidence",
+      "objective": "4.8",
+      "prompt": "An automated alert reports a suspicious sign-in. What should the team do to determine scope and confidence before declaring compromise when no urgent containment is required?",
+      "explanation": "Analysis evaluates what the alert means and whether related evidence establishes an incident or a benign explanation.",
+      "answers": [
+        "Analyze identity, endpoint, and network records for corroborating activity"
+      ],
+      "distractors": [
+        "Skip evidence review and restore the application",
+        "Declare all hosts in the building compromised",
+        "Move directly to a lessons-learned meeting"
+      ]
+    },
+    {
+      "id": "contain-isolate",
+      "objective": "4.8",
+      "prompt": "Endpoint and network evidence shows a system is actively spreading harmful activity. Under the response plan, what immediate action best limits the spread?",
+      "explanation": "Isolation is containment. Acquisition or further analysis can proceed under the response plan while spread is limited.",
+      "answers": [
+        "Isolate the affected system and preserve evidence through approved paths"
+      ],
+      "distractors": [
+        "Start routine monitoring without limiting its connections",
+        "Restore production data onto the same unverified system immediately",
+        "Close the case after identifying the malicious application"
+      ]
+    },
+    {
+      "id": "remove-persistence",
+      "objective": "4.8",
+      "prompt": "A host has been isolated. Responders identify the malicious startup entry and the underlying configuration weakness. Which phase removes both?",
+      "explanation": "Eradication removes malicious footholds and addresses the relevant cause. Recovery verifies and restores trusted service afterward.",
+      "answers": [
+        "Eradication"
+      ],
+      "distractors": [
+        "Detection",
+        "Recovery",
+        "Lessons learned"
+      ]
+    },
+    {
+      "id": "role-rehearsal",
+      "objective": "4.8",
+      "prompt": "A coordinator wants teams to discuss who contacts customers and who can approve shutting down a service. No switches or servers will be changed. What exercise fits?",
+      "explanation": "A tabletop rehearses decisions and roles. Technical tests can validate tools and procedures separately.",
+      "answers": [
+        "A tabletop exercise"
+      ],
+      "distractors": [
+        "A live failover to secondary systems",
+        "A packet capture acquisition",
+        "An automated vulnerability scan"
+      ]
+    },
+    {
+      "id": "hold-maintenance",
+      "objective": "4.8",
+      "prompt": "Logs subject to an approved legal hold are due to be deleted by a lifecycle job. What does the custodian do?",
+      "explanation": "The identified material must remain preserved while the hold is active. An aggregate report does not substitute for the held records.",
+      "answers": [
+        "Suspend the relevant scheduled deletion and confirm retained records are protected"
+      ],
+      "distractors": [
+        "Allow deletion and attach the next month’s report instead",
+        "Transfer the records without documenting custody",
+        "Purge unrelated and related logs together so retention remains consistent"
+      ]
+    },
+    {
+      "id": "forensic-transfer",
+      "objective": "4.8",
+      "prompt": "A verified evidence image moves from the first responder to the examiner. What record captures the transfer and each person’s accountability?",
+      "explanation": "Chain of custody records transfer details. A digest helps establish integrity of the image, rather than who held it.",
+      "answers": [
+        "Chain of custody"
+      ],
+      "distractors": [
+        "A vulnerability severity score",
+        "A retention policy without a record of the transaction",
+        "An application latency dashboard"
+      ]
+    },
+    {
+      "id": "timeline-first",
+      "objective": "4.9",
+      "prompt": "A firewall event is timestamped 14:03 UTC. An endpoint event shows 09:02 local time and its system is five hours behind UTC. The clocks are synchronized. Which event came first?",
+      "explanation": "Convert endpoint time to the firewall’s reference. The first record is one minute earlier when the clocks are aligned.",
+      "answers": [
+        "The endpoint event at 14:02 UTC"
+      ],
+      "distractors": [
+        "The firewall event at 14:03 UTC",
+        "They occurred at exactly the same time",
+        "The order cannot be inferred even with the stated offset"
+      ]
+    },
+    {
+      "id": "unverified-egress",
+      "objective": "4.9",
+      "prompt": "At 16:10 an application logs export=success for user svc-report. At 16:11 a firewall records bytes_out for the same host. Which conclusion is supported?",
+      "explanation": "Each source supports a different observation. Timing is a lead, and transfer or destination evidence is needed to link the payload.",
+      "answers": [
+        "An export and an outbound flow were recorded, and further evidence is needed to link their contents"
+      ],
+      "distractors": [
+        "The firewall proves that the entire exported dataset was sent",
+        "The user must have stolen the record because an export succeeded",
+        "The export never happened because the firewall log lacks the dataset name"
+      ]
+    },
+    {
+      "id": "privileged-change-source",
+      "objective": "4.9",
+      "prompt": "An analyst must determine which identity added a new member to a local administrators group. Which data should be checked first?",
+      "explanation": "OS security events can record both the initiating identity and the privilege change. The other sources lack direct evidence of the local group operation.",
+      "answers": [
+        "OS security audit events for group membership changes"
+      ],
+      "distractors": [
+        "DNS records for recently queried domains",
+        "A vulnerability dashboard for patch compliance",
+        "A packet capture of encrypted web traffic"
+      ]
+    },
+    {
+      "id": "linked-endpoint",
+      "objective": "4.9",
+      "prompt": "A firewall marks traffic as allowed to a destination and a laptop reportedly initiated it. What evidence most directly ties the laptop connection to a specific process?",
+      "explanation": "Process-aware endpoint telemetry records the initiating process for the connection. Other network evidence can corroborate destination and timing.",
+      "answers": [
+        "Endpoint network telemetry that records the process and connection"
+      ],
+      "distractors": [
+        "A DNS query from an unrelated system",
+        "A summary of how many firewall alerts fired that week",
+        "A scan showing the laptop has a network adapter"
+      ]
+    },
+    {
+      "id": "ids-action",
+      "objective": "4.9",
+      "prompt": "An IDS report shows a matching signature on mirrored traffic. What is supported by that record alone?",
+      "explanation": "A passive detection record indicates a match at the observation point. It does not independently establish blocking, delivery, or system impact.",
+      "answers": [
+        "The detector observed traffic that matched its rule"
+      ],
+      "distractors": [
+        "The traffic was automatically blocked by the sensor",
+        "The user’s host was confirmed compromised",
+        "The destination received the complete request"
+      ]
+    },
+    {
+      "id": "packet-capture-claim",
+      "objective": "4.9",
+      "prompt": "A packet capture shows a workstation established a TLS connection and transferred bytes to a known service. What should an analyst consult to confirm the specific user action reported by that service?",
+      "explanation": "Application logs can supply authenticated actions and transaction details that an ordinary encrypted capture does not show.",
+      "answers": [
+        "The application’s audit or transaction logs with corresponding identifiers and time"
+      ],
+      "distractors": [
+        "A vulnerability scan conducted before the connection",
+        "The destination port number alone",
+        "An unrelated switch’s hardware health trap"
+      ]
+    }
+  ],
+  "sources": [
+    [
+      "NIST incident response recommendations",
+      "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+    ],
+    [
+      "NIST guide to integrating forensic techniques into incident response",
+      "https://csrc.nist.gov/pubs/sp/800/86/final"
+    ]
+  ]
+}

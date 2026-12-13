@@ -1,0 +1,667 @@
+{
+  "minutes": {
+    "reading": 25,
+    "cards": 25,
+    "acronyms": 15,
+    "quiz": 20,
+    "application": 5
+  },
+  "review": [
+    {
+      "objective": "4.3",
+      "title": "Choose a source that can answer the identification question",
+      "text": "A vulnerability scan flags known weaknesses or configuration issues. Credentialed scans can inspect local patch and configuration evidence. External scans show what the scanner can reach. Assess coverage and permissions before comparing results. An authorized penetration test evaluates whether weaknesses have practical security impact within an agreed scope. A system or process audit evaluates evidence against requirements. A disclosure program provides a reporting path, and a bug bounty may pay for qualifying reports under its rules.",
+      "table": {
+        "caption": "Application assessment methods",
+        "headers": [
+          "Method",
+          "Evidence available"
+        ],
+        "rows": [
+          [
+            "Static analysis",
+            "Source or artifacts without running the application. SAST is supplemental shorthand."
+          ],
+          [
+            "Dynamic analysis",
+            "The running application’s responses under a controlled test. DAST is supplemental shorthand."
+          ],
+          [
+            "Package monitoring",
+            "Libraries and dependencies with affected versions or unsupported releases. Verify what is deployed."
+          ]
+        ]
+      }
+    },
+    {
+      "objective": "4.3",
+      "title": "Use intelligence to investigate findings",
+      "text": "Open-source intelligence (OSINT) draws from public sources. Proprietary or third-party feeds may add curated observations and analyst context. An information-sharing organization gathers peer observations across its sector. An Information Sharing and Analysis Center (ISAC) is one example. Reports about dark web activity can signal credential exposure or data theft. Treat such reports as leads and corroborate them against authorized observations. Check indicators for source, confidence, freshness, and relevance. A public vulnerability record describes a weakness. A local indicator may describe activity connected to compromise."
+    },
+    {
+      "objective": "4.3",
+      "title": "Validate and prioritize using local impact",
+      "text": "A false positive reports a weakness that is absent, such as a version-based result when a fix was backported. A false negative misses a real weakness, for example because the scan lacked permissions. Confirm findings with authoritative version and configuration evidence, coverage, and a suitable second check. A CVE ID identifies a disclosed vulnerability. CVSS describes technical severity and can incorporate threat and environmental metrics depending on the score. Classify findings by weakness, affected layer, or remediation path. Consider business criticality, reachability, required privileges, security controls, industry obligations, and observed exploitation. In quantitative risk analysis an exposure factor estimates the fraction of value lost in an event. For triage, also check how much of the deployment is actually exposed. Use risk tolerance and operational impact to set priority."
+    },
+    {
+      "objective": "4.3",
+      "title": "Track the response through verification",
+      "text": "Assign an owner and deadline. Patch when feasible and confirm the fix took effect. Segmentation or a compensating control can reduce exposure while a patch is pending. Insurance may transfer some financial risk while the technical exposure remains. An exception can authorize a time-bound deviation. An exemption can document why a requirement does not apply within an approved scope. Follow organizational policy and record the affected assets, rationale, owner, controls, and review conditions. Rescan to compare results. Verify settings and access and audit adherence to the approved action. Report disposition, evidence, remaining exposure, and overdue work to the appropriate audience."
+    },
+    {
+      "objective": "4.4",
+      "title": "Monitor systems, applications, and infrastructure",
+      "text": "System signals include sign-ins, CPU, processes, and agent health. Application signals include transaction failures, security events, and response times. Infrastructure signals include link state, network flows, and reachability. Build a baseline from expected workloads and scheduled changes. Aggregate logs with consistent timestamps and identifiers, scan applicable assets, alert on meaningful deviations, report findings, and archive records under retention and access policies. Validate an alert against the source and context before deciding a response. Quarantine a file or host when warranted under policy, then verify the control worked. Tune noisy rules narrowly and retest with representative events."
+    },
+    {
+      "objective": "4.4",
+      "title": "Match the monitoring tool to the evidence needed",
+      "text": "A SIEM aggregates and correlates security events. SOAR, introduced with automation on Day 10, coordinates response actions and workflows. An agent can observe local detail and may consume endpoint resources. Agentless monitoring uses infrastructure protocols or connectors and depends on connectivity and service permissions. Choose the source with the needed evidence and validate coverage rather than assuming either method sees every event.",
+      "table": {
+        "caption": "Monitoring tool roles",
+        "headers": [
+          "Tool",
+          "Evidence or function"
+        ],
+        "rows": [
+          [
+            "SCAP",
+            "Machine-readable specifications used in configuration and vulnerability assessment."
+          ],
+          [
+            "Security benchmark",
+            "A recommended configuration or assessment criterion to tailor and approve as a baseline."
+          ],
+          [
+            "SNMP trap",
+            "An unsolicited notification from a managed device, such as a link going down."
+          ],
+          [
+            "NetFlow",
+            "Flow summaries such as addresses, ports, timestamps, and byte counts. Useful for patterns."
+          ],
+          [
+            "Vulnerability scanner",
+            "Known vulnerability and configuration findings that need confirmation and coverage checks."
+          ],
+          [
+            "Antivirus",
+            "Malware-related alerts or recorded quarantine actions. Verify what was blocked."
+          ],
+          [
+            "DLP",
+            "Sensitive data movement and enforcement events based on content, labels, and context."
+          ]
+        ]
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "scan-scope-view",
+      "objective": "4.3",
+      "topic": "vulnerability-management",
+      "type": "comparison",
+      "prompt": "What evidence can a credentialed scan obtain that an external scan may miss?",
+      "answer": "Local software, patch, and configuration evidence that is not visible from reachable network services."
+    },
+    {
+      "id": "scan-v-pentest",
+      "objective": "4.3",
+      "topic": "vulnerability-management",
+      "type": "comparison",
+      "prompt": "How does a vulnerability scan differ from an authorized penetration test?",
+      "answer": "A scan broadly flags possible weaknesses. A scoped penetration test assesses the practical security impact of weaknesses."
+    },
+    {
+      "id": "static-v-dynamic",
+      "objective": "4.3",
+      "topic": "vulnerability-management",
+      "type": "comparison",
+      "prompt": "When would static analysis be preferable if the application cannot be started?",
+      "answer": "When examining source or artifacts without execution. Dynamic analysis requires a running application."
+    },
+    {
+      "id": "package-exposure",
+      "objective": "4.3",
+      "topic": "vulnerability-management",
+      "type": "scenario",
+      "prompt": "A dependency feed reports a weakened library. What evidence helps determine local exposure?",
+      "answer": "Match the affected version and configuration to deployed packages and identify the workload and its reachability."
+    },
+    {
+      "id": "sector-intelligence",
+      "objective": "4.3",
+      "topic": "vulnerability-management",
+      "type": "scenario",
+      "prompt": "A group shares sector-specific indicators and controls with comparable organizations. Which type of source is this?",
+      "answer": "An information-sharing organization such as an ISAC."
+    },
+    {
+      "id": "intelligence-sources",
+      "objective": "4.3",
+      "topic": "vulnerability-management",
+      "type": "comparison",
+      "prompt": "How does public intelligence differ from a proprietary feed?",
+      "answer": "Public intelligence uses openly available sources. A proprietary provider may add licensed collection, analysis, and context."
+    },
+    {
+      "id": "dark-web-corroborate",
+      "objective": "4.3",
+      "topic": "vulnerability-management",
+      "type": "scenario",
+      "prompt": "A third-party report claims employee access is being sold. What should analysts do before declaring compromise?",
+      "answer": "Check the report’s date, confidence, and scope against identity, device, and activity evidence."
+    },
+    {
+      "id": "disclosure-v-bounty",
+      "objective": "4.3",
+      "topic": "vulnerability-management",
+      "type": "comparison",
+      "prompt": "What does a bug bounty add to an authorized disclosure program?",
+      "answer": "A defined incentive or reward for accepted reports under the program’s conditions."
+    },
+    {
+      "id": "audit-evidence",
+      "objective": "4.3",
+      "topic": "vulnerability-management",
+      "type": "definition",
+      "prompt": "Which assessment checks whether a system or process meets established requirements using records or observations?",
+      "answer": "A system or process audit."
+    },
+    {
+      "id": "backport-finding",
+      "objective": "4.3",
+      "topic": "vulnerability-management",
+      "type": "scenario",
+      "prompt": "A scanner flags an old version, but the vendor and package records confirm the fix was backported. What does the result represent?",
+      "answer": "A false positive if the fix applies to the affected component and configuration."
+    },
+    {
+      "id": "blind-scan-spot",
+      "objective": "4.3",
+      "topic": "vulnerability-management",
+      "type": "scenario",
+      "prompt": "A vulnerable plugin goes undetected because the credentialed scan lacked permission to see installed packages. What type of error occurred?",
+      "answer": "A false negative. A real weakness was missed because scan coverage was incomplete."
+    },
+    {
+      "id": "cve-v-cvss",
+      "objective": "4.3",
+      "topic": "vulnerability-management",
+      "type": "comparison",
+      "prompt": "What separates a CVE identifier from a CVSS score?",
+      "answer": "A CVE ID names the disclosed vulnerability. CVSS describes technical severity using defined metrics."
+    },
+    {
+      "id": "finding-classification",
+      "objective": "4.3",
+      "topic": "vulnerability-management",
+      "type": "term",
+      "prompt": "Why classify vulnerability findings by affected layer or weakness?",
+      "answer": "Classification groups similar issues and can reveal a common remediation, owner, or repeated configuration problem."
+    },
+    {
+      "id": "severity-v-impact",
+      "objective": "4.3",
+      "topic": "vulnerability-management",
+      "type": "scenario",
+      "prompt": "A medium-scored internet-facing issue affects a critical service, while a high-scored issue affects a restricted lab. Which factors inform priority?",
+      "answer": "Consider reachability, business impact, signs of exploitation, existing controls, and risk tolerance in addition to severity."
+    },
+    {
+      "id": "vulnerability-insurance",
+      "objective": "4.3",
+      "topic": "vulnerability-management",
+      "type": "term",
+      "prompt": "What changes when insurance covers certain costs of a vulnerability-related incident?",
+      "answer": "Some financial risk is transferred. The vulnerable system still requires appropriate controls."
+    },
+    {
+      "id": "approved-exception",
+      "objective": "4.3",
+      "topic": "vulnerability-management",
+      "type": "scenario",
+      "prompt": "A patch would disrupt essential equipment. How should an approved delay be tracked?",
+      "answer": "Record the affected assets, owner, mitigation, approval, residual risk, and the review or expiration date."
+    },
+    {
+      "id": "rescan-v-verify",
+      "objective": "4.3",
+      "topic": "vulnerability-management",
+      "type": "comparison",
+      "prompt": "How do rescanning and verification support remediation closure?",
+      "answer": "Rescanning measures whether the finding still appears. Verification confirms the intended control or fix works on the affected asset."
+    },
+    {
+      "id": "vulnerability-report",
+      "objective": "4.3",
+      "topic": "vulnerability-management",
+      "type": "term",
+      "prompt": "What evidence should a remediation report provide beyond the original severity score?",
+      "answer": "Owner, affected scope, status, validation results, due date, and outstanding or accepted risk."
+    },
+    {
+      "id": "telemetry-triad",
+      "objective": "4.4",
+      "topic": "monitoring-tools",
+      "type": "comparison",
+      "prompt": "Which sources best show a link failure, an application error, and a workstation process event?",
+      "answer": "Infrastructure telemetry for the link, application logs for the request error, and endpoint or system telemetry for the process."
+    },
+    {
+      "id": "log-aggregation",
+      "objective": "4.4",
+      "topic": "monitoring-tools",
+      "type": "definition",
+      "prompt": "What practice collects records from multiple sources for consistent searching and correlation?",
+      "answer": "Log aggregation."
+    },
+    {
+      "id": "expected-baseline",
+      "objective": "4.4",
+      "topic": "monitoring-tools",
+      "type": "scenario",
+      "prompt": "A storage throughput spike repeats every Sunday when full backups run. How should it be evaluated?",
+      "answer": "Compare it with the known schedule and expected transfer scope before treating it as an abnormal event."
+    },
+    {
+      "id": "alert-tuning",
+      "objective": "4.4",
+      "topic": "monitoring-tools",
+      "type": "scenario",
+      "prompt": "A rule repeatedly flags an approved service’s validated maintenance traffic. What change best preserves useful coverage?",
+      "answer": "Tune only the known condition and verify both expected benign and meaningful suspicious events still behave as intended."
+    },
+    {
+      "id": "alert-v-response",
+      "objective": "4.4",
+      "topic": "monitoring-tools",
+      "type": "comparison",
+      "prompt": "How does validating an alert differ from quarantine?",
+      "answer": "Validation assesses the evidence and impact. Quarantine restricts access to the affected file or device as a response."
+    },
+    {
+      "id": "monitoring-archive",
+      "objective": "4.4",
+      "topic": "monitoring-tools",
+      "type": "term",
+      "prompt": "What does archiving accomplish after logs age out of frequent search?",
+      "answer": "It preserves required records in controlled storage for future analysis or retention needs."
+    },
+    {
+      "id": "siem-v-soar",
+      "objective": "4.4",
+      "topic": "monitoring-tools",
+      "type": "comparison",
+      "prompt": "What is the main difference between a SIEM and SOAR?",
+      "answer": "A SIEM aggregates and correlates security events. SOAR coordinates actions across response tools and workflows."
+    },
+    {
+      "id": "scap-v-benchmark",
+      "objective": "4.4",
+      "topic": "monitoring-tools",
+      "type": "comparison",
+      "prompt": "How does SCAP differ from a security benchmark?",
+      "answer": "SCAP standardizes machine-readable assessment data and checks. A benchmark specifies recommended settings or criteria."
+    },
+    {
+      "id": "agent-v-agentless",
+      "objective": "4.4",
+      "topic": "monitoring-tools",
+      "type": "comparison",
+      "prompt": "What often determines whether an agentless device assessment can collect sufficient evidence?",
+      "answer": "Reachability and delegated permissions over supported management protocols or connectors, compared with access available to a local agent."
+    },
+    {
+      "id": "trap-v-poll",
+      "objective": "4.4",
+      "topic": "monitoring-tools",
+      "type": "scenario",
+      "prompt": "A switch sends an event when a fan fails without waiting for a management query. What type of notification is this?",
+      "answer": "An SNMP trap."
+    },
+    {
+      "id": "flow-v-packet",
+      "objective": "4.4",
+      "topic": "monitoring-tools",
+      "type": "comparison",
+      "prompt": "What question can NetFlow answer without providing a capture of application payloads?",
+      "answer": "Which systems communicated, when, over which ports, and how much traffic was exchanged."
+    },
+    {
+      "id": "av-quarantine",
+      "objective": "4.4",
+      "topic": "monitoring-tools",
+      "type": "scenario",
+      "prompt": "A malware alert says the detected file was quarantined. What should the analyst confirm about the endpoint?",
+      "answer": "Verify the action succeeded and check surrounding execution and other evidence before clearing the incident."
+    },
+    {
+      "id": "dlp-alert",
+      "objective": "4.4",
+      "topic": "monitoring-tools",
+      "type": "scenario",
+      "prompt": "A protected customer export reaches a restricted transfer service and is blocked based on its label. Which tool function reported it?",
+      "answer": "Data loss prevention detects or blocks sensitive data movement by content or classification policy."
+    }
+  ],
+  "acronyms": [
+    {
+      "id": "cvss",
+      "objective": "4.3",
+      "topic": "vulnerability-management",
+      "abbreviation": "CVSS",
+      "expansion": "Common Vulnerability Scoring System",
+      "purpose": "Expresses vulnerability severity with a score and vector, with threat and environmental metrics available in CVSS v4.0.",
+      "clue": "Which scoring system describes technical severity rather than assigning a vulnerability identifier?"
+    },
+    {
+      "id": "isac",
+      "objective": "4.3",
+      "topic": "vulnerability-management",
+      "abbreviation": "ISAC",
+      "expansion": "Information Sharing and Analysis Center",
+      "purpose": "Shares sector-specific cyber threat information and analysis among members.",
+      "clue": "Which organization type shares sector-specific threat information and analysis among peer organizations?"
+    },
+    {
+      "id": "sast",
+      "objective": "4.3",
+      "topic": "vulnerability-management",
+      "abbreviation": "SAST",
+      "expansion": "Static Application Security Testing",
+      "purpose": "Analyzes source code or other artifacts without executing the application.",
+      "clue": "Which application testing approach examines code or artifacts without running the target application?"
+    },
+    {
+      "id": "dast",
+      "objective": "4.3",
+      "topic": "vulnerability-management",
+      "abbreviation": "DAST",
+      "expansion": "Dynamic Application Security Testing",
+      "purpose": "Evaluates a running application by observing its responses during controlled tests.",
+      "clue": "Which application testing approach needs a running target application to observe its behavior?"
+    },
+    {
+      "id": "siem",
+      "objective": "4.4",
+      "topic": "monitoring-tools",
+      "abbreviation": "SIEM",
+      "expansion": "Security Information and Event Management",
+      "purpose": "Aggregates and correlates security events for detection, search, and investigation.",
+      "clue": "Which platform centralizes security logs and correlates activity across sources?"
+    },
+    {
+      "id": "scap",
+      "objective": "4.4",
+      "topic": "monitoring-tools",
+      "abbreviation": "SCAP",
+      "expansion": "Security Content Automation Protocol",
+      "purpose": "Defines specifications for exchanging machine-readable configuration and vulnerability assessment content.",
+      "clue": "Which standard suite supports machine-readable configuration and vulnerability assessment content?"
+    },
+    {
+      "id": "snmp",
+      "objective": "4.4",
+      "topic": "monitoring-tools",
+      "abbreviation": "SNMP",
+      "expansion": "Simple Network Management Protocol",
+      "purpose": "Supports monitoring and management of network devices, including unsolicited trap notifications.",
+      "clue": "Which protocol allows a managed switch to send an unsolicited link or hardware event notification?"
+    },
+    {
+      "id": "dlp",
+      "objective": "4.4",
+      "topic": "monitoring-tools",
+      "abbreviation": "DLP",
+      "expansion": "Data Loss Prevention",
+      "purpose": "Applies policy that detects or restricts sensitive data movement or use.",
+      "clue": "Which control checks for sensitive content and can prevent it from leaving an approved channel?",
+      "context": "when protecting sensitive data"
+    },
+    {
+      "id": "av",
+      "objective": "4.4",
+      "topic": "monitoring-tools",
+      "abbreviation": "AV",
+      "expansion": "Antivirus",
+      "purpose": "Detects and may block or quarantine malicious files or behavior.",
+      "clue": "Which endpoint tool category focuses on detection and quarantine of malicious files?",
+      "context": "in endpoint security"
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "severity-v-identifier",
+      "answer": "cvss",
+      "options": [
+        "cvss",
+        "cve",
+        "ioc"
+      ],
+      "prompt": "Which acronym describes the severity scoring method used alongside local exposure to prioritize response?",
+      "explanation": "CVSS describes severity. CVE identifies a disclosed vulnerability, while an IOC is an observable clue associated with compromise."
+    },
+    {
+      "id": "artifact-v-execution",
+      "answer": "sast",
+      "options": [
+        "sast",
+        "dast",
+        "scap"
+      ],
+      "prompt": "Which test inspects a proposed code change before the application is run?",
+      "explanation": "SAST examines artifacts without executing them. DAST observes a running application, while SCAP standardizes assessment content."
+    },
+    {
+      "id": "sector-info-v-source",
+      "answer": "isac",
+      "options": [
+        "isac",
+        "osint",
+        "siem"
+      ],
+      "prompt": "Which acronym names a sector organization that pools threat information from its members?",
+      "explanation": "An ISAC is an information-sharing organization. OSINT uses public sources and a SIEM collects and correlates security events."
+    },
+    {
+      "id": "notification-v-correlation",
+      "answer": "snmp",
+      "options": [
+        "snmp",
+        "siem",
+        "dlp"
+      ],
+      "prompt": "Which protocol allows a device to issue an unsolicited link-state notification to a manager?",
+      "explanation": "SNMP supports traps. A SIEM correlates events, and DLP identifies or controls sensitive data movement."
+    },
+    {
+      "id": "assessment-v-archive",
+      "answer": "scap",
+      "options": [
+        "scap",
+        "siem",
+        "cvss"
+      ],
+      "prompt": "Which is the suite for machine-readable assessment checks and security configuration content?",
+      "explanation": "SCAP standardizes assessment content. SIEM aggregates event data and CVSS expresses severity."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "missing-coverage",
+      "objective": "4.3",
+      "prompt": "A workstation contains a vulnerable library. The scanner report is clear, but its service account could not inventory installed software. How should the result be classified?",
+      "explanation": "The library is present and vulnerable, but the scanner missed it because local evidence was inaccessible.",
+      "answers": [
+        "A false negative due to incomplete scan coverage"
+      ],
+      "distractors": [
+        "A false positive from an incorrect version match",
+        "A verified absence of the vulnerable library",
+        "A true positive without a finding"
+      ]
+    },
+    {
+      "id": "verified-backport",
+      "objective": "4.3",
+      "prompt": "A scanner flags a vulnerable version. Signed package records confirm the vendor backported the fix and the affected feature runs that package. What is the best next action?",
+      "explanation": "Independent package and deployment evidence confirms this instance was fixed. Keep the evidence and evaluate other assets independently.",
+      "answers": [
+        "Record the finding as a verified false positive with the supporting evidence"
+      ],
+      "distractors": [
+        "Raise priority solely because the displayed version is old",
+        "Accept an exception without checking the package records",
+        "Close every finding for that scanner plugin"
+      ]
+    },
+    {
+      "id": "priority-service",
+      "objective": "4.3",
+      "prompt": "A score of 7.5 applies to a reachable scheduling service with observed malicious activity. A score of 9.1 applies to an isolated training appliance. Which action is best supported?",
+      "explanation": "Severity is one input. Current exposure, exploitation evidence, and business impact can justify addressing the scheduling service first.",
+      "answers": [
+        "Prioritize the reachable service and document the reasoning and plan for both"
+      ],
+      "distractors": [
+        "Always remediate the appliance first because its score is higher",
+        "Treat equal CVE age as the only priority signal",
+        "Exclude the scheduling service because the score is lower"
+      ]
+    },
+    {
+      "id": "dependency-coverage",
+      "objective": "4.3",
+      "prompt": "A team needs to detect applications that use a vulnerable third-party package version. Which evidence is most directly relevant?",
+      "explanation": "Package monitoring matches the applicable library and version to the actual deployment. A traffic report cannot establish that relationship.",
+      "answers": [
+        "Deployed dependency inventory compared with the affected versions"
+      ],
+      "distractors": [
+        "An unfiltered bandwidth report",
+        "An audit of password resets only",
+        "A list of opened help desk cases by department"
+      ]
+    },
+    {
+      "id": "delay-patch",
+      "objective": "4.3",
+      "prompt": "Medical scheduling equipment cannot be patched until an approved maintenance window. Which plan best addresses the interim risk?",
+      "explanation": "Compensating controls reduce exposure during the delay. Record ownership and validation requirements so the underlying weakness remains tracked.",
+      "answers": [
+        "Limit reachability with segmentation, monitor the affected systems, and record the approved time-bound exception"
+      ],
+      "distractors": [
+        "Buy insurance and remove the finding from the tracker",
+        "Wait for the next cycle without controls because a patch exists",
+        "Close the issue once an owner takes the ticket"
+      ]
+    },
+    {
+      "id": "validation-after-fix",
+      "objective": "4.3",
+      "prompt": "A team deployed a fix to a group of servers. What supports closing the finding?",
+      "explanation": "A deployment record does not prove every server changed. Rescanning and independent verification support closure.",
+      "answers": [
+        "Rescan affected assets and verify the fixed software or effective configuration"
+      ],
+      "distractors": [
+        "Require a receipt showing the package was downloaded",
+        "Reclassify the CVE based on the patch vendor’s name",
+        "Assume all systems installed the update successfully"
+      ]
+    },
+    {
+      "id": "credential-lead",
+      "objective": "4.3",
+      "prompt": "A sector intelligence feed reports leaked accounts that may belong to a supplier. Which first step best tests relevance?",
+      "explanation": "The report is a lead. Local authentication and session evidence can confirm whether the identifiers and observed behavior are relevant.",
+      "answers": [
+        "Correlate the report’s timestamps and accounts with trusted identity and access records"
+      ],
+      "distractors": [
+        "Declare the entire supplier compromised solely from the feed",
+        "Ignore the report unless it contains a new CVSS score",
+        "Treat the feed as evidence that all sessions succeeded"
+      ]
+    },
+    {
+      "id": "unexpected-flows",
+      "objective": "4.4",
+      "prompt": "An analyst needs addresses, ports, times, and bytes for traffic leaving a subnet without collecting payloads. Which tool best matches the need?",
+      "explanation": "Flow summaries report communication metadata and volume. The other sources report different events or settings.",
+      "answers": [
+        "NetFlow records"
+      ],
+      "distractors": [
+        "An antivirus detection quarantine list",
+        "A SCAP baseline report",
+        "An SNMP hardware trap alone"
+      ]
+    },
+    {
+      "id": "link-state",
+      "objective": "4.4",
+      "prompt": "A branch switch sends a message to the monitoring manager immediately after a cable link goes down. What mechanism explains the unsolicited message?",
+      "explanation": "A trap is initiated by the managed device when an event occurs. A periodic poll would be initiated by the manager.",
+      "answers": [
+        "SNMP trap"
+      ],
+      "distractors": [
+        "A periodic inventory audit",
+        "SCAP benchmark",
+        "A vulnerability rescan"
+      ]
+    },
+    {
+      "id": "combined-alert",
+      "objective": "4.4",
+      "prompt": "The team wants to combine a directory login failure spike with endpoint detections involving the same identities. Which tool is designed for this task?",
+      "explanation": "A SIEM collects and correlates logs across monitored sources. A quarantine queue alone does not combine both feeds.",
+      "answers": [
+        "SIEM"
+      ],
+      "distractors": [
+        "A standalone rack temperature sensor",
+        "A vulnerability classification rubric",
+        "A mail attachment quarantine queue"
+      ]
+    },
+    {
+      "id": "suppress-narrow",
+      "objective": "4.4",
+      "prompt": "A validated monthly backup triggers a surge alert. The same rule detects unauthorized transfers in other contexts. What should the analyst change?",
+      "explanation": "A narrow rule adjustment reduces false alarms while maintaining coverage for other activity. Verify behavior after the change.",
+      "answers": [
+        "Tune for the approved backup identity, destination, and window, then verify the rule still detects other events"
+      ],
+      "distractors": [
+        "Disable all throughput alerting for the subnet permanently",
+        "Ignore all alerts from that host regardless of timing",
+        "Force the system to quarantine every scheduled backup"
+      ]
+    },
+    {
+      "id": "classified-upload",
+      "objective": "4.4",
+      "prompt": "A user attempts to upload a document labeled restricted to an unapproved storage provider. Which tool detects the sensitive data transfer based on the label?",
+      "explanation": "DLP evaluates policy using data classification, content, or context. Uptime and snapshot services do not make this transfer decision.",
+      "answers": [
+        "Data loss prevention"
+      ],
+      "distractors": [
+        "A general uptime monitor",
+        "A file recovery snapshot",
+        "An SNMP polling policy"
+      ]
+    }
+  ],
+  "sources": [
+    [
+      "CVSS v4.0 specification",
+      "https://www.first.org/cvss/v4.0/specification-document"
+    ]
+  ]
+}

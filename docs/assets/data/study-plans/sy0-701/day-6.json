@@ -1,0 +1,723 @@
+{
+  "minutes": {
+    "reading": 25,
+    "cards": 20,
+    "acronyms": 15,
+    "quiz": 20,
+    "application": 5
+  },
+  "review": [
+    {
+      "objective": "3.1",
+      "title": "Compare where infrastructure is owned and controlled",
+      "text": "On-premises infrastructure gives the organization direct operational control and responsibility for facilities, staffing, power, compute, upgrades, and recovery. Centralized decisions can simplify enforcement and visibility, but an outage of shared control can affect many sites. Decentralized designs can preserve local operation and responsiveness, with additional policy coordination and maintenance. Infrastructure as code (IaC) uses reviewed and versioned definitions to deploy repeatably. A flawed template can reproduce an insecure setting, so test intended controls and check for drift. Consider cost, ease of deployment and recovery, scalability, patch availability, and which risks a contract can transfer. Cloud responsibility and virtualization are covered on Day 7."
+    },
+    {
+      "objective": "3.1",
+      "title": "Choose an isolation boundary for specialized systems",
+      "text": "Physical isolation separates equipment and network paths. An air-gapped system has no direct connection to other networks, so removable media and maintenance workflows need their own controls. Logical segmentation enforces zones over shared infrastructure using virtual LANs, routing policy, or firewalls. Software-defined networking (SDN) separates control decisions from packet forwarding and applies policies programmatically. Restrict and protect the controllers. For embedded systems, IoT, and industrial control environments, consider constrained compute, predictable real-time response, physical safety, long replacement cycles, and limits on patching. Keep permitted connections narrow and confirm local control works if a remote dependency is unavailable."
+    },
+    {
+      "objective": "3.2",
+      "title": "Place the control where it can see or enforce the policy",
+      "text": "Design security zones around required connectivity and differences in trust. Expose only the public entry point for a service. Put routine administration on a restricted management path. A hardened jump server mediates administrative access. A proxy intermediates client or application requests and may filter them. A load balancer distributes traffic among eligible backends. A sensor observes signals at the point where useful traffic or metadata is visible. If traffic is encrypted, identify what the proposed inspection point can safely see. Validate attack surface after deployment and check whether all required paths actually traverse the control.",
+      "table": {
+        "caption": "Inspect and enforce",
+        "headers": [
+          "Choice",
+          "Purpose",
+          "Placement clue"
+        ],
+        "rows": [
+          [
+            "Passive IDS or network sensor",
+            "Observe and alert",
+            "Use copied traffic from a tap or mirror when analysis should not interrupt traffic."
+          ],
+          [
+            "Active inline IPS",
+            "Detect and block traffic matching policy",
+            "Place in the forwarding path and assess latency and failure impact."
+          ],
+          [
+            "Fail-open",
+            "Preserve some connectivity when a control fails",
+            "Choose only when the risk of reduced enforcement is acceptable."
+          ],
+          [
+            "Fail-closed",
+            "Keep access blocked on failure",
+            "Preserves the boundary but can interrupt legitimate service."
+          ]
+        ]
+      }
+    },
+    {
+      "objective": "3.2",
+      "title": "Select a firewall for the traffic it protects",
+      "text": "A Layer 4 firewall can enforce IP and transport rules such as TCP or UDP ports. Layer 7 controls can recognize requests or applications. A web application firewall (WAF) protects HTTP-based applications using web request context. A next-generation firewall (NGFW) applies broader application-aware network policy and may include intrusion prevention. Unified threat management (UTM) combines multiple functions such as firewall, filtering, and malware protection in one product. Product features can overlap. Compare what traffic the control understands and where it must enforce policy, including where protected traffic is decrypted."
+    },
+    {
+      "objective": "3.2",
+      "title": "Protect access at the port and across the path",
+      "text": "Switch port security can limit learned MAC addresses. IEEE 802.1X authenticates before granting ordinary wired or wireless network access. Extensible Authentication Protocol (EAP) provides a framework for authentication methods. In a typical enterprise design, a device acts as the supplicant, the switch or access point is the authenticator, and a RADIUS service evaluates the authentication exchange. Network access control (NAC) can use the identity and device posture to assign a zone or restrict access. Test failure and remediation behavior so critical systems can follow an approved restricted policy when dependencies fail.",
+      "table": {
+        "caption": "Secure connectivity choices",
+        "headers": [
+          "Technology",
+          "Typical purpose"
+        ],
+        "rows": [
+          [
+            "VPN",
+            "Provide a protected logical connection for an authorized user or between sites."
+          ],
+          [
+            "IPsec",
+            "Protect IP traffic and support gateway-to-gateway tunnels."
+          ],
+          [
+            "TLS",
+            "Protect and authenticate application connections and support some remote-access VPN designs."
+          ],
+          [
+            "SD-WAN",
+            "Select and manage WAN paths using software policy and link conditions."
+          ],
+          [
+            "SASE",
+            "Combine WAN access with cloud-delivered security services and consistent access policies."
+          ]
+        ]
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "premises-responsibility",
+      "objective": "3.1",
+      "topic": "infrastructure",
+      "type": "term",
+      "prompt": "What operational responsibilities accompany direct control of an on-premises facility?",
+      "answer": "The organization must provide maintenance, power, cooling, physical protection, staffing, and recovery."
+    },
+    {
+      "id": "centralized-tradeoff",
+      "objective": "3.1",
+      "topic": "infrastructure",
+      "type": "comparison",
+      "prompt": "How can centralized control trade consistency for availability risk?",
+      "answer": "A shared control point can simplify policy enforcement, but its failure can affect many locations."
+    },
+    {
+      "id": "local-responsiveness",
+      "objective": "3.1",
+      "topic": "infrastructure",
+      "type": "scenario",
+      "prompt": "A factory needs local control to continue through a WAN outage. What architecture decision supports that requirement?",
+      "answer": "Keep time-sensitive operation and required controls local, with coordinated centralized policy where practical."
+    },
+    {
+      "id": "iac-drift",
+      "objective": "3.1",
+      "topic": "infrastructure",
+      "type": "scenario",
+      "prompt": "Resources were created from a reviewed template and later changed manually. Which practice finds the resulting difference?",
+      "answer": "Detect drift by comparing deployed settings with the approved infrastructure-as-code definition."
+    },
+    {
+      "id": "physical-logical",
+      "objective": "3.1",
+      "topic": "infrastructure",
+      "type": "comparison",
+      "prompt": "How does physical isolation differ from logical segmentation?",
+      "answer": "Physical isolation separates equipment and paths. Logical segmentation separates and enforces access over shared infrastructure."
+    },
+    {
+      "id": "air-gap-media",
+      "objective": "3.1",
+      "topic": "infrastructure",
+      "type": "scenario",
+      "prompt": "A system has no direct network connection, but personnel exchange updates on removable media. What needs protection?",
+      "answer": "The approved media and maintenance workflows, since a network air gap does not eliminate these paths."
+    },
+    {
+      "id": "sdn-controller",
+      "objective": "3.1",
+      "topic": "infrastructure",
+      "type": "term",
+      "prompt": "What architectural change defines software-defined networking?",
+      "answer": "It separates control decisions from forwarding and applies network policy through software."
+    },
+    {
+      "id": "embedded-constraint",
+      "objective": "3.1",
+      "topic": "infrastructure",
+      "type": "scenario",
+      "prompt": "A controller requires deterministic timing and has limited compute. What should be verified before introducing a security control?",
+      "answer": "Verify latency and compute impacts under realistic conditions and maintain deadlines and local safety."
+    },
+    {
+      "id": "transferred-risk",
+      "objective": "3.1",
+      "topic": "infrastructure",
+      "type": "comparison",
+      "prompt": "Does an infrastructure support contract transfer all of an organization’s risk?",
+      "answer": "It may allocate certain operational duties or financial liabilities. The organization retains obligations and residual risk under the terms."
+    },
+    {
+      "id": "trust-zones",
+      "objective": "3.2",
+      "topic": "network-zones",
+      "type": "definition",
+      "prompt": "What groups systems by trust and defines which connections may cross boundaries?",
+      "answer": "Security zones with enforced boundary policy."
+    },
+    {
+      "id": "surface-placement",
+      "objective": "3.2",
+      "topic": "network-zones",
+      "type": "scenario",
+      "prompt": "A public web service has a database and a management interface. Which elements should be directly internet-facing?",
+      "answer": "Only the approved public service entry point. Keep management and database paths restricted."
+    },
+    {
+      "id": "jump-v-proxy",
+      "objective": "3.2",
+      "topic": "network-zones",
+      "type": "comparison",
+      "prompt": "How does a jump server’s primary purpose differ from a web proxy’s?",
+      "answer": "A jump server mediates administrator sessions. A web proxy intermediates application or client requests."
+    },
+    {
+      "id": "load-distribution",
+      "objective": "3.2",
+      "topic": "network-zones",
+      "type": "definition",
+      "prompt": "Which network component distributes incoming connections or requests across eligible backends?",
+      "answer": "A load balancer."
+    },
+    {
+      "id": "sensor-visibility",
+      "objective": "3.2",
+      "topic": "network-zones",
+      "type": "scenario",
+      "prompt": "A sensor receives a copy of encrypted traffic upstream of a terminating proxy. What can it readily observe?",
+      "answer": "Available network metadata and handshake details. Inspect application content only at an approved point with plaintext visibility."
+    },
+    {
+      "id": "fail-open-choice",
+      "objective": "3.2",
+      "topic": "network-zones",
+      "type": "scenario",
+      "prompt": "A failed inspection appliance allows approved services to continue forwarding but loses enforcement. What failure mode is this?",
+      "answer": "Fail-open."
+    },
+    {
+      "id": "fail-closed-choice",
+      "objective": "3.2",
+      "topic": "network-zones",
+      "type": "scenario",
+      "prompt": "When an access control device fails, traffic stops rather than using an unprotected path. What behavior is this?",
+      "answer": "Fail-closed."
+    },
+    {
+      "id": "inline-v-tap",
+      "objective": "3.2",
+      "topic": "network-zones",
+      "type": "comparison",
+      "prompt": "Why can an inline device block traffic directly while a tap-connected sensor generally cannot?",
+      "answer": "Inline traffic passes through the device. A tap-connected sensor sees a copy outside the forwarding path."
+    },
+    {
+      "id": "ips-ids-purpose",
+      "objective": "3.2",
+      "topic": "network-zones",
+      "type": "comparison",
+      "prompt": "What separates the normal roles of an IDS and an IPS?",
+      "answer": "An IDS observes and alerts. An IPS can enforce policy and block traffic or activity."
+    },
+    {
+      "id": "firewall-layers",
+      "objective": "3.2",
+      "topic": "network-zones",
+      "type": "comparison",
+      "prompt": "How does a Layer 4 firewall decision differ from a Layer 7 decision?",
+      "answer": "Layer 4 policy uses transport details such as ports. Layer 7 policy can use application and request context."
+    },
+    {
+      "id": "web-firewall",
+      "objective": "3.2",
+      "topic": "network-zones",
+      "type": "scenario",
+      "prompt": "A company wants to enforce protections specific to HTTP requests reaching one retail site. Which control fits?",
+      "answer": "A web application firewall placed where it can inspect approved HTTP request content."
+    },
+    {
+      "id": "ngfw-scope",
+      "objective": "3.2",
+      "topic": "network-zones",
+      "type": "term",
+      "prompt": "What is the usual role of a next-generation firewall at a network boundary?",
+      "answer": "Enforce application-aware policy across network traffic, often with integrated threat prevention."
+    },
+    {
+      "id": "unified-appliance",
+      "objective": "3.2",
+      "topic": "network-zones",
+      "type": "scenario",
+      "prompt": "A small branch wants one appliance for firewall, web filtering, and malware controls. Which category fits its management objective?",
+      "answer": "Unified threat management, subject to validating features and capacity."
+    },
+    {
+      "id": "port-v-identity",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "type": "comparison",
+      "prompt": "How does port security that limits learned MAC addresses differ from 802.1X?",
+      "answer": "MAC port security limits allowed addresses. 802.1X performs port-based authentication using identity credentials."
+    },
+    {
+      "id": "authenticator-role",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "type": "scenario",
+      "prompt": "A laptop provides credentials on a wired 802.1X port. Which component controls that port before network access is granted?",
+      "answer": "The switch acts as the authenticator."
+    },
+    {
+      "id": "eap-framework",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "type": "term",
+      "prompt": "What role does EAP play in 802.1X authentication?",
+      "answer": "It provides a framework for authentication methods such as certificate-based identity proof."
+    },
+    {
+      "id": "nac-posture",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "type": "scenario",
+      "prompt": "A managed endpoint with an outdated policy is sent to a restricted remediation zone. Which control makes that assignment?",
+      "answer": "Network access control acting on identity or posture policy."
+    },
+    {
+      "id": "vpn-tunnel",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "type": "definition",
+      "prompt": "Which general technology gives an authorized remote user a protected logical connection to selected resources?",
+      "answer": "A virtual private network."
+    },
+    {
+      "id": "ipsec-tls",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "type": "comparison",
+      "prompt": "What placement clue distinguishes a gateway IPsec tunnel from an application TLS connection?",
+      "answer": "IPsec is commonly used to protect IP traffic between gateways. TLS protects a connection between its application endpoints or terminating intermediaries."
+    },
+    {
+      "id": "split-tunnel",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "type": "term",
+      "prompt": "What does split tunneling change for a remote client?",
+      "answer": "Only defined destinations use the VPN. Other traffic uses the client’s ordinary network path."
+    },
+    {
+      "id": "sdwan-path",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "type": "scenario",
+      "prompt": "A branch needs policy-based selection between WAN links with different performance. Which technology fits?",
+      "answer": "Software-defined WAN."
+    },
+    {
+      "id": "sase-services",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "type": "scenario",
+      "prompt": "A distributed workforce needs cloud-delivered access enforcement and security services combined with WAN connectivity. What model fits?",
+      "answer": "Secure access service edge."
+    },
+    {
+      "id": "fallback-boundary",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "type": "scenario",
+      "prompt": "A site depends on centralized authentication and must maintain essential emergency traffic during a failure. What should be tested?",
+      "answer": "A narrowly approved fallback that preserves the required traffic without opening unrelated access, plus recovery to normal policy."
+    }
+  ],
+  "acronyms": [
+    {
+      "id": "sdn",
+      "objective": "3.1",
+      "topic": "infrastructure",
+      "abbreviation": "SDN",
+      "expansion": "Software-Defined Networking",
+      "purpose": "Separates network control decisions from forwarding and applies policy programmatically.",
+      "clue": "Which architecture separates network control from forwarding so software can apply policy centrally or programmatically?"
+    },
+    {
+      "id": "iac",
+      "objective": "3.1",
+      "topic": "infrastructure",
+      "abbreviation": "IaC",
+      "expansion": "Infrastructure as Code",
+      "purpose": "Uses versioned definitions to provision and configure infrastructure consistently.",
+      "clue": "Which practice defines infrastructure in reviewable, versioned files to support repeatable deployment?",
+      "aliases": {
+        "expansion": [
+          "Infrastructure-as-Code"
+        ]
+      }
+    },
+    {
+      "id": "ot",
+      "objective": "3.1",
+      "topic": "infrastructure",
+      "abbreviation": "OT",
+      "expansion": "Operational Technology",
+      "purpose": "Monitors or controls physical processes and equipment, often with safety and timing constraints.",
+      "clue": "Which term encompasses systems used to control physical equipment and processes?"
+    },
+    {
+      "id": "vlan",
+      "objective": "3.1",
+      "topic": "infrastructure",
+      "abbreviation": "VLAN",
+      "expansion": "Virtual Local Area Network",
+      "purpose": "Separates Layer 2 broadcast domains on shared infrastructure. Inter-zone restrictions still require enforcement.",
+      "clue": "What logically separates Layer 2 broadcast domains on shared switching infrastructure?"
+    },
+    {
+      "id": "ids",
+      "objective": "3.2",
+      "topic": "network-zones",
+      "abbreviation": "IDS",
+      "expansion": "Intrusion Detection System",
+      "purpose": "Analyzes activity and reports indications of intrusion or policy violation.",
+      "clue": "Which system is primarily designed to analyze suspicious traffic and alert rather than forward and block it?"
+    },
+    {
+      "id": "ips",
+      "objective": "3.2",
+      "topic": "network-zones",
+      "abbreviation": "IPS",
+      "expansion": "Intrusion Prevention System",
+      "purpose": "Detects activity and can block it, typically inline for network traffic.",
+      "clue": "Which system is designed to detect and directly block suspicious communications while in the path?"
+    },
+    {
+      "id": "ngfw",
+      "objective": "3.2",
+      "topic": "network-zones",
+      "abbreviation": "NGFW",
+      "expansion": "Next-Generation Firewall",
+      "purpose": "Applies network policy with application awareness and often integrated threat prevention.",
+      "clue": "Which firewall category uses application-aware traffic policy broadly across an enterprise network?"
+    },
+    {
+      "id": "waf",
+      "objective": "3.2",
+      "topic": "network-zones",
+      "abbreviation": "WAF",
+      "expansion": "Web Application Firewall",
+      "purpose": "Inspects HTTP-based requests and filters activity directed at a web application.",
+      "clue": "Which firewall is designed specifically to protect a website based on HTTP request behavior?"
+    },
+    {
+      "id": "utm",
+      "objective": "3.2",
+      "topic": "network-zones",
+      "abbreviation": "UTM",
+      "expansion": "Unified Threat Management",
+      "purpose": "Consolidates multiple security capabilities such as firewall, filtering, and malware inspection.",
+      "clue": "Which model combines several branch gateway security functions under one management surface?"
+    },
+    {
+      "id": "nac",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "abbreviation": "NAC",
+      "expansion": "Network Access Control",
+      "purpose": "Applies admission policy and can restrict network access based on user and endpoint state.",
+      "clue": "Which system can place a noncompliant laptop into a remediation zone based on its identity and posture?"
+    },
+    {
+      "id": "vpn",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "abbreviation": "VPN",
+      "expansion": "Virtual Private Network",
+      "purpose": "Provides a protected logical connection over shared infrastructure for authorized users or sites.",
+      "clue": "Which general technology provides a protected logical connection for remote clients or sites over a shared network?"
+    },
+    {
+      "id": "ipsec",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "abbreviation": "IPsec",
+      "expansion": "Internet Protocol Security",
+      "purpose": "Protects traffic at the IP layer and can secure gateway-to-gateway VPN tunnels.",
+      "clue": "Which suite can protect routed IP traffic inside a gateway-to-gateway tunnel?"
+    },
+    {
+      "id": "eap",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "abbreviation": "EAP",
+      "expansion": "Extensible Authentication Protocol",
+      "purpose": "Defines a framework for authentication methods used by technologies such as 802.1X.",
+      "clue": "Which framework lets a port authentication system use methods such as certificate-based authentication?"
+    },
+    {
+      "id": "sd-wan",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "abbreviation": "SD-WAN",
+      "expansion": "Software-Defined Wide Area Network",
+      "purpose": "Applies software policy to WAN links and selects paths based on approved conditions.",
+      "clue": "Which technology manages WAN paths across multiple branch links according to policy and link health?"
+    },
+    {
+      "id": "sase",
+      "objective": "3.2",
+      "topic": "secure-connectivity",
+      "abbreviation": "SASE",
+      "expansion": "Secure Access Service Edge",
+      "purpose": "Combines WAN access with cloud-delivered security capabilities and centrally applied access policy.",
+      "clue": "Which architecture combines WAN access with cloud-delivered security for distributed users and locations?"
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "copy-v-enforce",
+      "answer": "ips",
+      "options": [
+        "ips",
+        "ids",
+        "waf"
+      ],
+      "prompt": "Which system generally sits inline to detect and block network-wide suspicious traffic while it passes through?",
+      "explanation": "An IPS can block inline. An IDS generally observes and alerts, while a WAF focuses on HTTP traffic reaching web applications."
+    },
+    {
+      "id": "web-v-network",
+      "answer": "waf",
+      "options": [
+        "waf",
+        "ngfw",
+        "utm"
+      ],
+      "prompt": "Which product class is specifically intended to filter HTTP requests directed at a web application?",
+      "explanation": "A WAF focuses on the application’s HTTP requests. An NGFW applies broader network policy, while UTM bundles multiple capabilities."
+    },
+    {
+      "id": "framework-v-transport",
+      "answer": "eap",
+      "options": [
+        "eap",
+        "radius",
+        "wpa"
+      ],
+      "prompt": "Which describes the framework for selecting a method of authentication inside an 802.1X exchange?",
+      "explanation": "EAP is the authentication framework. RADIUS can carry the exchange to a central service, and WPA is a wireless security family."
+    },
+    {
+      "id": "wan-v-cloud-security",
+      "answer": "sase",
+      "options": [
+        "sase",
+        "sd-wan",
+        "sdn"
+      ],
+      "prompt": "Which combines WAN access with cloud-delivered security rather than focusing on path selection or separation of control and forwarding?",
+      "explanation": "SASE combines connectivity and cloud-delivered security. SD-WAN manages WAN paths, and SDN separates and programs network control."
+    },
+    {
+      "id": "network-v-application-tunnel",
+      "answer": "ipsec",
+      "options": [
+        "ipsec",
+        "tls",
+        "vpn"
+      ],
+      "prompt": "Which specific suite protects packets at the IP layer when two gateways establish a site-to-site tunnel?",
+      "explanation": "IPsec protects IP traffic. TLS can protect other connections and remote-access designs. VPN is the broader category for a protected virtual connection."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "local-processing",
+      "objective": "3.1",
+      "prompt": "An industrial site must continue timing-sensitive safety checks during an upstream outage. Which design best fits?",
+      "explanation": "Local control reduces dependency on WAN availability and latency. Coordinate policy and monitoring without making safety checks depend on the remote service.",
+      "answers": [
+        "Run essential checks and their dependencies locally"
+      ],
+      "distractors": [
+        "Move all safety decisions behind one remote control plane",
+        "Add an internet path to the controller without restrictions",
+        "Require operators to wait for WAN recovery before the safety checks run"
+      ]
+    },
+    {
+      "id": "repeatable-deployment",
+      "objective": "3.1",
+      "prompt": "A team provisions many branch networks and finds that manual configuration produces inconsistent zone rules. What improves repeatability and review?",
+      "explanation": "Infrastructure as code gives the team a common reviewable definition. Validation and drift checks help detect errors at scale.",
+      "answers": [
+        "Versioned infrastructure definitions with validation before deployment"
+      ],
+      "distractors": [
+        "Untracked manual copies of a branch switch configuration",
+        "A wider access rule that works at all branches",
+        "A separate undocumented template edited on each device"
+      ]
+    },
+    {
+      "id": "separate-systems",
+      "objective": "3.1",
+      "prompt": "A research system has a requirement for physical separation from the business network. Which design meets it?",
+      "explanation": "Physical isolation requires independent paths. Logical controls may be useful elsewhere but do not meet a physical separation requirement on their own.",
+      "answers": [
+        "Independent network equipment and no shared or direct business-network connection"
+      ],
+      "distractors": [
+        "A VLAN on a shared routed network alone",
+        "A host firewall rule on the research server only",
+        "A shared management switch with default segmentation"
+      ]
+    },
+    {
+      "id": "narrow-admin-path",
+      "objective": "3.2",
+      "prompt": "Administrators need a single, auditable entry point to manage servers. Users should retain only application access. Which design fits?",
+      "explanation": "A jump server brokers privileged administrative sessions. Segmenting the management path separates it from ordinary application access.",
+      "answers": [
+        "A hardened jump server in a restricted management zone"
+      ],
+      "distractors": [
+        "A public load balancer with all management ports enabled",
+        "The same direct remote-access rule for all users and administrators",
+        "A tap-connected sensor as the only access restriction"
+      ]
+    },
+    {
+      "id": "alert-only",
+      "objective": "3.2",
+      "prompt": "A plant wants visibility into a production link and cannot permit the monitoring component to interrupt forwarding. What placement best meets that requirement?",
+      "explanation": "Passive collection takes the inspection device out of the forwarding path. It can alert but cannot directly drop the observed traffic.",
+      "answers": [
+        "Passive IDS receiving a copy from a tap or mirror"
+      ],
+      "distractors": [
+        "An inline IPS configured to fail-closed",
+        "A load balancer placed in the monitored link",
+        "A WAF set to block traffic on the production path"
+      ]
+    },
+    {
+      "id": "failure-policy",
+      "objective": "3.2",
+      "prompt": "A policy says access to a financial enclave must stop if the inspection control cannot enforce policy. What failure mode fulfills it?",
+      "explanation": "Fail-closed preserves the access boundary even though legitimate traffic is interrupted.",
+      "answers": [
+        "Fail-closed"
+      ],
+      "distractors": [
+        "Fail-open",
+        "Alternate unfiltered route",
+        "Transparent bypass during failure"
+      ]
+    },
+    {
+      "id": "application-protection",
+      "objective": "3.2",
+      "prompt": "A public portal needs a control that recognizes and filters malicious HTTP request patterns. Which control best matches?",
+      "explanation": "A WAF uses HTTP context. A transport ACL can restrict access by port, but it cannot distinguish requests to the same open port.",
+      "answers": [
+        "A web application firewall with approved visibility into HTTP"
+      ],
+      "distractors": [
+        "A transport-only allowlist limited to the portal’s port",
+        "A VPN concentrator protecting remote staff connectivity",
+        "A passive sensor that reports link utilization"
+      ]
+    },
+    {
+      "id": "new-device-auth",
+      "objective": "3.2",
+      "prompt": "A company wants to authenticate connecting devices before allowing use of a wired access port. Which solution fits?",
+      "explanation": "802.1X gates port access on authentication. MAC restrictions and application TLS serve different purposes.",
+      "answers": [
+        "802.1X with a suitable EAP method and a trusted authentication service"
+      ],
+      "distractors": [
+        "Allow any device presenting a previously observed MAC address",
+        "Require TLS only on one intranet website",
+        "Connect a monitoring sensor to a mirrored port"
+      ]
+    },
+    {
+      "id": "site-to-site",
+      "objective": "3.2",
+      "prompt": "Two offices need a protected routed connection for several IP-based applications. Each office has a managed edge gateway. Which design fits?",
+      "explanation": "A gateway tunnel can protect multiple routed flows across the shared path. One application’s TLS protects only that connection.",
+      "answers": [
+        "A site-to-site IPsec VPN terminating at the gateways"
+      ],
+      "distractors": [
+        "A TLS certificate on a single web page at one office",
+        "A port-based authentication policy on desktop switches",
+        "A WAF in front of one internal web application"
+      ]
+    },
+    {
+      "id": "distributed-access",
+      "objective": "3.2",
+      "prompt": "A company needs branch connectivity and cloud-delivered security policy across remote users and sites. Which model addresses both requirements?",
+      "explanation": "SASE combines connectivity with distributed cloud security services. SD-WAN by itself primarily manages WAN paths.",
+      "answers": [
+        "SASE"
+      ],
+      "distractors": [
+        "SD-WAN path selection alone",
+        "A standalone optical tap",
+        "An endpoint-only firewall policy"
+      ]
+    },
+    {
+      "id": "inspect-after-termination",
+      "objective": "3.2",
+      "prompt": "A team needs authorized inspection of HTTP request content for a protected service. Its passive sensor currently sees only encrypted traffic. What should be evaluated?",
+      "explanation": "An approved termination or inspection point provides visibility into application content. A tap outside it still observes encrypted traffic.",
+      "answers": [
+        "Inspect at the approved TLS-termination point with access to plaintext HTTP"
+      ],
+      "distractors": [
+        "Assume the passive tap automatically decrypts the traffic",
+        "Move the sensor to another encrypted upstream path",
+        "Disable authentication on the public service to simplify observation"
+      ]
+    },
+    {
+      "id": "branch-path-policy",
+      "objective": "3.2",
+      "prompt": "A branch must select a low-latency WAN path for interactive traffic and switch links when quality degrades. Which capability fits?",
+      "explanation": "SD-WAN can apply traffic and link-health policies across available paths. Port authentication and host controls solve other problems.",
+      "answers": [
+        "SD-WAN application-aware path selection"
+      ],
+      "distractors": [
+        "Static data masking",
+        "802.1X on user access ports",
+        "Host-based malware scanning"
+      ]
+    }
+  ],
+  "sources": []
+}
