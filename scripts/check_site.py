@@ -98,10 +98,7 @@ for source, page in pages.items():
         dest = dest.resolve()
         if not dest.is_file():
             errors.append(f'{relative}: missing {link}')
-        elif (target_url.fragment and dest in pages and unquote(target_url.fragment) not in pages[dest].ids
-              # These two destinations are rendered by the study plan's hash router.
-              and not (dest == SITE / 'certifications/comptia/security-plus/study-plan/app/index.html'
-                       and target_url.fragment in {'practice/acronyms', 'practice/reference'})):
+        elif target_url.fragment and dest in pages and unquote(target_url.fragment) not in pages[dest].ids:
             errors.append(f'{relative}: missing fragment {link}')
         count += 1
 search = json.loads((SITE / 'search/search_index.json').read_text())
