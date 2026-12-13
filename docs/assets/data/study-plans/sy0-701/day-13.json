@@ -85,63 +85,63 @@
       "objective": "5.3",
       "topic": "vendor-risk",
       "type": "comparison",
-      "prompt": "How does a completed vendor questionnaire differ from a recent independent assessment?",
+      "prompt": "Vendor questionnaire vs. independent assessment",
       "answer": "A questionnaire records claims. An independent assessment provides evidence within a stated scope and time."
     },
     {
       "id": "vendor-interest",
       "objective": "5.3",
       "topic": "vendor-risk",
-      "type": "scenario",
-      "prompt": "A selection committee member has a financial interest in a bidder. What should happen?",
-      "answer": "Disclose the conflict and apply the organization’s recusal or review process."
+      "type": "definition",
+      "prompt": "Conflict of interest",
+      "answer": "A personal or financial interest that may compromise impartial judgment. Disclose it and follow the applicable review or recusal process."
     },
     {
       "id": "vendor-dependency-chain",
       "objective": "5.3",
       "topic": "vendor-risk",
-      "type": "scenario",
-      "prompt": "A supplier entrusts sensitive hosting to a subcontractor. What area needs additional assessment?",
-      "answer": "Supply chain risk, including the subcontractor’s access, controls, contracts, and continuity."
+      "type": "definition",
+      "prompt": "Third-party supply-chain risk",
+      "answer": "Exposure through a supplier or subcontractor's access, controls, contracts, or continuity."
     },
     {
       "id": "audit-right-clause",
       "objective": "5.3",
       "topic": "vendor-risk",
       "type": "definition",
-      "prompt": "Which clause lets a customer request or obtain verification evidence under defined terms?",
-      "answer": "A right-to-audit clause."
+      "prompt": "Right-to-audit clause",
+      "answer": "A contract provision allowing a customer to verify a supplier's controls or obtain evidence under defined terms."
     },
     {
       "id": "vendor-after-selection",
       "objective": "5.3",
       "topic": "vendor-risk",
       "type": "comparison",
-      "prompt": "How does vendor monitoring differ from initial evaluation?",
+      "prompt": "Vendor evaluation vs. monitoring",
       "answer": "Evaluation informs selection. Monitoring reviews performance, changes, and risk after approval and throughout the relationship."
     },
     {
       "id": "rules-scope-purpose",
       "objective": "5.3",
       "topic": "vendor-risk",
-      "type": "term",
-      "prompt": "Why require written rules of engagement before reviewing a vendor’s technical testing?",
+      "type": "definition",
+      "prompt": "Rules of engagement (ROE)",
       "answer": "They define authorized scope, constraints, reporting, and stop or escalation conditions."
     },
     {
       "id": "sla-target",
       "objective": "5.3",
       "topic": "agreements",
-      "type": "scenario",
-      "prompt": "A customer needs a measurable availability requirement and service credits. Which document typically records them?",
-      "answer": "A service-level agreement."
+      "type": "definition",
+      "prompt": "Service-level agreement (SLA)",
+      "answer": "Documents measurable service commitments, such as availability and support response time, and any agreed remedies."
     },
     {
       "id": "mou-moa-purpose",
       "objective": "5.3",
       "topic": "agreements",
       "type": "comparison",
-      "prompt": "How do a typical MOU and MOA differ in their emphasis?",
+      "prompt": "Memorandum of understanding vs. memorandum of agreement",
       "answer": "An MOU records a shared understanding. An MOA more often sets out specific commitments and responsibilities."
     },
     {
@@ -149,7 +149,7 @@
       "objective": "5.3",
       "topic": "agreements",
       "type": "comparison",
-      "prompt": "How does an MSA differ from a SOW?",
+      "prompt": "Master service agreement vs. statement of work",
       "answer": "The MSA establishes reusable relationship terms. The SOW describes one engagement’s scope, work, and deliverables."
     },
     {
@@ -157,54 +157,54 @@
       "objective": "5.3",
       "topic": "agreements",
       "type": "definition",
-      "prompt": "Which document authorizes a particular task under existing terms?",
-      "answer": "A work order."
+      "prompt": "Work order",
+      "answer": "Authorizes a particular task or job under defined terms."
     },
     {
       "id": "nda-disclosure",
       "objective": "5.3",
       "topic": "agreements",
-      "type": "scenario",
-      "prompt": "Two organizations will share confidential designs during evaluation. Which agreement defines disclosure restrictions?",
-      "answer": "A non-disclosure agreement."
+      "type": "definition",
+      "prompt": "Non-disclosure agreement (NDA)",
+      "answer": "Sets restrictions on sharing confidential information and defines permitted use."
     },
     {
       "id": "bpa-relationship",
       "objective": "5.3",
       "topic": "agreements",
-      "type": "term",
-      "prompt": "What is the usual purpose of a business partners agreement?",
-      "answer": "Define responsibilities and expectations for the partnership."
+      "type": "definition",
+      "prompt": "Business partners agreement",
+      "answer": "Defines roles, responsibilities, and expectations in a business partnership."
     },
     {
       "id": "audit-assess-attest",
       "objective": "5.5",
       "topic": "assessments",
       "type": "comparison",
-      "prompt": "How do an audit, an assessment, and an attestation differ?",
+      "prompt": "Audit vs. assessment vs. attestation",
       "answer": "An audit tests evidence against criteria. An assessment evaluates a condition or posture. An attestation is a formal assertion."
     },
     {
       "id": "internal-audit-role",
       "objective": "5.5",
       "topic": "assessments",
-      "type": "term",
-      "prompt": "What helps an internal audit remain credible when it evaluates a department’s control?",
-      "answer": "Use reviewers independent of the work being examined and document scope, criteria, and evidence."
+      "type": "function",
+      "prompt": "Internal audit independence",
+      "answer": "Uses reviewers separated from the work being evaluated and documents scope, criteria, and evidence."
     },
     {
       "id": "audit-committee",
       "objective": "5.5",
       "topic": "assessments",
       "type": "definition",
-      "prompt": "What body typically oversees audit coverage, tracks findings, and raises unresolved concerns to leadership?",
-      "answer": "An audit committee."
+      "prompt": "Audit committee",
+      "answer": "Oversees audit coverage, tracks findings, and escalates unresolved issues to leadership."
     },
     {
       "id": "external-evidence-review",
       "objective": "5.5",
       "topic": "assessments",
-      "type": "scenario",
+      "type": "question",
       "prompt": "An independent audit report only covers one location. What should a customer verify before applying it to all services?",
       "answer": "Confirm which systems, locations, periods, and controls were within scope."
     },
@@ -212,16 +212,16 @@
       "id": "regulatory-examination",
       "objective": "5.5",
       "topic": "assessments",
-      "type": "scenario",
-      "prompt": "An authorized supervisory body examines evidence for regulatory compliance. Which activity fits?",
-      "answer": "An external regulatory examination."
+      "type": "definition",
+      "prompt": "Regulatory examination",
+      "answer": "An authorized supervisory review of evidence against applicable requirements."
     },
     {
       "id": "known-access-engagement",
       "objective": "5.5",
       "topic": "assessments",
       "type": "comparison",
-      "prompt": "How do known, partially known, and unknown environments differ?",
+      "prompt": "Known vs. partially known vs. unknown testing environment",
       "answer": "They provide extensive, limited, or little internal information to the testers respectively."
     },
     {
@@ -229,7 +229,7 @@
       "objective": "5.5",
       "topic": "assessments",
       "type": "comparison",
-      "prompt": "How does passive reconnaissance differ from active reconnaissance?",
+      "prompt": "Passive vs. active reconnaissance",
       "answer": "Passive reconnaissance reviews available information without direct target interaction. Active reconnaissance interacts with the target."
     },
     {
@@ -237,7 +237,7 @@
       "objective": "5.5",
       "topic": "assessments",
       "type": "comparison",
-      "prompt": "What distinguishes defensive testing from integrated testing?",
+      "prompt": "Defensive vs. integrated security testing",
       "answer": "Defensive testing evaluates detection or response. Integrated testing coordinates authorized adversarial and defensive perspectives."
     },
     {
@@ -245,14 +245,14 @@
       "objective": "5.5",
       "topic": "assessments",
       "type": "definition",
-      "prompt": "Which assessment type evaluates controls protecting access to sites and equipment?",
-      "answer": "Authorized physical penetration testing."
+      "prompt": "Authorized physical penetration testing",
+      "answer": "Evaluates physical safeguards controlling access to sites and equipment within an agreed scope."
     },
     {
       "id": "test-stop-condition",
       "objective": "5.5",
       "topic": "assessments",
-      "type": "scenario",
+      "type": "question",
       "prompt": "A security assessment begins to affect a service outside its approved limits. What should the team do?",
       "answer": "Follow the rules of engagement’s stop and escalation procedure."
     },
@@ -260,23 +260,23 @@
       "id": "campaign-metric",
       "objective": "5.6",
       "topic": "security-awareness",
-      "type": "scenario",
-      "prompt": "A phishing exercise has few clicks but almost nobody reports the message. What should the program examine?",
-      "answer": "Check ease of reporting and time to report, and reinforce the expected reporting workflow."
+      "type": "function",
+      "prompt": "Phishing exercise metrics",
+      "answer": "Track actions such as reports and time to report to identify whether staff can recognize and escalate suspicious messages."
     },
     {
       "id": "suspicious-reporting",
       "objective": "5.6",
       "topic": "security-awareness",
-      "type": "scenario",
-      "prompt": "A message requests urgent new payment details through an unexpected channel. What should the recipient do?",
-      "answer": "Use the approved reporting route and verify the request through a known contact."
+      "type": "function",
+      "prompt": "Suspicious message reporting",
+      "answer": "Use the approved reporting channel and verify requests through a trusted contact when needed."
     },
     {
       "id": "anomaly-intent",
       "objective": "5.6",
       "topic": "security-awareness",
-      "type": "comparison",
+      "type": "question",
       "prompt": "Does an unexpected employee action establish malicious intent?",
       "answer": "An unexpected action signals deviation. Investigate whether it was authorized, accidental, risky, or intentional."
     },
@@ -284,15 +284,15 @@
       "id": "opsec-disclosure",
       "objective": "5.6",
       "topic": "security-awareness",
-      "type": "scenario",
-      "prompt": "An employee plans to share a photo showing visible customer data and a badge. What awareness topic addresses this?",
-      "answer": "Operational security. Limit inadvertent disclosure of sensitive details and follow publication policy."
+      "type": "definition",
+      "prompt": "Operational security (OPSEC)",
+      "answer": "Identifies and protects sensitive details that could be inferred from routine activity, such as information visible in a photo."
     },
     {
       "id": "portable-device-policy",
       "objective": "5.6",
       "topic": "security-awareness",
-      "type": "scenario",
+      "type": "question",
       "prompt": "A worker finds an unfamiliar charging cable beside a shared workstation. What action reinforces security awareness?",
       "answer": "Avoid connecting it and report it under the organization’s device handling process."
     },
@@ -300,25 +300,25 @@
       "id": "hybrid-training",
       "objective": "5.6",
       "topic": "security-awareness",
-      "type": "term",
-      "prompt": "What should remote work guidance cover beyond use of approved connections?",
-      "answer": "Protection of screens, devices, and conversations and clear steps to report lost devices or suspicious requests."
+      "type": "definition",
+      "prompt": "Remote-work security awareness",
+      "answer": "Covers screen and device protection, private conversations, approved access, and reporting suspicious activity or loss."
     },
     {
       "id": "training-initial-recurring",
       "objective": "5.6",
       "topic": "security-awareness",
       "type": "comparison",
-      "prompt": "Why does an awareness program need both initial and recurring training?",
+      "prompt": "Initial vs. recurring awareness training",
       "answer": "Initial training establishes expected behavior. Recurring practice reinforces it and responds to changing risks and findings."
     },
     {
       "id": "awareness-iterative",
       "objective": "5.6",
       "topic": "security-awareness",
-      "type": "scenario",
-      "prompt": "Reports from one location show staff misunderstand the incident reporting channel. What improvement is appropriate?",
-      "answer": "Update role-specific guidance, practice the channel, and measure whether accurate and timely reporting improves."
+      "type": "function",
+      "prompt": "Awareness program improvement",
+      "answer": "Uses observed gaps to update role-specific training and checks whether reporting or other intended behavior improves."
     }
   ],
   "acronyms": [
@@ -329,7 +329,8 @@
       "abbreviation": "SLA",
       "expansion": "Service-Level Agreement",
       "purpose": "Defines measurable service targets and related reporting or remedies.",
-      "clue": "Which agreement defines measurable availability and support targets?"
+      "clue": "Which agreement defines measurable availability and support targets?",
+      "usage": "A hosting contract can define an uptime target, measurement period, and remedies such as credits."
     },
     {
       "id": "mou",
@@ -338,7 +339,8 @@
       "abbreviation": "MOU",
       "expansion": "Memorandum of Understanding",
       "purpose": "Records a shared understanding about collaboration or broad intentions.",
-      "clue": "Which document commonly records a shared understanding about how parties intend to work together?"
+      "clue": "Which document commonly records a shared understanding about how parties intend to work together?",
+      "usage": "Organizations can record their shared intentions before detailed implementation terms are settled."
     },
     {
       "id": "moa",
@@ -347,7 +349,8 @@
       "abbreviation": "MOA",
       "expansion": "Memorandum of Agreement",
       "purpose": "Records concrete responsibilities and commitments for a shared effort.",
-      "clue": "Which document commonly records concrete responsibilities and commitments for a shared initiative?"
+      "clue": "Which document commonly records concrete responsibilities and commitments for a shared initiative?",
+      "usage": "Partners can record specific responsibilities and commitments for a joint effort."
     },
     {
       "id": "msa",
@@ -356,7 +359,8 @@
       "abbreviation": "MSA",
       "expansion": "Master Service Agreement",
       "purpose": "Sets reusable terms for multiple engagements between the same parties.",
-      "clue": "Which agreement establishes baseline terms for multiple service engagements?"
+      "clue": "Which agreement establishes baseline terms for multiple service engagements?",
+      "usage": "A supplier and customer can use it to establish reusable terms for separate orders or projects."
     },
     {
       "id": "sow",
@@ -365,7 +369,8 @@
       "abbreviation": "SOW",
       "expansion": "Statement of Work",
       "purpose": "Sets a specific engagement’s scope, deliverables, schedule, and acceptance criteria.",
-      "clue": "Which agreement defines what one project must deliver and how its results will be accepted?"
+      "clue": "Which agreement defines what one project must deliver and how its results will be accepted?",
+      "usage": "A project uses it to document particular work, milestones, deliverables, and acceptance criteria."
     },
     {
       "id": "wo",
@@ -375,7 +380,8 @@
       "expansion": "Work Order",
       "purpose": "Requests or authorizes a specific task under existing terms.",
       "clue": "Which document authorizes a particular job following already agreed terms?",
-      "context": "in a vendor agreement"
+      "context": "in a vendor agreement",
+      "usage": "A supplier may use it to authorize a specific task under an existing agreement."
     },
     {
       "id": "nda",
@@ -384,7 +390,8 @@
       "abbreviation": "NDA",
       "expansion": "Non-Disclosure Agreement",
       "purpose": "Restricts the handling and disclosure of confidential information.",
-      "clue": "Which agreement sets restrictions on disclosing confidential test or design information?"
+      "clue": "Which agreement sets restrictions on disclosing confidential test or design information?",
+      "usage": "A prospective vendor may sign one before receiving confidential designs."
     },
     {
       "id": "bpa",
@@ -398,7 +405,8 @@
         "expansion": [
           "Business Partnership Agreement"
         ]
-      }
+      },
+      "usage": "Business partners document governance, delivery responsibilities, and expectations for the relationship."
     },
     {
       "id": "roe",
@@ -406,9 +414,10 @@
       "topic": "assessments",
       "abbreviation": "ROE",
       "expansion": "Rules of Engagement",
-      "purpose": "Defines authority, scope, limitations, reporting, and escalation in an authorized assessment. The term appears in the objectives.",
+      "purpose": "Defines authority, scope, limitations, reporting, and escalation in an authorized assessment.",
       "clue": "Which document bounds what an authorized assessment may do and establishes stop conditions?",
-      "context": "in an authorized security assessment"
+      "context": "in an authorized security assessment",
+      "usage": "An authorized assessment uses it to define scope, constraints, communication, and when to stop."
     },
     {
       "id": "opsec",
@@ -422,7 +431,8 @@
         "expansion": [
           "Operational Security"
         ]
-      }
+      },
+      "usage": "Staff can check shared photos or posts for details such as visible customer records or badges."
     }
   ],
   "comparisons": [

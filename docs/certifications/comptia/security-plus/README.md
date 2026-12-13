@@ -59,11 +59,11 @@ hub:hidden -->
 
 - [Acronym Practice](study-plan/app/index.html#practice/acronyms)
 
-    Test expansions and purposes, type answers, and retry missed prompts.
+    Recall core acronym expansions from memory, check what each term does, and revisit missed or revealed answers.
 
 - [Acronym Reference](study-plan/app/index.html#practice/reference)
 
-    Search the Security+ acronym collection by acronym, expansion, or purpose.
+    Search the complete Security+ acronym collection by acronym, expansion, or purpose. Use the study priority filter to find core or supporting terms.
 
 ## Course Topics
 

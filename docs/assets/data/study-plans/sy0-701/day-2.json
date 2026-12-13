@@ -93,167 +93,167 @@
       "id": "symmetric",
       "objective": "1.4",
       "topic": "primitives",
-      "type": "term",
-      "prompt": "Why is symmetric encryption used for most application data after a secure session is established?",
-      "answer": "It efficiently encrypts and decrypts bulk data using shared session keys."
+      "type": "definition",
+      "prompt": "Symmetric encryption",
+      "answer": "Uses a shared secret key to encrypt and decrypt data. It commonly protects bulk traffic after session keys are established."
     },
     {
       "id": "asymmetric",
       "objective": "1.4",
       "topic": "primitives",
       "type": "definition",
-      "prompt": "Which kind of cryptography uses a public and private key pair for supported signing, encryption, or agreement operations?",
-      "answer": "Asymmetric or public-key cryptography."
+      "prompt": "Asymmetric cryptography",
+      "answer": "Uses a mathematically related public and private key pair for supported operations, such as signing, encryption, or key agreement."
     },
     {
       "id": "hash-encryption",
       "objective": "1.4",
       "topic": "primitives",
       "type": "comparison",
-      "prompt": "How does hashing differ from encryption?",
+      "prompt": "Hashing vs. encryption",
       "answer": "Hashing produces a one-way digest. Encryption protects data in a form that authorized parties can decrypt."
     },
     {
       "id": "trusted-digest",
       "objective": "1.4",
       "topic": "primitives",
-      "type": "scenario",
-      "prompt": "An independently published trusted digest matches the digest of a downloaded file. What has the check established?",
-      "answer": "The file matches the content represented by that digest, assuming a suitable hash. A digest alone does not identify the publisher."
+      "type": "function",
+      "prompt": "Trusted file digest",
+      "answer": "Compare a trusted digest with the file's computed hash to check integrity. A digest alone gives no evidence of who published the file."
     },
     {
       "id": "signature",
       "objective": "1.4",
       "topic": "primitives",
-      "type": "term",
-      "prompt": "Which key does the signer use and which key does the verifier use for a digital signature?",
-      "answer": "Sign with the private signing key and verify with its matching public key."
+      "type": "function",
+      "prompt": "Digital signature",
+      "answer": "The signer uses a private key to sign. A verifier uses the matching public key to check origin and integrity."
     },
     {
       "id": "keyed-mac",
       "objective": "1.4",
       "topic": "primitives",
       "type": "comparison",
-      "prompt": "Why can two holders of a shared authentication key verify a message but struggle to prove to a third party which of them created its tag?",
-      "answer": "Both holders can generate the same authentication tag. A trusted public-key signature provides distinct signing and verification roles."
+      "prompt": "Message authentication code vs. digital signature",
+      "answer": "A MAC uses a shared key, so each key holder can generate the tag. A signature separates signing with a private key from verification with a public key."
     },
     {
       "id": "salt",
       "objective": "1.4",
       "topic": "primitives",
-      "type": "scenario",
-      "prompt": "Two accounts use the same password but have different verifiers under the same policy. Which per-password input accounts for this?",
-      "answer": "Different random salts produced different inputs to the derivation function."
+      "type": "definition",
+      "prompt": "Salt",
+      "answer": "A unique random value used with each password before derivation. Different salts give equal passwords different inputs to the derivation function."
     },
     {
       "id": "stretching",
       "objective": "1.4",
       "topic": "primitives",
       "type": "definition",
-      "prompt": "What technique deliberately increases the resource cost of each password guess?",
-      "answer": "Key stretching with a suitable password-based derivation function."
+      "prompt": "Key stretching",
+      "answer": "Increases the cost of testing password guesses through an intentionally expensive password derivation function."
     },
     {
       "id": "exchange",
       "objective": "1.4",
       "topic": "primitives",
       "type": "definition",
-      "prompt": "Which operation lets peers establish shared key material without sending the resulting secret in cleartext?",
-      "answer": "Key agreement, a form of key exchange. Authenticate the exchange to bind it to the intended peer."
+      "prompt": "Key agreement",
+      "answer": "Lets both peers derive shared key material without sending the resulting secret across the network. Peer authentication helps prevent impersonation."
     },
     {
       "id": "key-length",
       "objective": "1.4",
       "topic": "primitives",
-      "type": "comparison",
-      "prompt": "Why is it misleading to compare an RSA key and an AES key solely by their bit counts?",
+      "type": "definition",
+      "prompt": "= ",
       "answer": "The algorithms rely on different mathematical problems. Compare their estimated security strengths and approved parameters."
     },
     {
       "id": "transport",
       "objective": "1.4",
       "topic": "keys",
-      "type": "scenario",
-      "prompt": "A proxy terminates a TLS connection and sends application data onward. Where does the original encryption end?",
-      "answer": "At the proxy. The next hop needs its own protected connection when required."
+      "type": "definition",
+      "prompt": "TLS termination",
+      "answer": "The TLS connection ends at the component that decrypts it. A proxy needs a separate protected connection for the next hop when required."
     },
     {
       "id": "full-disk",
       "objective": "1.4",
       "topic": "keys",
-      "type": "scenario",
-      "prompt": "Which encryption scope most directly addresses unauthorized offline reading of local data on a stolen, powered-off laptop?",
-      "answer": "Full-disk encryption with protected key release."
+      "type": "definition",
+      "prompt": "Full-disk encryption",
+      "answer": "Protects data on a device against offline access while the device is locked or powered off, subject to key protection."
     },
     {
       "id": "volume",
       "objective": "1.4",
       "topic": "keys",
       "type": "comparison",
-      "prompt": "How can volume encryption differ from partition encryption?",
-      "answer": "A volume is a logical storage unit that can span more than one partition or device. A partition is a subdivision of a disk."
+      "prompt": "Volume vs. partition encryption",
+      "answer": "A volume is a logical storage unit that can span devices or partitions. A partition is a subdivision of a disk. Encrypt the unit that matches the protection requirement."
     },
     {
       "id": "file",
       "objective": "1.4",
       "topic": "keys",
-      "type": "scenario",
-      "prompt": "An encrypted contract should remain protected when copied to a USB drive. Which scope best fits?",
-      "answer": "File-level encryption which stays with the copied file."
+      "type": "definition",
+      "prompt": "File-level encryption",
+      "answer": "Encrypts individual files so their protection can travel with the encrypted copies."
     },
     {
       "id": "record",
       "objective": "1.4",
       "topic": "keys",
       "type": "comparison",
-      "prompt": "Why might a team encrypt selected database fields separately from the database storage layer?",
-      "answer": "It can restrict which authorized workflows see plaintext fields. Database storage encryption primarily protects the stored database media or files."
+      "prompt": "Field-level vs. storage-level database encryption",
+      "answer": "Field-level encryption protects selected values and can limit which workflows see them. Storage-level encryption protects the database files or underlying media at rest."
     },
     {
       "id": "escrow",
       "objective": "1.4",
       "topic": "keys",
-      "type": "term",
-      "prompt": "What problem does encryption key escrow solve?",
-      "answer": "A designated custodian can recover protected key material when authorized access would otherwise be lost."
+      "type": "function",
+      "prompt": "Key escrow",
+      "answer": "Gives a designated custodian a controlled way to recover key material following an approved process."
     },
     {
       "id": "tpm",
       "objective": "1.4",
       "topic": "keys",
-      "type": "scenario",
-      "prompt": "Which endpoint component can bind release of a disk key to expected boot measurements?",
-      "answer": "A Trusted Platform Module."
+      "type": "function",
+      "prompt": "Trusted Platform Module (TPM)",
+      "answer": "Protects device keys and records platform integrity measurements. Disk key release can be bound to expected boot measurements."
     },
     {
       "id": "hsm",
       "objective": "1.4",
       "topic": "keys",
-      "type": "scenario",
-      "prompt": "Which device can perform CA signing operations while keeping its protected signing key inside a dedicated module?",
-      "answer": "A hardware security module."
+      "type": "function",
+      "prompt": "Hardware security module (HSM)",
+      "answer": "Protects cryptographic keys and performs operations inside a dedicated module, such as signing certificates with a CA key."
     },
     {
       "id": "kms",
       "objective": "1.4",
       "topic": "keys",
-      "type": "definition",
-      "prompt": "What coordinates access policy, logging, rotation, and retirement for encryption keys?",
-      "answer": "A key management system."
+      "type": "function",
+      "prompt": "Key management system (KMS)",
+      "answer": "Manages key creation, access, rotation, logging, and retirement across systems."
     },
     {
       "id": "enclave",
       "objective": "1.4",
       "topic": "keys",
-      "type": "term",
-      "prompt": "What does a secure enclave isolate?",
-      "answer": "Selected code execution and associated data in a protected environment on a supported platform."
+      "type": "definition",
+      "prompt": "Secure enclave",
+      "answer": "A protected execution environment that isolates selected code and data from other software on a supported platform."
     },
     {
       "id": "compromise",
       "objective": "1.4",
       "topic": "keys",
-      "type": "scenario",
+      "type": "question",
       "prompt": "An issuing service reports a stolen private server key. After assessing scope, which certificate actions restore trust?",
       "answer": "Revoke the affected certificate where applicable, generate replacement key material, and deploy a newly issued certificate."
     },
@@ -261,105 +261,121 @@
       "id": "pki",
       "objective": "1.4",
       "topic": "certificates",
-      "type": "term",
-      "prompt": "What does public key infrastructure provide beyond a set of cryptographic keys?",
-      "answer": "Policies, trusted issuers, certificates, and validation for associating public keys with identities."
+      "type": "definition",
+      "prompt": "Public key infrastructure (PKI)",
+      "answer": "Policies, trusted issuers, certificates, and validation processes that associate public keys with identities."
     },
     {
       "id": "csr",
       "objective": "1.4",
       "topic": "certificates",
-      "type": "scenario",
-      "prompt": "A service needs a certificate without sending its private key to the issuer. What does it submit?",
-      "answer": "A signed certificate signing request with its public key and requested identity."
+      "type": "definition",
+      "prompt": "Certificate signing request (CSR)",
+      "answer": "A signed request that carries the public key and requested identity. The applicant keeps the private key."
     },
     {
       "id": "root",
       "objective": "1.4",
       "topic": "certificates",
       "type": "definition",
-      "prompt": "What is the starting point of client trust when validating an issuer chain?",
-      "answer": "A configured trust anchor, often a root CA certificate."
+      "prompt": "Trust anchor",
+      "answer": "A trusted key or certificate configured as a starting point for verifying an issuer chain. It is often a root CA certificate."
     },
     {
       "id": "self-signed",
       "objective": "1.4",
       "topic": "certificates",
       "type": "comparison",
-      "prompt": "How does client trust in a self-signed service certificate differ from trust through a CA chain?",
+      "prompt": "Self-signed vs. CA-issued certificate",
       "answer": "The client must explicitly trust the self-signed key or certificate through a secure process. A CA-signed certificate relies on an accepted issuer chain and successful identity checks."
     },
     {
       "id": "san",
       "objective": "1.4",
       "topic": "certificates",
-      "type": "scenario",
-      "prompt": "A certificate chains to a trusted root but names only inventory.example.com. Why does payroll.example.com fail validation?",
-      "answer": "Its expected hostname is absent from the certificate’s subject alternative names."
+      "type": "function",
+      "prompt": "Subject Alternative Name (SAN)",
+      "answer": "A certificate extension that lists identities such as DNS names or IP addresses. Clients check the intended hostname against the listed names."
     },
     {
       "id": "wildcard",
       "objective": "1.4",
       "topic": "certificates",
-      "type": "scenario",
-      "prompt": "Would a typical certificate for *.example.com cover east.api.example.com?",
-      "answer": "No. The wildcard represents one hostname label. The deeper hostname needs coverage of its own."
+      "type": "definition",
+      "prompt": "Wildcard certificate",
+      "answer": "A certificate can cover a set of sibling hostnames with a wildcard in the leftmost label. *.example.com covers api.example.com. east.api.example.com needs separate coverage."
     },
     {
       "id": "revocation",
       "objective": "1.4",
       "topic": "certificates",
       "type": "comparison",
-      "prompt": "What is the main difference between a CRL and OCSP?",
+      "prompt": "Certificate revocation list vs. OCSP",
       "answer": "A CRL publishes a list of revoked certificate serial numbers. OCSP provides status for a specific certificate."
     },
     {
       "id": "tokenize",
       "objective": "1.4",
       "topic": "concealment",
-      "type": "scenario",
-      "prompt": "A billing application keeps a surrogate that an authorized vault maps to a payment number. Which technique is this?",
-      "answer": "Tokenization."
+      "type": "definition",
+      "prompt": "Tokenization",
+      "answer": "Replaces a sensitive value with a surrogate. An authorized service may resolve the token to the original value."
     },
     {
       "id": "masking",
       "objective": "1.4",
       "topic": "concealment",
-      "type": "scenario",
-      "prompt": "Support agents can see only the last four digits of an account number. Which technique protects the display?",
-      "answer": "Data masking."
+      "type": "definition",
+      "prompt": "Data masking",
+      "answer": "Hides some or all of a sensitive value in a display or dataset. For example, show only the last four digits of a payment number."
     },
     {
       "id": "steganography",
       "objective": "1.4",
       "topic": "concealment",
       "type": "definition",
-      "prompt": "What technique tries to conceal the existence of a message by placing it inside a carrier?",
-      "answer": "Steganography."
+      "prompt": "Steganography",
+      "answer": "Hides the existence of a message by embedding it in a carrier, such as an image."
     },
     {
       "id": "obfuscation",
       "objective": "1.4",
       "topic": "concealment",
       "type": "comparison",
-      "prompt": "How does general obfuscation differ from steganography?",
+      "prompt": "Obfuscation vs. steganography",
       "answer": "Obfuscation makes content harder to interpret. Steganography hides the presence of the content."
     },
     {
       "id": "blockchain",
       "objective": "1.4",
       "topic": "concealment",
-      "type": "term",
-      "prompt": "What does linking each block to the previous block's hash help detect?",
-      "answer": "Changes to earlier blocks because the subsequent hash links no longer match."
+      "type": "function",
+      "prompt": "Blockchain hash linking",
+      "answer": "A block includes a hash of the previous block. Changes break the links, making tampering detectable when the chain is validated against trusted history."
     },
     {
       "id": "ledger",
       "objective": "1.4",
       "topic": "concealment",
-      "type": "scenario",
+      "type": "question",
       "prompt": "What does putting a claim on an open public ledger establish about the truth of the original real-world event?",
       "answer": "The ledger can show that the claim was recorded under its rules. Verifying the real-world claim requires independent evidence."
+    },
+    {
+      "id": "signature-v-encryption",
+      "objective": "1.4",
+      "topic": "primitives",
+      "type": "comparison",
+      "prompt": "Digital signatures vs. encryption",
+      "answer": "A signature allows verification of origin and integrity. Encryption protects confidentiality from parties without the authorized decryption key."
+    },
+    {
+      "id": "forward-secrecy",
+      "objective": "1.4",
+      "topic": "primitives",
+      "type": "definition",
+      "prompt": "Forward secrecy",
+      "answer": "A property that protects earlier session keys if a long-term authentication key is compromised later. Ephemeral key agreement can provide it."
     }
   ],
   "acronyms": [
@@ -370,7 +386,8 @@
       "abbreviation": "AES",
       "expansion": "Advanced Encryption Standard",
       "purpose": "Provides a standardized symmetric block cipher for protecting data.",
-      "clue": "Which standardized symmetric block cipher is commonly used for disk and session encryption?"
+      "clue": "Which standardized symmetric block cipher is commonly used for disk and session encryption?",
+      "usage": "Full-disk encryption and secure communications commonly use AES to protect bulk data."
     },
     {
       "id": "sha",
@@ -379,7 +396,8 @@
       "abbreviation": "SHA",
       "expansion": "Secure Hash Algorithm",
       "purpose": "Names standardized hash families such as SHA-2 and SHA-3 used to compute digests.",
-      "clue": "Which acronym names a family used to compute digests rather than decrypt ciphertext?"
+      "clue": "Which acronym names a family used to compute digests rather than decrypt ciphertext?",
+      "usage": "A published SHA-256 digest can help verify the integrity of a downloaded file from a trusted source."
     },
     {
       "id": "rsa",
@@ -388,7 +406,8 @@
       "abbreviation": "RSA",
       "expansion": "Rivest–Shamir–Adleman",
       "purpose": "Provides public-key primitives used with appropriate encryption and signature schemes.",
-      "clue": "Which public-key algorithm named for three researchers can support both encryption and signatures with separate schemes?"
+      "clue": "Which public-key algorithm named for three researchers can support both encryption and signatures with separate schemes?",
+      "usage": "Common uses include digital signatures and certificate-based authentication."
     },
     {
       "id": "ecc",
@@ -402,7 +421,8 @@
         "expansion": [
           "Elliptic Curve Cryptography"
         ]
-      }
+      },
+      "usage": "Elliptic curve schemes support efficient digital signatures and key agreement with smaller keys than comparable RSA schemes."
     },
     {
       "id": "ecdhe",
@@ -411,7 +431,8 @@
       "abbreviation": "ECDHE",
       "expansion": "Elliptic Curve Diffie–Hellman Ephemeral",
       "purpose": "Establishes shared session key material using fresh elliptic curve key pairs.",
-      "clue": "In modern TLS, which algorithm can use ephemeral elliptic curve key pairs to agree a shared secret?"
+      "clue": "In modern TLS, which algorithm can use ephemeral elliptic curve key pairs to agree a shared secret?",
+      "usage": "Modern TLS can use ephemeral agreement to provide forward secrecy for session keys."
     },
     {
       "id": "ecdsa",
@@ -420,7 +441,8 @@
       "abbreviation": "ECDSA",
       "expansion": "Elliptic Curve Digital Signature Algorithm",
       "purpose": "Creates and verifies digital signatures using elliptic curve cryptography.",
-      "clue": "Which elliptic curve algorithm produces a signature instead of establishing a shared secret?"
+      "clue": "Which elliptic curve algorithm produces a signature instead of establishing a shared secret?",
+      "usage": "Used to verify signatures on certificates or signed software where the platform supports it."
     },
     {
       "id": "pbkdf2",
@@ -428,7 +450,7 @@
       "topic": "primitives",
       "abbreviation": "PBKDF2",
       "expansion": "Password-Based Key Derivation Function 2",
-      "purpose": "Uses a salt and configurable iteration count to derive key material from a password.",
+      "purpose": "Uses repeated pseudorandom function operations to derive key material from a password and a salt.",
       "clue": "Which standardized password-based derivation function raises guessing cost through a configurable iteration count and uses a salt?",
       "aliases": {
         "expansion": [
@@ -443,7 +465,8 @@
       "abbreviation": "TLS",
       "expansion": "Transport Layer Security",
       "purpose": "Authenticates peers as configured and protects data within a connection against disclosure and tampering.",
-      "clue": "What protocol protects HTTPS communications in transit?"
+      "clue": "What protocol protects HTTPS communications in transit?",
+      "usage": "HTTPS uses TLS to protect the connection between a browser and its TLS endpoint."
     },
     {
       "id": "fde",
@@ -452,7 +475,8 @@
       "abbreviation": "FDE",
       "expansion": "Full-Disk Encryption",
       "purpose": "Protects drive contents against offline disclosure while the storage remains cryptographically locked.",
-      "clue": "What type of encryption protects data across a laptop drive when a stolen device is powered off?"
+      "clue": "What type of encryption protects data across a laptop drive when a stolen device is powered off?",
+      "usage": "A corporate laptop can use it to protect local data if the device is lost while powered off."
     },
     {
       "id": "tpm",
@@ -460,8 +484,10 @@
       "topic": "keys",
       "abbreviation": "TPM",
       "expansion": "Trusted Platform Module",
-      "purpose": "Protects device secrets and can bind key release to expected platform measurements.",
-      "clue": "Which platform module can help release a laptop's disk key only in an expected boot state?"
+      "purpose": "Protects keys and records integrity measurements that can be used to make trust decisions.",
+      "clue": "Which platform module can help release a laptop's disk key only in an expected boot state?",
+      "usage": "A laptop can use it for measured boot and to bind disk-key release to platform state.",
+      "definition": "A hardware-backed cryptographic module for a computing platform."
     },
     {
       "id": "hsm",
@@ -470,7 +496,8 @@
       "abbreviation": "HSM",
       "expansion": "Hardware Security Module",
       "purpose": "Performs cryptographic operations while protecting sensitive keys within a dedicated module.",
-      "clue": "Which dedicated hardware device can protect a CA signing key while performing authorized signatures?"
+      "clue": "Which dedicated hardware device can protect a CA signing key while performing authorized signatures?",
+      "usage": "Certificate authorities and payment systems use HSMs to protect high-value signing keys."
     },
     {
       "id": "kms",
@@ -479,7 +506,8 @@
       "abbreviation": "KMS",
       "expansion": "Key Management System",
       "purpose": "Manages key creation, access, use, rotation, and retirement under common policies.",
-      "clue": "Which system manages crypto key permissions and rotation across multiple services?"
+      "clue": "Which system manages crypto key permissions and rotation across multiple services?",
+      "usage": "Cloud applications can use a KMS to govern encryption key access and rotation."
     },
     {
       "id": "pki",
@@ -488,7 +516,8 @@
       "abbreviation": "PKI",
       "expansion": "Public Key Infrastructure",
       "purpose": "Establishes trusted bindings between identities and public keys using certificates, issuance policy, and validation.",
-      "clue": "What is the overall system of certificates, issuing authorities, trust anchors, and validation rules?"
+      "clue": "What is the overall system of certificates, issuing authorities, trust anchors, and validation rules?",
+      "usage": "Used for HTTPS certificates, signed software, and certificate-based authentication."
     },
     {
       "id": "ca",
@@ -502,7 +531,8 @@
         "expansion": [
           "Certification Authority"
         ]
-      }
+      },
+      "usage": "Public CAs issue web certificates. Enterprise CAs can issue certificates for internal users and devices."
     },
     {
       "id": "csr",
@@ -511,7 +541,8 @@
       "abbreviation": "CSR",
       "expansion": "Certificate Signing Request",
       "purpose": "Submits the requested identity and public key with proof of possession to an issuer.",
-      "clue": "Which signed request can be sent to an issuer while keeping the private key local?"
+      "clue": "Which signed request can be sent to an issuer while keeping the private key local?",
+      "usage": "A web service sends the public key and requested identity to a CA while keeping the private key."
     },
     {
       "id": "crl",
@@ -520,7 +551,8 @@
       "abbreviation": "CRL",
       "expansion": "Certificate Revocation List",
       "purpose": "Publishes a signed list of certificates revoked by an issuer.",
-      "clue": "Which revocation mechanism lets a client download and cache a signed list of serial numbers?"
+      "clue": "Which revocation mechanism lets a client download and cache a signed list of serial numbers?",
+      "usage": "A client may consult the issuer's CRL during certificate validation."
     },
     {
       "id": "ocsp",
@@ -529,7 +561,8 @@
       "abbreviation": "OCSP",
       "expansion": "Online Certificate Status Protocol",
       "purpose": "Queries revocation status for a particular certificate. A server can staple a signed response for clients.",
-      "clue": "Which protocol can return good, revoked, or unknown status for a specified certificate?"
+      "clue": "Which protocol can return good, revoked, or unknown status for a specified certificate?",
+      "usage": "A client or server can obtain the status of a particular certificate through an OCSP responder."
     },
     {
       "id": "san",
@@ -539,7 +572,9 @@
       "expansion": "Subject Alternative Name",
       "purpose": "Lists identities, such as DNS names, that a certificate covers.",
       "clue": "Which certificate extension contains the DNS names a client can match against the requested hostname?",
-      "context": "in an X.509 certificate"
+      "context": "in an X.509 certificate",
+      "usage": "An HTTPS client checks the requested hostname against the certificate's DNS identities.",
+      "cue": "Certificates"
     }
   ],
   "comparisons": [

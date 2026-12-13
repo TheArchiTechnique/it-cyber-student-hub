@@ -1,23 +1,30 @@
 import { shuffle } from '../practice-tests/engine.mjs';
 
 export const acronymModes = {
-  expand: 'Acronym to expansion',
-  abbreviate: 'Expansion to acronym',
+  typed: 'Type the expansion',
+  reverse: 'Type the acronym',
   purpose: 'Purpose recognition',
-  compare: 'Acronym differentiation',
-  typed: 'Typed recall'
+  compare: 'Acronym comparisons'
 };
 
 function normalizer(format) {
   return format === 'abbreviation'
     ? text => text.normalize('NFKC').toLowerCase().replace(/[.\s‐‑–—-]+/g, '')
     : text => text.normalize('NFKC').toLowerCase().replace(/&/g, ' and ')
-      .replace(/[.'’]/g, '').replace(/[,()\s‐‑–—-]+/g, ' ').trim();
+      .replace(/[’']/g, '').replace(/[.,;:!?()/\s‐‑–—-]+/g, ' ').trim();
 }
 
 export function matchesAcronym(question, value) {
   const normalize = normalizer(question.format);
   return question.answers.some(answer => normalize(answer) === normalize(value));
+}
+
+export function acronymStatus(attempts = {}) {
+  const expansion = attempts['typed-expansion'];
+  if (expansion === true) return 'mastered';
+  if (expansion === 'revealed') return 'revealed';
+  if (expansion === false || Object.values(attempts).includes(false)) return 'missed';
+  return Object.keys(attempts).length ? 'reviewed' : 'unreviewed';
 }
 
 export function acronymEntries(plan, sessions, reference) {
@@ -32,6 +39,8 @@ export function acronymEntries(plan, sessions, reference) {
   const annex = reference.entries.map(entry => ({
     ...entry, day: 'reference', clue: 'Which acronym matches this purpose? ' + entry.purpose
   }));
+  const coreDays = new Map(Object.entries(reference.core).flatMap(([day, ids]) => ids.map(id => [id, Number(day)])));
+  const supporting = new Set(reference.supporting);
   const normalize = normalizer('abbreviation');
   return [...entries, ...annex].map(entry => {
     const published = labels.get(entry.id) || [];
@@ -39,6 +48,8 @@ export function acronymEntries(plan, sessions, reference) {
     const origin = published.length ? 'Published acronym list' : reference.objectiveTerms.includes(entry.id) ? 'Objective terminology' : 'Supplemental';
     return {
       ...entry,
+      studyDay: coreDays.get(entry.id) ?? entry.day,
+      tier: coreDays.has(entry.id) ? 'Core' : supporting.has(entry.id) ? 'Supporting' : 'Reference only',
       context: entry.context || reference.contexts[entry.id],
       origin,
       alternateLabels,
@@ -52,36 +63,33 @@ export function acronymEntries(plan, sessions, reference) {
 
 export function acronymQuestions(entries, comparisons, pool, mode) {
   const questions = entries.flatMap(entry => {
-    const { abbreviation, expansion, purpose } = entry;
-    const explanation = abbreviation + ' means ' + expansion + '. ' + purpose;
+    const { abbreviation, expansion } = entry;
     function question(id, prompt, format, typed = false) {
       const answer = format === 'expansion' ? expansion : abbreviation;
       const answers = [answer, ...(entry.aliases?.[format] || [])];
       const choices = typed ? [] : multipleChoice(entry, pool, format, answers);
       return {
-        id, entry, prompt, explanation, format, typed, answer, answers, choices
+        id, entry, prompt, format, typed, answer, answers, choices
       };
     }
-    const expansionPrompt = 'What does ' + abbreviation + (entry.context ? ' mean ' + entry.context + '?' : ' stand for?');
+    const expansionPrompt = entry.cue ? abbreviation + ' · ' + entry.cue : abbreviation;
     const abbreviationPrompt = 'Which acronym stands for ' + expansion + '?';
     const result = [];
-    if (mode === 'expand' || mode === 'all') result.push(question('expand', expansionPrompt, 'expansion'));
-    if (mode === 'abbreviate' || mode === 'all') result.push(question('abbreviate', abbreviationPrompt, 'abbreviation'));
-    if (mode === 'purpose' || mode === 'all') result.push(question('purpose', entry.clue, 'abbreviation'));
-    if (mode === 'typed' || mode === 'all') {
-      result.push(question('typed-expansion', expansionPrompt, 'expansion', true),
-        question('typed-abbreviation', abbreviationPrompt, 'abbreviation', true));
-    }
+    if (mode === 'typed') result.push(question('typed-expansion', expansionPrompt, 'expansion', true));
+    if (mode === 'reverse') result.push(question('typed-abbreviation', abbreviationPrompt, 'abbreviation', true));
+    if (mode === 'purpose') result.push(question('purpose', entry.clue, 'abbreviation'));
     return result;
   });
-  if (mode === 'compare' || mode === 'all') {
+  if (mode === 'compare') {
     for (const comparison of comparisons) {
       const entry = entries.find(item => item.id === comparison.answer);
       if (!entry) continue;
+      const options = comparison.options.map(id => pool.find(item => item.id === id)?.abbreviation).filter(Boolean);
+      if (options.length < 3) continue;
       questions.push({
         id: 'compare-' + comparison.id, entry, prompt: comparison.prompt,
         answer: entry.abbreviation, explanation: comparison.explanation,
-        choices: shuffle(comparison.options.map(id => pool.find(other => other.id === id).abbreviation))
+        choices: shuffle(options)
       });
     }
   }

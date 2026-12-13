@@ -109,46 +109,46 @@
       "objective": "2.5",
       "topic": "mitigations",
       "type": "comparison",
-      "prompt": "How does patching differ from broader system hardening?",
+      "prompt": "Patching vs. hardening",
       "answer": "A patch addresses a known defect. Hardening also reduces attack surface and limits what the system allows."
     },
     {
       "id": "network-tier",
       "objective": "2.5",
       "topic": "mitigations",
-      "type": "scenario",
-      "prompt": "Reporting clients should reach an application tier but never its database directly. Which mitigation organizes this boundary?",
-      "answer": "Network segmentation with an enforced rule allowing only required tier-to-tier traffic."
+      "type": "function",
+      "prompt": "Network segmentation",
+      "answer": "Divides the network into zones and enforces permitted traffic between them, limiting exposure and movement."
     },
     {
       "id": "acl-permissions",
       "objective": "2.5",
       "topic": "mitigations",
       "type": "comparison",
-      "prompt": "What does an ACL describe, and what does a permission specify?",
-      "answer": "An ACL lists rules identifying allowed or denied subjects or traffic. A permission specifies an allowed action on a resource."
+      "prompt": "Access control list vs. permission",
+      "answer": "An ACL lists rules for traffic or subjects. A permission grants an action on a resource."
     },
     {
       "id": "allowlist",
       "objective": "2.5",
       "topic": "mitigations",
-      "type": "definition",
-      "prompt": "Which policy restricts application execution to approved code or publishers?",
-      "answer": "Application allowlisting."
+      "type": "function",
+      "prompt": "Application allowlisting",
+      "answer": "Restricts execution to approved software or code, such as signed enterprise applications."
     },
     {
       "id": "quarantine",
       "objective": "2.5",
       "topic": "mitigations",
-      "type": "scenario",
-      "prompt": "An endpoint may be compromised and is transmitting unexpectedly. What mitigation reduces immediate exposure while allowing investigation?",
-      "answer": "Isolate it from routine traffic and retain only authorized investigation access if required."
+      "type": "definition",
+      "prompt": "Endpoint quarantine",
+      "answer": "Isolates a device from routine traffic while allowing approved investigation or repair access when needed."
     },
     {
       "id": "encryption-fit",
       "objective": "2.5",
       "topic": "mitigations",
-      "type": "scenario",
+      "type": "question",
       "prompt": "A device stores confidential records and could be lost while powered off. Which control directly reduces offline disclosure?",
       "answer": "Appropriate storage encryption with guarded key release and audited recovery."
     },
@@ -156,7 +156,7 @@
       "id": "least-privilege-role",
       "objective": "2.5",
       "topic": "mitigations",
-      "type": "scenario",
+      "type": "question",
       "prompt": "A report account can also delete records. Which control principle addresses the excess?",
       "answer": "Least privilege. Remove delete access and confirm the report still runs."
     },
@@ -165,86 +165,86 @@
       "objective": "2.5",
       "topic": "mitigations",
       "type": "comparison",
-      "prompt": "How does configuration enforcement differ from monitoring?",
+      "prompt": "Configuration enforcement vs. drift monitoring",
       "answer": "Enforcement maintains the approved settings. Monitoring provides evidence of deviations or events."
     },
     {
       "id": "retirement",
       "objective": "2.5",
       "topic": "mitigations",
-      "type": "term",
-      "prompt": "What should decommissioning remove in addition to the service itself?",
-      "answer": "Unneeded access paths, identities, secrets, and dependencies. Handle retained data under policy."
+      "type": "definition",
+      "prompt": "Secure system retirement",
+      "answer": "Removes obsolete access paths, identities, secrets, software, and dependencies, and handles retained data under policy."
     },
     {
       "id": "host-traffic",
       "objective": "2.5",
       "topic": "mitigations",
-      "type": "scenario",
-      "prompt": "A server should accept an approved service connection only from its management tier. Which local safeguard applies that traffic rule?",
-      "answer": "A host-based firewall controlled by an approved rule set."
+      "type": "function",
+      "prompt": "Host-based firewall",
+      "answer": "Applies network traffic rules at the endpoint, including restrictions on inbound and outbound connections."
     },
     {
       "id": "hips-control",
       "objective": "2.5",
       "topic": "mitigations",
       "type": "comparison",
-      "prompt": "How does a host intrusion prevention system differ from a simple host firewall rule?",
+      "prompt": "Host IPS vs. host firewall",
       "answer": "HIPS can block suspicious behavior on the host. A host firewall primarily applies network traffic policy."
     },
     {
       "id": "default-services",
       "objective": "2.5",
       "topic": "mitigations",
-      "type": "scenario",
-      "prompt": "A new endpoint image includes an unused listener and vendor utilities. What change shrinks its exposure?",
-      "answer": "Disable the unnecessary service and remove unused software after confirming dependencies."
+      "type": "function",
+      "prompt": "Disable unnecessary services",
+      "answer": "Removes unused listeners or software after dependency checks to reduce exposed entry points."
     },
     {
       "id": "baseline-first",
       "objective": "4.1",
       "topic": "hardening",
       "type": "definition",
-      "prompt": "What approved configuration describes how a class of systems should be secured and operated?",
-      "answer": "A secure baseline."
+      "prompt": "Secure configuration baseline",
+      "answer": "An approved set of settings that can be deployed consistently and used to detect deviations."
     },
     {
       "id": "pilot-rollout",
       "objective": "4.1",
       "topic": "hardening",
-      "type": "scenario",
-      "prompt": "A new workstation baseline could interrupt an older line-of-business application. How can the team validate it?",
-      "answer": "Pilot the baseline with representative workloads, check expected functionality, and record exceptions."
+      "type": "definition",
+      "prompt": "Baseline pilot",
+      "answer": "Tests approved settings on representative workloads before broad deployment and records required exceptions."
     },
     {
       "id": "maintenance-drift",
       "objective": "4.1",
       "topic": "hardening",
-      "type": "term",
-      "prompt": "What belongs to baseline maintenance after rollout?",
-      "answer": "Detect and review drift, control version updates, and reconcile or document approved exceptions."
+      "type": "function",
+      "prompt": "Configuration drift management",
+      "answer": "Detects deviations from the approved baseline and reconciles them or documents accepted exceptions."
     },
     {
       "id": "network-admin",
       "objective": "4.1",
       "topic": "hardening",
-      "type": "scenario",
-      "prompt": "A branch router allows administrative connections from user networks. Which hardening control directly addresses this exposure?",
-      "answer": "Restrict management to approved identities and separate or authorized management paths."
+      "type": "function",
+      "prompt": "Management network restriction",
+      "answer": "Limits administrative access to approved identities and paths, such as a dedicated management network."
     },
     {
       "id": "cloud-policy",
       "objective": "4.1",
       "topic": "hardening",
-      "type": "scenario",
-      "prompt": "A newly created cloud storage service inherits unintended public-read access. What hardening priority fits?",
-      "answer": "Remove unintended public access and verify minimum required permissions against the cloud baseline."
+      "type": "function",
+      "prompt": "Cloud permission review",
+      "answer": "Verifies intended access and removes unnecessary grants or public exposure."
     },
     {
       "id": "industrial-windows",
       "objective": "4.1",
       "topic": "hardening",
-      "type": "scenario",
+      "type": "question",
       "prompt": "A controller’s update requires a restart that would interrupt a safety-critical process. What should guide a change?",
       "answer": "Coordinate with plant operators, validate the update and fallback, and use an approved safe window or compensating isolation."
     },
@@ -252,24 +252,24 @@
       "id": "rtos-deadline",
       "objective": "4.1",
       "topic": "hardening",
-      "type": "term",
-      "prompt": "Why should endpoint software be tested before installing it on an RTOS-controlled device?",
-      "answer": "Additional compute or latency could prevent the device from meeting timing deadlines."
+      "type": "definition",
+      "prompt": "Real-time operating system (RTOS)",
+      "answer": "An operating system designed to meet timing deadlines. Added latency can interfere with its required response."
     },
     {
       "id": "iot-segment",
       "objective": "4.1",
       "topic": "hardening",
-      "type": "scenario",
-      "prompt": "Managed cameras need only a recorder and a vendor-approved update service. Which design reduces their exposure?",
-      "answer": "Separate them into a device zone and restrict connectivity, privileges, and management to required functions."
+      "type": "function",
+      "prompt": "IoT segmentation",
+      "answer": "Restricts device connectivity to necessary management and service paths in a dedicated zone."
     },
     {
       "id": "survey-v-map",
       "objective": "4.1",
       "topic": "wireless-mobile",
       "type": "comparison",
-      "prompt": "How is a wireless survey different from the heat map it produces?",
+      "prompt": "Wireless site survey vs. heat map",
       "answer": "The survey measures coverage and conditions. The heat map visualizes measurements across the site."
     },
     {
@@ -277,23 +277,23 @@
       "objective": "4.1",
       "topic": "wireless-mobile",
       "type": "comparison",
-      "prompt": "How do WPA3 and RADIUS serve different purposes in an enterprise WLAN?",
+      "prompt": "WPA3 vs. RADIUS",
       "answer": "WPA3 defines wireless protection. RADIUS carries centralized authentication, authorization, and accounting information."
     },
     {
       "id": "mdm-posture",
       "objective": "4.1",
       "topic": "wireless-mobile",
-      "type": "scenario",
-      "prompt": "A mobile client loses access when its encryption and patch status no longer meet policy. Which system can enforce enrollment and device requirements?",
-      "answer": "Mobile device management, working with access policy."
+      "type": "function",
+      "prompt": "Mobile device management (MDM)",
+      "answer": "Applies mobile configuration and security policy, checks compliance, and can work with access policy."
     },
     {
       "id": "mobile-owner",
       "objective": "4.1",
       "topic": "wireless-mobile",
       "type": "comparison",
-      "prompt": "What distinguishes BYOD from COPE?",
+      "prompt": "BYOD vs. COPE",
       "answer": "BYOD uses user-owned devices. COPE uses organization-owned devices configured to permit personal use."
     },
     {
@@ -301,14 +301,14 @@
       "objective": "4.1",
       "topic": "wireless-mobile",
       "type": "definition",
-      "prompt": "Which model lets users select a device from a supported set rather than bringing any device they own?",
-      "answer": "Choose your own device, or CYOD."
+      "prompt": "Choose your own device (CYOD)",
+      "answer": "A device model in which users choose from an organizationally approved list."
     },
     {
       "id": "bluetooth-policy",
       "objective": "4.1",
       "topic": "wireless-mobile",
-      "type": "scenario",
+      "type": "question",
       "prompt": "A shared tablet pairs with unknown nearby peripherals. What policy directly narrows that exposure?",
       "answer": "Allow required pairings only and limit unnecessary Bluetooth discovery."
     },
@@ -316,7 +316,7 @@
       "id": "cellular-wifi",
       "objective": "4.1",
       "topic": "wireless-mobile",
-      "type": "comparison",
+      "type": "question",
       "prompt": "Why apply a protected application connection on cellular as well as Wi-Fi?",
       "answer": "Both networks carry data beyond the endpoint. A protected application connection authenticates its peer and protects data across the path."
     },
@@ -324,49 +324,57 @@
       "id": "input-trust",
       "objective": "4.1",
       "topic": "application-hardening",
-      "type": "definition",
-      "prompt": "Which safeguard checks incoming data for permitted type, range, and structure at a trusted boundary?",
-      "answer": "Input validation."
+      "type": "function",
+      "prompt": "Input validation",
+      "answer": "Checks supplied data against expected type, length, range, or format before processing."
     },
     {
       "id": "secure-cookie",
       "objective": "4.1",
       "topic": "application-hardening",
-      "type": "scenario",
-      "prompt": "A web application must prevent a session cookie from being sent on ordinary unencrypted HTTP. Which attribute directly addresses this?",
-      "answer": "The Secure attribute restricts the browser to sending the cookie over protected connections."
+      "type": "function",
+      "prompt": "Secure cookie attribute",
+      "answer": "Restricts the browser to sending the cookie over a protected connection, typically HTTPS."
     },
     {
       "id": "static-analysis-scope",
       "objective": "4.1",
       "topic": "application-hardening",
       "type": "comparison",
-      "prompt": "How does static code analysis differ from monitoring a running application?",
+      "prompt": "Static code analysis vs. runtime monitoring",
       "answer": "Static analysis examines code or artifacts without execution. Monitoring observes runtime activity."
     },
     {
       "id": "signer-identity",
       "objective": "4.1",
       "topic": "application-hardening",
-      "type": "term",
-      "prompt": "What does a validated code signature establish for a software release?",
-      "answer": "A trusted signing identity and evidence that the signed content has not changed since signing."
+      "type": "function",
+      "prompt": "Code signing",
+      "answer": "Associates a signer with an artifact and allows a verifier to detect changes to signed content."
     },
     {
       "id": "sandbox-limit",
       "objective": "4.1",
       "topic": "application-hardening",
-      "type": "definition",
-      "prompt": "What confines a running application so it has restricted access to host resources?",
-      "answer": "Sandboxing using an isolated execution policy."
+      "type": "function",
+      "prompt": "Sandboxing",
+      "answer": "Runs untrusted or isolated code with limited access to other processes and resources."
     },
     {
       "id": "application-signal",
       "objective": "4.1",
       "topic": "application-hardening",
-      "type": "scenario",
-      "prompt": "A release passes review but begins generating unusual requests and errors in production. What ongoing control supplies evidence?",
-      "answer": "Application monitoring with logs, metrics, and defined escalation paths."
+      "type": "function",
+      "prompt": "Application monitoring",
+      "answer": "Uses logs, metrics, and escalation rules to detect behavior or failures that require investigation."
+    },
+    {
+      "id": "secure-v-measured-boot",
+      "objective": "4.1",
+      "topic": "hardening",
+      "type": "comparison",
+      "prompt": "Secure Boot vs. measured boot",
+      "answer": "Secure Boot enforces a trusted boot policy before code runs. Measured boot records measurements so boot integrity can be evaluated."
     }
   ],
   "acronyms": [
@@ -377,7 +385,8 @@
       "abbreviation": "HIPS",
       "expansion": "Host-Based Intrusion Prevention System",
       "purpose": "Prevents suspicious behavior or activity at an individual endpoint or server.",
-      "clue": "Which prevention system runs on the host and can block suspicious local behavior?"
+      "clue": "Which prevention system runs on the host and can block suspicious local behavior?",
+      "usage": "Server or endpoint agents can stop suspicious process activity under host policy."
     },
     {
       "id": "mdm",
@@ -386,7 +395,8 @@
       "abbreviation": "MDM",
       "expansion": "Mobile Device Management",
       "purpose": "Enforces device enrollment, policy, application controls, and compliance reporting.",
-      "clue": "Which management platform can verify whether an enrolled phone complies with organizational policy?"
+      "clue": "Which management platform can verify whether an enrolled phone complies with organizational policy?",
+      "usage": "An organization can deploy settings, require device encryption, and apply access rules based on compliance."
     },
     {
       "id": "byod",
@@ -395,7 +405,8 @@
       "abbreviation": "BYOD",
       "expansion": "Bring Your Own Device",
       "purpose": "Allows staff to use a personally owned device under organizational access and data policies.",
-      "clue": "Which deployment model places device ownership with the individual employee?"
+      "clue": "Which deployment model places device ownership with the individual employee?",
+      "usage": "Employees use their own devices for work under an approved access and data separation policy."
     },
     {
       "id": "cope",
@@ -409,7 +420,8 @@
         "expansion": [
           "Corporate-Owned and Personally Enabled"
         ]
-      }
+      },
+      "usage": "The employer owns and manages the device and allows specified personal use."
     },
     {
       "id": "cyod",
@@ -418,7 +430,8 @@
       "abbreviation": "CYOD",
       "expansion": "Choose Your Own Device",
       "purpose": "Offers a selection from an organization-approved set of supported devices.",
-      "clue": "Which model lets a user choose a supported device from a predefined list?"
+      "clue": "Which model lets a user choose a supported device from a predefined list?",
+      "usage": "An employee chooses a device from models the organization can support and secure."
     },
     {
       "id": "wpa",
@@ -426,8 +439,9 @@
       "topic": "wireless-mobile",
       "abbreviation": "WPA",
       "expansion": "Wi-Fi Protected Access",
-      "purpose": "Names a Wi-Fi security family. WPA3 is the generation emphasized in this objective.",
-      "clue": "Which wireless security family includes a third generation with modern authentication and encryption requirements?"
+      "purpose": "A family of Wi-Fi security standards. WPA3 is a later generation with stronger protections when supported.",
+      "clue": "Which wireless security family includes a third generation with modern authentication and encryption requirements?",
+      "usage": "Configure current wireless protection, such as WPA3 where supported, on enterprise or personal networks."
     },
     {
       "id": "radius",
@@ -436,7 +450,8 @@
       "abbreviation": "RADIUS",
       "expansion": "Remote Authentication Dial-In User Service",
       "purpose": "Carries requests and responses for centralized AAA, including enterprise wireless access.",
-      "clue": "Which protocol carries enterprise Wi-Fi access requests to a centralized AAA service?"
+      "clue": "Which protocol carries enterprise Wi-Fi access requests to a centralized AAA service?",
+      "usage": "Enterprise Wi-Fi commonly uses RADIUS with 802.1X for centralized network access policy."
     },
     {
       "id": "iot",
@@ -445,7 +460,8 @@
       "abbreviation": "IoT",
       "expansion": "Internet of Things",
       "purpose": "Connects physical devices such as sensors, appliances, and cameras to a network for data or control.",
-      "clue": "What category encompasses many network-connected physical objects such as sensors and smart cameras?"
+      "clue": "What category encompasses many network-connected physical objects such as sensors and smart cameras?",
+      "usage": "Connected sensors and appliances often need a restricted network segment and limited management paths."
     },
     {
       "id": "ics",
@@ -454,7 +470,8 @@
       "abbreviation": "ICS",
       "expansion": "Industrial Control Systems",
       "purpose": "Monitor and control physical or industrial processes. SCADA is one type of system used in this environment.",
-      "clue": "Which umbrella category includes systems that manage physical industrial processes?"
+      "clue": "Which umbrella category includes systems that manage physical industrial processes?",
+      "usage": "Manufacturing and utility systems use ICS to monitor or control physical processes."
     },
     {
       "id": "scada",
@@ -463,7 +480,8 @@
       "abbreviation": "SCADA",
       "expansion": "Supervisory Control and Data Acquisition",
       "purpose": "Provides supervisory monitoring and control of equipment and collects telemetry, often across distributed sites.",
-      "clue": "Which approach gathers status from distributed equipment and enables supervisory control?"
+      "clue": "Which approach gathers status from distributed equipment and enables supervisory control?",
+      "usage": "Operators use it to monitor and make approved changes to geographically distributed infrastructure."
     },
     {
       "id": "rtos",
@@ -472,7 +490,8 @@
       "abbreviation": "RTOS",
       "expansion": "Real-Time Operating System",
       "purpose": "Runs tasks with predictable timing for systems such as embedded controllers.",
-      "clue": "Which system prioritizes predictable task deadlines in a controller?"
+      "clue": "Which system prioritizes predictable task deadlines in a controller?",
+      "usage": "Industrial controllers and embedded devices use it where repeatable timing is required."
     }
   ],
   "comparisons": [

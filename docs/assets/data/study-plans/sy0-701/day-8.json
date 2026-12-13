@@ -109,46 +109,46 @@
       "objective": "4.6",
       "topic": "identity-lifecycle",
       "type": "comparison",
-      "prompt": "What distinguishes identity proofing from authentication?",
+      "prompt": "Identity proofing vs. authentication",
       "answer": "Proofing verifies a claimed identity for enrollment. Authentication checks that an account holder controls an approved authenticator at sign-in."
     },
     {
       "id": "provision-source",
       "objective": "4.6",
       "topic": "identity-lifecycle",
-      "type": "scenario",
-      "prompt": "A new analyst needs the standard permissions for their approved role. What identity process should assign the account and starting access?",
-      "answer": "Provisioning based on an authoritative identity and approved role."
+      "type": "function",
+      "prompt": "Provisioning",
+      "answer": "Creates an account and assigns approved starting access from an authoritative identity source."
     },
     {
       "id": "mover-access",
       "objective": "4.6",
       "topic": "identity-lifecycle",
-      "type": "scenario",
-      "prompt": "A former payroll clerk joins procurement. What must happen besides granting the new role?",
-      "answer": "Remove payroll permissions and verify the user’s effective access after the move."
+      "type": "function",
+      "prompt": "Transfer access review",
+      "answer": "Removes obsolete entitlements and verifies effective access after a role change."
     },
     {
       "id": "offboard-sessions",
       "objective": "4.6",
       "topic": "identity-lifecycle",
-      "type": "scenario",
-      "prompt": "An employee leaves while several browser sessions remain active. What should deprovisioning address?",
-      "answer": "Disable the account, remove assigned entitlements, and revoke active sessions and tokens as appropriate."
+      "type": "function",
+      "prompt": "Deprovisioning",
+      "answer": "Disables access, removes entitlements, and revokes active sessions or tokens as appropriate when access ends."
     },
     {
       "id": "review-attestation",
       "objective": "4.6",
       "topic": "identity-lifecycle",
       "type": "comparison",
-      "prompt": "How does access attestation differ from assigning access?",
+      "prompt": "Access attestation vs. access assignment",
       "answer": "Attestation records a reviewer's confirmation or required correction. Assignment grants the access in the first place."
     },
     {
       "id": "ownership-transfer",
       "objective": "4.6",
       "topic": "identity-lifecycle",
-      "type": "scenario",
+      "type": "question",
       "prompt": "A departing employee owns an identity group and a recurring automation. What should happen before handoff is complete?",
       "answer": "Reassign ownership to authorized staff or service identities and verify the necessary operation continues without the former account."
     },
@@ -157,94 +157,94 @@
       "objective": "4.6",
       "topic": "identity-federation",
       "type": "comparison",
-      "prompt": "What does federation establish that single sign-on by itself does not require?",
+      "prompt": "Federation vs. single sign-on",
       "answer": "Federation establishes trust between independent identity domains. SSO describes a sign-in experience across applications."
     },
     {
       "id": "federation-interop",
       "objective": "4.6",
       "topic": "identity-federation",
-      "type": "scenario",
-      "prompt": "A partner accepts the company’s sign-in but maps employees to the wrong roles. What interoperability issue should be checked?",
-      "answer": "Verify claim names, identifiers, accepted values, and how the receiving service maps them to local permissions."
+      "type": "function",
+      "prompt": "Federation claim mapping",
+      "answer": "Aligns the issuer's claims and values with the receiving application's expected identities and permissions."
     },
     {
       "id": "directory-lookup",
       "objective": "4.6",
       "topic": "identity-federation",
-      "type": "definition",
-      "prompt": "Which protocol is commonly used to query users and groups in a directory?",
-      "answer": "LDAP."
+      "type": "function",
+      "prompt": "LDAP",
+      "answer": "Queries and manages directory entries such as users, groups, and computers. It can also support authentication through a bind."
     },
     {
       "id": "assertion-trust",
       "objective": "4.6",
       "topic": "identity-federation",
-      "type": "scenario",
-      "prompt": "A portal receives a signed XML assertion carrying a user identity from another organization. Which federation protocol fits?",
-      "answer": "SAML. The portal must validate the trusted issuer and the assertion under the deployment’s profile."
+      "type": "function",
+      "prompt": "SAML",
+      "answer": "Transfers XML assertions from an identity provider to a service provider, often for enterprise browser single sign-on."
     },
     {
       "id": "delegated-calendar",
       "objective": "4.6",
       "topic": "identity-federation",
-      "type": "scenario",
-      "prompt": "A scheduling tool should get permission to read only a user’s calendar through an API. Which framework fits that purpose?",
-      "answer": "OAuth 2.0 scoped authorization."
+      "type": "function",
+      "prompt": "OAuth 2.0",
+      "answer": "A delegated authorization framework. An application can use a scoped access token to read an approved calendar through an API."
     },
     {
       "id": "oidc-token",
       "objective": "4.6",
       "topic": "identity-federation",
-      "type": "definition",
-      "prompt": "Which protocol adds an ID token for application sign-in to the OAuth 2.0 framework?",
-      "answer": "OpenID Connect."
+      "type": "function",
+      "prompt": "OpenID Connect (OIDC)",
+      "answer": "Adds an authentication layer to OAuth 2.0. The ID token conveys identity claims to the application."
     },
     {
       "id": "authn-authz-review",
       "objective": "4.6",
       "topic": "access-policy",
-      "type": "comparison",
-      "prompt": "A signed-in help desk employee can view a record but cannot edit it. Which decision distinguishes the two actions?",
-      "answer": "Authorization. The identity was authenticated previously, and policy allows one action while denying the other."
+      "type": "definition",
+      "prompt": "Authorization",
+      "answer": "The policy decision about whether an identity may perform a requested action."
     },
     {
       "id": "mac-dac-policy",
       "objective": "4.6",
       "topic": "access-policy",
       "type": "comparison",
-      "prompt": "How does centrally enforced clearance differ from allowing the owner to share a file?",
+      "prompt": "Mandatory vs. discretionary access control",
       "answer": "Mandatory access control enforces central labels and clearance. Discretionary access control delegates sharing decisions within policy."
     },
     {
       "id": "role-attribute-choice",
       "objective": "4.6",
       "topic": "access-policy",
-      "type": "comparison",
-      "prompt": "What suggests ABAC rather than a role-based access decision alone?",
-      "answer": "The policy evaluates attributes such as device compliance, assigned region, or resource classification alongside identity."
+      "type": "definition",
+      "prompt": "Attribute-based access control (ABAC)",
+      "answer": "Evaluates attributes of the user, resource, action, and environment. For example, allow access when region and device requirements both match."
     },
     {
       "id": "rule-based-policy",
       "objective": "4.6",
       "topic": "access-policy",
-      "type": "scenario",
-      "prompt": "An administrative gateway refuses requests from unapproved source networks regardless of job role. What kind of authorization rule is illustrated?",
-      "answer": "Rule-based access control through a system-wide network condition."
+      "type": "definition",
+      "prompt": "Rule-based access control",
+      "answer": "Applies system-defined rules, such as denying connections from an unapproved network, regardless of the user's job role."
     },
     {
       "id": "window-limit",
       "objective": "4.6",
       "topic": "access-policy",
-      "type": "scenario",
-      "prompt": "A backup service account can connect only between 01:00 and 03:00. What restriction is enforced?",
-      "answer": "Time-of-day access."
+      "type": "definition",
+      "prompt": "Time-of-day access",
+      "answer": "Limits an account or service to connecting during a permitted time window."
     },
     {
       "id": "task-minimum",
       "objective": "4.6",
       "topic": "access-policy",
-      "type": "scenario",
+      "type": "question",
       "prompt": "An operator needs to restart one application service. What authorization fits least privilege?",
       "answer": "Grant restart on that service for the required time rather than general administration."
     },
@@ -253,14 +253,14 @@
       "objective": "4.6",
       "topic": "auth-methods",
       "type": "comparison",
-      "prompt": "How does a factor differ from an authentication mechanism?",
+      "prompt": "Authentication factor vs. authentication mechanism",
       "answer": "A factor is the kind of evidence, such as possession. A mechanism is how it is proven, such as a security key answering a challenge."
     },
     {
       "id": "knowledge-factor-count",
       "objective": "4.6",
       "topic": "auth-methods",
-      "type": "scenario",
+      "type": "question",
       "prompt": "A system asks for both a password and the user’s memorized PIN. How many distinct factor categories are used?",
       "answer": "One. Both are knowledge factors."
     },
@@ -269,46 +269,46 @@
       "objective": "4.6",
       "topic": "auth-methods",
       "type": "definition",
-      "prompt": "Which factor category is a fingerprint comparison intended to verify?",
-      "answer": "Inherence, or something you are."
+      "prompt": "Inherence factor",
+      "answer": "Evidence based on something the user is, such as a fingerprint or a facial biometric."
     },
     {
       "id": "hard-soft-token",
       "objective": "4.6",
       "topic": "auth-methods",
       "type": "comparison",
-      "prompt": "What distinguishes a hardware authentication token from a software token?",
+      "prompt": "Hardware vs. software token",
       "answer": "A hardware device holds or produces authentication evidence. A software token uses an application and its stored secret or credential."
     },
     {
       "id": "location-context",
       "objective": "4.6",
       "topic": "auth-methods",
-      "type": "scenario",
-      "prompt": "A sign-in rule prompts for additional proof outside the usual region. What role does the location play?",
-      "answer": "It provides contextual risk or policy input. The added authenticator supplies distinct identity evidence."
+      "type": "definition",
+      "prompt": "Location context in authentication",
+      "answer": "A signal that may trigger a different policy decision or challenge based on where a request appears to originate."
     },
     {
       "id": "totp-hotp",
       "objective": "4.6",
       "topic": "auth-methods",
       "type": "comparison",
-      "prompt": "What distinguishes TOTP from HOTP as implemented in common OTP schemes?",
+      "prompt": "TOTP vs. HOTP",
       "answer": "TOTP uses a time step as the moving factor. Counter-based HOTP advances with events."
     },
     {
       "id": "passwordless-factor",
       "objective": "4.6",
       "topic": "auth-methods",
-      "type": "scenario",
-      "prompt": "A user signs in using a public-key credential and verifies locally with a PIN. Does passwordless mean the PIN was sent to the service?",
-      "answer": "No. Local verification can unlock the credential without transmitting a reusable account password to the service."
+      "type": "definition",
+      "prompt": "Passwordless authentication",
+      "answer": "Uses a credential such as a passkey or hardware authenticator in place of a reusable account password. A local PIN or biometric can unlock the credential."
     },
     {
       "id": "password-age",
       "objective": "4.6",
       "topic": "auth-methods",
-      "type": "term",
+      "type": "question",
       "prompt": "What should a password policy consider before forcing an expiration for every account?",
       "answer": "Review actual compromise or policy obligations. Favor length, unique values, and blocking common or compromised passwords."
     },
@@ -316,33 +316,33 @@
       "id": "password-manager-purpose",
       "objective": "4.6",
       "topic": "auth-methods",
-      "type": "term",
-      "prompt": "How does a password manager reduce reuse across services?",
-      "answer": "It can generate and store distinct passwords so users do not need one memorized value across accounts."
+      "type": "function",
+      "prompt": "Password manager",
+      "answer": "Generates and stores distinct passwords, reducing the need to memorize or reuse them."
     },
     {
       "id": "jit-admin",
       "objective": "4.6",
       "topic": "privileged-access",
-      "type": "scenario",
-      "prompt": "An administrator’s production change is approved for thirty minutes. Which access approach limits standing privileges?",
-      "answer": "Just-in-time elevation for that task and duration, with activity logged and access ended automatically."
+      "type": "function",
+      "prompt": "Just-in-time access",
+      "answer": "Grants elevated access for a specific approved task and a limited time, with expiration and logging."
     },
     {
       "id": "vault-v-ephemeral",
       "objective": "4.6",
       "topic": "privileged-access",
       "type": "comparison",
-      "prompt": "What distinguishes password vaulting from using ephemeral credentials?",
+      "prompt": "Credential vaulting vs. ephemeral credentials",
       "answer": "Vaulting controls storage and retrieval of protected secrets. Ephemeral credentials are short-lived and expire automatically."
     },
     {
       "id": "approval-duties",
       "objective": "4.6",
       "topic": "privileged-access",
-      "type": "scenario",
-      "prompt": "One technician can request, approve, and execute their own elevation. What safeguard would address the approval risk?",
-      "answer": "Separation of duties through independent review and approval for sensitive elevation."
+      "type": "definition",
+      "prompt": "Separation of duties",
+      "answer": "Divides sensitive responsibilities across people or roles. For example, an independent approver reviews an administrator's request for elevated access."
     }
   ],
   "acronyms": [
@@ -353,7 +353,8 @@
       "abbreviation": "IAM",
       "expansion": "Identity and Access Management",
       "purpose": "Manages identities and permissions from enrollment through deprovisioning.",
-      "clue": "Which discipline manages identities, their access, and their life cycle across services?"
+      "clue": "Which discipline manages identities, their access, and their life cycle across services?",
+      "usage": "Enterprise IAM covers account provisioning, sign-in, permission changes, and offboarding."
     },
     {
       "id": "pam",
@@ -363,7 +364,9 @@
       "expansion": "Privileged Access Management",
       "purpose": "Controls use of administrative and other privileged accounts and credentials.",
       "clue": "Which discipline limits standing administrative privileges and audits use of elevated access?",
-      "context": "when controlling administrative privileges"
+      "context": "when controlling administrative privileges",
+      "usage": "Privileged users can receive time-limited elevation or check out an administrator credential for an approved task.",
+      "cue": "Admin accounts"
     },
     {
       "id": "saml",
@@ -371,8 +374,10 @@
       "topic": "identity-federation",
       "abbreviation": "SAML",
       "expansion": "Security Assertion Markup Language",
-      "purpose": "Exchanges XML-based assertions between identity providers and relying services.",
-      "clue": "Which federation protocol commonly delivers XML-based authentication assertions to an application?"
+      "purpose": "Carries signed identity and other assertions between a trusted identity provider and a service provider.",
+      "clue": "Which federation protocol commonly delivers XML-based authentication assertions to an application?",
+      "usage": "An employee can sign in to an enterprise service using a trusted identity provider's XML assertion.",
+      "definition": "An XML-based federation standard."
     },
     {
       "id": "ldap",
@@ -381,15 +386,16 @@
       "abbreviation": "LDAP",
       "expansion": "Lightweight Directory Access Protocol",
       "purpose": "Queries and manages directory entries and can support authentication through a bind.",
-      "clue": "Which protocol retrieves users and groups from a directory service?"
+      "clue": "Which protocol retrieves users and groups from a directory service?",
+      "usage": "An application can look up users, groups, and other directory attributes over a protected connection."
     },
     {
       "id": "oauth",
       "objective": "4.6",
       "topic": "identity-federation",
       "abbreviation": "OAuth",
-      "expansion": "Open Authorization",
-      "purpose": "Provides scoped delegated authorization through access tokens. The standards name is OAuth 2.0.",
+      "expansion": "OAuth 2.0",
+      "purpose": "Provides scoped delegated authorization through access tokens. The CompTIA appendix uses Open Authorization. The IETF specification names it the OAuth 2.0 Authorization Framework.",
       "clue": "Which framework gives a client scoped access to an API without giving it the resource owner’s password?",
       "context": "in delegated API authorization"
     },
@@ -400,7 +406,8 @@
       "abbreviation": "OIDC",
       "expansion": "OpenID Connect",
       "purpose": "Adds an authentication and identity layer on top of OAuth 2.0.",
-      "clue": "Which identity protocol uses an ID token to let a client verify who signed in through a provider?"
+      "clue": "Which identity protocol uses an ID token to let a client verify who signed in through a provider?",
+      "usage": "A web application can verify an ID token from a trusted identity provider when signing a user in."
     },
     {
       "id": "otp",
@@ -409,7 +416,8 @@
       "abbreviation": "OTP",
       "expansion": "One-Time Password",
       "purpose": "Provides a passcode intended to be accepted once under the applicable authentication scheme.",
-      "clue": "What is the general term for a passcode intended for a single authentication use?"
+      "clue": "What is the general term for a passcode intended for a single authentication use?",
+      "usage": "An authenticator or service supplies a code accepted once under the configured validation policy."
     },
     {
       "id": "totp",
@@ -423,7 +431,8 @@
         "expansion": [
           "Time-Based One-Time Password Algorithm"
         ]
-      }
+      },
+      "usage": "An authenticator app generates a new code for each time interval using a shared secret."
     },
     {
       "id": "hotp",
@@ -438,6 +447,16 @@
           "HMAC-Based One-Time Password Algorithm"
         ]
       }
+    },
+    {
+      "id": "jit",
+      "objective": "4.6",
+      "topic": "privileged-access",
+      "abbreviation": "JIT",
+      "expansion": "Just-in-Time",
+      "purpose": "Grants access for a limited period when a task requires it, reducing standing privilege.",
+      "clue": "Which acronym describes time-limited access granted only when needed?",
+      "usage": "A technician can receive administrator access for one approved job with automatic expiration."
     }
   ],
   "comparisons": [

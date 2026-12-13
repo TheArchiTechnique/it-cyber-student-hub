@@ -104,7 +104,7 @@
       "objective": "5.1",
       "topic": "governance",
       "type": "comparison",
-      "prompt": "How does a security policy differ from a standard?",
+      "prompt": "Policy vs. standard",
       "answer": "A policy sets direction and accountability. A standard supplies mandatory, testable requirements to implement that direction."
     },
     {
@@ -112,30 +112,30 @@
       "objective": "5.1",
       "topic": "governance",
       "type": "comparison",
-      "prompt": "What separates a procedure from a guideline?",
+      "prompt": "Procedure vs. guideline",
       "answer": "A procedure specifies the steps and roles to follow. A guideline recommends practices and allows judgment."
     },
     {
       "id": "governance-usage",
       "objective": "5.1",
       "topic": "governance",
-      "type": "scenario",
-      "prompt": "An organization wants documented limits for personal use of its systems. Which policy should address this?",
-      "answer": "The acceptable use policy."
+      "type": "definition",
+      "prompt": "Acceptable use policy (AUP)",
+      "answer": "Sets permitted and prohibited use of organizational systems, networks, and information."
     },
     {
       "id": "governance-change-route",
       "objective": "5.1",
       "topic": "governance",
-      "type": "scenario",
-      "prompt": "An intern needs the exact approvals and steps to deploy a configuration change. Which document answers that question?",
-      "answer": "The change management procedure, supported by policy and standards."
+      "type": "definition",
+      "prompt": "Change management procedure",
+      "answer": "Specifies the roles, approvals, steps, and evidence needed to make a controlled change."
     },
     {
       "id": "governance-document-revision",
       "objective": "5.1",
       "topic": "governance",
-      "type": "term",
+      "type": "question",
       "prompt": "What should trigger a review of governance documents?",
       "answer": "Changes in laws, requirements, risks, operations, incidents, or monitoring results."
     },
@@ -143,40 +143,40 @@
       "id": "governance-central-local",
       "objective": "5.1",
       "topic": "governance",
-      "type": "comparison",
-      "prompt": "How can a decentralized governance model operate under shared standards?",
-      "answer": "Business units exercise delegated local authority while following enterprise requirements and reporting expectations."
+      "type": "definition",
+      "prompt": "Decentralized governance",
+      "answer": "Delegates decisions to local units within enterprise requirements and reporting expectations."
     },
     {
       "id": "governance-board-duty",
       "objective": "5.1",
       "topic": "governance",
       "type": "definition",
-      "prompt": "What oversight body can set security direction and delegate review to committees?",
-      "answer": "A governance board."
+      "prompt": "Governance board",
+      "answer": "Sets direction and accountability and may delegate oversight or review to committees."
     },
     {
       "id": "governance-owner-custodian",
       "objective": "5.1",
       "topic": "governance",
       "type": "comparison",
-      "prompt": "What differs between a data owner and a custodian?",
+      "prompt": "Data owner vs. data custodian",
       "answer": "The owner is accountable for classification and authorized use. The custodian administers and safeguards data under policy."
     },
     {
       "id": "governance-steward",
       "objective": "5.1",
       "topic": "governance",
-      "type": "scenario",
-      "prompt": "One role maintains consistent data definitions and quality practices across departments. Which role commonly performs that work?",
-      "answer": "Data steward."
+      "type": "definition",
+      "prompt": "Data steward",
+      "answer": "Maintains data definitions, quality practices, and consistent handling across teams."
     },
     {
       "id": "risk-identify-assess",
       "objective": "5.2",
       "topic": "risk-governance",
       "type": "comparison",
-      "prompt": "How do risk identification and assessment differ?",
+      "prompt": "Risk identification vs. risk assessment",
       "answer": "Identification surfaces risk scenarios. Assessment considers their likelihood and impact."
     },
     {
@@ -184,7 +184,7 @@
       "objective": "5.2",
       "topic": "risk-governance",
       "type": "comparison",
-      "prompt": "What differs between recurring and ad hoc risk assessments?",
+      "prompt": "Recurring vs. ad hoc risk assessment",
       "answer": "Recurring assessments are scheduled. Ad hoc assessments respond to a specific event, finding, or change."
     },
     {
@@ -192,15 +192,15 @@
       "objective": "5.2",
       "topic": "risk-governance",
       "type": "definition",
-      "prompt": "Which assessment approach consumes signals over time and revisits risk as conditions change?",
-      "answer": "Continuous assessment."
+      "prompt": "Continuous risk assessment",
+      "answer": "Re-evaluates risk as new signals or changes in conditions emerge."
     },
     {
       "id": "risk-qualitative-quantitative",
       "objective": "5.2",
       "topic": "risk-governance",
       "type": "comparison",
-      "prompt": "What distinguishes qualitative and quantitative analysis?",
+      "prompt": "Qualitative vs. quantitative risk analysis",
       "answer": "Qualitative analysis uses categories and judgment. Quantitative analysis estimates measurable values such as frequency and loss."
     },
     {
@@ -208,7 +208,7 @@
       "objective": "5.2",
       "topic": "risk-governance",
       "type": "comparison",
-      "prompt": "How does residual risk differ from inherent risk?",
+      "prompt": "Inherent vs. residual risk",
       "answer": "Residual risk remains after accounting for controls. Inherent risk is evaluated before considering those controls."
     },
     {
@@ -216,62 +216,62 @@
       "objective": "5.2",
       "topic": "risk-governance",
       "type": "comparison",
-      "prompt": "How does risk appetite differ from risk tolerance?",
+      "prompt": "Risk appetite vs. risk tolerance",
       "answer": "Appetite describes the broad amount and type of risk leadership will consider. Tolerance sets an approved limit or acceptable variation for a specific objective."
     },
     {
       "id": "risk-kri-threshold",
       "objective": "5.2",
       "topic": "risk-governance",
-      "type": "scenario",
-      "prompt": "An escalation is required when over 10% of critical devices miss a patch deadline. What roles do the percentage and the limit play?",
-      "answer": "The overdue percentage is a KRI. The 10% limit is the threshold that triggers action."
+      "type": "comparison",
+      "prompt": "Key risk indicator vs. risk threshold",
+      "answer": "A KRI is a measurement or signal of changing risk. A threshold defines when the measurement triggers action."
     },
     {
       "id": "risk-register-owner",
       "objective": "5.2",
       "topic": "risk-governance",
       "type": "definition",
-      "prompt": "What tracking record holds risk scenarios, owners, treatments, and review dates?",
-      "answer": "A risk register."
+      "prompt": "Risk register",
+      "answer": "Records risk scenarios, owners, treatments, residual risks, and review dates."
     },
     {
       "id": "risk-acceptance",
       "objective": "5.2",
       "topic": "risk-governance",
-      "type": "scenario",
-      "prompt": "Leadership approves retaining a stated residual risk and schedules periodic review. Which strategy is this?",
-      "answer": "Risk acceptance."
+      "type": "definition",
+      "prompt": "Risk acceptance",
+      "answer": "An authorized decision to retain risk within approved limits, with ownership and periodic review."
     },
     {
       "id": "risk-avoidance",
       "objective": "5.2",
       "topic": "risk-governance",
-      "type": "scenario",
-      "prompt": "A team withdraws an optional service because it generates exposure outside approved limits. What treatment did it use?",
-      "answer": "Risk avoidance by stopping the activity."
+      "type": "definition",
+      "prompt": "Risk avoidance",
+      "answer": "Stops or declines the activity that creates the risk."
     },
     {
       "id": "risk-mitigation-transfer",
       "objective": "5.2",
       "topic": "risk-governance",
       "type": "comparison",
-      "prompt": "How does adding a protective control differ from buying insurance?",
+      "prompt": "Risk mitigation vs. risk transfer",
       "answer": "A control mitigates likelihood or impact. Insurance transfers specified financial consequences under its terms."
     },
     {
       "id": "risk-exception",
       "objective": "5.2",
       "topic": "risk-governance",
-      "type": "scenario",
-      "prompt": "A vendor patch can only be applied at a scheduled outage. What keeps the approved temporary deviation accountable?",
-      "answer": "A time-bound exception with a risk owner, compensating controls, review date, and authorization."
+      "type": "definition",
+      "prompt": "Risk exception",
+      "answer": "Authorizes a time-bound departure from a requirement and documents ownership, controls, and review."
     },
     {
       "id": "loss-factor-example",
       "objective": "5.2",
       "topic": "risk-calculations",
-      "type": "scenario",
+      "type": "question",
       "prompt": "A $60,000 asset is expected to lose 20% of its value in one event. What is SLE?",
       "answer": "$12,000 per occurrence, calculated as $60,000 × 0.20."
     },
@@ -279,7 +279,7 @@
       "id": "loss-annual-example",
       "objective": "5.2",
       "topic": "risk-calculations",
-      "type": "scenario",
+      "type": "question",
       "prompt": "Single loss expectancy is $9,000 and the annualized rate of occurrence is 0.5. What does this imply?",
       "answer": "ALE is $4,500 per year on average under those assumptions."
     },
@@ -287,32 +287,32 @@
       "id": "loss-aro-meaning",
       "objective": "5.2",
       "topic": "risk-calculations",
-      "type": "term",
-      "prompt": "What does an ARO of 2 represent?",
-      "answer": "An estimated average of two occurrences per year. It is a frequency, not a probability of 200%."
+      "type": "definition",
+      "prompt": "Annualized rate of occurrence (ARO)",
+      "answer": "Estimated average events per year. An ARO of 2 means two expected occurrences per year on average."
     },
     {
       "id": "bia-dependency",
       "objective": "5.2",
       "topic": "recovery-planning",
-      "type": "scenario",
-      "prompt": "A critical ordering service cannot recover before its identity provider. What should the BIA do with that relationship?",
-      "answer": "Record the dependency and prioritize recovering identity before the ordering service."
+      "type": "function",
+      "prompt": "Business impact analysis (BIA)",
+      "answer": "Estimates the impact of disruption, identifies service dependencies, and informs recovery priorities and targets."
     },
     {
       "id": "repair-v-failures",
       "objective": "5.2",
       "topic": "recovery-planning",
       "type": "comparison",
-      "prompt": "What is the difference between mean time to repair and mean time between failures?",
-      "answer": "MTTR describes average repair duration in this context. MTBF estimates average operating time between failures."
+      "prompt": "MTTR vs. MTBF",
+      "answer": "Mean time to repair measures average repair duration. Mean time between failures measures average operating time between failures on a repairable asset."
     },
     {
       "id": "due-diligence-care",
       "objective": "5.4",
       "topic": "privacy-compliance",
       "type": "comparison",
-      "prompt": "How does due diligence differ from due care?",
+      "prompt": "Due diligence vs. due care",
       "answer": "Due diligence evaluates relevant facts and risks. Due care takes and maintains reasonable protective actions."
     },
     {
@@ -320,14 +320,14 @@
       "objective": "5.4",
       "topic": "privacy-compliance",
       "type": "comparison",
-      "prompt": "What differs between signing that a policy was received and formally asserting a control operates?",
-      "answer": "The first is acknowledgement. The second is attestation and should be supported by evidence."
+      "prompt": "Acknowledgement vs. attestation",
+      "answer": "Acknowledgement records receipt or awareness. Attestation formally asserts a condition or result and typically relies on evidence."
     },
     {
       "id": "compliance-monitoring",
       "objective": "5.4",
       "topic": "privacy-compliance",
-      "type": "scenario",
+      "type": "question",
       "prompt": "A tool reports a configuration variation against a compliance baseline. What should the reviewer do before reporting a violation?",
       "answer": "Validate applicability, scope, and evidence, then record or escalate the finding under the reporting process."
     },
@@ -336,22 +336,22 @@
       "objective": "5.4",
       "topic": "privacy-compliance",
       "type": "comparison",
-      "prompt": "What separates a data controller from a data processor?",
+      "prompt": "Data controller vs. data processor",
       "answer": "The controller determines processing purposes and means. A processor handles data on the controller’s behalf under instructions."
     },
     {
       "id": "inventory-retention",
       "objective": "5.4",
       "topic": "privacy-compliance",
-      "type": "scenario",
-      "prompt": "A privacy team needs to apply a retention decision across several systems. What record helps locate relevant copies?",
-      "answer": "An accurate data inventory that maps personal data to purposes, owners, locations, processors, and retention."
+      "type": "definition",
+      "prompt": "Personal data inventory",
+      "answer": "Maps records to purposes, owners, locations, processors, and retention requirements."
     },
     {
       "id": "erasure-request",
       "objective": "5.4",
       "topic": "privacy-compliance",
-      "type": "scenario",
+      "type": "question",
       "prompt": "A person requests erasure, but some records might have a legal retention obligation. What should happen?",
       "answer": "Escalate to the authorized privacy process to determine applicability, retention duties, and permitted deletion."
     }
@@ -364,7 +364,8 @@
       "abbreviation": "AUP",
       "expansion": "Acceptable Use Policy",
       "purpose": "Defines permitted and prohibited use of organizational systems and information.",
-      "clue": "Which policy states how staff may use work devices and network services?"
+      "clue": "Which policy states how staff may use work devices and network services?",
+      "usage": "A school's policy can define permitted network and device use by students and staff."
     },
     {
       "id": "sdlc",
@@ -378,7 +379,8 @@
         "expansion": [
           "Software Development Life Cycle"
         ]
-      }
+      },
+      "usage": "Security reviews, tests, and maintenance fit throughout the life cycle of an application."
     },
     {
       "id": "grc",
@@ -395,8 +397,9 @@
       "topic": "risk-calculations",
       "abbreviation": "SLE",
       "expansion": "Single Loss Expectancy",
-      "purpose": "Estimates the loss from one occurrence by multiplying asset value by exposure factor.",
-      "clue": "Which risk measure estimates dollar loss from one occurrence?"
+      "purpose": "Estimates loss per occurrence. SLE = asset value × exposure factor.",
+      "clue": "Which risk measure estimates dollar loss from one occurrence?",
+      "usage": "A $60,000 asset with a 20% exposure factor has an estimated loss of $12,000 per event."
     },
     {
       "id": "ale",
@@ -404,8 +407,9 @@
       "topic": "risk-calculations",
       "abbreviation": "ALE",
       "expansion": "Annualized Loss Expectancy",
-      "purpose": "Estimates average annual loss by multiplying the per-event loss by the annual rate of occurrence.",
-      "clue": "Which measure expresses expected loss in dollars per year?"
+      "purpose": "Estimates loss per year. ALE = single loss expectancy × annualized rate of occurrence.",
+      "clue": "Which measure expresses expected loss in dollars per year?",
+      "usage": "A $9,000 single loss and a frequency of 0.5 per year give an estimated annual loss of $4,500."
     },
     {
       "id": "aro",
@@ -414,7 +418,8 @@
       "abbreviation": "ARO",
       "expansion": "Annualized Rate of Occurrence",
       "purpose": "Estimates the average number of times a risk event occurs per year.",
-      "clue": "Which metric expresses expected event frequency per year?"
+      "clue": "Which metric expresses expected event frequency per year?",
+      "usage": "One expected event every four years corresponds to an average frequency of 0.25 per year."
     },
     {
       "id": "ef",
@@ -422,14 +427,15 @@
       "topic": "risk-calculations",
       "abbreviation": "EF",
       "expansion": "Exposure Factor",
-      "purpose": "Represents the estimated fraction of an asset’s value lost in one event. EF is shorthand for the objective’s named measure.",
+      "purpose": "Estimates the fraction of an asset’s value lost in one event. SLE = asset value × exposure factor.",
       "clue": "What fraction or percentage of an asset’s value is expected to be lost in one event?",
       "context": "in the single-loss expectancy calculation",
       "aliases": {
         "expansion": [
           "Exposure Factor"
         ]
-      }
+      },
+      "usage": "A 20% exposure factor is 0.20 when calculating single loss expectancy."
     },
     {
       "id": "kri",
@@ -438,7 +444,8 @@
       "abbreviation": "KRI",
       "expansion": "Key Risk Indicator",
       "purpose": "Tracks a signal of changing risk and can be compared with escalation thresholds.",
-      "clue": "Which kind of metric tracks rising risk and can trigger a response above its threshold?"
+      "clue": "Which kind of metric tracks rising risk and can trigger a response above its threshold?",
+      "usage": "A patching team can monitor the percentage of overdue critical devices and escalate at its approved threshold."
     },
     {
       "id": "bia",
@@ -447,7 +454,8 @@
       "abbreviation": "BIA",
       "expansion": "Business Impact Analysis",
       "purpose": "Estimates disruption impacts and identifies recovery priorities and dependencies.",
-      "clue": "Which analysis examines how outages affect business processes over time and sets recovery priorities?"
+      "clue": "Which analysis examines how outages affect business processes over time and sets recovery priorities?",
+      "usage": "A BIA can identify identity services that must recover before a dependent ordering system."
     },
     {
       "id": "bcp",
@@ -455,13 +463,15 @@
       "topic": "recovery-planning",
       "abbreviation": "BCP",
       "expansion": "Business Continuity Plan",
-      "purpose": "Organizes people, resources, and alternate workflows to keep critical business functions operating.",
+      "purpose": "Defines staffing, resources, and alternate workflows for keeping critical functions operating during disruption.",
       "clue": "Which plan describes how essential functions continue during disruption?",
       "aliases": {
         "expansion": [
           "Business Continuity Planning"
         ]
-      }
+      },
+      "usage": "A business continuity team documents alternate workflows, sites, staff, or providers for essential functions.",
+      "definition": "A documented continuity plan for essential business functions."
     },
     {
       "id": "drp",
@@ -470,7 +480,8 @@
       "abbreviation": "DRP",
       "expansion": "Disaster Recovery Plan",
       "purpose": "Documents restoration of technology services and data after a major disruption.",
-      "clue": "Which plan guides technical restoration after a major outage?"
+      "clue": "Which plan guides technical restoration after a major outage?",
+      "usage": "A recovery team follows a DRP to restore systems and data, validate service, and communicate status."
     },
     {
       "id": "mttr",
@@ -480,7 +491,9 @@
       "expansion": "Mean Time to Repair",
       "purpose": "Measures average time to repair a failed asset under a stated measurement boundary.",
       "clue": "Which metric averages repair duration rather than the length of operation between failures?",
-      "context": "when measuring repair time rather than total service recovery"
+      "context": "when measuring repair time rather than total service recovery",
+      "usage": "A maintenance team uses historical repair durations to calculate this measure.",
+      "cue": "Failed equipment"
     },
     {
       "id": "mtbf",
@@ -489,7 +502,8 @@
       "abbreviation": "MTBF",
       "expansion": "Mean Time Between Failures",
       "purpose": "Estimates average operating time between failure events for a repairable asset.",
-      "clue": "Which metric reports operating time between failures for a repairable system?"
+      "clue": "Which metric reports operating time between failures for a repairable system?",
+      "usage": "Reliability teams estimate operating time between failures of repairable assets."
     },
     {
       "id": "pii",
@@ -498,7 +512,8 @@
       "abbreviation": "PII",
       "expansion": "Personally Identifiable Information",
       "purpose": "Covers information that identifies an individual or can identify one when combined with other data.",
-      "clue": "Which term describes information that can identify a specific person?"
+      "clue": "Which term describes information that can identify a specific person?",
+      "usage": "A name combined with an account or government identification number may identify an individual."
     },
     {
       "id": "phi",
@@ -506,13 +521,9 @@
       "topic": "privacy-compliance",
       "abbreviation": "PHI",
       "expansion": "Protected Health Information",
-      "purpose": "Describes individually identifiable health information protected under the applicable rules. CompTIA spells this Personal Health Information.",
+      "purpose": "In the HIPAA Privacy Rule, this is individually identifiable health information held or transmitted by a covered entity or business associate, subject to exclusions. The CompTIA appendix uses the wording Personal Health Information.",
       "clue": "Which term applies to identifiable health records subject to health privacy protections?",
-      "aliases": {
-        "expansion": [
-          "Personal Health Information"
-        ]
-      }
+      "usage": "A hospital can limit access to patient records and audit changes to those records."
     },
     {
       "id": "gdpr",
@@ -521,7 +532,8 @@
       "abbreviation": "GDPR",
       "expansion": "General Data Protection Regulation",
       "purpose": "Sets requirements for personal data processing within its scope and grants specified rights to people.",
-      "clue": "Which European regulation addresses personal data processing and related individual rights?"
+      "clue": "Which European regulation addresses personal data processing and related individual rights?",
+      "usage": "Organizations within its scope document lawful processing and support applicable individual rights."
     }
   ],
   "comparisons": [

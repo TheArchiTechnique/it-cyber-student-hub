@@ -984,7 +984,9 @@
     "kri",
     "mttr",
     "roe",
-    "opsec"
+    "opsec",
+    "toctou",
+    "jit"
   ],
   "contexts": {
     "rbac": "when roles rather than individual rules determine permissions"
@@ -1395,7 +1397,8 @@
           "FTP over TLS",
           "FTP Secure"
         ]
-      }
+      },
+      "usage": "It uses TLS to protect FTP. SFTP instead runs over SSH."
     },
     {
       "id": "gcm",
@@ -1470,7 +1473,8 @@
           "Hashed Message Authentication Code",
           "Keyed-Hash Message Authentication Code"
         ]
-      }
+      },
+      "usage": "Services use shared-key tags to verify message integrity and origin among parties that hold the key."
     },
     {
       "id": "html",
@@ -1494,7 +1498,8 @@
       "topic": "secure-connectivity",
       "abbreviation": "HTTPS",
       "expansion": "Hypertext Transfer Protocol Secure",
-      "purpose": "Uses HTTP over a TLS-protected connection for endpoint authentication and transport protection."
+      "purpose": "Uses HTTP over a TLS-protected connection for endpoint authentication and transport protection.",
+      "usage": "Browsers use it to protect HTTP requests such as sign-ins while they travel to a trusted TLS endpoint."
     },
     {
       "id": "hvac",
@@ -1534,7 +1539,8 @@
       "topic": "identity-federation",
       "abbreviation": "IdP",
       "expansion": "Identity Provider",
-      "purpose": "Authenticates users and provides identity information to services in a federation."
+      "purpose": "Authenticates users and provides identity information to services in a federation.",
+      "usage": "A service trusts the identity provider's assertion or token to establish the user's authenticated identity."
     },
     {
       "id": "ieee",
@@ -1663,7 +1669,8 @@
       "abbreviation": "MAC",
       "expansion": "Media Access Control",
       "purpose": "Controls use of a shared data-link medium and names the addressing layer commonly used for Ethernet switching.",
-      "context": "in Ethernet networking"
+      "context": "in Ethernet networking",
+      "cue": "Link-layer networking"
     },
     {
       "id": "mac-authentication",
@@ -1672,7 +1679,8 @@
       "abbreviation": "MAC",
       "expansion": "Message Authentication Code",
       "purpose": "Uses a shared secret to verify a message’s integrity and authenticity.",
-      "context": "in cryptographic message authentication"
+      "context": "in cryptographic message authentication",
+      "cue": "Cryptographic integrity"
     },
     {
       "id": "man",
@@ -1778,7 +1786,8 @@
       "abbreviation": "MTTR",
       "expansion": "Mean Time to Recover",
       "purpose": "Averages elapsed time to restore an operational service after disruption under the defined measurement rules.",
-      "context": "when measuring total service recovery rather than repair time alone"
+      "context": "when measuring total service recovery rather than repair time alone",
+      "cue": "Service restoration"
     },
     {
       "id": "mtu",
@@ -1850,7 +1859,8 @@
       "topic": "investigation-sources",
       "abbreviation": "NTP",
       "expansion": "Network Time Protocol",
-      "purpose": "Synchronizes clocks to support consistent event correlation across sources."
+      "purpose": "Synchronizes clocks to support consistent event correlation across sources.",
+      "usage": "Consistent clocks across endpoints and network sensors help analysts reconstruct an incident timeline."
     },
     {
       "id": "oid",
@@ -1912,7 +1922,8 @@
       "abbreviation": "P2P",
       "expansion": "Peer-to-Peer",
       "purpose": "Permits peers to exchange resources directly rather than relying on one central service.",
-      "context": "in a network distribution model"
+      "context": "in a network distribution model",
+      "usage": "Peer systems can share resources directly without depending on a central service for every transfer."
     },
     {
       "id": "pac",
@@ -1929,7 +1940,8 @@
       "abbreviation": "PAM",
       "expansion": "Pluggable Authentication Modules",
       "purpose": "Provides a modular authentication framework used by Linux and other Unix-like services.",
-      "context": "when configuring a Linux authentication stack"
+      "context": "when configuring a Linux authentication stack",
+      "cue": "Linux sign-in"
     },
     {
       "id": "pap",
@@ -1961,7 +1973,8 @@
       "topic": "privacy-compliance",
       "abbreviation": "PCI DSS",
       "expansion": "Payment Card Industry Data Security Standard",
-      "purpose": "Specifies security requirements for payment card account data and the environments handling it."
+      "purpose": "Specifies security requirements for payment card account data and the environments handling it.",
+      "usage": "Organizations that store, process, or transmit payment card data apply the requirements appropriate to their scope."
     },
     {
       "id": "pdu",
@@ -2095,7 +2108,8 @@
       "abbreviation": "RA",
       "expansion": "Recovery Agent",
       "purpose": "Uses designated authorization to recover protected data or key material.",
-      "context": "when recovering encrypted data"
+      "context": "when recovering encrypted data",
+      "cue": "Encrypted data"
     },
     {
       "id": "ra-registration",
@@ -2104,7 +2118,8 @@
       "abbreviation": "RA",
       "expansion": "Registration Authority",
       "purpose": "Verifies information for certificate enrollment on behalf of a certificate authority.",
-      "context": "when verifying certificate applicants"
+      "context": "when verifying certificate applicants",
+      "cue": "Certificate enrollment"
     },
     {
       "id": "race",
@@ -2128,7 +2143,8 @@
       "topic": "resilience",
       "abbreviation": "RAID",
       "expansion": "Redundant Array of Inexpensive Disks",
-      "purpose": "Combines storage drives for performance, redundancy, or both depending on the selected level."
+      "purpose": "Combines storage drives for performance, redundancy, or both depending on the selected level.",
+      "usage": "Fault-tolerant storage layouts can sustain specified drive failures. Maintain separate backups for deletion, corruption, or site loss."
     },
     {
       "id": "ras",
@@ -2144,7 +2160,8 @@
       "topic": "malware",
       "abbreviation": "RAT",
       "expansion": "Remote Access Trojan",
-      "purpose": "Describes malicious software that silently enables unauthorized remote control of an endpoint."
+      "purpose": "A Trojan that provides unauthorized remote control of a device.",
+      "usage": "Defenders investigate unauthorized remote control using endpoint process and network telemetry."
     },
     {
       "id": "rbac-rule",
@@ -2153,7 +2170,8 @@
       "abbreviation": "RBAC",
       "expansion": "Rule-based Access Control",
       "purpose": "Applies policy conditions such as approved network origin or a connection window.",
-      "context": "when system rules govern access rather than job roles"
+      "context": "when system rules govern access rather than job roles",
+      "cue": "System-wide restrictions"
     },
     {
       "id": "rc4",
@@ -2231,7 +2249,8 @@
       "abbreviation": "SAN",
       "expansion": "Storage Area Network",
       "purpose": "Provides a dedicated network that connects servers to shared block storage.",
-      "context": "when connecting servers to shared storage"
+      "context": "when connecting servers to shared storage",
+      "cue": "Shared disks"
     },
     {
       "id": "scep",
@@ -2333,7 +2352,8 @@
       "abbreviation": "SoC",
       "expansion": "System on Chip",
       "purpose": "Integrates processing and system components on one chip for devices such as embedded systems.",
-      "context": "in embedded hardware design"
+      "context": "in embedded hardware design",
+      "cue": "Embedded hardware"
     },
     {
       "id": "soc-operations",
@@ -2342,7 +2362,9 @@
       "abbreviation": "SOC",
       "expansion": "Security Operations Center",
       "purpose": "Centralizes security monitoring, alert triage, and incident coordination staff and processes.",
-      "context": "in organizational monitoring and incident operations"
+      "context": "in organizational monitoring and incident operations",
+      "usage": "Analysts use SIEM and endpoint evidence to triage alerts, investigate, and coordinate response.",
+      "cue": "Security monitoring"
     },
     {
       "id": "spim",
@@ -2363,7 +2385,8 @@
         "expansion": [
           "Structured Query Language Injection"
         ]
-      }
+      },
+      "usage": "Secure applications use parameterized queries to keep supplied data separate from SQL instructions."
     },
     {
       "id": "srtp",
@@ -2387,7 +2410,8 @@
       "topic": "secure-connectivity",
       "abbreviation": "SSH",
       "expansion": "Secure Shell",
-      "purpose": "Provides authenticated and encrypted remote administration, file transfer support, and tunneling."
+      "purpose": "Provides authenticated and encrypted remote administration, file transfer support, and tunneling.",
+      "usage": "Administrators use SSH for protected remote management or file transfers."
     },
     {
       "id": "ssl",
@@ -2673,11 +2697,11 @@
     "rsa": [
       "Rivest, Shamir, and Adleman"
     ],
-    "sha": [
-      "Secure Hashing Algorithm"
-    ],
     "ups": [
       "Uninterruptable Power Supply"
+    ],
+    "hmac": [
+      "Keyed-Hash Message Authentication Code"
     ]
   },
   "comparisons": [
@@ -2769,5 +2793,274 @@
       "prompt": "Which capability can directly apply approved wireless intrusion prevention actions?",
       "explanation": "A WIPS enforces approved prevention actions. A WIDS observes and alerts, and an NGFW applies broader network security policy."
     }
+  ],
+  "core": {
+    "1": [
+      "cia",
+      "aaa",
+      "acl",
+      "mfa",
+      "sso",
+      "rbac",
+      "abac",
+      "mac",
+      "dac",
+      "pep",
+      "cctv",
+      "sop"
+    ],
+    "2": [
+      "aes",
+      "sha",
+      "rsa",
+      "ecc",
+      "ecdhe",
+      "ecdsa",
+      "hmac",
+      "tls",
+      "fde",
+      "tpm",
+      "hsm",
+      "kms",
+      "pki",
+      "ca",
+      "csr",
+      "crl",
+      "ocsp",
+      "san"
+    ],
+    "3": [
+      "apt",
+      "osint",
+      "msp",
+      "eol",
+      "dns",
+      "bec"
+    ],
+    "4": [
+      "ioc",
+      "cve",
+      "sqli",
+      "xss",
+      "csrf",
+      "dos",
+      "ddos",
+      "vm",
+      "toctou",
+      "rfid",
+      "rat"
+    ],
+    "5": [
+      "hips",
+      "mdm",
+      "byod",
+      "cope",
+      "cyod",
+      "wpa",
+      "radius",
+      "iot",
+      "ics",
+      "scada",
+      "rtos"
+    ],
+    "6": [
+      "sdn",
+      "iac",
+      "ot",
+      "vlan",
+      "ids",
+      "ips",
+      "ngfw",
+      "waf",
+      "utm",
+      "nac",
+      "vpn",
+      "ipsec",
+      "eap",
+      "sd-wan",
+      "sase",
+      "https",
+      "ssh"
+    ],
+    "7": [
+      "iaas",
+      "paas",
+      "saas",
+      "ha",
+      "ups",
+      "rto",
+      "rpo",
+      "raid"
+    ],
+    "8": [
+      "iam",
+      "pam",
+      "saml",
+      "ldap",
+      "oidc",
+      "otp",
+      "totp",
+      "idp",
+      "jit"
+    ],
+    "9": [
+      "cvss",
+      "isac",
+      "sast",
+      "dast",
+      "siem",
+      "scap",
+      "snmp",
+      "dlp",
+      "av",
+      "soc-operations"
+    ],
+    "10": [
+      "edr",
+      "xdr",
+      "uba",
+      "fim",
+      "gpo",
+      "spf",
+      "dkim",
+      "dmarc",
+      "soar",
+      "api",
+      "ci-cd"
+    ],
+    "11": [
+      "ir",
+      "irp",
+      "rca",
+      "ttp",
+      "pcap",
+      "ntp"
+    ],
+    "12": [
+      "aup",
+      "sdlc",
+      "sle",
+      "ale",
+      "aro",
+      "ef",
+      "kri",
+      "bia",
+      "bcp",
+      "drp",
+      "mttr",
+      "mtbf",
+      "pii",
+      "phi",
+      "gdpr",
+      "pci-dss"
+    ],
+    "13": [
+      "sla",
+      "mou",
+      "moa",
+      "msa",
+      "sow",
+      "wo",
+      "nda",
+      "bpa",
+      "roe",
+      "opsec"
+    ]
+  },
+  "supporting": [
+    "ai",
+    "ais",
+    "ap",
+    "arp",
+    "aslr",
+    "att-and-ck",
+    "bios",
+    "casb",
+    "cbc",
+    "ccmp",
+    "cert",
+    "cirt",
+    "csp",
+    "ctm",
+    "dep",
+    "dhcp",
+    "dnat",
+    "dpo",
+    "dr",
+    "ecb",
+    "efs",
+    "esp",
+    "gcm",
+    "gpg",
+    "gre",
+    "hids",
+    "hotp",
+    "hvac",
+    "icmp",
+    "ike",
+    "im",
+    "imap",
+    "iv",
+    "kdc",
+    "kek",
+    "l2tp",
+    "lan",
+    "mac-authentication",
+    "mac-media",
+    "md5",
+    "mms",
+    "mttr-recover",
+    "nat",
+    "nfc",
+    "nids",
+    "nips",
+    "nist",
+    "ntfs",
+    "ntlm",
+    "os",
+    "oval",
+    "p2p",
+    "pam-linux",
+    "pbkdf2",
+    "peap",
+    "pem",
+    "pfs",
+    "pgp",
+    "piv",
+    "pkcs",
+    "psk",
+    "ptz",
+    "pup",
+    "ra-registration",
+    "rdp",
+    "s-mime",
+    "sae",
+    "san-storage",
+    "scep",
+    "sed",
+    "selinux",
+    "sftp",
+    "smtp",
+    "smtps",
+    "sql",
+    "ssl",
+    "stix",
+    "swg",
+    "tacacs-plus",
+    "taxii",
+    "tcp-ip",
+    "tgt",
+    "tkip",
+    "udp",
+    "uefi",
+    "uem",
+    "uri",
+    "url",
+    "vdi",
+    "voip",
+    "vpc",
+    "wids",
+    "wips",
+    "wps"
   ]
 }

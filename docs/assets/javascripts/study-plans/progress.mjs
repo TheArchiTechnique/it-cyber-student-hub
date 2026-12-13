@@ -1,3 +1,5 @@
+import { acronymStatus } from './recall.mjs';
+
 // Item IDs stay stable when an author reorders a session.
 export function freshDay() {
   return { read: false, cards: {}, drafts: {}, lastQuiz: null, retry: false, responses: {}, reviewed: false, flags: {} };
@@ -22,7 +24,7 @@ export function cardOrder(cards, marks) {
   return [...cards].sort((a, b) => priority(a) - priority(b));
 }
 
-export function summary(session, state) {
+export function summary(session, state, read = () => state) {
   if (session.type) {
     const last = state.records?.at(-1);
     return {
@@ -34,8 +36,11 @@ export function summary(session, state) {
   const flags = new Set(Object.keys(state.flags).filter(id => state.flags[id]));
   const marked = session.cards.filter(card => state.cards[card.id]);
   for (const card of marked) if (state.cards[card.id] === 'review') flags.add(card.objective);
-  const acronymAttempts = entry => Object.values(state.acronyms?.[entry.id] || {});
-  for (const entry of session.acronyms || []) if (acronymAttempts(entry).includes(false)) flags.add(entry.objective);
+  const core = session.coreAcronyms || [];
+  const recall = entry => acronymStatus(read(entry.day).acronyms?.[entry.id]);
+  const practiced = core.filter(entry => recall(entry) !== 'unreviewed').length;
+  const mastered = core.filter(entry => recall(entry) === 'mastered').length;
+  for (const entry of core) if (['missed', 'revealed'].includes(recall(entry))) flags.add(entry.objective);
   const correct = session.quiz.filter(q => state.lastQuiz && matches(q, state.lastQuiz[q.id] || ''));
   if (state.lastQuiz) {
     for (const q of session.quiz) if (!correct.includes(q)) flags.add(q.objective);
@@ -49,16 +54,16 @@ export function summary(session, state) {
     quiz: Boolean(state.lastQuiz) && (Boolean(session.acronyms) || !state.retry)
   };
   if (!session.comprehensive) {
-    if (session.acronyms) activities.acronyms = session.acronyms.every(entry => acronymAttempts(entry).length);
+    if (session.acronyms) activities.acronyms = practiced === core.length;
     else activities.worksheet = state.reviewed;
   }
   const count = Object.values(activities).filter(Boolean).length;
   const complete = count === Object.keys(activities).length;
-  const started = count || marked.length || Object.keys(state.acronyms || {}).length || Object.values(state.drafts).some(Boolean) || Object.values(state.responses).some(Boolean);
+  const started = count || marked.length || practiced || Object.values(state.drafts).some(Boolean) || Object.values(state.responses).some(Boolean);
   let status = started ? 'In progress' : 'Not started';
   if (complete) status = 'Completed';
   if (flags.size) status = session.acronyms && complete ? 'Completed · Review recommended' : 'Needs review';
-  return { activities, count, complete, status, flags: [...flags], score: correct.length };
+  return { activities, count, complete, status, flags: [...flags], score: correct.length, practiced, mastered };
 }
 
 // Each objective keeps the evidence used to recommend it. Domain weight breaks ties.

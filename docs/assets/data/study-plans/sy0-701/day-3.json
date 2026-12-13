@@ -107,72 +107,72 @@
       "id": "actors-attributes",
       "objective": "2.1",
       "topic": "actors",
-      "type": "term",
-      "prompt": "Which three attributes help compare threat actors before attributing an incident?",
+      "type": "definition",
+      "prompt": "Threat actor attributes",
       "answer": "Internal or external access, resources and funding, and sophistication or capability."
     },
     {
       "id": "nation-state",
       "objective": "2.1",
       "topic": "actors",
-      "type": "scenario",
-      "prompt": "A long-running operation seeks strategic intelligence. What actor category is consistent with state-directed activity, given independent evidence of sponsorship?",
-      "answer": "Nation-state actor."
+      "type": "definition",
+      "prompt": "Nation-state actor",
+      "answer": "A threat actor acting for or with the support of a government, often pursuing intelligence or strategic goals."
     },
     {
       "id": "unskilled",
       "objective": "2.1",
       "topic": "actors",
-      "type": "scenario",
-      "prompt": "An operator relies on readily available tools to target unrelated organizations, with little adaptation. Which actor category fits?",
-      "answer": "Unskilled attacker. Capability and impact can differ."
+      "type": "definition",
+      "prompt": "Unskilled attacker",
+      "answer": "An actor with limited technical capability, often using existing tools. The effect of an attack can still be serious."
     },
     {
       "id": "hacktivist",
       "objective": "2.1",
       "topic": "actors",
       "type": "definition",
-      "prompt": "What actor type is commonly motivated by political or philosophical beliefs and may seek public attention for a cause?",
-      "answer": "A hacktivist."
+      "prompt": "Hacktivist",
+      "answer": "An actor using digital activity to advance a political or social cause."
     },
     {
       "id": "insider",
       "objective": "2.1",
       "topic": "actors",
-      "type": "scenario",
-      "prompt": "A contractor with legitimate access accidentally exposes customer records. What kind of threat can this illustrate?",
-      "answer": "An unintentional insider threat."
+      "type": "definition",
+      "prompt": "Insider threat",
+      "answer": "Harm from a person with legitimate access or organizational knowledge. The actions can be intentional or accidental."
     },
     {
       "id": "crime",
       "objective": "2.1",
       "topic": "actors",
-      "type": "scenario",
-      "prompt": "A coordinated group monetizes stolen accounts and splits responsibilities across roles. What actor category best fits?",
-      "answer": "Organized crime."
+      "type": "definition",
+      "prompt": "Organized cybercrime",
+      "answer": "A coordinated criminal group that monetizes stolen data, accounts, or disruption."
     },
     {
       "id": "shadow-it",
       "objective": "2.1",
       "topic": "actors",
-      "type": "scenario",
-      "prompt": "A team creates an unsanctioned cloud file share to meet a deadline. What governance issue does this introduce?",
-      "answer": "Shadow IT. The organization has limited oversight of accounts, sharing, retention, and ownership."
+      "type": "definition",
+      "prompt": "Shadow IT",
+      "answer": "Technology used without organizational approval or oversight. For example, an unsanctioned file share for customer records."
     },
     {
       "id": "espionage",
       "objective": "2.1",
       "topic": "actors",
       "type": "definition",
-      "prompt": "Which motive centers on obtaining strategic, government, or proprietary intelligence?",
-      "answer": "Espionage."
+      "prompt": "Espionage",
+      "answer": "Collection of confidential strategic, government, or proprietary intelligence."
     },
     {
       "id": "blackmail",
       "objective": "2.1",
       "topic": "actors",
       "type": "comparison",
-      "prompt": "How does blackmail differ from data exfiltration?",
+      "prompt": "Blackmail vs. data exfiltration",
       "answer": "Blackmail uses a threat to coerce. Exfiltration moves data beyond approved control and may furnish leverage."
     },
     {
@@ -180,22 +180,22 @@
       "objective": "2.1",
       "topic": "actors",
       "type": "comparison",
-      "prompt": "How might a desire to create chaos differ from an objective of service disruption?",
-      "answer": "Chaos emphasizes widespread disorder. A disruption objective can focus on denying a particular service."
+      "prompt": "Chaos vs. service disruption",
+      "answer": "Chaos aims to create widespread disorder. Service disruption targets the availability of particular systems or functions."
     },
     {
       "id": "ethical",
       "objective": "2.1",
       "topic": "actors",
-      "type": "scenario",
-      "prompt": "A security tester follows a documented scope and reports weaknesses to owners for remediation. Which motive fits?",
-      "answer": "Ethical motivation, demonstrated through authorization and responsible reporting."
+      "type": "definition",
+      "prompt": "Ethical security testing",
+      "answer": "Authorized evaluation within an agreed scope, with findings reported to the responsible owners for remediation."
     },
     {
       "id": "revenge",
       "objective": "2.1",
       "topic": "actors",
-      "type": "definition",
+      "type": "question",
       "prompt": "Which motivation fits an actor seeking retaliation against a former employer over a grievance?",
       "answer": "Revenge."
     },
@@ -203,7 +203,7 @@
       "id": "war",
       "objective": "2.1",
       "topic": "actors",
-      "type": "scenario",
+      "type": "question",
       "prompt": "A campaign aims to degrade an adversary's logistics in support of military operations. What motive best fits?",
       "answer": "War or a wartime strategic objective."
     },
@@ -212,7 +212,7 @@
       "objective": "2.2",
       "topic": "vectors",
       "type": "comparison",
-      "prompt": "What is the difference between an attack surface and a vector?",
+      "prompt": "Attack surface vs. attack vector",
       "answer": "The surface is the collection of exposure points. A vector is a path used to reach a target."
     },
     {
@@ -220,160 +220,168 @@
       "objective": "2.2",
       "topic": "vectors",
       "type": "comparison",
-      "prompt": "What is one exposure that client-based software introduces compared with an agentless deployment?",
-      "answer": "An installed agent adds local code and an update path. An agentless system can still have exposed services or connectors."
+      "prompt": "Agent-based vs. agentless deployment",
+      "answer": "A local agent adds code and an update path to the endpoint. An agentless approach still relies on existing services or connectors."
     },
     {
       "id": "unsupported",
       "objective": "2.2",
       "topic": "vectors",
-      "type": "term",
-      "prompt": "Why does an unsupported device that still works remain a security concern?",
-      "answer": "Its vendor may no longer release fixes, so known and new weaknesses can remain in reachable software."
+      "type": "definition",
+      "prompt": "End-of-life system",
+      "answer": "A product that has reached the end of vendor support. Unpatched weaknesses can persist even while the system works."
     },
     {
       "id": "open-port",
       "objective": "2.2",
       "topic": "vectors",
-      "type": "scenario",
-      "prompt": "An unused service is listening and reachable from an untrusted network. What action reduces that exposed surface?",
-      "answer": "Disable the unnecessary service or restrict access while evaluating whether it is needed."
+      "type": "definition",
+      "prompt": "Unnecessary open service",
+      "answer": "A reachable listener that serves no approved need. Disable it or restrict access after checking dependencies."
     },
     {
       "id": "default-creds",
       "objective": "2.2",
       "topic": "vectors",
-      "type": "term",
-      "prompt": "Why should a team replace factory credentials before a new service is reachable?",
-      "answer": "Factory credentials may be shared or publicly known, so relying on them weakens access control."
+      "type": "definition",
+      "prompt": "Default credentials",
+      "answer": "Factory-set credentials, which may be shared or publicly known. Replace them before exposing the service."
     },
     {
       "id": "wireless",
       "objective": "2.2",
       "topic": "vectors",
-      "type": "scenario",
-      "prompt": "An employee reports an unfamiliar office Wi-Fi network that appears to be affiliated with the company. What should support verify first?",
-      "answer": "Confirm the authorized wireless network and access points through trusted records before anyone connects."
+      "type": "definition",
+      "prompt": "Rogue access point",
+      "answer": "An unauthorized wireless access point. Verify approved networks and access points through trusted records before connecting."
     },
     {
       "id": "wired",
       "objective": "2.2",
       "topic": "vectors",
-      "type": "scenario",
-      "prompt": "Unused public-facing Ethernet jacks provide access to an internal network. Which exposure is present?",
-      "answer": "An unsecured wired connection makes the internal network reachable from that location."
+      "type": "definition",
+      "prompt": "Unsecured wired connection",
+      "answer": "A reachable Ethernet jack can provide internal network access if port access lacks authentication or restriction."
     },
     {
       "id": "bluetooth",
       "objective": "2.2",
       "topic": "vectors",
-      "type": "scenario",
-      "prompt": "A shared device remains discoverable and accepts unverified Bluetooth pairing. Which type of exposure is involved?",
-      "answer": "An unsecured Bluetooth connection."
+      "type": "definition",
+      "prompt": "Unsecured Bluetooth connection",
+      "answer": "An unnecessary pairing or exposed Bluetooth service can create an unintended access path."
     },
     {
       "id": "removable",
       "objective": "2.2",
       "topic": "vectors",
-      "type": "scenario",
-      "prompt": "A found device appears to be removable storage. What should a staff member do before it touches a production system?",
-      "answer": "Follow the approved reporting and handling process. An unfamiliar device can present unexpected functions or contain untrusted files."
+      "type": "definition",
+      "prompt": "Removable media risks",
+      "answer": "Unfamiliar media can present unexpected device functions or contain untrusted files. Follow the approved handling process."
     },
     {
       "id": "supply-chain",
       "objective": "2.2",
       "topic": "vectors",
       "type": "comparison",
-      "prompt": "How does delegated support access differ from the trust placed in a supplier delivering software updates?",
+      "prompt": "Service provider vs. software supply-chain exposure",
       "answer": "Delegated access introduces a connection and identity path. Update delivery introduces trust in the upstream build and distribution path."
     },
     {
       "id": "image",
       "objective": "2.2",
       "topic": "vectors",
-      "type": "scenario",
-      "prompt": "A poster asks staff to follow a QR code for a payroll action. Which vector does the visible code represent?",
-      "answer": "An image-based vector. Use the verified payroll portal independently."
+      "type": "definition",
+      "prompt": "Image-based attack vector",
+      "answer": "An image can carry a deceptive instruction or link, such as a bogus QR code."
     },
     {
       "id": "file-vector",
       "objective": "2.2",
       "topic": "vectors",
-      "type": "scenario",
-      "prompt": "An unverified shared file is the initial point of exposure for recipients. Which vector should analysts consider?",
-      "answer": "A file-based vector."
+      "type": "definition",
+      "prompt": "File-based attack vector",
+      "answer": "A file can deliver harmful content or instructions. Treat unexpected attachments as untrusted."
     },
     {
       "id": "vishing",
       "objective": "2.2",
       "topic": "social",
       "type": "definition",
-      "prompt": "What is phishing conducted through a voice call called?",
-      "answer": "Vishing."
+      "prompt": "Vishing",
+      "answer": "Social engineering conducted through voice calls."
     },
     {
       "id": "smishing",
       "objective": "2.2",
       "topic": "social",
-      "type": "scenario",
-      "prompt": "An unexpected text message pushes a user to follow a link and disclose account information. What technique is it?",
-      "answer": "Smishing."
+      "type": "definition",
+      "prompt": "Smishing",
+      "answer": "Social engineering conducted through text messages."
     },
     {
       "id": "spear",
       "objective": "2.2",
       "topic": "social",
-      "type": "comparison",
-      "prompt": "How does spear phishing differ from a broad phishing campaign?",
-      "answer": "It targets a specific individual or group with tailored context."
+      "type": "definition",
+      "prompt": "Spear phishing",
+      "answer": "Phishing tailored to a specific person or group."
     },
     {
       "id": "pretext",
       "objective": "2.2",
       "topic": "social",
       "type": "comparison",
-      "prompt": "How does pretexting differ from impersonation?",
+      "prompt": "Pretexting vs. impersonation",
       "answer": "A pretext is the fabricated reason for a request. Impersonation is pretending to be a trusted person or entity. They can occur together."
     },
     {
       "id": "bec",
       "objective": "2.2",
       "topic": "social",
-      "type": "scenario",
-      "prompt": "A legitimate-looking supplier email thread requests a change to established payment instructions. Which technique should the recipient consider?",
-      "answer": "Business email compromise. Verify the request through the established supplier contact process."
+      "type": "definition",
+      "prompt": "Business email compromise (BEC)",
+      "answer": "Abuse or impersonation of a trusted business email identity, often to redirect payments or obtain sensitive records."
     },
     {
       "id": "watering-hole",
       "objective": "2.2",
       "topic": "social",
-      "type": "scenario",
-      "prompt": "Several affected users previously visited the same industry portal their organization regularly relies on. What vector should investigators consider?",
-      "answer": "A watering hole, where a routinely visited site becomes the exposure path."
+      "type": "definition",
+      "prompt": "Watering-hole attack",
+      "answer": "Targets a site or service that intended victims already visit, making their normal activity an exposure path."
     },
     {
       "id": "typo",
       "objective": "2.2",
       "topic": "social",
       "type": "definition",
-      "prompt": "What is the use of a confusing misspelling of a known domain called?",
-      "answer": "Typosquatting."
+      "prompt": "Typosquatting",
+      "answer": "Use of a look-alike domain based on a common typing error or spelling variation."
     },
     {
       "id": "false-info",
       "objective": "2.2",
       "topic": "social",
       "type": "comparison",
-      "prompt": "What distinguishes deliberate disinformation from misinformation that spreads inadvertently?",
+      "prompt": "Misinformation vs. disinformation",
       "answer": "Intent. Disinformation deliberately misleads. Misinformation may be shared by someone who believes it."
     },
     {
       "id": "brand",
       "objective": "2.2",
       "topic": "social",
-      "type": "scenario",
-      "prompt": "An unexpected website uses logos and colors from a recognized payment company. What persuasion technique is this evidence consistent with?",
-      "answer": "Brand impersonation. Visual similarity does not establish ownership."
+      "type": "definition",
+      "prompt": "Brand impersonation",
+      "answer": "Use of a trusted organization's identity or visual design to make a request appear legitimate."
+    },
+    {
+      "id": "threat-v-risk",
+      "objective": "2.1",
+      "topic": "actors",
+      "type": "comparison",
+      "prompt": "Threat vs. risk",
+      "answer": "A threat is a potential source or cause of harm. Risk considers how likely the harm is and how much impact it could have."
     }
   ],
   "acronyms": [
@@ -384,7 +392,8 @@
       "abbreviation": "APT",
       "expansion": "Advanced Persistent Threat",
       "purpose": "Describes a capable adversary or campaign that systematically pursues objectives over an extended period.",
-      "clue": "Which term describes a capable and sustained campaign, without by itself proving state sponsorship?"
+      "clue": "Which term describes a capable and sustained campaign, without by itself proving state sponsorship?",
+      "usage": "Used in threat intelligence to describe sustained, targeted campaigns that warrant long-term tracking."
     },
     {
       "id": "osint",
@@ -393,7 +402,8 @@
       "abbreviation": "OSINT",
       "expansion": "Open-Source Intelligence",
       "purpose": "Uses publicly available information to produce intelligence, such as verifying a public claim against independent evidence.",
-      "clue": "Which intelligence category draws from publicly accessible records rather than restricted enterprise logs?"
+      "clue": "Which intelligence category draws from publicly accessible records rather than restricted enterprise logs?",
+      "usage": "Analysts use public advisories and reports to add context to defensive investigations."
     },
     {
       "id": "msp",
@@ -402,7 +412,8 @@
       "abbreviation": "MSP",
       "expansion": "Managed Service Provider",
       "purpose": "Operates or supports services for clients, often with delegated administrative access.",
-      "clue": "Which kind of external organization routinely manages clients’ systems under delegated privileges?"
+      "clue": "Which kind of external organization routinely manages clients’ systems under delegated privileges?",
+      "usage": "Outsourced IT administration introduces a dependency and a third-party access path to assess."
     },
     {
       "id": "qr",
@@ -429,7 +440,8 @@
       "abbreviation": "EOL",
       "expansion": "End of Life",
       "purpose": "Identifies product retirement, when continued updates or support may end under vendor policy.",
-      "clue": "Which status should prompt a team to verify whether a product still receives fixes after retirement?"
+      "clue": "Which status should prompt a team to verify whether a product still receives fixes after retirement?",
+      "usage": "An end-of-life appliance may need replacement or restricted access when patches are unavailable."
     },
     {
       "id": "ap",
@@ -446,8 +458,9 @@
       "topic": "vectors",
       "abbreviation": "DNS",
       "expansion": "Domain Name System",
-      "purpose": "Resolves domain names and provides other record types. Trusted domain names help distinguish legitimate services from look-alikes.",
-      "clue": "Which system uses records to resolve network names and can help analysts investigate a look-alike domain?"
+      "purpose": "Resolves names to related records, such as addresses, mail exchangers, and TXT policy records.",
+      "clue": "Which system uses records to resolve network names and can help analysts investigate a look-alike domain?",
+      "usage": "Defenders investigate unexpected resolver behavior or look-alike names when analyzing redirect or phishing reports."
     },
     {
       "id": "sms",
@@ -474,7 +487,8 @@
       "abbreviation": "BEC",
       "expansion": "Business Email Compromise",
       "purpose": "Uses a compromised or impersonated business identity to induce an action such as redirecting a payment.",
-      "clue": "Which fraud category uses a trusted-looking business email identity to change a payment destination?"
+      "clue": "Which fraud category uses a trusted-looking business email identity to change a payment destination?",
+      "usage": "Finance teams verify unexpected changes to payment instructions through an established contact."
     }
   ],
   "comparisons": [

@@ -49,3 +49,8 @@
 .study-table caption { text-align: left; font-weight: 650; padding-bottom: .4rem; }
 .study-table th, .study-table td { text-align: left; vertical-align: top; padding: .55rem; border-bottom: 1px solid var(--hub-card-border); }
 .study-table th { background: var(--hub-card-hover-bg); }
+.acronym-card h3 { font-size: 1.4rem; }
+.card-face :focus-visible, .inline-controls :focus-visible, .study-filters :focus-visible {
+  outline: 2px solid var(--md-typeset-a-color);
+  outline-offset: 3px;
+}

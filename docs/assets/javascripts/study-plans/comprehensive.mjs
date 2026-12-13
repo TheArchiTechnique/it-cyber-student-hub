@@ -1,12 +1,12 @@
 import { link, node, panel } from './ui.mjs';
 import { matches, summary } from './progress.mjs';
-import { acronymEntries } from './recall.mjs';
+import { acronymStatus } from './recall.mjs';
 import { reviewTable } from './recall-ui.mjs';
 
-export function comprehensiveProgress(plan, sessions, read, reference) {
+export function comprehensiveProgress(plan, sessions, read, terms) {
   const domains = new Map(plan.domains.map(({ id }) => [id, {
     reviewed: 0, unreviewed: 0, difficult: 0, acronymPracticed: 0, acronymUnpracticed: 0,
-    acronymMissed: 0, quizAttempted: 0, quizMissed: 0, objectives: new Set()
+    acronymMissed: 0, acronymMastered: 0, quizAttempted: 0, quizMissed: 0, objectives: new Set()
   }]));
   const progressFor = id => domains.get(plan.objectives[id].domain);
   const incomplete = [];
@@ -16,7 +16,7 @@ export function comprehensiveProgress(plan, sessions, read, reference) {
     const session = sessions.get(day.number);
     if (!session) continue;
     const state = read(day.number);
-    const progress = summary(session, state);
+    const progress = summary(session, state, read);
     if (!session.comprehensive && !progress.complete) incomplete.push(day);
     for (const id of progress.flags) progressFor(id)?.objectives.add(id);
 
@@ -36,12 +36,13 @@ export function comprehensiveProgress(plan, sessions, read, reference) {
     if (progress.score < session.quiz.length) quizzes.push({ day, score: progress.score, total: session.quiz.length });
   }
 
-  for (const term of acronymEntries(plan, sessions, reference)) {
-    const attempts = Object.values(read(term.day).acronyms?.[term.id] || {});
+  for (const term of terms.filter(entry => entry.tier === 'Core')) {
+    const status = acronymStatus(read(term.day).acronyms?.[term.id]);
     const domain = progressFor(term.objective);
-    if (attempts.length) domain.acronymPracticed++;
+    if (status !== 'unreviewed') domain.acronymPracticed++;
     else domain.acronymUnpracticed++;
-    if (attempts.includes(false)) {
+    if (status === 'mastered') domain.acronymMastered++;
+    if (['missed', 'revealed'].includes(status)) {
       domain.acronymMissed++;
       domain.objectives.add(term.objective);
     }
@@ -56,9 +57,9 @@ function practiceLink(label, kind, domain, set) {
   return link(label, '#practice/' + kind + '?' + params.toString());
 }
 
-function reviewPriorities({ plan, sessions, read, acronymReference, route, reading }) {
+function reviewPriorities({ plan, sessions, read, terms, route, reading }) {
   const section = panel('Review priorities');
-  const { domains, incomplete, quizzes } = comprehensiveProgress(plan, sessions, read, acronymReference);
+  const { domains, incomplete, quizzes } = comprehensiveProgress(plan, sessions, read, terms);
   section.append(node('p', 'Saved misses and cards marked for review indicate where to revisit material. Unreviewed material shows where more practice is needed.'));
 
   const dayList = node('ul', undefined, 'topic-list');
@@ -92,13 +93,14 @@ function reviewPriorities({ plan, sessions, read, acronymReference, route, readi
     const details = node('details');
     details.append(node('summary', name + ' · ' + status),
       node('p', stats.unreviewed + ' unreviewed flashcards · ' + stats.difficult + ' cards marked for review · ' +
-        stats.acronymUnpracticed + ' unpracticed acronyms · ' + stats.acronymMissed + ' acronyms with missed prompts · ' +
+        stats.acronymUnpracticed + ' unreviewed core acronyms · ' + stats.acronymMissed + ' missed or revealed · ' +
+        stats.acronymMastered + ' independently recalled · ' +
         stats.quizMissed + ' missed out of ' + stats.quizAttempted + ' submitted knowledge-check questions'));
     const links = node('div', undefined, 'study-nav');
     if (stats.unreviewed) links.append(practiceLink('Unreviewed flashcards', 'cards', id, 'unreviewed'));
     if (stats.difficult) links.append(practiceLink('Cards marked for review', 'cards', id, 'review'));
-    if (stats.acronymMissed) links.append(practiceLink('Missed acronym prompts', 'acronyms', id, 'missed'));
-    if (stats.acronymUnpracticed) links.append(practiceLink('Unpracticed acronyms', 'acronyms', id, 'unpracticed'));
+    if (stats.acronymMissed) links.append(practiceLink('Missed or revealed core acronyms', 'acronyms', id, 'missed'));
+    if (stats.acronymUnpracticed) links.append(practiceLink('Unreviewed core acronyms', 'acronyms', id, 'unpracticed'));
     details.append(links);
     if (stats.objectives.size) {
       const list = node('ul', undefined, 'topic-list');
@@ -123,7 +125,7 @@ function domainReview(currentDay, session, { plan, route, reading }) {
     details.append(node('summary', name + ' · ' + weight + '%'), node('p', item.text), reviewTable(item.table));
     const practice = node('div', undefined, 'study-nav');
     practice.append(practiceLink('Flashcards in this domain', 'cards', domain),
-      practiceLink('Acronyms in this domain', 'acronyms', domain));
+      practiceLink('Core acronyms in this domain', 'acronyms', domain));
     details.append(practice);
     const resources = node('details');
     const studyDays = node('div', undefined, 'study-nav');
