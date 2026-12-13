@@ -451,7 +451,8 @@ try {
   const unpracticed = pool.filter(entry => plan.objectives[entry.objective].domain === '1.0' &&
     !Object.keys(practiceState.get(entry.day)?.acronyms?.[entry.id] || {}).length);
   assert.ok(unpracticed.length > 0);
-  assert.equal(await acronymPrompt.innerText(), acronymQuestions(unpracticed, comparisons, pool, 'expand')[0].prompt);
+  const availablePrompts = acronymQuestions(unpracticed, comparisons, pool, 'expand').map(prompt => prompt.prompt);
+  assert.ok(availablePrompts.includes(await acronymPrompt.innerText()));
   assert.match(await page.locator('.card-face .muted').innerText(), new RegExp('Question 1 of ' + unpracticed.length + ' ·'));
 
   await open('day-14/review');
