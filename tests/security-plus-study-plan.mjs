@@ -40,7 +40,9 @@ unique(cards, 'id');
 unique(cards, 'prompt');
 unique(pool, 'id');
 unique(comparisons, 'id');
-unique(sessions.flatMap(session => session.quiz), 'id');
+const quiz = sessions.flatMap(session => session.quiz);
+unique(quiz, 'id');
+unique(quiz, 'prompt');
 const published = Object.entries(acronymReference.official);
 assert.equal(published.length, 321);
 assert.equal(published.flatMap(([, entries]) => entries).length, 327);
@@ -89,7 +91,12 @@ for (const [i, session] of sessions.entries()) {
   for (const { table } of session.review) {
     if (table) assert.ok(table.rows.every(row => row.length === table.headers.length && row.every(cell => cell.trim())));
   }
-  for (const q of session.quiz) assert.equal(new Set([...q.answers, ...q.distractors]).size, 4);
+  for (const q of session.quiz) {
+    assert.equal(q.answers.length, 1, q.id);
+    assert.equal(q.distractors.length, 3, q.id);
+    assert.ok(q.explanation.trim(), q.id);
+    assert.equal(new Set([...q.answers, ...q.distractors].map(answer => answer.trim().toLowerCase())).size, 4, q.id);
+  }
   for (const { answer, options } of session.comparisons) {
     assert.ok(options.includes(answer));
     assert.ok(session.acronyms.some(entry => entry.id === answer));
@@ -150,6 +157,12 @@ const term = (id, prompt = 'typed-expansion') => typed.find(question => question
 assert.ok(matchesAcronym(term('aaa'), 'authentication,authorization &    accounting'));
 assert.ok(!matchesAcronym(term('aaa'), 'authentication, accounting and authorization'));
 assert.ok(matchesAcronym(term('mfa'), 'Multi-Factor Authentication'));
+assert.ok(matchesAcronym(term('cia'), 'Confidentiality, Integrity, Availability'));
+assert.ok(matchesAcronym(term('crc'), 'Cyclical Redundancy Check'));
+assert.ok(matchesAcronym(term('hvac'), 'Heating, Ventilation, Air Conditioning'));
+assert.ok(matchesAcronym(term('ups'), 'Uninterruptable Power Supply'));
+assert.ok(!matchesAcronym(term('cve'), 'Common Vulnerability Enumeration'));
+assert.ok(!matchesAcronym(term('sftp'), 'Secured File Transfer Protocol'));
 assert.ok(matchesAcronym(term('ca'), 'Certification Authority'));
 assert.ok(matchesAcronym(term('pbkdf2'), 'password based key derivation function version 2'));
 assert.ok(!matchesAcronym(term('pbkdf2'), 'password based key derivation function 3'));
@@ -520,6 +533,27 @@ try {
   assert.deepEqual(await state(1), freshDay());
   assert.deepEqual(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), otherKeys), ['other-progress', 'other-progress']);
   assert.deepEqual(errors, []);
+
+  const restricted = await browser.newContext();
+  try {
+    await restricted.addInitScript(() => {
+      for (const method of ['getItem', 'setItem', 'removeItem']) {
+        Storage.prototype[method] = () => { throw new DOMException('Storage blocked', 'SecurityError'); };
+      }
+    });
+    const tab = await restricted.newPage();
+    const restrictedErrors = [];
+    tab.on('pageerror', error => restrictedErrors.push(error.message));
+    await tab.goto(new URL('#day-1/review', app).href);
+    await tab.getByRole('button', { name: 'Mark review complete', exact: true }).click();
+    await tab.getByText('Browser storage is unavailable.', { exact: false }).waitFor();
+    await tab.getByRole('link', { name: 'Return to study calendar', exact: true }).click();
+    await tab.getByRole('link', { name: 'Open Day 1', exact: true }).click();
+    await tab.locator('#day-progress').getByText('1 of 4 activities completed', { exact: false }).waitFor();
+    assert.deepEqual(restrictedErrors, []);
+  } finally {
+    await restricted.close();
+  }
   console.log('Passed Security+ browser checks for navigation, review, scoring, persistence, reset, and responsive layouts.');
 } finally {
   await browser.close();

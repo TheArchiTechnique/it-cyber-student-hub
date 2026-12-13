@@ -2661,11 +2661,23 @@
     "ap": [
       "Wireless Access Point"
     ],
+    "cia": [
+      "Confidentiality, Integrity, Availability"
+    ],
+    "crc": [
+      "Cyclical Redundancy Check"
+    ],
+    "hvac": [
+      "Heating, Ventilation, Air Conditioning"
+    ],
     "rsa": [
       "Rivest, Shamir, and Adleman"
     ],
     "sha": [
       "Secure Hashing Algorithm"
+    ],
+    "ups": [
+      "Uninterruptable Power Supply"
     ]
   },
   "comparisons": [

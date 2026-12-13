@@ -334,7 +334,8 @@ function reference(section, filter, plan) {
   const label = node('label', 'Search acronyms, expansions or purposes');
   label.htmlFor = input.id;
   const list = node('div');
-  section.append(label, input, list);
+  section.append(node('p', 'The source filter distinguishes terms in the CompTIA appendix from other study terms. ' +
+    'When the appendix wording differs, this guide uses standard technical names.'), label, input, list);
   function show() {
     const query = input.value.trim().toLowerCase();
     const entries = filter.entries().filter(entry => [entry.abbreviation, entry.expansion, entry.purpose, plan.topics[entry.topic],

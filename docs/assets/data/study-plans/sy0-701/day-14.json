@@ -189,71 +189,71 @@
     {
       "id": "final-physical-boundary",
       "objective": "1.1",
-      "prompt": "A loading area uses barriers to stop vehicles from reaching a wall that protects network equipment. How is the barrier classified?",
-      "explanation": "A barrier is a physical control and its direct function is to prevent access.",
+      "prompt": "A delivery door is monitored by a camera that records continuously but does not trigger a lock or an alarm. After a tailgating incident, the footage helps identify what happened. What is the camera’s primary control function in this deployment?",
+      "explanation": "The footage records evidence of an event, so the described function is detective. A controlled lock would prevent entry; changing access after the event would be corrective.",
       "answers": [
-        "Physical and preventive"
+        "Detective"
       ],
       "distractors": [
-        "Operational and detective",
-        "Technical and corrective",
-        "Managerial and directive"
+        "Preventive",
+        "Corrective",
+        "Compensating"
       ]
     },
     {
       "id": "final-session-decision",
       "objective": "1.2",
-      "prompt": "A trusted user asks for a file from a device that just fell out of compliance. Which Zero Trust role applies the policy decision to the connection?",
-      "explanation": "The enforcement point permits or blocks the connection. The engine decides and the administrator coordinates the instructions.",
+      "prompt": "A contractor was allowed to access a project this morning. The device later loses its compliant status, although the identity session is still valid. What should a Zero Trust design do?",
+      "explanation": "A valid identity is only one signal. The policy must respond when device, resource, or other relevant conditions change.",
       "answers": [
-        "Policy enforcement point"
+        "Re-evaluate access with the new device signal and revoke the grant if policy no longer permits it"
       ],
       "distractors": [
-        "Policy engine alone",
-        "Certificate authority",
-        "Accounting service"
+        "Wait for the identity session to expire before checking the device again",
+        "Honor device compliance recorded at the first sign-in until the user logs out",
+        "Keep the grant because it uses a valid identity and review the device at the next scheduled audit"
       ]
     },
     {
       "id": "final-change-gate",
       "objective": "1.3",
-      "prompt": "A network change has an approved maintenance window but no way to restore service if the new routing policy fails. What is missing?",
-      "explanation": "The backout plan establishes when and how to return to the known-good state.",
+      "prompt": "An emergency firewall change restored service overnight. The approved ticket describes the incident but not the actual rules deployed. What best supports follow-up review?",
+      "explanation": "The record should show the authorized intent, what changed, why it changed, and what the tests showed. Preserving the original keeps the evidence needed for review.",
       "answers": [
-        "A tested backout plan with a rollback trigger"
+        "Record the as-built rules, reason, validation results, and any remaining exception in the change record"
       ],
       "distractors": [
-        "An additional weekly inventory report",
-        "A broader traffic allow rule",
-        "A change in policy ownership only"
+        "Replace the approved request with the current rules and discard the original",
+        "Update only the network diagram and leave the change record unchanged",
+        "Close the ticket after confirming connectivity and wait for the next audit to capture the rules"
       ]
     },
     {
       "id": "final-signature-trust",
       "objective": "1.4",
-      "prompt": "A team must verify that a public archive has the original publisher’s content and may distribute it freely. Which mechanism meets both requirements?",
-      "explanation": "A signature supports verification of integrity and origin while the archive can remain readable.",
+      "prompt": "A supplier sends an update and a SHA-256 digest in the same message. A reviewer needs evidence that the update came from the real supplier. What additional evidence best establishes origin and integrity?",
+      "explanation": "A digest can detect changes if obtained from a trusted source, but an untrusted source could substitute both the file and digest. The trusted signing key binds the update to the supplier.",
       "answers": [
-        "A digital signature validated with the publisher’s trusted public key"
+        "A valid signature over the update, verified with the supplier’s independently trusted public key"
       ],
       "distractors": [
-        "Encryption using a shared disclosure key",
-        "An unsigned hash stored alongside the same archive",
-        "Masking part of the public data"
+        "A matching digest copied from the same message",
+        "An encryption password sent in a second message from the same sender",
+        "A valid signature verified with a new public key attached to that same message and not independently trusted"
       ]
     },
     {
       "id": "final-actor-evidence",
       "objective": "2.1",
-      "prompt": "An intrusion used a stolen employee identity. What does this establish about the actor?",
-      "explanation": "Credentials identify the account in use. Device, session, and other evidence are needed to attribute activity.",
+      "prompt": "Unauthorized actions used a long-lived automation account assigned to a service, not to a person. Access logs do not show who obtained its credentials. What can the incident team conclude about the actor?",
+      "explanation": "The account identifies the permissions used, not the person or group behind them. Corroborate attribution with additional evidence.",
       "answers": [
-        "A valid identity was used and its operator still needs corroboration"
+        "The automation identity was used, but the available evidence does not distinguish an insider from an external actor"
       ],
       "distractors": [
-        "The legitimate employee was confirmed to be the actor",
-        "A nation-state was the likely sponsor solely because login succeeded",
-        "The actor’s primary motive was established as financial"
+        "The service owner performed the actions because their team controls the account",
+        "The actor must be external because the account is nonhuman",
+        "The actor must be a privileged insider because automated identities cannot be used from outside the organization"
       ]
     },
     {
@@ -273,57 +273,57 @@
     {
       "id": "final-weakness-boundary",
       "objective": "2.3",
-      "prompt": "A guest unexpectedly changes data outside the isolation boundary enforced by the virtual platform. Which weakness should be investigated?",
-      "explanation": "VM escape crosses a guest isolation boundary and can affect the host or other isolated workloads.",
+      "prompt": "An API correctly checks that a caller is signed in, but a tenant can request another tenant’s invoice by changing only the invoice identifier. Which control is missing?",
+      "explanation": "Authentication establishes identity. Object-level authorization must also verify that the identity may access the specific record.",
       "answers": [
-        "Virtual machine escape"
+        "An authorization check that binds the requested invoice to the caller’s allowed tenant and permissions"
       ],
       "distractors": [
-        "Password spraying",
-        "A static code analysis false positive",
-        "A public cloud retention exception"
+        "A second check that the session cookie has not expired",
+        "Encryption of invoice files at rest",
+        "Authentication of the API server with a valid TLS certificate"
       ]
     },
     {
       "id": "final-malware-movement",
       "objective": "2.4",
-      "prompt": "Several systems exhibit the same harmful activity after contacting peers, without a shared executable opened by staff. Which behavior fits the evidence?",
-      "explanation": "Self-propagation between systems is characteristic of a worm. Corroborate the path with network and endpoint data.",
+      "prompt": "Several unrelated users cannot open files on a shared volume, and the files contain encrypted data. A note demands payment. Which conclusion is best supported?",
+      "explanation": "The encryption and ransom demand support a ransomware finding. Shared storage can affect many users without proving worm behavior or data theft.",
       "answers": [
-        "Worm propagation"
+        "The evidence is consistent with ransomware; the initial access and propagation method still require investigation"
       ],
       "distractors": [
-        "A file virus that depends on execution of a host file",
-        "An independently placed physical keylogger",
-        "An inventory of bundled bloatware"
+        "A worm is confirmed because multiple users are affected",
+        "A rootkit is confirmed because normal users cannot open the files",
+        "A data breach is confirmed because the attackers demanded a ransom"
       ]
     },
     {
       "id": "final-malicious-v-valid",
       "objective": "2.4",
-      "prompt": "A login alert shows a user in two distant regions minutes apart. Which step supports an evidence-based assessment?",
-      "explanation": "Apparent travel can result from network routing or location estimates. Independent session data improves confidence.",
+      "prompt": "An approved administrator logs in at a normal time from a familiar device and exports far more records than usual. What should triage determine before calling the activity malicious?",
+      "explanation": "An unusual volume is an indicator, not proof of malicious intent. Compare the action with approval, normal duties, and destination.",
       "answers": [
-        "Compare device, timestamp, and approved VPN exit data before attributing the sessions"
+        "Whether the export was authorized for a legitimate task and whether destination and volume match that task"
       ],
       "distractors": [
-        "Treat the location mismatch alone as proof of credential theft",
-        "Use a vulnerability severity score in place of session evidence",
-        "Change the alert to report success for all remote sessions"
+        "Whether the account has ever triggered an impossible-travel alert",
+        "Whether MFA enrollment can be used to prove the export was authorized",
+        "Whether the connection used an encrypted transport, which would rule out misuse"
       ]
     },
     {
       "id": "final-bounded-exposure",
       "objective": "2.5",
-      "prompt": "A vulnerable service cannot be patched safely this week. It only needs to accept traffic from one application. What mitigation fits the interim need?",
-      "explanation": "Narrow segmentation lowers exposure while preserving the required path and evidence. Patch when safely possible.",
+      "prompt": "A firewall already permits the connections a workflow requires. An audit instead finds that former contractors still have active accounts for the workflow. Which mitigation addresses the finding most directly?",
+      "explanation": "Removing obsolete access directly addresses the identity exposure while keeping the legitimate path intact. Segmentation or logging alone leaves the accounts usable.",
       "answers": [
-        "Restrict access to the application using segmentation and monitor the service"
+        "Disable the obsolete accounts and verify that valid contractor access still works"
       ],
       "distractors": [
-        "Allow access from all trusted departments until patching",
-        "Disable logging to avoid interruptions",
-        "Take the service permanently offline without assessing operational requirements"
+        "Place the application in a different subnet without changing its account policy",
+        "Increase logging retention and leave all accounts active",
+        "Require a password change on the contractor accounts but keep the obsolete accounts active"
       ]
     },
     {
@@ -343,29 +343,29 @@
     {
       "id": "final-inline-placement",
       "objective": "3.2",
-      "prompt": "A network team needs alerts about matching traffic, but the equipment must not interrupt forwarding if the inspection system fails. What placement fits?",
-      "explanation": "A passive sensor reads a copy and sits outside the forwarding path. It can alert while traffic continues.",
+      "prompt": "A public application requires an inspection control that can stop matching requests before they reach the server, not just report them. What placement satisfies that requirement?",
+      "explanation": "Inline placement puts the prevention control on the request path. A passive or after-the-fact view can alert but cannot itself block the request in transit.",
       "answers": [
-        "Passive IDS using copied traffic"
+        "Place the approved prevention control inline on the enforced traffic path"
       ],
       "distractors": [
-        "Inline IPS with fail-closed behavior",
-        "Proxy inline as the only route",
-        "Gateway configured to drop traffic when the monitor fails"
+        "Connect a passive detection sensor to a switch mirror",
+        "Send web access logs to a central collector after requests complete",
+        "Mirror requests to an out-of-band analyzer with no enforcement path"
       ]
     },
     {
       "id": "final-sensitive-surrogate",
       "objective": "3.3",
-      "prompt": "A company needs to store a surrogate payment value that an authorized service can resolve for a refund. Which technique meets the requirement?",
-      "explanation": "Tokenization substitutes a value that an approved mechanism may resolve. Masking primarily changes what is visible.",
+      "prompt": "A recovery team must delete a retired encrypted archive by destroying its dedicated encryption key. Several replicated key backups exist. What makes the approach effective?",
+      "explanation": "Cryptographic erasure relies on making the encrypted data infeasible to decrypt. A usable recovery key defeats that outcome.",
       "answers": [
-        "Tokenization"
+        "Confirm that all usable copies of the dedicated decryption key are destroyed and that the archive was properly encrypted"
       ],
       "distractors": [
-        "Display masking",
-        "A public unsalted hash",
-        "An open ledger entry"
+        "Remove the primary key entry while leaving the replicated key backups intact",
+        "Delete the directory entry for the archive without changing access to its key",
+        "Rotate the key used by active systems and leave retired archive keys available"
       ]
     },
     {
@@ -399,71 +399,71 @@
     {
       "id": "final-baseline-pilot",
       "objective": "4.1",
-      "prompt": "An operating system baseline disables a port required by one essential application. What should the team do before deployment?",
-      "explanation": "A pilot and narrow exception preserve required behavior and support secure baseline management.",
+      "prompt": "A server passed its hardening check at deployment. Two weeks later, configuration scans show that a service prohibited by the baseline is running. What should the team investigate first?",
+      "explanation": "A one-time pass does not prevent later configuration changes. Compare current state with the baseline, verify authorization, and remediate unauthorized drift.",
       "answers": [
-        "Pilot and validate a scoped rule or approved exception with the application owner"
+        "Whether an approved change or exception explains the drift; if not, restore the baseline through the change process"
       ],
       "distractors": [
-        "Remove the baseline from every system permanently",
-        "Deploy fleet-wide and test only after the change",
-        "Expose all ports for all production workloads"
+        "Whether to add the observed service to the baseline without review",
+        "Whether the deployment check passed, and if so, whether to suppress the new finding",
+        "Whether to leave the host unchanged until its next annual baseline review"
       ]
     },
     {
       "id": "final-asset-retirement",
       "objective": "4.2",
-      "prompt": "A department retires equipment that stored restricted information and requires a verified disposal record. Which evidence meets the need?",
-      "explanation": "Disposal evidence should tie the method and successful result to the identifiable asset.",
+      "prompt": "A leased laptop is returned. Inventory shows that the device is no longer assigned, but its certificate and remote-management enrollment are still active. What remains to complete offboarding?",
+      "explanation": "An inventory update does not revoke device access. Confirm credential and enrollment changes independently as part of retirement.",
       "answers": [
-        "An asset-linked record of the approved sanitization and verified outcome"
+        "Revoke the device credential, remove management enrollment as appropriate, and record verified offboarding"
       ],
       "distractors": [
-        "A software purchase receipt",
-        "An inventory entry showing only the new owner",
-        "A photo showing the workstation was unplugged"
+        "Leave the certificate active until renewal because the physical laptop has been returned",
+        "Delete only the inventory record so the hardware is no longer counted",
+        "Change its former user’s password and keep the device’s credential active"
       ]
     },
     {
       "id": "final-triage-exposure",
       "objective": "4.3",
-      "prompt": "A scanner still flags a web server after an emergency patch. The change record says the package installed successfully. What should the vulnerability team do before closing the finding?",
-      "explanation": "A change record documents the installation, not necessarily the state of the running service. Check the effective fix and corroborate the result with a targeted validation before closing or documenting an exception.",
+      "prompt": "A validated critical finding has a vendor patch, but an approved test shows that applying it now breaks a critical dependency. What should the vulnerability owner record before deferring the patch?",
+      "explanation": "The vulnerability remains real. A time-limited, owned exception makes the interim risk, controls, and path to remediation visible.",
       "answers": [
-        "Verify the running service is fixed and rerun the relevant exposure check"
+        "An authorized time-limited exception with compensating controls, an owner, and a retest date"
       ],
       "distractors": [
-        "Close the finding based only on the successful installation record",
-        "Lower the severity to informational without checking the service",
-        "Suppress future alerts for that finding across all servers"
+        "A false-positive disposition because the fix has side effects",
+        "An accepted exception with no end date because an outage is possible",
+        "A closed finding after adding the patch to an unassigned backlog"
       ]
     },
     {
       "id": "final-correlation-tool",
       "objective": "4.4",
-      "prompt": "A scheduled server backup generates the same alert every night. Analysts verified that matching events from other processes or outside the window still require review. How should they tune the alert?",
-      "explanation": "A narrowly scoped exception cuts noise without creating a broad blind spot. Keep the underlying telemetry and validate the rule with events both inside and outside the exception.",
+      "prompt": "One monitoring console reports an expired service certificate, while another reports several login failures. Before making them one incident, which evidence would most strongly link them?",
+      "explanation": "Correlation should link common entities and transactions with a plausible timeline. Similar labels or a common collector do not establish a causal relationship.",
       "answers": [
-        "Limit the exception to the approved backup process and window, then verify other events still alert"
+        "Time-aligned records showing the same service instance and failed transactions with certificate errors"
       ],
       "distractors": [
-        "Exclude the server from monitoring after business hours",
-        "Disable the alert rule globally but continue collecting logs",
-        "Change every alert from the server to informational"
+        "Alerts with matching severity labels from both consoles",
+        "A shared collection server used to store both alerts",
+        "A notification that both alert rules were added on the same date"
       ]
     },
     {
       "id": "final-mail-alignment",
       "objective": "4.5",
-      "prompt": "A message has an aligned passing DKIM signature but fails SPF after forwarding. What outcome is possible?",
-      "explanation": "A passing aligned DKIM identity can satisfy DMARC even when SPF fails.",
+      "prompt": "An email passes SPF for the service provider’s envelope sender and passes DKIM with the provider’s signing domain. Neither domain aligns with the organization shown in the visible From field. How does DMARC evaluate it?",
+      "explanation": "DMARC needs at least one passing aligned SPF or DKIM result. Passing authentication for unrelated domains does not satisfy alignment.",
       "answers": [
-        "DMARC can pass because a passing DKIM identity aligns with the visible From domain"
+        "DMARC fails because neither passing identity aligns with the visible From domain"
       ],
       "distractors": [
-        "DMARC always fails if SPF fails",
-        "The message cannot be delivered if it has any DKIM result",
-        "DKIM must be replaced with SSH for forwarded email"
+        "DMARC passes because both authentication mechanisms passed",
+        "DMARC passes because any valid DKIM signature overrides alignment",
+        "DMARC cannot evaluate an email when SPF and DKIM both pass"
       ]
     },
     {
@@ -497,29 +497,29 @@
     {
       "id": "final-contain-next",
       "objective": "4.8",
-      "prompt": "A compromised endpoint continues causing harmful activity on the network while investigation proceeds. Which response directly reduces ongoing spread?",
-      "explanation": "Containment limits immediate damage and can occur alongside analysis and preservation.",
+      "prompt": "Responders isolated a compromised server and removed the persistence mechanism. What should happen before it returns to production?",
+      "explanation": "Containment and eradication are not the end of response. Recovery verifies that the service is safe to restore and monitors for problems after return.",
       "answers": [
-        "Apply approved containment and preserve relevant evidence"
+        "Verify the fix, restore or rebuild from a trusted state, and monitor the restored service under the recovery plan"
       ],
       "distractors": [
-        "Treat restoration as complete before limiting the activity",
-        "Hold the lessons-learned meeting before any action",
-        "Close analysis because the endpoint is known"
+        "Reconnect it as soon as the original alert disappears",
+        "Whitelist the original indicator to keep monitoring noise low after restart",
+        "Close the incident immediately because the isolation already stopped spread"
       ]
     },
     {
       "id": "final-logs-best-source",
       "objective": "4.9",
-      "prompt": "A firewall shows bytes sent after a reported account export. Which next evidence would best link the transfer to a particular export?",
-      "explanation": "A firewall shows permitted traffic and volume. Application and transfer records can link specific operations.",
+      "prompt": "A managed switch shows that a network rule changed at 11:05. The incident lead needs to determine which authenticated administrator issued the change. Which evidence is most direct?",
+      "explanation": "Administrative audit or command-accounting records can connect the command to an authenticated identity. Flow data or topology alone cannot.",
       "answers": [
-        "Application audit and transfer records sharing transaction identifiers"
+        "A device administration audit or AAA command-accounting record for the matching time and command"
       ],
       "distractors": [
-        "An uptime dashboard without activity details",
-        "A list of CVEs on the originating system",
-        "A link-state trap from an unrelated edge device"
+        "A flow record showing bytes sent to the switch over the management port",
+        "A firewall summary counting sessions toward the management subnet",
+        "A diagram showing which NOC stations normally manage the switch"
       ]
     },
     {
@@ -553,57 +553,57 @@
     {
       "id": "final-vendor-scope",
       "objective": "5.3",
-      "prompt": "A master agreement is signed. The customer now needs milestones, acceptance criteria, and project-specific work. Which document fits?",
-      "explanation": "The SOW sets scope and deliverables for the particular engagement.",
+      "prompt": "A service provider’s annual questionnaire says controls are effective. Contract owners need access to the evidence or an opportunity to inspect those controls. Which contract term addresses that need?",
+      "explanation": "A right-to-audit clause defines how the customer can inspect or request evidence of controls. Availability targets, confidentiality, and billing do not grant that right.",
       "answers": [
-        "Statement of work"
+        "A right-to-audit clause that defines scope and evidence access"
       ],
       "distractors": [
-        "Service-level agreement covering uptime only",
-        "Non-disclosure agreement",
-        "A general statement of shared intentions"
+        "An SLA measuring monthly service availability",
+        "An NDA governing disclosure of shared information",
+        "An invoice schedule tied to delivery milestones"
       ]
     },
     {
       "id": "final-data-rights",
       "objective": "5.4",
-      "prompt": "An erasure request reaches the service desk. One relevant set of records may have a required retention period. What action fits?",
-      "explanation": "Erasure scope and retention depend on applicable policy and law. Follow the authorized process before deleting records.",
+      "prompt": "A processor reports that its product team wants to reuse customer records for a new analysis outside the controller’s documented instructions. What is the appropriate next step?",
+      "explanation": "Permitted access for one purpose does not authorize deciding on a different purpose. The responsible decision maker must evaluate the change before the processor uses the data.",
       "answers": [
-        "Route the scoped request to the authorized privacy process for evaluation"
+        "Do not begin the new use; send it to the controller and authorized privacy process for a determination"
       ],
       "distractors": [
-        "Delete all records before checking retention",
-        "Archive the request as automatically denied",
-        "Ask the processor to decide the organization’s purpose and retention obligations"
+        "Start the analysis if the existing access control policy permits the product team to read the records",
+        "Update the technical data inventory after starting the analysis",
+        "Use the records without review if the new purpose can be accomplished quickly"
       ]
     },
     {
       "id": "final-audit-evidence",
       "objective": "5.5",
-      "prompt": "A committee wants evidence that a process met specific criteria throughout the past year. Which option supplies the needed evidence?",
-      "explanation": "An audit evaluates evidence against defined criteria for a stated period. The other records do not provide that assurance.",
+      "prompt": "A company self-assesses whether staff follow a defined control. A customer instead wants a formal statement about the results supported by review of evidence against the criteria. What should the company arrange?",
+      "explanation": "Attestation produces a formal conclusion about a subject or assertion based on evidence. A demonstration or statement without verification does not meet that requirement.",
       "answers": [
-        "An appropriately scoped independent audit based on records from the period"
+        "An independent attestation engagement scoped to that control and criteria"
       ],
       "distractors": [
-        "A manager’s acceptance of a new policy",
-        "An unverified vendor statement about the current day",
-        "A single training completion report with no control evidence"
+        "A product demonstration showing how the control can be configured",
+        "An unsigned list of the controls currently documented",
+        "A manager’s verbal assurance with no examination of evidence"
       ]
     },
     {
       "id": "final-training-feedback",
       "objective": "5.6",
-      "prompt": "A phishing exercise shows that few recipients use the report button even when they spot the suspicious message. What is the best improvement?",
-      "explanation": "Practice and measure the precise behavior that requires improvement.",
+      "prompt": "A new remote worker completes general awareness training but cannot recognize a fake support call asking them to approve MFA. What change closes this gap?",
+      "explanation": "Targeted practice rehearses the actual behavior the learner needs and gives the program a way to measure performance beyond attendance.",
       "answers": [
-        "Practice the approved reporting process and measure reporting in the next exercise"
+        "Add role-relevant call simulations that rehearse denying the request and reporting it through a verified channel"
       ],
       "distractors": [
-        "Track only training attendance and ignore report behavior",
-        "Use user lockouts to reduce the amount of reporting",
-        "Replace reporting guidance with more technical detail about intrusion tools"
+        "Assign the original general awareness video more often without changing its content",
+        "Track course-completion totals as the only measure of readiness",
+        "Remove phone-based examples and replace them with more email-only training"
       ]
     }
   ],
