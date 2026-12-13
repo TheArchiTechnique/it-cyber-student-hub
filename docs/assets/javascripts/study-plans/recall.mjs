@@ -2,9 +2,9 @@ import { shuffle } from '../practice-tests/engine.mjs';
 
 export const acronymModes = {
   typed: 'Type the expansion',
-  reverse: 'Type the acronym',
-  purpose: 'Purpose recognition',
-  compare: 'Acronym comparisons'
+  reverse: 'Type the acronym (optional)',
+  purpose: 'Purpose recognition (optional)',
+  compare: 'Acronym comparisons (optional)'
 };
 
 function normalizer(format) {
@@ -19,12 +19,13 @@ export function matchesAcronym(question, value) {
   return question.answers.some(answer => normalize(answer) === normalize(value));
 }
 
-export function acronymStatus(attempts = {}) {
-  const expansion = attempts['typed-expansion'];
+export function acronymStatus(attempts) {
+  const expansion = attempts?.['typed-expansion'];
   if (expansion === true) return 'mastered';
   if (expansion === 'revealed') return 'revealed';
-  if (expansion === false || Object.values(attempts).includes(false)) return 'missed';
-  return Object.keys(attempts).length ? 'reviewed' : 'unreviewed';
+  if (expansion === false || attempts?.expand === false) return 'missed';
+  // This was the default expansion exercise before typed recall became the default.
+  return attempts?.expand === true ? 'reviewed' : 'unreviewed';
 }
 
 export function acronymEntries(plan, sessions, reference) {
@@ -50,7 +51,6 @@ export function acronymEntries(plan, sessions, reference) {
       ...entry,
       studyDay: coreDays.get(entry.id) ?? entry.day,
       tier: coreDays.has(entry.id) ? 'Core' : supporting.has(entry.id) ? 'Supporting' : 'Reference only',
-      context: entry.context || reference.contexts[entry.id],
       origin,
       alternateLabels,
       aliases: {

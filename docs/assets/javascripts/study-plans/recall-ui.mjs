@@ -75,7 +75,7 @@ function filters(section, plan, day, items, complete, params, kind) {
   const domain = selectField(fields, 'practice-domain', 'Exam domain', [
     ['', 'All domains'], ...domains.map(domain => [domain.id, domain.name])
   ], params.get('domain') || '');
-  const recallLabels = { 'privileged-access': 'Elevated access', 'incident-response': 'Incident handling' };
+  const recallLabels = { 'privileged-access': 'Elevated access', 'incident-response': 'Incident handling', 'endpoint-controls': 'Endpoint controls' };
   const topics = Object.entries(plan.topics).filter(([key]) => items.some(item => item.topic === key))
     .map(([key, name]) => [key, kind === 'acronyms' ? recallLabels[key] || name : name]);
   const topic = selectField(fields, 'practice-topic', 'Topic', [['', 'All topics'], ...topics], params.get('topic') || '');
@@ -155,7 +155,7 @@ function flashcards(section, filter, state, target, params) {
       return;
     }
 
-    const face = node('div', undefined, 'card-face');
+    const face = node('div', undefined, 'card-face flashcard-face');
     const prompt = focusable('h3', revealed ? 'Answer' : card.prompt);
     prompt.id = 'card-prompt';
     const label = { seen: 'Reviewed', known: 'Known', review: 'Needs review' }[mark(card)] || 'Unreviewed';
@@ -166,7 +166,7 @@ function flashcards(section, filter, state, target, params) {
     const next = button('Next card', () => move(1));
     previous.disabled = index === 0;
     next.disabled = index === queue.length - 1;
-    const flip = button(revealed ? 'Show front' : 'Reveal answer', () => {
+    function flip() {
       revealed = !revealed;
       if (revealed) {
         seen.add(card.id);
@@ -174,8 +174,11 @@ function flashcards(section, filter, state, target, params) {
         state.update();
       }
       show(true);
+    }
+    face.addEventListener('click', () => {
+      if (document.getSelection()?.isCollapsed) flip();
     });
-    controls.append(previous, flip, next);
+    controls.append(previous, button(revealed ? 'Show front' : 'Reveal answer', flip), next);
 
     if (revealed) {
       const answer = focusable('p', card.answer);
@@ -260,9 +263,10 @@ function acronyms(section, filter, state, pool, comparisons, params) {
 
   function start(focus = false) {
     mode.disabled = questionSet.value === 'missed';
+    if (mode.disabled) mode.value = 'typed';
     const selected = entries().filter(entry => questionSet.value === 'all' ||
       (questionSet.value === 'missed' ? needsReview(entry) : result(entry) === 'unreviewed'));
-    queue = acronymQuestions(selected, comparisons, pool, mode.disabled ? 'typed' : mode.value);
+    queue = acronymQuestions(selected, comparisons, pool, mode.value);
     index = total = correct = 0;
     show(focus);
   }
@@ -330,18 +334,21 @@ function acronyms(section, filter, state, pool, comparisons, params) {
       const { entry } = question;
       total++;
       if (outcome === true) correct++;
-      state.change(entry.day, day => {
-        day.acronyms ||= {};
-        day.acronyms[entry.id] ||= {};
-        day.acronyms[entry.id][question.id] = outcome;
-      });
-      state.update();
+      if (question.id === 'typed-expansion') {
+        state.change(entry.day, day => {
+          day.acronyms ||= {};
+          day.acronyms[entry.id] ||= {};
+          day.acronyms[entry.id][question.id] = outcome;
+        });
+        state.update();
+      }
       score.textContent = progress();
       for (const field of form.querySelectorAll('input, button')) field.disabled = true;
       actions.remove();
       const verdict = outcome === true ? 'Correct.' : outcome === false ? 'Incorrect.' : 'Answer revealed.';
       const feedback = focusable('div', undefined, 'feedback');
-      feedback.append(node('p', verdict), node('strong', entry.expansion));
+      const solution = question.format === 'expansion' ? entry.expansion : entry.abbreviation + ' · ' + entry.expansion;
+      feedback.append(node('p', verdict), node('strong', solution));
       if (entry.definition) feedback.append(node('p', entry.definition));
       feedback.append(node('p', question.id.startsWith('compare-') ? question.explanation : entry.purpose));
       if (entry.usage) feedback.append(node('p', entry.usage));

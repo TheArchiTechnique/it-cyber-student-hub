@@ -1,6 +1,6 @@
 import { node, link, button, panel } from './ui.mjs';
 import { renderCapstone } from './capstone.mjs';
-import { freshDay, storageKey, matches, cardOrder, summary } from './progress.mjs';
+import { freshDay, restoreDay, storageKey, matches, cardOrder, summary } from './progress.mjs';
 import { knowledgeCheck, recallLinks, recallNav, renderRecall, reviewTable } from './recall-ui.mjs';
 import { renderComprehensive } from './comprehensive.mjs';
 import { acronymEntries } from './recall.mjs';
@@ -25,12 +25,16 @@ function route(day, activity = 'review', id = '') {
 function warning() {
   document.querySelector('#storage-note').textContent = 'Browser storage is unavailable. Progress is available in this tab until you reload or leave.';
 }
+function savedDay(raw, day) {
+  return restoreDay(raw, plan.objectives, sessions.get(day)?.quiz, () => {
+    document.querySelector('#storage-note').textContent = 'Some saved progress could not be read. Valid progress is still available.';
+  });
+}
 function read(day) {
   if (memory.has(day)) return memory.get(day);
   let data = freshDay();
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey(plan, day)));
-    if (saved) data = { ...data, ...saved };
+    data = savedDay(localStorage.getItem(storageKey(plan, day)), day);
   } catch { warning(); }
   memory.set(day, data);
   return data;
@@ -42,7 +46,7 @@ function change(day, edit) {
   let stored;
   try {
     stored = localStorage.getItem(key);
-    if (!unsavedDays.has(day)) state = { ...freshDay(), ...JSON.parse(stored) };
+    if (!unsavedDays.has(day)) state = savedDay(stored, day);
   } catch { warning(); }
   edit(state);
   memory.set(day, state);
@@ -150,7 +154,7 @@ function reviewDay(day, session) {
   section.append(mark);
   const references = panel('Readings and optional practice');
   references.append(resourceLinks(day));
-  for (const [name, url] of session.sources) references.append(link(name, url), node('br'));
+  for (const [name, url] of session.sources || []) references.append(link(name, url), node('br'));
   view.append(section, references);
 }
 function flashcards(day, session, target) {

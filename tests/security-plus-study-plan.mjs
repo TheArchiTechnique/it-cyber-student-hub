@@ -143,6 +143,9 @@ assert.equal(observed.get('1.0').acronymMissed, 0);
 assert.equal(observed.get('1.0').acronymMastered, 0);
 assert.ok(!observed.get('1.0').objectives.has('1.4'));
 assert.equal(acronymStatus({ expand: true }), 'reviewed');
+assert.equal(acronymStatus({ expand: true, purpose: false }), 'reviewed');
+assert.equal(acronymStatus({ 'typed-abbreviation': true, purpose: false }), 'unreviewed');
+assert.equal(acronymStatus({ expand: false }), 'missed');
 assert.equal(acronymStatus({ 'typed-expansion': false }), 'missed');
 assert.equal(acronymStatus({ 'typed-expansion': 'revealed', 'typed-abbreviation': true }), 'revealed');
 assert.equal(acronymStatus({ 'typed-expansion': true, expand: false }), 'mastered');
@@ -253,7 +256,14 @@ try {
   const open = hash => page.goto(new URL('#' + hash, app).href);
   const state = day => page.evaluate(key => JSON.parse(localStorage.getItem(key)), storageKey(plan, day));
 
-  await page.goto(certification.href);
+  await page.goto(root.href);
+  await page.locator('.hub-page').getByRole('link', { name: 'Security+', exact: true }).click();
+  assert.equal(page.url(), certification.href);
+  await page.goto(root.href);
+  await page.locator('.md-tabs').getByRole('link', { name: 'Certifications', exact: true }).click();
+  await page.locator('.hub-page').getByRole('link', { name: 'CompTIA', exact: true }).click();
+  await page.locator('.hub-page').getByRole('link', { name: 'Security+', exact: true }).click();
+  assert.equal(page.url(), certification.href);
   await page.locator('.hub-page').getByRole('link', { name: 'Start Studying' }).click();
   await page.locator('.hub-page').getByRole('link', { name: 'Acronym Practice', exact: true }).press('Enter');
   await page.locator('#acronym-prompt').waitFor();
@@ -269,6 +279,12 @@ try {
   assert.equal(await page.locator('.plan-grid a.open').count(), days.length);
   assert.equal(await page.getByText('Scheduled only', { exact: false }).count(), 0);
   await page.getByRole('link', { name: 'Open Day 1', exact: true }).press('Enter');
+  const firstReading = page.locator('#view a').filter({ hasText: /^1\.1 / }).first();
+  await firstReading.click();
+  const target = new URL(plan.objectives['1.1'].reading, app);
+  assert.equal(page.url(), target.href);
+  await page.locator('[id="' + target.hash.slice(1) + '"]').waitFor();
+  await page.goBack();
   for (const objective of Object.values(plan.objectives)) {
     const url = new URL(objective.reading, app);
     const response = await page.request.get(url.href);
@@ -288,7 +304,7 @@ try {
   await btn('Previous card').click();
   assert.equal(await card.innerText(), first.prompt);
   assert.equal(await page.locator('#card-answer').count(), 0);
-  await btn('Reveal answer').press('Enter');
+  await card.click();
   assert.equal(await page.locator('#card-answer').innerText(), first.answer);
   assert.equal((await state(1)).cards[first.id], 'seen');
   await btn('Show front').press('Enter');
@@ -309,6 +325,8 @@ try {
   assert.equal(await card.innerText(), first.prompt);
   await btn('Reveal answer').click();
   await btn('Mark as known').click();
+  await btn('Review difficult cards').click();
+  await page.getByText('No cards match these filters.', { exact: false }).waitFor();
   await page.locator('#card-set').selectOption('all');
   let previousOrder = await card.innerText();
   for (let i = 0; i < 5 && (await card.innerText()) === previousOrder; i++) await btn('Shuffle cards').click();
@@ -381,6 +399,8 @@ try {
   await btn('Check Answer').click();
   assert.equal(await feedback.count(), 0);
   const missed = await answer(byDay.get(1), true);
+  await page.locator('.acronym-card').dispatchEvent('submit');
+  await page.getByText(/^0 of 1 recalled this session/).waitFor();
   await btn('Next acronym').click();
   const revealed = await currentAcronym(byDay.get(1));
   await btn('Reveal Answer').click();
@@ -441,10 +461,36 @@ try {
 
   // Finish representative days alongside existing progress, then grade every subsequent quiz.
   const earlierProgress = await state(1);
-  await page.getByRole('link', { name: 'Next: Day 3' }).press('Enter');
-  await page.getByRole('link', { name: 'Next: Day 4' }).press('Enter');
-  for (const day of days.slice(3)) {
+  await nav('Topic review').click();
+  const readingLinks = new Set(['1.1', '1.2', '1.3']);
+  const resourceLinks = new Set(['objectives']);
+  for (const day of days.slice(1)) {
     await page.getByRole('heading', { name: 'Day ' + day.number + ' · ' + day.title }).waitFor();
+    const session = sessionMap.get(day.number);
+    if (!session.comprehensive) {
+      await page.getByRole('heading', { name: 'Review the objectives' }).waitFor();
+      for (const id of day.objectives) {
+        const name = id + ' ' + plan.objectives[id].name;
+        const rendered = await page.getByRole('link', { name, exact: true }).first().getAttribute('href');
+        assert.equal(new URL(rendered, page.url()).href, new URL(plan.objectives[id].reading, app).href);
+        readingLinks.add(id);
+      }
+      for (const key of day.resources) {
+        const [name, path] = plan.resources[key];
+        const rendered = await page.getByRole('link', { name, exact: true }).first().getAttribute('href');
+        assert.equal(new URL(rendered, page.url()).href, new URL(path, root).href);
+        resourceLinks.add(key);
+      }
+      for (const [name, url] of session.sources) {
+        assert.equal(await page.getByRole('link', { name, exact: true }).getAttribute('href'), url);
+      }
+      await nav('Flashcards').press('Enter');
+      await card.waitFor();
+      assert.equal(await page.locator('#practice-collection').inputValue(), String(day.number));
+      await nav('Acronym practice').press('Enter');
+      await currentAcronym(byDay.get(day.number));
+      await nav('Topic review').click();
+    }
     if (day.number === 4) await completePractice(4);
     if (day.number === 8) await completePractice(8);
     await nav('Knowledge check').press('Enter');
@@ -462,6 +508,8 @@ try {
     }
     if (day.number < days.length) await page.getByRole('link', { name: 'Next: Day ' + (day.number + 1), exact: true }).press('Enter');
   }
+  assert.deepEqual(readingLinks, new Set(ids));
+  assert.deepEqual(resourceLinks, new Set(Object.keys(plan.resources)));
   assert.equal(await page.getByRole('link', { name: /^Next: Day/ }).count(), 0);
   assert.deepEqual(await state(1), earlierProgress);
   await nav('Flashcards').click();
@@ -479,13 +527,32 @@ try {
   await page.locator('#practice-domain').selectOption('4.0');
   await page.locator('#practice-topic').selectOption('incident-response');
   await currentAcronym(byDay.get(11).filter(entry => entry.topic === 'incident-response'));
+  const beforeOptional = await state(11);
   await recallMode.selectOption('reverse');
   const reversePrompt = await acronymPrompt.innerText();
   const reverseQuestion = reverse.find(q => q.prompt === reversePrompt && q.entry.studyDay === 11);
   assert.ok(reverseQuestion);
-  await input.fill(reverseQuestion.answer.toLowerCase());
+  await input.fill('incorrect expansion');
   await btn('Check Answer').press('Enter');
-  assert.match(await feedback.innerText(), /^Correct\./);
+  assert.match(await feedback.innerText(), /^Incorrect\./);
+  assert.equal(await feedback.locator('strong').innerText(), reverseQuestion.answer + ' · ' + reverseQuestion.entry.expansion);
+  await btn('Review missed acronyms').click();
+  assert.equal(await recallMode.inputValue(), 'typed');
+  assert.ok(await recallMode.isDisabled());
+  await page.getByText('No acronyms match these filters', { exact: true }).waitFor();
+  await page.locator('#acronym-set').selectOption('all');
+  for (const mode of ['purpose', 'compare']) {
+    await recallMode.selectOption(mode);
+    const text = await acronymPrompt.innerText();
+    const question = acronymQuestions(byDay.get(11), comparisons, pool, mode).find(q => q.prompt === text);
+    assert.ok(question, text);
+    await page.locator('.acronym-card').getByRole('radio', { name: question.answer, exact: true }).check();
+    await btn('Check Answer').press('Enter');
+    assert.match(await feedback.innerText(), /^Correct\./);
+  }
+  await recallMode.selectOption('typed');
+  await currentAcronym(byDay.get(11).filter(entry => entry.topic === 'incident-response'));
+  assert.deepEqual(await state(11), beforeOptional);
   await nav('Topic review').click();
   const logExhibit = page.getByRole('table', { name: 'Synthetic investigation records' });
   await logExhibit.waitFor();
@@ -514,6 +581,7 @@ try {
   assert.equal(await page.locator('.acronym-card .muted').innerText(), '1 of ' + core.length);
   await currentAcronym(core);
   await practiceTier.selectOption('Supporting');
+  assert.equal(await page.locator('#practice-topic option[value="endpoint-controls"]').innerText(), 'Endpoint controls');
   assert.equal(await page.locator('.acronym-card .muted').innerText(), '1 of ' + supporting.length);
   await answer(supporting, true);
   await practiceTier.selectOption('Core');
@@ -622,6 +690,63 @@ try {
   assert.deepEqual(await state(1), freshDay());
   assert.deepEqual(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), otherKeys), ['other-progress', 'other-progress']);
   assert.deepEqual(errors, []);
+
+  const recovery = await browser.newContext();
+  try {
+    const tab = await recovery.newPage();
+    const errors = [];
+    tab.on('pageerror', error => errors.push(error.message));
+    const go = hash => tab.goto(new URL('#' + hash, app).href);
+    await go('day-99/review');
+    await tab.getByRole('heading', { name: 'Study calendar' }).waitFor();
+    const [firstQuestion, secondQuestion] = sessionMap.get(1).quiz;
+    const [firstCard, secondCard] = sessionMap.get(1).cards;
+    const values = {
+      read: true,
+      cards: { [firstCard.id]: 'known', [secondCard.id]: null },
+      acronyms: { cia: { 'typed-expansion': true }, aaa: null },
+      flags: { '1.1': true, 'removed-id': true },
+      responses: null,
+      lastQuiz: { [firstQuestion.id]: firstQuestion.answers[0], [secondQuestion.id]: {} }
+    };
+    await tab.evaluate(({ day1, day2, values }) => {
+      localStorage.setItem(day1, JSON.stringify(values));
+      localStorage.setItem(day2, '{invalid JSON');
+    }, { day1: storageKey(plan, 1), day2: storageKey(plan, 2), values });
+    await go('day-1/quiz');
+    await tab.reload();
+    await tab.getByText('Some saved progress could not be read.', { exact: false }).waitFor();
+    await tab.locator('#day-progress').getByText('1 of 4 activities completed', { exact: false }).waitFor();
+    const recovered = tab.locator('#answer-' + firstQuestion.id).getByRole('radio', { name: firstQuestion.answers[0], exact: true });
+    assert.ok(await recovered.isChecked() && await recovered.isEnabled());
+    assert.equal(await tab.locator('#quiz-score').count(), 0);
+    assert.deepEqual(JSON.parse(await tab.evaluate(key => localStorage.getItem(key), storageKey(plan, 1))), values);
+    await go('day-1/cards?set=known');
+    await tab.locator('#card-prompt').getByText(firstCard.prompt, { exact: true }).waitFor();
+    await go('day-2/review');
+    await tab.getByRole('heading', { name: 'Review the objectives' }).waitFor();
+    await tab.getByRole('button', { name: 'Mark review complete', exact: true }).click();
+    await tab.close();
+
+    const reopened = await recovery.newPage();
+    reopened.on('pageerror', error => errors.push(error.message));
+    await reopened.route(/acronym-reference\.json$/, route => {
+      const { contexts, comparisons, ...withoutOptionalData } = acronymReference;
+      return route.fulfill({ json: withoutOptionalData });
+    });
+    await reopened.route(/sy0-701\/day-2\.json$/, route => {
+      const { sources, ...withoutSources } = sessionMap.get(2);
+      return route.fulfill({ json: withoutSources });
+    });
+    await reopened.goto(new URL('#day-2/review', app).href);
+    await reopened.getByRole('button', { name: 'Mark review unread', exact: true }).waitFor();
+    await reopened.goto(new URL('#day-1/acronyms', app).href);
+    await reopened.locator('#acronym-prompt').waitFor();
+    await reopened.getByText('1 of ' + byDay.get(1).length + ' core acronyms mastered', { exact: false }).first().waitFor();
+    assert.deepEqual(errors, []);
+  } finally {
+    await recovery.close();
+  }
 
   const restricted = await browser.newContext();
   try {

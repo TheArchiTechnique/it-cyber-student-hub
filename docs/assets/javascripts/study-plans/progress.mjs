@@ -5,6 +5,73 @@ export function freshDay() {
   return { read: false, cards: {}, drafts: {}, lastQuiz: null, retry: false, responses: {}, reviewed: false, flags: {} };
 }
 
+const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+
+export function restoreDay(raw, objectives, questions, onInvalid) {
+  const defaults = freshDay();
+  if (raw === null) return defaults;
+  let saved;
+  try { saved = JSON.parse(raw); } catch { /* Recover unreadable data below. */ }
+  if (!record(saved)) {
+    onInvalid();
+    return defaults;
+  }
+
+  const state = { ...defaults, ...saved };
+  let invalid = false;
+  const boolean = value => typeof value === 'boolean';
+  const string = value => typeof value === 'string';
+  function cleanMap(value, valid) {
+    if (!record(value)) {
+      invalid = true;
+      return {};
+    }
+    const entries = Object.entries(value);
+    const filtered = entries.filter(([key, item]) => valid(item, key));
+    if (filtered.length !== entries.length) invalid = true;
+    return Object.fromEntries(filtered);
+  }
+  for (const key of ['read', 'reviewed', 'retry']) {
+    if (boolean(state[key])) continue;
+    state[key] = defaults[key];
+    invalid = true;
+  }
+  state.cards = cleanMap(state.cards, value => ['seen', 'known', 'review'].includes(value));
+  state.drafts = cleanMap(state.drafts, string);
+  state.responses = cleanMap(state.responses, value => string(value) || boolean(value));
+  state.flags = cleanMap(state.flags, (value, objective) => boolean(value) && Object.hasOwn(objectives, objective));
+  if (state.lastQuiz !== null) {
+    const answers = cleanMap(state.lastQuiz, value => string(value) && Boolean(value.trim()));
+    state.lastQuiz = null;
+    if (Object.keys(answers).length && (!questions || questions.every(q => Object.hasOwn(answers, q.id)))) {
+      state.lastQuiz = answers;
+    } else {
+      state.drafts = { ...answers, ...state.drafts };
+      state.retry = false;
+      invalid = true;
+    }
+  }
+  if (Object.hasOwn(state, 'acronyms')) {
+    state.acronyms = cleanMap(state.acronyms, record);
+    for (const [id, attempts] of Object.entries(state.acronyms)) {
+      state.acronyms[id] = cleanMap(attempts, value => boolean(value) || value === 'revealed');
+    }
+  }
+  const capstone = value => record(value) && ['domains', 'objectives', 'causes'].every(key =>
+    !Object.hasOwn(value, key) || (Array.isArray(value[key]) && value[key].every(string)));
+  if (Object.hasOwn(state, 'records')) {
+    const valid = Array.isArray(state.records) ? state.records.filter(capstone) : [];
+    if (!Array.isArray(state.records) || valid.length !== state.records.length) invalid = true;
+    state.records = valid;
+  }
+  if (Object.hasOwn(state, 'capstoneDraft') && !capstone(state.capstoneDraft)) {
+    delete state.capstoneDraft;
+    invalid = true;
+  }
+  if (invalid) onInvalid();
+  return state;
+}
+
 export function storageKey(plan, day) {
   return ['student-hub', 'study-plan', plan.certification, plan.exam, plan.series, 'day', day].join(':');
 }
