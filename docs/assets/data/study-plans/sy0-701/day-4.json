@@ -1,0 +1,732 @@
+{
+  "minutes": {
+    "reading": 25,
+    "cards": 20,
+    "acronyms": 15,
+    "quiz": 15,
+    "application": 5
+  },
+  "review": [
+    {
+      "objective": "2.3",
+      "title": "Identify the weakness before naming the activity",
+      "text": "A vulnerability is a weakness. An exploit takes advantage of it. An indicator of compromise (IOC) is an observable clue that may be associated with compromise. An advisory identifier such as a CVE ID records a publicly disclosed weakness. The CVE Program calls this Common Vulnerabilities and Exposures. CompTIA’s objective list uses Common Vulnerability Enumeration. Verify both the affected version and the exposure in your environment. A zero-day is a weakness for which defenders had no prior opportunity to apply a fix when it was disclosed or exploited. A long-published flaw on an unpatched system remains a known vulnerability."
+    },
+    {
+      "objective": "2.3",
+      "title": "Recognize memory, timing, and web boundary failures",
+      "text": "Memory injection involves unauthorized code or data placed into a process’s memory. A buffer overflow exceeds a memory buffer’s boundaries and can cause crashes or corruption. A race condition depends on event ordering. A time-of-check/time-of-use race occurs when the state checked changes before it is used. Use a design that keeps the validation and action consistent. Recognize which component mishandled the data or approved the action.",
+      "table": {
+        "caption": "Application clues",
+        "headers": [
+          "Weakness or activity",
+          "What the evidence suggests",
+          "Defensive focus"
+        ],
+        "rows": [
+          [
+            "SQL injection",
+            "Untrusted input changes a database command",
+            "Parameterized queries and narrowly scoped database rights"
+          ],
+          [
+            "Cross-site scripting (XSS)",
+            "Untrusted content runs as script in a visitor’s browser under the site’s origin",
+            "Safe rendering and context-appropriate output encoding"
+          ],
+          [
+            "Cross-site request forgery (CSRF)",
+            "A browser submits an unwanted request with a user’s existing authenticated context",
+            "Request tokens and appropriate cookie settings"
+          ],
+          [
+            "Directory traversal",
+            "File access escapes the directory intended for the request",
+            "Constrain file access and validate resolved paths"
+          ]
+        ]
+      }
+    },
+    {
+      "objective": "2.3",
+      "title": "Connect the weakness to its deployment",
+      "text": "OS kernels, drivers, and services can have flaws. Firmware can expose a layer a normal OS patch does not reach. Legacy products depend on older designs. End-of-life products may no longer receive security fixes. In virtualization, a guest crossing its isolation boundary is a VM escape, while resource reuse concerns data or access that survives reassignment. Cloud-specific risks include overly broad management roles and public storage. Compare the effective settings against intended policy to detect misconfiguration. Weak algorithms, insufficient randomness, or exposed keys can undermine cryptography. Sideloading bypasses the normal application distribution path, while jailbreaking removes platform restrictions. A compromised software update, modified hardware component, or abused service-provider account can transmit risk through the supply chain. A valid package signature helps establish origin and integrity. Validate build provenance and watch for unexpected behavior after release."
+    },
+    {
+      "objective": "2.4",
+      "title": "Compare malware by behavior",
+      "text": "Separate the method of arrival, spread, and observed behavior. Several categories can apply to the same sample. A Trojan can deliver spyware, and a keylogger can be one spyware component. A worm spreads independently between systems, while a virus spreads by attaching to a host object that runs. Bloatware adds unwanted software and exposure and may lack malicious intent.",
+      "table": {
+        "caption": "Recognizing malware",
+        "headers": [
+          "Type",
+          "Distinguishing behavior"
+        ],
+        "rows": [
+          [
+            "Trojan",
+            "Appears legitimate while performing a concealed function"
+          ],
+          [
+            "Ransomware",
+            "Blocks access through encryption or locking, often with an extortion demand"
+          ],
+          [
+            "Spyware",
+            "Collects information about the user or device without authorization"
+          ],
+          [
+            "Keylogger",
+            "Records keystrokes through software or hardware"
+          ],
+          [
+            "Logic bomb",
+            "Triggers a harmful action when a condition is met"
+          ],
+          [
+            "Rootkit",
+            "Conceals unauthorized activity or artifacts from normal inspection"
+          ]
+        ]
+      }
+    },
+    {
+      "objective": "2.4",
+      "title": "Distinguish disruption, interception, and replay",
+      "text": "Physical attacks include forcing entry, cloning a radio-frequency identification badge, or deliberately affecting conditions such as power and cooling. DoS impairs availability. DDoS uses distributed sources. Reflected traffic arrives from intermediaries, and amplification increases the volume of responses relative to the initiating traffic. DNS attacks can affect name resolution and direct clients to unexpected endpoints. An unauthorized wireless access point may appear familiar, while an on-path attacker observes or alters communication. Credential replay reuses authentication material. Session replay reuses session material, and application replay repeats a formerly valid operation. Unexpected privileged actions may suggest privilege escalation. Injection, memory corruption, forged requests, and unexpected code execution require corroboration with application and endpoint records."
+    },
+    {
+      "objective": "2.4",
+      "title": "Use the pattern before escalating an alert",
+      "text": "Spraying tests a small number of common passwords across many accounts. Concentrated brute-force guessing typically produces repeated attempts against one account or verifier. A downgrade weakens negotiated security, a collision gives distinct inputs the same digest, and a birthday attack exploits the probability of matching among pairs. For lockouts or concurrent sessions, check account history and device records. For impossible travel, check timestamps and VPN egress. Unexpected resource consumption, network activity, configuration changes, blocked content, or inaccessible resources can also follow deployment or routine maintenance. Compare out-of-cycle activity with schedules. Check collector health and retention before attributing missing logs to tampering. A published indicator can guide a search, and independent corroboration helps establish whether compromise occurred."
+    }
+  ],
+  "cards": [
+    {
+      "id": "weakness-indicator",
+      "objective": "2.3",
+      "topic": "vulnerabilities",
+      "type": "comparison",
+      "prompt": "Vulnerability vs. exploit vs. indicator of compromise",
+      "answer": "A vulnerability is a weakness. An exploit takes advantage of a weakness. An IOC is observable evidence that warrants investigation."
+    },
+    {
+      "id": "memory-injection",
+      "objective": "2.3",
+      "topic": "vulnerabilities",
+      "type": "definition",
+      "prompt": "Memory injection",
+      "answer": "Unauthorized introduction of code or data into another process's memory. Defenders investigate the process and endpoint evidence."
+    },
+    {
+      "id": "buffer-bounds",
+      "objective": "2.3",
+      "topic": "vulnerabilities",
+      "type": "definition",
+      "prompt": "Buffer overflow",
+      "answer": "An operation writes past the buffer's allocated bounds and may corrupt surrounding memory."
+    },
+    {
+      "id": "stale-check",
+      "objective": "2.3",
+      "topic": "vulnerabilities",
+      "type": "definition",
+      "prompt": "Time-of-check to time-of-use (TOCTOU)",
+      "answer": "A race condition in which a resource changes between a security check and the operation that relies on it."
+    },
+    {
+      "id": "update-provenance",
+      "objective": "2.3",
+      "topic": "vulnerabilities",
+      "type": "definition",
+      "prompt": "Compromised software update",
+      "answer": "A trusted update channel delivers altered or untrusted software, creating supply-chain risk."
+    },
+    {
+      "id": "firmware-flaw",
+      "objective": "2.3",
+      "topic": "vulnerabilities",
+      "type": "definition",
+      "prompt": "Firmware vulnerability",
+      "answer": "A weakness in device-level software. It may need an update separate from the operating system."
+    },
+    {
+      "id": "guest-escape",
+      "objective": "2.3",
+      "topic": "vulnerabilities",
+      "type": "definition",
+      "prompt": "Virtual machine escape",
+      "answer": "A failure of isolation that lets activity in a guest affect the hypervisor or host outside its intended boundary."
+    },
+    {
+      "id": "reuse-remnants",
+      "objective": "2.3",
+      "topic": "vulnerabilities",
+      "type": "definition",
+      "prompt": "Resource reuse vulnerability",
+      "answer": "A reassigned resource exposes data from an earlier tenant or process when its contents are insufficiently cleared."
+    },
+    {
+      "id": "cloud-role",
+      "objective": "2.3",
+      "topic": "vulnerabilities",
+      "type": "definition",
+      "prompt": "Overly permissive cloud role",
+      "answer": "A role that grants actions or resource access beyond what its workload needs."
+    },
+    {
+      "id": "mobile-boundaries",
+      "objective": "2.3",
+      "topic": "vulnerabilities",
+      "type": "comparison",
+      "prompt": "Sideloading vs. jailbreaking",
+      "answer": "Sideloading installs outside the normal managed distribution path. Jailbreaking removes platform restrictions."
+    },
+    {
+      "id": "zero-day-window",
+      "objective": "2.3",
+      "topic": "vulnerabilities",
+      "type": "comparison",
+      "prompt": "Zero-day vs. known vulnerability",
+      "answer": "A zero-day is newly discovered or actively used before defenders have an available fix. A known flaw may already have vendor mitigation or a patch."
+    },
+    {
+      "id": "database-v-browser",
+      "objective": "2.3",
+      "topic": "vulnerabilities",
+      "type": "comparison",
+      "prompt": "SQL injection vs. cross-site scripting",
+      "answer": "SQL injection alters a database command. XSS causes untrusted script to execute in the browser under a site’s origin."
+    },
+    {
+      "id": "forged-browser-request",
+      "objective": "2.4",
+      "topic": "malicious",
+      "type": "definition",
+      "prompt": "Cross-site request forgery (CSRF)",
+      "answer": "Causes a signed-in user's browser to send an unintended request with existing session credentials. State-changing requests are a typical concern."
+    },
+    {
+      "id": "virus-worm",
+      "objective": "2.4",
+      "topic": "malware",
+      "type": "comparison",
+      "prompt": "Virus vs. worm",
+      "answer": "A virus attaches to a host object. A worm can spread independently between systems."
+    },
+    {
+      "id": "disguised-binary",
+      "objective": "2.4",
+      "topic": "malware",
+      "type": "definition",
+      "prompt": "Trojan",
+      "answer": "Malicious software disguised as a legitimate program or file."
+    },
+    {
+      "id": "ransomware-lock",
+      "objective": "2.4",
+      "topic": "malware",
+      "type": "definition",
+      "prompt": "Ransomware",
+      "answer": "Malware or an attack that denies access to data or systems and demands payment. Some campaigns also threaten disclosure."
+    },
+    {
+      "id": "spyware-scope",
+      "objective": "2.4",
+      "topic": "malware",
+      "type": "definition",
+      "prompt": "Spyware",
+      "answer": "Software that covertly collects user or device activity, such as browsing or screen content."
+    },
+    {
+      "id": "keylogger-boundary",
+      "objective": "2.4",
+      "topic": "malware",
+      "type": "definition",
+      "prompt": "Keylogger",
+      "answer": "A tool that records keystrokes, potentially exposing sensitive text or credentials."
+    },
+    {
+      "id": "bloatware-intent",
+      "objective": "2.4",
+      "topic": "malware",
+      "type": "definition",
+      "prompt": "Bloatware",
+      "answer": "Unnecessary bundled software that can consume resources or increase exposure. Its presence alone provides insufficient evidence of malware."
+    },
+    {
+      "id": "conditional-malware",
+      "objective": "2.4",
+      "topic": "malware",
+      "type": "definition",
+      "prompt": "Logic bomb",
+      "answer": "Code that performs a harmful action when a specified event or condition occurs."
+    },
+    {
+      "id": "rootkit-visibility",
+      "objective": "2.4",
+      "topic": "malware",
+      "type": "definition",
+      "prompt": "Rootkit",
+      "answer": "Software or techniques that conceal unauthorized activity or maintain privileged presence."
+    },
+    {
+      "id": "badge-copy",
+      "objective": "2.4",
+      "topic": "malicious",
+      "type": "definition",
+      "prompt": "RFID badge cloning",
+      "answer": "Unauthorized copying of badge data to imitate an access credential. Compare reader, timing, and credential records when investigating."
+    },
+    {
+      "id": "reflection-amplification",
+      "objective": "2.4",
+      "topic": "malicious",
+      "type": "comparison",
+      "prompt": "Reflection vs. amplification",
+      "answer": "Reflection sends traffic through intermediaries. Amplification increases traffic volume. An event may involve both."
+    },
+    {
+      "id": "on-path-clue",
+      "objective": "2.4",
+      "topic": "malicious",
+      "type": "definition",
+      "prompt": "On-path attack",
+      "answer": "An intermediary intercepts or changes communications between endpoints. Investigators can check network and certificate evidence."
+    },
+    {
+      "id": "replay-types",
+      "objective": "2.4",
+      "topic": "malicious",
+      "type": "comparison",
+      "prompt": "Credential replay vs. request replay",
+      "answer": "Credential replay uses previously captured authentication material. Request replay repeats a prior valid operation."
+    },
+    {
+      "id": "privilege-shift",
+      "objective": "2.4",
+      "topic": "malicious",
+      "type": "definition",
+      "prompt": "Privilege escalation",
+      "answer": "Obtaining or exercising higher access than policy intended. Verify changes in role and effective permissions."
+    },
+    {
+      "id": "directory-boundary",
+      "objective": "2.4",
+      "topic": "malicious",
+      "type": "definition",
+      "prompt": "Directory traversal",
+      "answer": "A weakness that lets a request reach files outside the intended directory boundary."
+    },
+    {
+      "id": "crypto-downgrade",
+      "objective": "2.4",
+      "topic": "malicious",
+      "type": "definition",
+      "prompt": "Downgrade attack",
+      "answer": "An attempt to force use of a weaker protocol or configuration than policy allows."
+    },
+    {
+      "id": "birthday-collision",
+      "objective": "2.4",
+      "topic": "malicious",
+      "type": "comparison",
+      "prompt": "Hash collision vs. birthday attack",
+      "answer": "A collision is a shared digest across distinct inputs. A birthday attack exploits the probability of finding matching pairs among many inputs."
+    },
+    {
+      "id": "spray-concentrated",
+      "objective": "2.4",
+      "topic": "malicious",
+      "type": "comparison",
+      "prompt": "Password spraying vs. concentrated guessing",
+      "answer": "A spray tries few common guesses across many identities. Concentrated guessing repeats attempts on one account or verifier."
+    },
+    {
+      "id": "impossible-travel",
+      "objective": "2.4",
+      "topic": "evidence",
+      "type": "question",
+      "prompt": "A sign-in location changes farther than the user could travel in five minutes. What legitimate factor should you check?",
+      "answer": "A VPN exit, carrier routing, or inaccurate geolocation may explain the observed locations."
+    },
+    {
+      "id": "log-gap",
+      "objective": "2.4",
+      "topic": "evidence",
+      "type": "question",
+      "prompt": "Sign-in logs stop arriving for several minutes. What should you check before concluding someone removed evidence?",
+      "answer": "Collector health, transport, time range, and retention, then verify other independent log sources."
+    },
+    {
+      "id": "published-match",
+      "objective": "2.4",
+      "topic": "evidence",
+      "type": "question",
+      "prompt": "A DNS event matches a published threat indicator. What evidence helps establish whether a device was compromised?",
+      "answer": "Correlate timestamps and endpoint behavior with DNS results and determine whether a related connection or execution occurred."
+    },
+    {
+      "id": "consumption-spike",
+      "objective": "2.4",
+      "topic": "evidence",
+      "type": "question",
+      "prompt": "CPU and bandwidth spike overnight. What helps distinguish malicious activity from a legitimate job?",
+      "answer": "Compare job schedules, process identities, destinations, and a normal resource baseline."
+    }
+  ],
+  "acronyms": [
+    {
+      "id": "ioc",
+      "objective": "2.4",
+      "topic": "evidence",
+      "abbreviation": "IOC",
+      "expansion": "Indicator of Compromise",
+      "purpose": "Identifies an observable artifact or activity associated with possible compromise, such as a known malicious file hash.",
+      "clue": "Which term describes an observable clue that may support an investigation without proving compromise by itself?",
+      "aliases": {
+        "expansion": [
+          "Indicators of Compromise"
+        ]
+      },
+      "usage": "Analysts correlate a suspicious hash, domain, or event with logs and other evidence before declaring an incident."
+    },
+    {
+      "id": "cve",
+      "objective": "2.3",
+      "topic": "vulnerabilities",
+      "abbreviation": "CVE",
+      "expansion": "Common Vulnerabilities and Exposures",
+      "purpose": "Provides identifiers and records for publicly disclosed vulnerabilities.",
+      "clue": "Which public catalog assigns identifiers to publicly disclosed vulnerabilities?",
+      "context": "in the name of the CVE Program",
+      "usage": "Advisories and scanners use the same identifier so teams can track one disclosed weakness."
+    },
+    {
+      "id": "sql",
+      "objective": "2.3",
+      "topic": "vulnerabilities",
+      "abbreviation": "SQL",
+      "expansion": "Structured Query Language",
+      "purpose": "Provides a language for querying and modifying relational data.",
+      "clue": "Which language should an application keep separate from untrusted query values when it accesses a relational database?"
+    },
+    {
+      "id": "xss",
+      "objective": "2.3",
+      "topic": "vulnerabilities",
+      "abbreviation": "XSS",
+      "expansion": "Cross-Site Scripting",
+      "purpose": "Makes untrusted script run in a user's browser under the affected site's origin.",
+      "clue": "Which web weakness exposes a user’s browser to untrusted script running under the site’s origin?",
+      "usage": "Context-aware output encoding helps prevent untrusted content from executing as script in a browser."
+    },
+    {
+      "id": "csrf",
+      "objective": "2.4",
+      "topic": "malicious",
+      "abbreviation": "CSRF",
+      "expansion": "Cross-Site Request Forgery",
+      "purpose": "Induces a browser to submit an unwanted request using the user’s authenticated context.",
+      "clue": "Which attack relies on a signed-in browser submitting a state-changing request the user did not intend?",
+      "aliases": {
+        "abbreviation": [
+          "XSRF"
+        ]
+      },
+      "usage": "Applications use controls such as anti-CSRF tokens to protect state-changing requests."
+    },
+    {
+      "id": "dos",
+      "objective": "2.4",
+      "topic": "malicious",
+      "abbreviation": "DoS",
+      "expansion": "Denial of Service",
+      "purpose": "Prevents or degrades authorized access to a system or service.",
+      "clue": "What is the general attack category for deliberate loss of service availability?",
+      "usage": "Availability monitoring can reveal a service that can no longer handle legitimate requests."
+    },
+    {
+      "id": "ddos",
+      "objective": "2.4",
+      "topic": "malicious",
+      "abbreviation": "DDoS",
+      "expansion": "Distributed Denial of Service",
+      "purpose": "Uses many distributed traffic sources to degrade service availability.",
+      "clue": "Which availability attack is distinguished by many distributed sources?",
+      "usage": "Defenders can use upstream mitigation services when many distributed sources overwhelm a link or service."
+    },
+    {
+      "id": "vm",
+      "objective": "2.3",
+      "topic": "vulnerabilities",
+      "abbreviation": "VM",
+      "expansion": "Virtual Machine",
+      "purpose": "Runs a guest operating system on virtual hardware provided by a hypervisor.",
+      "clue": "What provides a separate guest operating system running on hypervisor-managed virtual hardware?",
+      "usage": "Hypervisors host isolated guests. A VM escape violates that expected boundary."
+    },
+    {
+      "id": "toc",
+      "objective": "2.3",
+      "topic": "vulnerabilities",
+      "abbreviation": "TOC",
+      "expansion": "Time of Check",
+      "purpose": "Describes the moment a program checks a condition in a time-of-check to time-of-use race.",
+      "clue": "What is the point at which a program verifies a file or permission condition before using it?",
+      "context": "in a race condition"
+    },
+    {
+      "id": "tou",
+      "objective": "2.3",
+      "topic": "vulnerabilities",
+      "abbreviation": "TOU",
+      "expansion": "Time of Use",
+      "purpose": "Describes the moment a program uses the resource after a prior check in a time-of-check to time-of-use race.",
+      "clue": "What is the point when the program acts and the earlier validation must still be valid?",
+      "context": "in a race condition"
+    },
+    {
+      "id": "rfid",
+      "objective": "2.4",
+      "topic": "malicious",
+      "abbreviation": "RFID",
+      "expansion": "Radio-Frequency Identification",
+      "purpose": "Uses radio communication to identify tagged objects or credentials, including some access badges.",
+      "clue": "Which radio-based identification system is commonly used by proximity badges?",
+      "usage": "Badge systems and asset tags use radio communication to identify credentials or equipment."
+    },
+    {
+      "id": "toctou",
+      "objective": "2.3",
+      "topic": "vulnerabilities",
+      "abbreviation": "TOCTOU",
+      "expansion": "Time of Check to Time of Use",
+      "purpose": "Describes a race condition where the state of a resource changes between a check and the operation that relies on it.",
+      "clue": "Which acronym describes the gap between a security check and subsequent use of the checked resource?",
+      "aliases": {
+        "expansion": [
+          "Time of Check Time of Use"
+        ]
+      },
+      "usage": "Often discussed with concurrency and file permissions, where a checked resource can change before use."
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "request-v-script",
+      "answer": "csrf",
+      "options": [
+        "csrf",
+        "xss",
+        "sql"
+      ],
+      "prompt": "Which attack can induce an already signed-in browser to submit an unwanted approval even when the site never renders an injected script?",
+      "explanation": "CSRF abuses authenticated request context. XSS runs untrusted script in the browser, and SQL is a database language."
+    },
+    {
+      "id": "distributed-v-general",
+      "answer": "ddos",
+      "options": [
+        "ddos",
+        "dos",
+        "dns"
+      ],
+      "prompt": "What names the specific availability attack in which traffic arrives from many distributed sources?",
+      "explanation": "DDoS names the distributed form of DoS. DNS provides name resolution and can be an affected service."
+    },
+    {
+      "id": "check-v-use",
+      "answer": "tou",
+      "options": [
+        "tou",
+        "toc",
+        "vm"
+      ],
+      "prompt": "A check passed earlier, but the resource had already changed when the application acted. Which point is the later one?",
+      "explanation": "TOU is when the operation uses the resource. TOC is the earlier validation point."
+    },
+    {
+      "id": "record-v-evidence",
+      "answer": "ioc",
+      "options": [
+        "ioc",
+        "cve",
+        "xss"
+      ],
+      "prompt": "Which term describes a file digest observed inside a case that matches a published technical clue to malicious activity?",
+      "explanation": "An IOC is an observation useful to an investigation. A CVE record identifies a disclosed weakness, and XSS names a specific class of weakness."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "stale-permission",
+      "objective": "2.3",
+      "prompt": "A service validates ownership of a resource. A second worker updates its ownership before the first service completes a change. What flaw best explains the incident?",
+      "explanation": "The validation and action observed different states because the shared resource changed between them.",
+      "answers": [
+        "A time-of-check/time-of-use race"
+      ],
+      "distractors": [
+        "A buffer overflow",
+        "A missing firmware patch",
+        "A hash collision"
+      ]
+    },
+    {
+      "id": "rendered-comments",
+      "objective": "2.3",
+      "prompt": "A help portal saves a comment. Later, opening the comment causes untrusted script to run in staff browsers under the portal’s origin. Which finding best fits?",
+      "explanation": "Script execution in a viewer’s browser is the clue. CSRF can cause unwanted requests without injecting a script into the target’s page.",
+      "answers": [
+        "Cross-site scripting"
+      ],
+      "distractors": [
+        "SQL injection",
+        "Cross-site request forgery",
+        "Directory traversal"
+      ]
+    },
+    {
+      "id": "guest-boundary",
+      "objective": "2.3",
+      "prompt": "Findings show activity originating inside a guest affected its hypervisor host. Which vulnerability should be investigated?",
+      "explanation": "A VM escape crosses the guest’s isolation boundary. Data remnants after reassignment instead suggest resource reuse.",
+      "answers": [
+        "Virtual machine escape"
+      ],
+      "distractors": [
+        "Improper storage reuse",
+        "A support credential expiring",
+        "A firmware rollback on a separate device"
+      ]
+    },
+    {
+      "id": "package-chain",
+      "objective": "2.3",
+      "prompt": "A vendor’s approved update package behaved maliciously on several patched hosts immediately after distribution. What exposure deserves priority?",
+      "explanation": "A shared release delivered through a trusted channel suggests an upstream issue. Validate provenance and corroborate endpoint findings.",
+      "answers": [
+        "The software supply chain and release provenance"
+      ],
+      "distractors": [
+        "Only the last workstation’s permissions",
+        "Only local disk capacity",
+        "The number of assigned passwords"
+      ]
+    },
+    {
+      "id": "firmware-status",
+      "objective": "2.3",
+      "prompt": "A legacy controller still works, but its end-of-life firmware has no vendor fix for a newly published weakness. What is the best initial defensive decision?",
+      "explanation": "Restricting reachability reduces exposure while a safe replacement is planned. An OS update may not affect device firmware.",
+      "answers": [
+        "Restrict its connectivity and plan replacement around operational requirements"
+      ],
+      "distractors": [
+        "Wait for the next operating system patch and leave all paths open",
+        "Assume it is safe because the service is stable",
+        "Ignore the advisory until the controller stops working"
+      ]
+    },
+    {
+      "id": "propagation",
+      "objective": "2.4",
+      "prompt": "Similar detections appear across peer systems in minutes without users opening infected files. Which behavior fits best?",
+      "explanation": "Independent spread across systems is characteristic of a worm. Correlate endpoint and network evidence to confirm.",
+      "answers": [
+        "Worm propagation"
+      ],
+      "distractors": [
+        "A virus that requires a host file to run",
+        "A hardware keylogger recording one device",
+        "Bloatware installed from a common baseline"
+      ]
+    },
+    {
+      "id": "hidden-view",
+      "objective": "2.4",
+      "prompt": "An offline examination identifies processes concealed from normal live inspection. Which malware type best fits the concealment behavior?",
+      "explanation": "A rootkit can hide artifacts by altering trusted system views. The other types are defined by triggers, spread, or locking behavior.",
+      "answers": [
+        "Rootkit"
+      ],
+      "distractors": [
+        "Logic bomb",
+        "Worm",
+        "Ransomware"
+      ]
+    },
+    {
+      "id": "unsolicited-approval",
+      "objective": "2.4",
+      "prompt": "A logged-in employee's browser submitted an approval the employee never intended. The server accepted it using the active session, with no evidence of injected page scripts. Which explanation should be assessed?",
+      "explanation": "CSRF abuses the authenticated context of the browser. The case supplies no evidence that script ran under the portal’s origin.",
+      "answers": [
+        "Cross-site request forgery"
+      ],
+      "distractors": [
+        "A stored cross-site scripting finding",
+        "A buffer overflow",
+        "A cloned access badge"
+      ]
+    },
+    {
+      "id": "distributed-surge",
+      "objective": "2.4",
+      "prompt": "A gateway receives a surge of unusually large replies from many intermediary servers. Which explanation accounts for both the intermediaries and response size?",
+      "explanation": "Reflection explains why intermediaries send replies. Amplification explains the disproportionate response volume.",
+      "answers": [
+        "Reflected amplification in a DDoS"
+      ],
+      "distractors": [
+        "A password spray against a single account",
+        "An ordinary loss of authentication logs",
+        "A cryptographic downgrade alone"
+      ]
+    },
+    {
+      "id": "login-pattern",
+      "objective": "2.4",
+      "prompt": "Hundreds of accounts each show only a few failed logins over the same period. Which activity is consistent with that distribution?",
+      "explanation": "A spray spreads a small set of guesses across many identities. Account and source correlation is still needed.",
+      "answers": [
+        "Password spraying"
+      ],
+      "distractors": [
+        "Brute-force guessing concentrated on one account",
+        "Directory traversal",
+        "A cryptographic collision"
+      ]
+    },
+    {
+      "id": "telemetry-check",
+      "objective": "2.4",
+      "prompt": "An impossible-travel alert appears minutes after a remote employee reconnects through the corporate VPN. What is the best next step?",
+      "explanation": "VPN egress can change observed location. Correlation helps distinguish routine activity from misuse.",
+      "answers": [
+        "Check VPN egress, device and session identifiers, and timestamps"
+      ],
+      "distractors": [
+        "Report confirmed account theft from geolocation alone",
+        "Erase sign-in history to clear the alert",
+        "Dismiss all future impossible-travel alerts"
+      ]
+    },
+    {
+      "id": "log-investigation",
+      "objective": "2.4",
+      "prompt": "A single collector stops receiving logs during a branch outage. Which finding best supports a conclusion that evidence was actually removed?",
+      "explanation": "Independent records of deletion provide stronger evidence than an ingestion gap. Link loss can explain missing collection.",
+      "answers": [
+        "Independent endpoint records and database audit entries showing logs were deleted"
+      ],
+      "distractors": [
+        "A blank graph in the collector by itself",
+        "Missing events from every device on a disconnected link",
+        "A scheduled increase in network traffic"
+      ]
+    }
+  ],
+  "sources": []
+}
