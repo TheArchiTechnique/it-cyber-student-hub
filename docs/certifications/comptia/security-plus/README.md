@@ -57,6 +57,14 @@ hub:hidden -->
 
     Follow the Security+ study calendar and practice with daily flashcards, acronyms, and knowledge checks.
 
+- [Acronym Practice](study-plan/app/index.html#practice/acronyms)
+
+    Test expansions and purposes, type answers, and retry missed prompts.
+
+- [Acronym Reference](study-plan/app/index.html#practice/reference)
+
+    Search the Security+ acronym collection by acronym, expansion, or purpose.
+
 ## Course Topics
 
 - [Networking](../../../learn/networking/README.md)
@@ -78,14 +86,18 @@ No PBQs published yet.
 hub:placeholder -->
 <!-- END GENERATED PBQ LISTINGS -->
 
-<!-- hub:hidden
 ## Lab Areas
 
 - [Cybersecurity](../../../labs/cybersecurity/README.md)
 
     Apply security tools and techniques.
 
+- [Cryptography and Honeytoken Detection Lab](../../../labs/cybersecurity/cryptography-and-honeytokens/README.md)
 
+    Practice cryptography with CyberChef and optionally explore honeytoken detection.
+
+
+<!-- hub:hidden
 - [Incident Response](../../../labs/incident-response/README.md)
 
     Work through response and recovery tasks.

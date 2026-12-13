@@ -48,7 +48,7 @@ class LearningResourceNavigationTests(unittest.TestCase):
             self.assertEqual(text.count('[VirtualBox: Installing Linux Mint]'), 1)
             self.assertEqual(text.count('[Linux Mint Workstation Setup and Troubleshooting]'), 1)
             self.assertNotIn('[Windows Command-Line Lab]', text)
-            self.assertNotIn('labs/cybersecurity/README.md', a.visible)
+            self.assertNotIn('labs/log-analysis/README.md', a.visible)
 
     def test_packet_tracer_sequence_is_published_once_and_connected(self):
         prefix = 'labs/networking/'
@@ -409,9 +409,11 @@ class LearningResourceNavigationTests(unittest.TestCase):
             self.assertNotIn(topic + '/README.md', learn)
             self.assertNotIn(f'learn/{topic}/README.md', self.availability.visible)
         self.assertIn('networking/README.md', learn)
-        self.assertIn('networking/README.md', self.visible('labs/README.md'))
-        for category in ('cybersecurity', 'log-analysis', 'incident-response'):
-            self.assertNotIn(category + '/README.md', self.visible('labs/README.md'))
+        labs = self.visible('labs/README.md')
+        for category in ('it-support', 'networking', 'cybersecurity'):
+            self.assertIn(category + '/README.md', labs)
+        for category in ('log-analysis', 'incident-response'):
+            self.assertNotIn(category + '/README.md', labs)
 
 
 if __name__ == '__main__':

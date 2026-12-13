@@ -343,6 +343,10 @@
       "Security+ Objective Breakdown",
       "certifications/comptia/security-plus/objective-breakdown/"
     ],
+    "cryptography-lab": [
+      "Cryptography and Honeytoken Detection Lab",
+      "labs/cybersecurity/cryptography-and-honeytokens/"
+    ],
     "ports": [
       "Ports & Protocols Reference",
       "reference/ports-and-protocols/"
@@ -396,7 +400,7 @@
       "recall": "Given a signed, encrypted, or masked value, explain which protection the technique provides.",
       "resources": [
         "objectives",
-        "ports"
+        "cryptography-lab"
       ],
       "session": "day-2.json"
     },

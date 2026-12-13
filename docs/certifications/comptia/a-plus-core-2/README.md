@@ -177,15 +177,12 @@ hub:hidden -->
     Work with systems and support tasks.
 
 
-<!-- hub:hidden
 - [Cybersecurity](../../../labs/cybersecurity/README.md)
 
     Apply security tools and techniques.
 
 
 
-
-hub:hidden -->
 ## Published Labs
 
 - [Windows Command-Line Lab](../../../labs/it-support/windows-command-line/README.md)

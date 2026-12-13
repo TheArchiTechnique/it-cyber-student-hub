@@ -67,8 +67,12 @@ const networkQuizzes = [
       await page.waitForURL(base + route);
       await content().locator('h1').waitFor();
     };
+    const cryptographyLab = 'labs/cybersecurity/cryptography-and-honeytokens/';
+    const cryptographyTitle = 'Cryptography and Honeytoken Detection Lab';
+    const securityPlus = 'certifications/comptia/security-plus/';
+    const objectives = securityPlus + 'objective-breakdown/';
     const routes = ['learn/','learn/networking/','learn/networking/ports-and-protocols/',
-      'labs/','labs/it-support/','reference/','reference/windows-command-line/',
+      'labs/','labs/it-support/','labs/cybersecurity/',cryptographyLab,'reference/','reference/windows-command-line/',
       'reference/linux-commands/','practice/questions/'];
     for (const width of [1440,390,320]) {
       await page.setViewportSize({width,height:960});
@@ -106,7 +110,7 @@ const networkQuizzes = [
         await follow('Full lesson','learn/networking/ports-and-protocols/');
         await follow('Back to Learn','learn/');
         await go('labs/');
-        assert.deepEqual(await content().locator('li a').allTextContents(),['IT Support', 'Networking']);
+        assert.deepEqual(await content().locator('li a').allTextContents(),['IT Support', 'Networking', 'Cybersecurity']);
         await follow('IT Support','labs/it-support/');
         assert.deepEqual(await content().locator('li a').allTextContents(),['Browse Tools','Linux Terminal Simulator',installTitle,linuxTitle,windowsTitle]);
         assert.match(await content().getByRole('link',{name:linuxTitle,exact:true})
@@ -115,6 +119,20 @@ const networkQuizzes = [
         await follow(linuxTitle,'labs/it-support/linux-mint-command-line/');
         await follow('Back to IT Support Labs','labs/it-support/');
         await follow('Back to Labs','labs/');
+        await follow('Cybersecurity','labs/cybersecurity/');
+        await follow(cryptographyTitle,cryptographyLab);
+        await follow('Security+',securityPlus);
+        await follow(cryptographyTitle,cryptographyLab);
+        const objectiveLinks = content().locator('a[href*="objective-breakdown/#"]');
+        const fragments = ['#14-cryptography-keys-and-certificates', '#security-objectives-and-access-decisions',
+          '#physical-protection-and-deception', '#11-security-control-categories-and-functions'];
+        assert.deepEqual(await objectiveLinks.evaluateAll(links => links.map(link => link.hash)), fragments);
+        for (const [index, fragment] of fragments.entries()) {
+          await objectiveLinks.nth(index).click();
+          await page.waitForURL(base + objectives + fragment);
+          await content().locator(`[id="${fragment.slice(1)}"]`).waitFor();
+          await go(cryptographyLab);
+        }
         await go('reference/');
         assert.deepEqual(await content().locator('h2').allTextContents(),['Networking & Protocols','Command-Line Tools']);
         assert.equal(await content().getByRole('link',{name:/PowerShell/}).count(),0);

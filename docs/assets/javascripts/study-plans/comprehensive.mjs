@@ -98,7 +98,7 @@ function reviewPriorities({ plan, sessions, read, acronymReference, route, readi
     if (stats.unreviewed) links.append(practiceLink('Unreviewed flashcards', 'cards', id, 'unreviewed'));
     if (stats.difficult) links.append(practiceLink('Cards marked for review', 'cards', id, 'review'));
     if (stats.acronymMissed) links.append(practiceLink('Missed acronym prompts', 'acronyms', id, 'missed'));
-    if (stats.acronymUnpracticed) links.append(practiceLink('Practice acronyms', 'acronyms', id));
+    if (stats.acronymUnpracticed) links.append(practiceLink('Unpracticed acronyms', 'acronyms', id, 'unpracticed'));
     details.append(links);
     if (stats.objectives.size) {
       const list = node('ul', undefined, 'topic-list');

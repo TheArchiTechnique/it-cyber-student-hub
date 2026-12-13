@@ -371,29 +371,29 @@
     {
       "id": "final-restoration-test",
       "objective": "3.4",
-      "prompt": "A storage replica immediately copies corrupted writes from the primary. Which control best supports restoring data from before the event?",
-      "explanation": "Independent recovery copies preserve earlier states. Replication can propagate corruption.",
+      "prompt": "A team runs nightly backups. The job reports success, but the recovery team has never started the application from one of those backups. Which exercise best verifies the backup is usable?",
+      "explanation": "A restoration test verifies more than whether the backup job ran. Restore to an isolated environment, then check that the application starts and that the expected data is readable.",
       "answers": [
-        "A verified independent backup with an appropriate recovery point"
+        "Restore a representative backup in an isolated environment and verify application and data integrity"
       ],
       "distractors": [
-        "A second synchronous replica that copies the same writes",
-        "A health check that restarts the application",
-        "A higher load-balancing limit"
+        "Compare successful backup job counts across the last four weeks",
+        "Confirm the backup software reports that the storage target is online",
+        "Review the retention policy and confirm it lists the expected backup schedule"
       ]
     },
     {
       "id": "final-recovery-constraints",
       "objective": "3.4",
-      "prompt": "A service must restore within 90 minutes and can lose no more than 10 minutes of data. What should the recovery design target?",
-      "explanation": "RTO is the restoration target. RPO expresses the maximum tolerated data loss in time.",
+      "prompt": "A service has a 45-minute recovery time objective (RTO) and a 10-minute recovery point objective (RPO). In a drill, service resumed after 35 minutes, but the newest recoverable data was 12 minutes old at the time of the outage. What did the drill show?",
+      "explanation": "Restoring in 35 minutes meets the 45-minute RTO. Losing 12 minutes of changes exceeds the 10-minute RPO. A faster restart alone will not close the data-loss gap.",
       "answers": [
-        "RTO 90 minutes and RPO 10 minutes"
+        "The service met its RTO but missed its RPO"
       ],
       "distractors": [
-        "RPO 90 minutes and RTO 10 minutes",
-        "MTBF 90 minutes and RTO 10 minutes",
-        "RPO and RTO both 90 minutes"
+        "The service met its RPO but missed its RTO",
+        "The service met both objectives",
+        "The service missed both objectives"
       ]
     },
     {
@@ -427,29 +427,29 @@
     {
       "id": "final-triage-exposure",
       "objective": "4.3",
-      "prompt": "A reachable production system is vulnerable and has corroborated exploitation indicators. An isolated training device has a higher severity score. Which should be prioritized?",
-      "explanation": "Severity and identifiers are inputs. Actual exposure, exploitation evidence, and business impact inform priority.",
+      "prompt": "A scanner still flags a web server after an emergency patch. The change record says the package installed successfully. What should the vulnerability team do before closing the finding?",
+      "explanation": "A change record documents the installation, not necessarily the state of the running service. Check the effective fix and corroborate the result with a targeted validation before closing or documenting an exception.",
       "answers": [
-        "Investigate and remediate the reachable production issue first based on exposure and impact"
+        "Verify the running service is fixed and rerun the relevant exposure check"
       ],
       "distractors": [
-        "Always prioritize the highest score regardless of context",
-        "Close the production issue because its score is lower",
-        "Treat both issues as equal because each has a CVE ID"
+        "Close the finding based only on the successful installation record",
+        "Lower the severity to informational without checking the service",
+        "Suppress future alerts for that finding across all servers"
       ]
     },
     {
       "id": "final-correlation-tool",
       "objective": "4.4",
-      "prompt": "An analyst must find related authentication and endpoint events across several systems. Which tool fits the investigation?",
-      "explanation": "A SIEM aggregates and correlates event data across sources for investigation.",
+      "prompt": "A scheduled server backup generates the same alert every night. Analysts verified that matching events from other processes or outside the window still require review. How should they tune the alert?",
+      "explanation": "A narrowly scoped exception cuts noise without creating a broad blind spot. Keep the underlying telemetry and validate the rule with events both inside and outside the exception.",
       "answers": [
-        "SIEM"
+        "Limit the exception to the approved backup process and window, then verify other events still alert"
       ],
       "distractors": [
-        "A sole power alarm",
-        "A benchmark document",
-        "A standalone media sanitization report"
+        "Exclude the server from monitoring after business hours",
+        "Disable the alert rule globally but continue collecting logs",
+        "Change every alert from the server to informational"
       ]
     },
     {
@@ -469,15 +469,15 @@
     {
       "id": "final-grant-attributes",
       "objective": "4.6",
-      "prompt": "A reviewer may access a case only when the case and employee region match and the endpoint is managed. Which model matches the decision?",
-      "explanation": "The decision evaluates employee, resource, and device attributes, rather than depending on one role or ownership.",
+      "prompt": "A hospital lets care-team members read a patient record from a managed workstation. Exporting that same record additionally requires a privacy-officer role, and an unmanaged device must be denied for either action. Which export request should the system allow?",
+      "explanation": "Export requires all three conditions: care-team membership, a managed workstation, and the privacy-officer role. Meeting only two does not authorize an export.",
       "answers": [
-        "Attribute-based access control"
+        "A care-team member with the privacy-officer role using a managed workstation"
       ],
       "distractors": [
-        "Role-based access control using only a job role",
-        "Owner-based discretionary access alone",
-        "Mandatory label policy based solely on clearance"
+        "A care-team member without the privacy-officer role using a managed workstation",
+        "A care-team member with the privacy-officer role using an unmanaged workstation",
+        "A privacy officer who is not on the care team using a managed workstation"
       ]
     },
     {

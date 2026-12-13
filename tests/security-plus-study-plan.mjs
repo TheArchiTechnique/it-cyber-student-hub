@@ -205,6 +205,14 @@ try {
 
   await page.goto(certification.href);
   await page.locator('.hub-page').getByRole('link', { name: 'Start Studying' }).click();
+  await page.locator('.hub-page').getByRole('link', { name: 'Acronym Practice', exact: true }).press('Enter');
+  await page.locator('#acronym-prompt').waitFor();
+  assert.equal(new URL(page.url()).hash, '#practice/acronyms');
+  await page.goto(certification.href);
+  await page.locator('.hub-page').getByRole('link', { name: 'Acronym Reference', exact: true }).press('Enter');
+  await page.locator('#acronym-search').waitFor();
+  assert.equal(new URL(page.url()).hash, '#practice/reference');
+  await page.goto(certification.href);
   await page.locator('.hub-page').getByRole('link', { name: '14-Day Certification Study Plan' }).press('Enter');
   await page.locator('.plan-grid').waitFor();
   assert.equal(await page.locator('.plan-grid article').count(), 14);
@@ -429,6 +437,22 @@ try {
   assert.equal(await acronymPrompt.innerText(), appendixMiss.prompt);
   await answerMode('typed', false, 'reference');
   assert.equal((await state('reference')).acronyms[appendixMiss.entry.id][appendixMiss.id], true);
+
+  await open('day-14/review');
+  const general = page.getByText(/^General Security Concepts · (Revisit flagged topics|Practice recorded|Insufficient practice data)$/);
+  await general.click();
+  await page.getByRole('link', { name: 'Unpracticed acronyms', exact: true }).click();
+  await page.locator('#acronym-set').waitFor();
+  assert.equal(await page.locator('#acronym-set').inputValue(), 'unpracticed');
+  assert.equal(await page.locator('#practice-domain').inputValue(), '1.0');
+  const practiceState = new Map(await Promise.all(
+    [...new Set(pool.map(entry => entry.day))].map(async day => [day, await state(day)])
+  ));
+  const unpracticed = pool.filter(entry => plan.objectives[entry.objective].domain === '1.0' &&
+    !Object.keys(practiceState.get(entry.day)?.acronyms?.[entry.id] || {}).length);
+  assert.ok(unpracticed.length > 0);
+  assert.equal(await acronymPrompt.innerText(), acronymQuestions(unpracticed, comparisons, pool, 'expand')[0].prompt);
+  assert.match(await page.locator('.card-face .muted').innerText(), new RegExp('Question 1 of ' + unpracticed.length + ' ·'));
 
   await open('day-14/review');
   await page.getByText('Incomplete study days · 10', { exact: true }).waitFor();

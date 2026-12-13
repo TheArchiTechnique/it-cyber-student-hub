@@ -220,7 +220,7 @@ function choices(group, name, options, selected, locked) {
 function acronyms(section, filter, state, pool, comparisons, params) {
   const mode = selectField(filter.fields, 'acronym-mode', 'Recall mode', Object.entries(acronymModes), 'expand');
   const questionSet = selectField(filter.fields, 'acronym-set', 'Question set', [
-    ['all', 'Selected mode'], ['missed', 'Missed prompts from all modes']
+    ['all', 'Selected mode'], ['unpracticed', 'Unpracticed acronyms'], ['missed', 'Missed prompts from all modes']
   ], params.get('set') || 'all');
   const body = node('div');
   section.append(body);
@@ -233,7 +233,9 @@ function acronyms(section, filter, state, pool, comparisons, params) {
 
   function start(focus = false) {
     mode.disabled = questionSet.value === 'missed';
-    queue = acronymQuestions(filter.entries(), comparisons, pool, mode.disabled ? 'all' : mode.value);
+    const entries = filter.entries().filter(entry => questionSet.value !== 'unpracticed' ||
+      !Object.keys(state.read(entry.day).acronyms?.[entry.id] || {}).length);
+    queue = acronymQuestions(entries, comparisons, pool, mode.disabled ? 'all' : mode.value);
     if (mode.disabled) queue = queue.filter(question => previous(question) === false);
     index = total = correct = 0;
     show(focus);

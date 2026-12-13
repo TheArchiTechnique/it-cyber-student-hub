@@ -14,13 +14,10 @@ Apply what you know on a real workstation, virtual machine, or simulated network
 
     Configure and inspect network communication.
 
-<!-- hub:hidden
 - [Cybersecurity](cybersecurity/README.md)
 
     Apply security tools and techniques.
 
-
-hub:hidden -->
 <!-- hub:hidden
 - [Log Analysis](log-analysis/README.md)
 

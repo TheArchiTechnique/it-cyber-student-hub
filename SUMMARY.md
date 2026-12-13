@@ -63,6 +63,8 @@
     - [IPv4 Subnetting Learning Lab](docs/labs/networking/subnetting/README.md)
     - [Wireshark Packet Analysis Lab](docs/labs/networking/wireshark/README.md)
       - [Wireshark Lab: Answers and Explanations](docs/labs/networking/wireshark/answers.md)
+  - [Cybersecurity](docs/labs/cybersecurity/README.md)
+    - [Cryptography and Honeytoken Detection Lab](docs/labs/cybersecurity/cryptography-and-honeytokens/README.md)
 - [Tools](docs/tools/README.md)
   - [Wireshark](docs/tools/wireshark/README.md)
 - [Reference](docs/reference/README.md)
