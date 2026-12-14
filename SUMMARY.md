@@ -44,6 +44,8 @@
       - [Device Placement & Configuration PBQ](docs/practice/pbqs/network-plus/device-placement-configuration/README.md)
       - [Network Cabling & Physical Installation PBQ](docs/practice/pbqs/network-plus/physical-cabling-installation/README.md)
       - [VLSM Merger Address Allocation PBQ](docs/practice/pbqs/network-plus/vlsm-merger-address-allocation/README.md)
+    - [Security+](docs/practice/pbqs/security-plus/README.md)
+      - [Password Policy & Account Security](docs/practice/pbqs/security-plus/password-policy-account-security/README.md)
   - [Practice Tests](docs/practice/tests/README.md)
     - [Network+ Practice Tests](docs/practice/tests/network-plus.md)
 - [Labs](docs/labs/README.md)

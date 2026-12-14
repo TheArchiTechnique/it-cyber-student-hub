@@ -22,13 +22,10 @@ Find performance-based practice by keyword, certification, subject, or topic. La
 
     Build your networking knowledge.
 
-<!-- hub:hidden
 - [Security+](security-plus/README.md)
 
     Build your security foundation.
 
-
-hub:hidden -->
 <!-- hub:hidden
 - [CySA+](cysa-plus/README.md)
 

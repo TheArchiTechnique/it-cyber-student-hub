@@ -119,7 +119,9 @@ nav:
       - Device Placement & Configuration PBQ: practice/pbqs/network-plus/device-placement-configuration/README.md
       - Network Cabling & Physical Installation PBQ: practice/pbqs/network-plus/physical-cabling-installation/README.md
       - VLSM Merger Address Allocation PBQ: practice/pbqs/network-plus/vlsm-merger-address-allocation/README.md
-    - Security+: practice/pbqs/security-plus/README.md
+    - Security+:
+      - Overview: practice/pbqs/security-plus/README.md
+      - Password Policy & Account Security: practice/pbqs/security-plus/password-policy-account-security/README.md
     - CySA+: practice/pbqs/cysa-plus/README.md
   # END GENERATED PBQ NAVIGATION
   - Scenarios:

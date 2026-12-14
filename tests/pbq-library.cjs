@@ -107,11 +107,12 @@ const server = http.createServer(async (request, response) => {
       const core2 = catalog.activities.filter(a => a.status === 'published' && a.certificationAssociations.some(c => c.certification === 'a-plus-core-2'));
       await count(core2.length);
       assert.deepEqual(new Set(await cards.evaluateAll(nodes => nodes.map(n => n.dataset.pbqId))), new Set(core2.map(a => a.id)));
-      for (const cert of ['security-plus', 'cysa-plus']) {
-        await control('certification').selectOption(cert);
-        await count(0);
-        assert.match(await page.locator('.pbq-library-empty').textContent(), /No published activities/);
-      }
+      await control('certification').selectOption('security-plus');
+      await count(1);
+      assert.equal(await cards.getAttribute('data-pbq-id'), 'security-plus-password-policy-account-security');
+      await control('certification').selectOption('cysa-plus');
+      await count(0);
+      assert.match(await page.locator('.pbq-library-empty').textContent(), /No published activities/);
       await reset();
       await count(publishedCount);
       await control('keyword').fill('  mOtHeRbOaRd AsSeMbLy  ');
@@ -218,9 +219,9 @@ const server = http.createServer(async (request, response) => {
     // Empty categories remain absent from global navigation and the search index.
     const unavailable = ['labs/log-analysis/', 'labs/incident-response/',
       'tools/nmap/', 'tools/powershell/', 'practice/scenarios/',
-      'practice/pbqs/security-plus/', 'practice/pbqs/cysa-plus/', 'reference/powershell-commands/'];
+      'practice/pbqs/cysa-plus/', 'reference/powershell-commands/'];
     const search = await (await page.request.get(`${origin}${prefix}/search/search_index.json`)).json();
-    for (const route of ['tools/', 'tools/wireshark/']) {
+    for (const route of ['tools/', 'tools/wireshark/', 'practice/pbqs/security-plus/']) {
       assert.ok(search.docs.some(doc => doc.location === route), `${route} is now published`);
       assert.equal((await page.request.get(`${origin}${prefix}/${route}`)).status(), 200);
     }
