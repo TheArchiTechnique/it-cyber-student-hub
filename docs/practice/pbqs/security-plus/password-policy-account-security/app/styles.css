@@ -1,0 +1,111 @@
+:root {
+  --ink: #172c40;
+  --muted: #465d70;
+  --line: #cddbe5;
+  --teal: #096e65;
+  --tint: #edf5f6;
+}
+* { box-sizing: border-box; }
+[hidden], .mobile { display: none !important; }
+body { margin: 0; font: 14px/1.55 system-ui, sans-serif; background: #edf1f5; color: var(--ink); }
+h1, h2, h3, h4, p { margin: 0; }
+h1 { font-size: 27px; letter-spacing: -.5px; line-height: 1.25; }
+h2 { font-size: 19px; line-height: 1.35; }
+h3 { font-size: 16px; margin-top: 18px; }
+p, ul, ol, dl { margin: 8px 0 0; }
+ul, ol { padding-left: 20px; }
+li + li { margin-top: 7px; }
+a { color: #1856a3; text-underline-offset: 3px; }
+code { font: 14px/1.5 ui-monospace, Consolas, monospace; }
+button, select { min-height: 44px; padding: 8px 12px; font: inherit; color: inherit; background: white; border: 1px solid #768e9f; border-radius: 8px; cursor: pointer; }
+select { width: 100%; min-width: 0; padding: 6px; }
+button, summary { font-weight: 650; }
+button:hover, select:hover, .choices label:hover { background: var(--tint); }
+button:disabled, select:disabled { color: var(--muted); background: #f4f6f8; opacity: 1; cursor: default; }
+:focus-visible, #score:focus, #case:focus { outline: 3px solid #b16b00; outline-offset: 3px; }
+html { scroll-padding-top: 90px; }
+.skip { position: absolute; top: -100px; background: white; padding: 10px; z-index: 3; }
+.skip:focus { top: 10px; }
+.topbar { background: #142b3b; color: white; }
+.top-inner, .app { max-width: 1460px; margin: auto; padding: 22px 28px; }
+.top-inner > p:last-child { color: #c0d4df; }
+.eyebrow { color: #a8d0ce; font-size: 11px; font-weight: 750; letter-spacing: 1.4px; margin: 0 0 6px; }
+.tabs, .actions, .chooser, .topics, .toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.tabs { border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.tabs [aria-selected=true] { background: #173d53; color: white; border-color: #173d53; }
+.chooser { margin: 16px 0; font-weight: 650; }
+.chooser select { width: min(415px, 100%); font-weight: 500; }
+.workspace { display: grid; grid-template-columns: minmax(270px, 1fr) minmax(0, 2.75fr); align-items: start; gap: 18px; }
+.console, .panel, .choices label, fieldset { min-width: 0; overflow-wrap: anywhere; }
+.panel { border: 1px solid var(--line); border-radius: 13px; padding: 20px; background: white; }
+.panel .eyebrow { color: #365e69; }
+aside.panel { background: #f4fafb; border-top: 4px solid var(--teal); }
+aside details { margin-top: 14px; border-top: 1px solid var(--line); }
+summary { padding: 12px 0; cursor: pointer; }
+.toolbar { position: sticky; top: 0; z-index: 1; justify-content: space-between; background: #173d53; color: white; padding: 10px 15px; border-radius: 10px; }
+.toolbar button { background: #214e64; border-color: #a8c6d2; }
+.toolbar button:hover { background: #37637a; }
+.toolbar button:focus-visible { outline-color: #ffd078; }
+#progress, th span, #file span { display: block; font-weight: 400; }
+#progress { font-size: 13px; color: #d1e7ef; }
+#review > *, #results, .lesson > * { margin-top: 16px; }
+#review section > p { color: var(--muted); }
+table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 13.5px; }
+th, td { text-align: left; padding: 10px; border: 1px solid var(--line); }
+th { background: var(--tint); }
+th[scope=row] { background: #f7f9fb; font-weight: 600; }
+#policy td:last-child, #events td:last-child, #samples td:last-child { width: 32%; min-width: 224px; }
+#accounts th, #events th { width: 28%; }
+#accounts td:last-child { width: 39%; }
+fieldset { padding: 0; border: 0; margin: 0; }
+legend { padding: 0; font-weight: 650; }
+#controls fieldset { margin-top: 14px; }
+.choices { display: grid; gap: 3px; margin-top: 6px; }
+.choices label { display: flex; align-items: center; gap: 9px; min-height: 36px; padding: 4px 6px; border-radius: 5px; cursor: pointer; }
+.choices label:has(:checked) { background: #dff2ed; }
+input { flex: 0 0 auto; width: 18px; height: 18px; accent-color: var(--teal); margin: 0; }
+.primary { background: var(--teal); color: white; border-color: var(--teal); }
+.primary:hover:enabled { background: #06554e; }
+#results .actions { justify-content: space-between; }
+#score { color: var(--teal); font-size: 22px; }
+#breakdown summary { font-size: 16px; }
+.result { border-left: 4px solid #a4581b; background: #fff8ef; padding: 14px; margin-bottom: 10px; }
+.result.correct { border-color: var(--teal); background: #f2faf7; }
+dialog { padding: 0; width: min(92%, 600px); max-height: 85dvh; border-radius: 12px; border: 0; color: var(--ink); }
+dialog::backdrop { background: #112332a6; }
+#file { padding: 0 22px 24px; }
+#file p { padding: 12px; background: var(--tint); }
+.lesson { max-width: 1050px; margin: auto; font-size: 15px; }
+.lesson a, .lesson button { display: inline-block; margin-top: 12px; }
+.topics { gap: 0 16px; }
+dt { font-weight: 700; margin-top: 12px; }
+dd { margin: 3px 0 0; }
+.example { background: var(--tint); border-left: 4px solid var(--teal); padding: 14px; margin-top: 14px; }
+@media (min-width: 1081px) and (min-height: 800px) {
+  aside.panel { position: sticky; top: 10px; max-height: calc(100vh - 20px); overflow: auto; }
+}
+@media (max-width: 1080px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 750px) {
+  .top-inner, .app { padding: 16px 14px; }
+  .panel { padding: 15px; }
+  h1 { font-size: 23px; }
+  .chooser select { width: 100%; }
+  .chooser button, .actions button { flex: 1 1 auto; }
+  .toolbar { padding: 9px; flex-wrap: nowrap; gap: 6px; font-size: 13px; }
+  .toolbar button { padding: 6px 9px; }
+  #progress { font-size: 12px; }
+  #review thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #review table, #review tbody, #review tr, #review th, #review td, #review td:last-child { display: block; width: 100%; min-width: 0; }
+  #review tr { border: 1px solid var(--line); border-radius: 8px; margin-top: 12px; }
+  #review td, #review th { padding: 9px 12px; border: 0; }
+  #review th { background: var(--tint); border-radius: 8px 8px 0 0; }
+  .mobile { display: block !important; color: var(--muted); font-size: 12px; font-weight: 650; margin-bottom: 3px; }
+  .choices label { min-height: 44px; }
+  .lesson th, .lesson td { padding: 7px; }
+  html { scroll-padding-top: 110px; }
+}
+@media (max-height: 460px) {
+  .console > .toolbar { position: static; }
+}

@@ -54,13 +54,13 @@ class VisibilityTests(unittest.TestCase):
                        'tools/nmap/README.md', 'tools/powershell/README.md',
                        'reference/powershell-commands.md', 'learn/hardware/README.md',
                        'practice/scenarios/README.md',
-                       'practice/pbqs/security-plus/README.md', 'practice/pbqs/cysa-plus/README.md'):
+                       'practice/pbqs/cysa-plus/README.md'):
             self.assertNotIn(hidden, a.visible)
         for visible in ('learn/networking/ports-and-protocols.md', 'reference/ports-and-protocols.md',
                         'tools/README.md', 'tools/wireshark/README.md',
                         'labs/networking/wireshark/README.md', 'labs/networking/wireshark/answers.md',
                         'practice/questions/README.md', 'practice/pbqs/network-plus/README.md',
-                        'practice/pbqs/a-plus-core-2/README.md',
+                        'practice/pbqs/a-plus-core-2/README.md', 'practice/pbqs/security-plus/README.md',
                         'labs/README.md', 'labs/networking/README.md',
                         'labs/networking/packet-tracer-setup/README.md',
                         'labs/it-support/README.md',
@@ -69,7 +69,8 @@ class VisibilityTests(unittest.TestCase):
                         'labs/cybersecurity/cryptography-and-honeytokens/README.md'):
             self.assertIn(visible, a.visible)
         published = [item for item in a.catalog['activities'] if item['status'] == 'published']
-        self.assertEqual(len(published), 22)
+        self.assertEqual(len(published), 23)
+        self.assertEqual(len(a.associations['practice/pbqs/security-plus/README.md']), 1)
         self.assertEqual(len(a.associations['practice/pbqs/a-plus-core-2/README.md']), 7)
         self.assertEqual(len(a.associations['practice/pbqs/network-plus/README.md']), 11)
         for item in published:

@@ -119,7 +119,7 @@ class CatalogTests(unittest.TestCase):
                 content = render_listings(self.catalog, cert, metadata[field], field == 'overviewPath')
                 content = published_markdown(content)
                 with self.subTest(cert=cert, field=field):
-                    self.assertEqual(content.count('- ['), {'a-plus-core-1': 12, 'network-plus': 11, 'a-plus-core-2': 7}.get(cert, 0))
+                    self.assertEqual(content.count('- ['), {'a-plus-core-1': 12, 'network-plus': 11, 'a-plus-core-2': 7, 'security-plus': 1}.get(cert, 0))
                     if cert == 'network-plus':
                         self.assertIn('Direct Certification Practice', content)
                         self.assertIn('Foundational Practice', content)
@@ -134,6 +134,10 @@ class CatalogTests(unittest.TestCase):
                         self.assertIn('Windows Startup Recovery', content)
                         self.assertIn('Windows BSOD and Application Troubleshooting', content)
                         self.assertIn('Phishing Email Investigation', content)
+                        self.assertNotIn('Foundational Practice', content)
+                    elif cert == 'security-plus':
+                        self.assertIn('Direct Certification Practice', content)
+                        self.assertIn('Password Policy & Account Security', content)
                         self.assertNotIn('Foundational Practice', content)
                     elif cert != 'a-plus-core-1':
                         self.assertEqual(content.strip(), '')

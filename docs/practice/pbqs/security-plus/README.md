@@ -1,7 +1,6 @@
 ---
 hub:
   kind: category
-  status: placeholder
 ---
 # Security+ PBQ Practice
 
@@ -9,9 +8,11 @@ Performance-based practice for this certification.
 
 <!-- BEGIN GENERATED PBQ LISTINGS -->
 
-<!-- hub:placeholder
-No PBQs published yet.
-hub:placeholder -->
+## Direct Certification Practice
+
+- [Password Policy & Account Security](password-policy-account-security/README.md)
+
+    Audit password settings, interpret sign-in events and remediate accounts in four simulated security reviews.
 <!-- END GENERATED PBQ LISTINGS -->
 
 - [Return to Security+](../../../certifications/comptia/security-plus/README.md)

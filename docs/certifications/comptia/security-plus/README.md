@@ -34,14 +34,11 @@ Build your security foundation.
 
     Browse shared topic hubs.
 
-<!-- hub:hidden
 - [PBQ Practice](../../../practice/pbqs/security-plus/README.md)
 
     Find Security+ performance-based practice.
 
 
-
-hub:hidden -->
 - [Labs](../../../labs/README.md)
 
     Browse hands-on activities.
@@ -81,9 +78,13 @@ hub:hidden -->
 hub:hidden -->
 <!-- BEGIN GENERATED PBQ LISTINGS -->
 
-<!-- hub:placeholder
-No PBQs published yet.
-hub:placeholder -->
+## Published PBQ Practice
+
+### Direct Certification Practice
+
+- [Password Policy & Account Security](../../../practice/pbqs/security-plus/password-policy-account-security/README.md)
+
+    Audit password settings, interpret sign-in events and remediate accounts in four simulated security reviews.
 <!-- END GENERATED PBQ LISTINGS -->
 
 ## Lab Areas

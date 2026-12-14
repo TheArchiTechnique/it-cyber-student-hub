@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Password Policy &amp; Account Security | Security+</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="skip" href="#activity-tab">Skip to activity</a>
+  <div class="top-inner">
+    <p class="eyebrow">SECURITY+ SY0-701 · IDENTITY AND ACCESS MANAGEMENT</p>
+    <h1>Password Policy &amp; Account Security</h1>
+    <p>Evaluate sign-in evidence, configure policy and resolve account findings.</p>
+  </div>
+</header>
+<main class="app">
+  <nav class="tabs" role="tablist" aria-label="Activity sections">
+    <button id="activity-tab" role="tab" aria-controls="activity" aria-selected="true">Activity</button>
+    <button id="lesson-tab" role="tab" aria-controls="lesson" aria-selected="false" tabindex="-1">Lesson</button>
+  </nav>
+  <section id="activity" role="tabpanel" aria-labelledby="activity-tab">
+    <noscript>Enable JavaScript to use this simulation.</noscript>
+    <div class="chooser">
+      <label for="scenario">Scenario</label>
+      <select id="scenario"></select>
+      <button id="load">Load scenario</button>
+      <button id="random">Random scenario</button>
+    </div>
+    <div class="workspace">
+      <aside class="panel brief" aria-labelledby="case">
+        <p class="eyebrow">CEDAR QUAY TRANSIT · INTERNAL REVIEW</p>
+        <h2 id="case" tabindex="-1"></h2>
+        <p id="brief"></p>
+        <p>You are the security administrator. Meet the approved standard with the fewest changes. Use current settings to interpret past events.</p>
+        <h3>Security Requirements</h3>
+        <ul id="rules"></ul>
+        <details>
+          <summary>Instructions and scoring</summary>
+          <p>Work through all five sections. Use Review evidence to cross-check tickets and events without losing your place. Apply the target policy to the fictional password samples.</p>
+          <p>Each setting, sample, diagnosis and authentication choice is worth one point. Each required account action or control earns one point. Each extra selection costs one point within its group, down to zero. Unanswered items earn zero.</p>
+          <p>Work stays in this tab. Loading a scenario clears it. Reset draws new records. After submission, Retry clears your answers and keeps the same evidence.</p>
+        </details>
+      </aside>
+      <div class="console">
+        <div class="toolbar">
+          <div><strong>Identity and Account Security Console</strong><span id="progress" role="status"></span></div>
+          <button id="evidence" aria-haspopup="dialog">Review evidence</button>
+        </div>
+        <form id="review" autocomplete="off">
+          <section class="panel brief" aria-labelledby="policy-title">
+            <h2 id="policy-title">Password Policy</h2>
+            <p>Choose the target for each setting, including any that should stay the same. Settings outside this review are already managed.</p>
+            <div id="policy"></div>
+          </section>
+          <section class="panel brief" aria-labelledby="samples-title">
+            <h2 id="samples-title">Password Assessment</h2>
+            <p>Apply the target policy to each independent proposal. These test values are separate from live account records. A history position of 1 means the most recent password. A list match applies to the whole value.</p>
+            <div id="samples"></div>
+          </section>
+          <section class="panel brief" aria-labelledby="accounts-title">
+            <h2 id="accounts-title">User Accounts</h2>
+            <p>Check all warranted actions for each record, or choose no action. Staff are active unless HR indicates otherwise. See Authentication Events and the evidence panel for related activity.</p>
+            <div id="accounts"></div>
+          </section>
+          <section class="panel brief" aria-labelledby="events-title">
+            <h2 id="events-title">Authentication Events</h2>
+            <p>Identify the best explanation for each event or cluster. Times are local. Failure totals on account records count directory failures only.</p>
+            <div id="events"></div>
+          </section>
+          <section class="panel brief" aria-labelledby="remediation-title">
+            <h2 id="remediation-title">Security Remediation</h2>
+            <div id="controls"></div>
+          </section>
+          <div class="actions">
+            <button class="primary" id="submit">Submit review</button>
+            <button type="button" id="reset">Reset scenario</button>
+          </div>
+        </form>
+        <section id="results" class="panel brief" hidden aria-labelledby="score">
+          <div class="actions"><h2 id="score" tabindex="-1"></h2><button id="retry" class="primary">Retry same case</button></div>
+          <div id="breakdown"></div>
+          <button id="revise">Retry same case</button>
+        </section>
+      </div>
+    </div>
+    <dialog id="records" aria-labelledby="records-title">
+      <div class="toolbar"><h2 id="records-title">Review evidence</h2><form method="dialog"><button autofocus>Close</button></form></div>
+      <div id="file"></div>
+    </dialog>
+  </section>
+  <section id="lesson" class="lesson" role="tabpanel" aria-labelledby="lesson-tab" hidden>
+    <article class="panel brief">
+      <p class="eyebrow">LESSON · SECURITY+ SY0-701</p>
+      <h2>Understanding Password Security</h2>
+      <p>A password can pass a rule and still be easy to guess. A season followed by the current year and punctuation can satisfy four character classes. Someone who knows the pattern has few possibilities to consider.</p>
+      <p><strong>Length</strong> helps most when each new part adds uncertainty. A passphrase built from independently chosen words is harder to predict than a famous quotation. <strong>Uniqueness</strong> protects the next account if one service leaks a password. Once a value is exposed, even a long random string is unsafe to reuse.</p>
+      <nav class="topics" aria-label="Lesson topics">
+        <a href="#policies">Policy settings</a><a href="#modern">Modern guidance</a><a href="#attacks">Attack evidence</a>
+        <a href="#recovery">Account recovery</a><a href="#factors">Authentication</a><a href="#approach">How to approach</a>
+      </nav>
+    </article>
+    <article class="panel brief" id="policies">
+      <h2>Understanding Password Policies</h2>
+      <p>A directory can enforce a common baseline. In a Windows environment, <a href="../../../../../certifications/comptia/security-plus/objective-breakdown/#45-adjusting-enterprise-defensive-controls" target="_blank" rel="noopener">4.5 · Group Policy</a> can distribute settings. Verify which policy takes effect for the intended accounts. The simulated console uses vendor-neutral labels.</p>
+      <dl>
+        <dt>Minimum length and complexity</dt>
+        <dd>Length counts characters. A composition rule checks classes such as uppercase, lowercase, digits and symbols. Neither check discovers a known leak.</dd>
+        <dt>Password history and minimum age</dt>
+        <dd>History rejects recent values. Minimum age delays another voluntary change. If a system remembers five previous passwords but allows unlimited immediate changes, a user could cycle through enough values to reuse the original. A two-day minimum slows that cycle. Keep a controlled emergency reset path for compromise.</dd>
+        <dt>Maximum age</dt>
+        <dd>This sets a scheduled change deadline. An old password is overdue only if the applicable lifetime says so. A new password can already be compromised.</dd>
+        <dt>Lockout threshold, duration and counter reset</dt>
+        <dd>The threshold counts failures before a hold. Duration sets how long the hold lasts. The reset interval clears accumulated failures after a quiet period before lockout. A very low threshold can turn ordinary mistakes into outages.</dd>
+      </dl>
+      <p class="example"><strong>Example</strong> · A counter clears after six quiet minutes. Two misses at 09:00 and 09:02 followed by silence until 09:10 leave the next miss as number one, assuming no lockout occurred. A separate 20-minute lockout duration matters only after reaching the threshold.</p>
+    </article>
+    <article class="panel brief" id="modern">
+      <h2>Traditional Versus Modern Password Security</h2>
+      <p>A legacy contract may specify character classes, history and expiration dates. Apply that contract where it governs. Check whether the system allows any password-only path before choosing a modern minimum.</p>
+      <p><a href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank" rel="noopener">NIST SP 800-63B-4, section 3.1.1</a> requires at least <strong>15 characters</strong> for a password used alone. A verifier may allow as few as <strong>eight</strong> only when the password is always part of MFA. A local key activation PIN serves a different purpose.</p>
+      <p>Under this guidance, avoid mandatory character mixtures and routine expiration. Require a change on evidence of compromise. Compare the complete proposed value with a blocklist of common, expected and exposed passwords. A familiar word inside a longer phrase does not by itself establish a match.</p>
+      <p>Allow password managers and autofill. Rate-limit failed attempts against an account. Slowing repeated guesses protects online sign-in, while monitoring across accounts can reveal activity that stays below any one user’s threshold.</p>
+      <a href="../../../../../certifications/comptia/security-plus/objective-breakdown/#passwords-and-privileged-access" target="_blank" rel="noopener">4.6 · Passwords and privileged access</a>
+    </article>
+    <article class="panel brief" id="attacks">
+      <h2>Password-Based Attacks</h2>
+      <p>Compare identities, sources, results and time windows. Gateways and identity providers can summarize patterns without recording plaintext passwords.</p>
+      <table><thead><tr><th scope="col">Pattern</th><th scope="col">Evidence to look for</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Brute force</th><td>Many candidate guesses, often concentrated on one identity. Repeated errors from an old saved password can look similar.</td></tr>
+          <tr><th scope="row">Password spraying</th><td>A few common candidates spread across many identities. A single office IP could also represent many legitimate people.</td></tr>
+          <tr><th scope="row">Credential stuffing</th><td>Previously exposed username and password pairs are tried elsewhere. Look for a reliable breach correlation before drawing that conclusion.</td></tr>
+          <tr><th scope="row">Dictionary attack</th><td>Candidates follow known words or common variants. It describes how guesses are chosen and can overlap with other patterns. Counts alone cannot establish it.</td></tr>
+        </tbody>
+      </table>
+      <p>Corroborate a suspicious success with the owner, device and subsequent actions. A verified user’s errors carry different weight from an unrecognized session followed by a mailbox rule change.</p>
+      <a href="../../../../../certifications/comptia/security-plus/objective-breakdown/#24-indicators-of-malicious-activity" target="_blank" rel="noopener">2.4 · Password attacks and indicators</a>
+    </article>
+    <article class="panel brief" id="recovery">
+      <h2>Account Security and Remediation</h2>
+      <ul>
+        <li><strong>Provision and review.</strong> Assign only approved role permissions. On a transfer, remove old memberships even if the password is healthy. On departure, disable access, terminate sessions and preserve audit records under retention policy.</li>
+        <li><strong>Verify before recovery.</strong> Use a trusted channel already on file. An unlock clears a temporary hold. A reset replaces a secret. Investigate unexplained attempts even if they were blocked.</li>
+        <li><strong>Contain compromise.</strong> Stop unauthorized access, revoke sessions and tokens, replace exposed credentials and review factor registrations and subsequent activity. A password reset alone may leave a valid session in use.</li>
+        <li><strong>Protect services.</strong> Check the owner, job dependencies and vault. Coordinate rotation with consumers, retire the old secret and verify that processing continues. Interactive user recovery can break unattended jobs.</li>
+      </ul>
+      <a href="../../../../../certifications/comptia/security-plus/objective-breakdown/#25-mitigations-and-enterprise-hardening" target="_blank" rel="noopener">2.5 · Access control and hardening</a>
+    </article>
+    <article class="panel brief" id="factors">
+      <h2>Authentication Improvements</h2>
+      <p><strong>Something you know</strong> includes a password or PIN. <strong>Something you have</strong> includes an enrolled authenticator app or security key. <strong>Something you are</strong> includes a fingerprint. Two memorized secrets still use one factor type.</p>
+      <p>A manager can create a different random password for every account. A password plus an app-generated code provides two factors, but a fraudulent site can relay a typed code. A FIDO2 authenticator binds its proof to the intended site.</p>
+      <p><strong>Passwordless</strong> describes sign-in without a password. A key that requires local fingerprint verification can combine possession and inherence in one sign-in. Simply touching a key to signal presence does not prove who touched it.</p>
+      <a href="../../../../../certifications/comptia/security-plus/objective-breakdown/#46-identity-and-access-management" target="_blank" rel="noopener">4.6 · Identity and access management</a>
+    </article>
+    <article class="panel brief" id="approach">
+      <h2>How to Approach This PBQ</h2>
+      <ol>
+        <li>Read the requirements. Identify which policy applies to this review.</li>
+        <li>Inspect the current values and distinguish today’s behavior from the proposed target.</li>
+        <li>Find discrepancies. Test each password against the target, including history and screening.</li>
+        <li>Compare each role and group with the account owner’s approved duties.</li>
+        <li>Match event times and identities to tickets. Separate blocked activity from successful access.</li>
+        <li>Choose controls that address the findings while preserving authorized work.</li>
+        <li>Review each decision for missing actions or avoidable outages before submitting.</li>
+      </ol>
+      <button class="primary" id="return">Return to activity</button>
+    </article>
+  </section>
+</main>
+</body>
+</html>

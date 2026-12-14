@@ -117,6 +117,10 @@
     "help-desk-operations": {
       "title": "Help desk operations and ticket triage",
       "subject": "software"
+    },
+    "identity-and-access-management": {
+      "title": "Identity and access management",
+      "subject": "security"
     }
   },
   "activities": [
@@ -608,6 +612,25 @@
       ],
       "topics": [
         "ip-addressing"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "security-plus-password-policy-account-security",
+      "title": "Password Policy & Account Security",
+      "description": "Audit password settings, interpret sign-in events and remediate accounts in four simulated security reviews.",
+      "activityPath": "practice/pbqs/security-plus/password-policy-account-security/",
+      "launchPath": "practice/pbqs/security-plus/password-policy-account-security/app/",
+      "primaryCertification": "security-plus",
+      "certificationAssociations": [
+        {
+          "certification": "security-plus",
+          "relevance": "direct",
+          "reason": "Apply password policy, authentication and least privilege to account records and security findings."
+        }
+      ],
+      "topics": [
+        "identity-and-access-management"
       ],
       "status": "published"
     }
