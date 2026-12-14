@@ -618,7 +618,7 @@
     {
       "id": "security-plus-password-policy-account-security",
       "title": "Password Policy & Account Security",
-      "description": "Audit password settings, interpret sign-in events and remediate accounts in four simulated security reviews.",
+      "description": "Choose the policy settings that resolve reported incidents and determine which passwords the current system would accept.",
       "activityPath": "practice/pbqs/security-plus/password-policy-account-security/",
       "launchPath": "practice/pbqs/security-plus/password-policy-account-security/app/",
       "primaryCertification": "security-plus",
@@ -626,7 +626,7 @@
         {
           "certification": "security-plus",
           "relevance": "direct",
-          "reason": "Apply password policy, authentication and least privilege to account records and security findings."
+          "reason": "Apply password and account lockout policies to realistic incidents and evaluate proposed passwords against existing rules."
         }
       ],
       "topics": [

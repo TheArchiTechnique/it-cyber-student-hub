@@ -12,7 +12,7 @@ Performance-based practice for this certification.
 
 - [Password Policy & Account Security](password-policy-account-security/README.md)
 
-    Audit password settings, interpret sign-in events and remediate accounts in four simulated security reviews.
+    Choose the policy settings that resolve reported incidents and determine which passwords the current system would accept.
 <!-- END GENERATED PBQ LISTINGS -->
 
 - [Return to Security+](../../../certifications/comptia/security-plus/README.md)

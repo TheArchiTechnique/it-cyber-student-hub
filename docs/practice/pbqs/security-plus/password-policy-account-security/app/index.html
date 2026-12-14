@@ -14,7 +14,7 @@
   <div class="top-inner">
     <p class="eyebrow">SECURITY+ SY0-701 · IDENTITY AND ACCESS MANAGEMENT</p>
     <h1>Password Policy &amp; Account Security</h1>
-    <p>Evaluate sign-in evidence, configure policy and resolve account findings.</p>
+    <p>Investigate password problems and configure the policies that address them.</p>
   </div>
 </header>
 <main class="app">
@@ -35,45 +35,33 @@
         <p class="eyebrow">CEDAR QUAY TRANSIT · INTERNAL REVIEW</p>
         <h2 id="case" tabindex="-1"></h2>
         <p id="brief"></p>
-        <p>You are the security administrator. Meet the approved standard with the fewest changes. Use current settings to interpret past events.</p>
-        <h3>Security Requirements</h3>
-        <ul id="rules"></ul>
+        <p>Use the current policy below as your starting point.</p>
+        <h3>Current password policy</h3>
+        <dl id="rules"></dl>
+        <p id="note"></p>
         <details>
           <summary>Instructions and scoring</summary>
-          <p>Work through all five sections. Use Review evidence to cross-check tickets and events without losing your place. Apply the target policy to the fictional password samples.</p>
-          <p>Each setting, sample, diagnosis and authentication choice is worth one point. Each required account action or control earns one point. Each extra selection costs one point within its group, down to zero. Unanswered items earn zero.</p>
+          <p>Select View current policy at any time to check the original settings. Your proposed changes do not affect the password samples.</p>
+          <p>Each incident is worth two points. Earn one for the correct setting and one for configuring it correctly. Each password is worth one point. A correct rejection earns half a point if the reason is missing or incorrect.</p>
           <p>Work stays in this tab. Loading a scenario clears it. Reset draws new records. After submission, Retry clears your answers and keeps the same evidence.</p>
         </details>
       </aside>
       <div class="console">
         <div class="toolbar">
           <div><strong>Identity and Account Security Console</strong><span id="progress" role="status"></span></div>
-          <button id="evidence" aria-haspopup="dialog">Review evidence</button>
+          <button id="evidence" aria-haspopup="dialog">View current policy</button>
         </div>
         <form id="review" autocomplete="off">
           <section class="panel brief" aria-labelledby="policy-title">
             <h2 id="policy-title">Password Policy</h2>
-            <p>Choose the target for each setting, including any that should stay the same. Settings outside this review are already managed.</p>
+            <p>For each incident, select the policy setting that would best resolve the issue. Then choose the new value. Only values that differ from the current setting are listed.</p>
             <div id="policy"></div>
           </section>
           <section class="panel brief" aria-labelledby="samples-title">
             <h2 id="samples-title">Password Assessment</h2>
-            <p>Apply the target policy to each independent proposal. These offline test accounts use a separate history, even if the live directory keeps none. Position 1 means the most recent password. A list match applies to the whole value.</p>
+            <p>Would the system accept each password <strong>under the current policy</strong>, before your changes? Choose Accept or Reject. If you reject a password, select the reason.</p>
+            <p>Assume each user is eligible to change their password.</p>
             <div id="samples"></div>
-          </section>
-          <section class="panel brief" aria-labelledby="accounts-title">
-            <h2 id="accounts-title">User Accounts</h2>
-            <p>Select every action still needed for each account, or choose no action. Disable leaves access off indefinitely. Unlock clears a temporary hold. Staff are active unless HR indicates otherwise. See Authentication Events and the evidence panel for related activity.</p>
-            <div id="accounts"></div>
-          </section>
-          <section class="panel brief" aria-labelledby="events-title">
-            <h2 id="events-title">Authentication Events</h2>
-            <p>Identify the best explanation for each event or cluster. Times are local. Failure totals on account records count directory failures only.</p>
-            <div id="events"></div>
-          </section>
-          <section class="panel brief" aria-labelledby="remediation-title">
-            <h2 id="remediation-title">Security Remediation</h2>
-            <div id="controls"></div>
           </section>
           <div class="actions">
             <button class="primary" id="submit">Submit review</button>
@@ -88,7 +76,7 @@
       </div>
     </div>
     <dialog id="records" aria-labelledby="records-title">
-      <div class="toolbar"><h2 id="records-title">Review evidence</h2><form method="dialog"><button autofocus>Close</button></form></div>
+      <div class="toolbar"><h2 id="records-title">Policy reference</h2><form method="dialog"><button autofocus>Close</button></form></div>
       <div id="file"></div>
     </dialog>
   </section>
@@ -96,11 +84,11 @@
     <article class="panel brief">
       <p class="eyebrow">LESSON · SECURITY+ SY0-701</p>
       <h2>Understanding Password Security</h2>
-      <p>A password can pass a rule and still be easy to guess. A season followed by the current year and punctuation can satisfy four character classes. Someone who knows the pattern has few possibilities to consider.</p>
+      <p>A system can accept a password that is easy to guess. A season followed by the current year and punctuation can satisfy four character classes. Someone who knows the pattern has few possibilities to consider.</p>
       <p><strong>Length</strong> helps most when each new part adds uncertainty. A passphrase built from independently chosen words is harder to predict than a famous quotation. <strong>Uniqueness</strong> protects the next account if one service leaks a password. Once a value is exposed, even a long random string is unsafe to reuse.</p>
       <nav class="topics" aria-label="Lesson topics">
-        <a href="#policies">Policy settings</a><a href="#modern">Modern guidance</a><a href="#attacks">Attack evidence</a>
-        <a href="#recovery">Account recovery</a><a href="#factors">Authentication</a><a href="#approach">How to approach</a>
+        <a href="#policies">Policy settings</a><a href="#modern">Modern guidance</a><a href="#attacks">Password attacks</a>
+        <a href="#screening">Password checks</a><a href="#factors">Authentication</a><a href="#approach">How to approach</a>
       </nav>
     </article>
     <article class="panel brief" id="policies">
@@ -108,15 +96,15 @@
       <p>A directory can enforce a common baseline. In a Windows environment, <a href="../../../../../certifications/comptia/security-plus/objective-breakdown/#45-adjusting-enterprise-defensive-controls" target="_blank" rel="noopener">4.5 · Group Policy</a> can distribute settings. Verify which policy takes effect for the intended accounts. The simulated console uses vendor-neutral labels.</p>
       <dl>
         <dt>Minimum length and complexity</dt>
-        <dd>Length counts characters. A composition rule checks classes such as uppercase, lowercase, digits and symbols. Neither check discovers a known leak.</dd>
+        <dd>Length counts characters. A composition rule checks classes such as uppercase, lowercase, digits and symbols. Neither check tells you whether the password appeared in a breach.</dd>
         <dt>Password history and minimum age</dt>
         <dd>History rejects recent values. Minimum age delays another voluntary change. If a system remembers five previous passwords but allows unlimited immediate changes, a user could cycle through enough values to reuse the original. A two-day minimum slows that cycle. Keep a controlled emergency reset path for compromise.</dd>
         <dt>Maximum age</dt>
-        <dd>This sets a scheduled change deadline. An old password is overdue only if the applicable lifetime says so. A new password can already be compromised.</dd>
+        <dd>Maximum password age determines when a password expires. For example, a 60-day policy prompts users to change their passwords every 60 days. If a password is compromised, require a change immediately.</dd>
         <dt>Lockout threshold, duration and counter reset</dt>
-        <dd>The threshold counts failures before a hold. Duration sets how long the hold lasts. The reset interval clears accumulated failures after a quiet period before lockout. A very low threshold can turn ordinary mistakes into outages. A gateway may also reject requests before the directory sees them. Compare the two logs before interpreting a zero failure count.</dd>
+        <dd>The threshold is the failed attempt that locks the account. Duration controls how long it stays locked. The reset interval controls how long the system counts earlier failures before a lockout. A very low threshold can turn ordinary mistakes into outages. If the counter resets too soon, repeated failures may never trigger a lockout.</dd>
       </dl>
-      <p class="example"><strong>Example</strong> · A counter clears after six quiet minutes. Two misses at 09:00 and 09:02 followed by silence until 09:10 leave the next miss as number one, assuming no lockout occurred. A separate 20-minute lockout duration matters only after reaching the threshold.</p>
+      <p class="example"><strong>Example</strong> · A user enters the wrong password at 9:00 and 9:02. The account locks after three failed attempts, and the counter resets after six minutes without a failure. At 9:08, the count drops to zero. If the user enters the wrong password again at 9:10, it counts as the first failure.</p>
     </article>
     <article class="panel brief" id="modern">
       <h2>Traditional Versus Modern Password Security</h2>
@@ -128,26 +116,23 @@
     </article>
     <article class="panel brief" id="attacks">
       <h2>Password-Based Attacks</h2>
-      <p>Compare identities, sources, results and time windows. Gateways and identity providers can summarize patterns without recording plaintext passwords.</p>
+      <p>A policy that limits failed attempts may have little effect when someone already knows a valid password. Consider what the attacker has and which control would reduce that risk.</p>
       <table><thead><tr><th scope="col">Pattern</th><th scope="col">Evidence to look for</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Brute force</th><td>Many candidate guesses, often concentrated on one identity. Repeated errors from an old saved password can look similar.</td></tr>
-          <tr><th scope="row">Password spraying</th><td>A few common candidates spread across many identities. A single office IP could also represent many legitimate people.</td></tr>
-          <tr><th scope="row">Credential stuffing</th><td>Previously exposed username and password pairs are tried elsewhere. Look for a reliable breach correlation before drawing that conclusion.</td></tr>
-          <tr><th scope="row">Dictionary attack</th><td>Candidates follow known words or common variants. It describes how guesses are chosen and can overlap with other patterns. Counts alone cannot establish it.</td></tr>
+          <tr><th scope="row">Brute force</th><td>Many failed sign-ins for one account may indicate repeated guesses. A device using an outdated saved password can produce a similar pattern.</td></tr>
+          <tr><th scope="row">Password spraying</th><td>A small number of attempts against each of many accounts can indicate password spraying. Check whether the failures follow a pattern across accounts.</td></tr>
+          <tr><th scope="row">Credential stuffing</th><td>An attacker tries username and password pairs exposed by another service. Evidence linking the accounts to a known breach helps support this conclusion.</td></tr>
+          <tr><th scope="row">Dictionary attack</th><td>An attacker guesses passwords from a list of words and common variations. A count of failed sign-ins alone cannot tell you how the attacker chose the guesses.</td></tr>
         </tbody>
       </table>
-      <p>Corroborate a suspicious success with the owner, device and subsequent actions. A verified user’s errors carry different weight from an unrecognized session followed by a mailbox rule change.</p>
+      <p><strong>Rate limiting</strong> slows repeated sign-in attempts. A limit per account follows a user across different devices and networks. A limit per IP address covers requests from one source, which may include several employees sharing a public address.</p>
       <a href="../../../../../certifications/comptia/security-plus/objective-breakdown/#24-indicators-of-malicious-activity" target="_blank" rel="noopener">2.4 · Password attacks and indicators</a>
     </article>
-    <article class="panel brief" id="recovery">
-      <h2>Account Security and Remediation</h2>
-      <ul>
-        <li><strong>Provision and review.</strong> Verify the new user’s identity, assign only approved role permissions and enroll required factors before activating access. On a transfer, remove old memberships even if the password is healthy. On departure, disable access, terminate sessions and preserve audit records under retention policy.</li>
-        <li><strong>Verify before recovery.</strong> Use a trusted channel already on file. An unlock clears a temporary hold. A reset replaces a secret. Investigate unexplained attempts even if they were blocked.</li>
-        <li><strong>Contain compromise.</strong> Stop unauthorized access, revoke sessions and tokens, replace exposed credentials and review factor registrations and subsequent activity. A password reset alone may leave a valid session in use.</li>
-        <li><strong>Protect services.</strong> Check the owner, job dependencies and vault. Coordinate rotation with consumers, retire the old secret and verify that processing continues. Interactive user recovery can break unattended jobs.</li>
-      </ul>
+    <article class="panel brief" id="screening">
+      <h2>What does a password check tell you?</h2>
+      <p><strong>History</strong> compares a proposed password with that user’s previous passwords. <strong>Screening</strong> compares it with a list of common or compromised passwords. A password can appear on one list, both lists or neither.</p>
+      <p>Check how the system handles each type of match. A warning lets the user continue. A block prevents the change. A password can meet an organization’s rules and still be unsafe to use.</p>
+      <p class="example"><strong>Example</strong> · A policy remembers the last six passwords. One employee proposes a password used seven changes ago. It passes the history check. You still need to check its length, required characters and screening results.</p>
       <a href="../../../../../certifications/comptia/security-plus/objective-breakdown/#25-mitigations-and-enterprise-hardening" target="_blank" rel="noopener">2.5 · Access control and hardening</a>
     </article>
     <article class="panel brief" id="factors">
@@ -160,13 +145,11 @@
     <article class="panel brief" id="approach">
       <h2>How to Approach This PBQ</h2>
       <ol>
-        <li>Read the requirements. Identify which policy applies to this review.</li>
-        <li>Inspect the current values and distinguish today’s behavior from the proposed target.</li>
-        <li>Find discrepancies. Test each password against the target, including history and screening.</li>
-        <li>Compare each role and group with the account owner’s approved duties.</li>
-        <li>Match event times and identities to tickets. Separate blocked activity from successful access.</li>
-        <li>Choose controls that address the findings while preserving authorized work.</li>
-        <li>Review each decision for missing actions or avoidable outages before submitting.</li>
+        <li>Read the incident and identify what went wrong. Did a password change succeed when it should have failed, or did a legitimate user lose access?</li>
+        <li>Find the setting that controls that specific behavior. For example, a longer password cannot prevent someone from reusing it.</li>
+        <li>Test each possible value against the facts. If one example should pass and another should fail, your choice must explain both.</li>
+        <li>For Password Assessment, go back to the original settings. Check each proposed password against the rules the system enforces today.</li>
+        <li>For each rejection, identify the rule the password violates. Review the explanations after you submit.</li>
       </ol>
       <button class="primary" id="return">Return to activity</button>
     </article>
