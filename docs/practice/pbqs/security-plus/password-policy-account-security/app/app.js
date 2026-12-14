@@ -5,7 +5,6 @@ const form = byId('review');
 const tabs = [...document.querySelectorAll('[role=tab]')];
 const escapeHTML = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-const actionName = key => actions[key] || key;
 let current;
 
 function activate(tab) {
@@ -30,18 +29,18 @@ tabs.forEach((tab, i) => {
 });
 byId('return').onclick = () => activate(tabs[0]);
 
-function dropdown(item) {
-  return `<select name="${item.id}" aria-label="${escapeHTML(item.label)}">
-    <option value="">Select…</option>
-    ${item.choices.map(value => `<option>${escapeHTML(value)}</option>`).join('')}
-  </select>`;
-}
+// Keep long values readable in compact menus. The policy reference and
+// feedback show the full descriptions.
+const menuLabels = {
+  'Block common and compromised passwords': 'Block both lists',
+  'Uppercase, lowercase, number and symbol': 'All four character types'
+};
 
-function options(item, legend, type = 'checkbox') {
-  return `<fieldset><legend>${escapeHTML(legend)}</legend><div class="choices">
-    ${item.choices.map(value => `<label><input type="${type}" name="${item.id}" value="${escapeHTML(value)}">
-      <span>${escapeHTML(actionName(value))}</span></label>`).join('')}
-  </div></fieldset>`;
+function dropdown(name, label, choices, prompt, disabled = false) {
+  return `<select name="${name}" aria-label="${escapeHTML(label)}" ${disabled ? 'disabled' : ''}>
+    <option value="">${prompt}</option>
+    ${choices.map(([value, text]) => `<option value="${escapeHTML(value)}">${escapeHTML(text)}</option>`).join('')}
+  </select>`;
 }
 
 function table(headings, rows) {
@@ -53,15 +52,26 @@ function table(headings, rows) {
     ).join('')}</tr>`).join('')}</tbody></table>`;
 }
 
-function identity(item) {
-  return `<strong>${item.label}</strong> · ${item.role}<span>${item.group} · ${item.status}</span>
-    <span>MFA ${item.mfa} · Password age ${item.age} days</span>
-    <span>Last success ${item.last} · Failures ${item.failures}</span>`;
+function policyRow(item, i) {
+  const label = 'Incident ' + (i + 1);
+  return [
+    `${label}<span>${escapeHTML(item.report)}</span>`,
+    dropdown('setting-' + i, label + ' policy setting', current.fields.map(key => [key, settings[key][0]]), 'Select a setting'),
+    dropdown('value-' + i, label + ' new value', [], 'Choose a setting first', true)
+  ];
 }
 
-function incident(item) {
-  return `<strong>${item.time} · ${item.user}</strong><span><code>${item.ip}</code></span>
-    <span>${item.method} · ${item.result}</span>`;
+function passwordRow(item, i) {
+  const { user, password, match, previous } = item;
+  const decisions = ['Accept', 'Reject'].map(choice =>
+    `<label><input type="radio" name="decision-${i}" value="${choice}">${choice}</label>`).join('');
+  return [
+    `${user}<span><code>${escapeHTML(password)}</code></span><span>${password.length} characters</span>`,
+    `<span>Screening · ${match}</span><span>History · ${previous ? previous + ' changes ago' : 'No match'}</span>`,
+    `<fieldset><legend class="sr-only">Decision for ${user}</legend><div class="choices">${decisions}</div></fieldset>
+      ${dropdown('reason-' + i, 'Reason for rejecting the password for ' + user,
+        current.reasons.map(key => [key, reasons[key]]), 'Select a reason', true)}`
+  ];
 }
 
 function render() {
@@ -69,23 +79,13 @@ function render() {
   byId('scenario').value = data.index;
   byId('case').textContent = data.title;
   byId('brief').textContent = data.brief;
-  byId('rules').innerHTML = data.rules.map(rule => `<li>${rule}</li>`).join('');
-  byId('policy').innerHTML = table(['Setting', 'Current', 'Target'], data.policy.map(item =>
-    [item.label, item.current, dropdown(item)]));
-  byId('samples').innerHTML = table(['Account and proposal', 'List match', 'History position', 'Decision'],
-    data.passwords.map(item => [`${item.user}<span><code>${escapeHTML(item.value)}</code> · ${item.value.length} characters</span>`,
-      item.match, item.previous || 'None', dropdown(item)]));
-  byId('accounts').innerHTML = table(['Directory record', 'Ticket or finding', 'Actions'],
-    data.accounts.map(item => [identity(item), item.evidence, options(item, 'Actions for ' + item.label)]));
-  byId('events').innerHTML = table(['Time and sign-in', 'Corroborating evidence', 'Diagnosis'],
-    data.events.map(item => [incident(item), item.finding, dropdown(item)]));
-  byId('controls').innerHTML = options(data.remedy, 'Select all controls that address this review.') +
-    (data.auth ? options(data.auth, data.auth.label, 'radio') : '');
+  byId('rules').innerHTML = Object.entries(data.current).map(([key, value]) =>
+    `<dt>${settings[key][0]}</dt><dd>${value}</dd>`).join('');
+  byId('note').textContent = data.note;
+  byId('policy').innerHTML = table(['Reported issue', 'Policy setting', 'New value'], data.incidents.map(policyRow));
+  byId('samples').innerHTML = table(['Proposed password', 'Password checks', 'Decision'], data.passwords.map(passwordRow));
   byId('file').innerHTML = `<h3>${data.title}</h3><p>${data.brief}</p>
-    <h3>Security Requirements</h3><ul>${byId('rules').innerHTML}</ul>
-    <h3>Current policy</h3><ul>${data.policy.map(item => `<li>${item.label} · ${item.current}</li>`).join('')}</ul>
-    <h3>Accounts and findings</h3>${data.accounts.map(item => `<p>${identity(item)}<span>${item.evidence}</span></p>`).join('')}
-    <h3>Authentication Events</h3>${data.events.map(item => `<p>${incident(item)}<span>${item.finding}</span></p>`).join('')}`;
+    <h3>Current password policy</h3><dl>${byId('rules').innerHTML}</dl><p>${data.note}</p>`;
   byId('results').hidden = true;
   byId('rules').closest('aside').scrollTop = 0;
   byId('breakdown').replaceChildren();
@@ -94,63 +94,46 @@ function render() {
   updateProgress();
 }
 
-function answers() {
-  const result = {};
-  for (const [id, value] of new FormData(form)) {
-    if (value) (result[id] ??= []).push(value);
-  }
-  return result;
-}
-
 function updateProgress() {
-  const total = Object.values(current.sections).flat().length;
-  byId('progress').textContent = Object.keys(answers()).length + ' of ' + total + ' decisions made';
+  const choices = new FormData(form);
+  const configured = current.incidents.filter((_, i) => choices.get('value-' + i)).length;
+  const assessed = current.passwords.filter((_, i) =>
+    choices.get('decision-' + i) === 'Accept' || choices.get('reason-' + i)).length;
+  byId('progress').textContent = `${configured + assessed} of ${current.incidents.length + current.passwords.length} completed`;
 }
 
 form.onchange = event => {
-  const input = event.target;
-  if (input.type === 'checkbox' && input.checked && input.closest('#accounts')) {
-    // Preserve independent containment steps when changing the final access state.
-    const opposite = { disable: 'unlock', unlock: 'disable' };
-    for (const box of input.closest('fieldset').querySelectorAll('input')) {
-      if (box !== input && (input.value === 'none' || box.value === 'none' ||
-          box.value === opposite[input.value])) box.checked = false;
+  const { name, value } = event.target;
+  const [field, i] = name.split('-');
+  if (field === 'setting') {
+    const target = form.elements.namedItem('value-' + i);
+    target.disabled = !value;
+    target.replaceChildren(new Option(value ? 'Select a value' : 'Choose a setting first', ''));
+    if (value) {
+      const values = settings[value][1].filter(option => option !== current.current[value]);
+      for (const option of values) target.add(new Option(menuLabels[option] || option, option));
     }
+  } else if (field === 'decision') {
+    const reason = form.elements.namedItem('reason-' + i);
+    reason.disabled = value !== 'Reject';
+    if (reason.disabled) reason.value = '';
   }
   updateProgress();
 };
 
-function explain(row) {
-  const { item, selected, points, max, extra, missed } = row;
-  const multi = Array.isArray(item.answer);
-  const status = !selected.length ? 'Unanswered' : extra.length || missed.length
-    ? (points ? 'Partial' : 'Incorrect') : 'Correct';
-  const list = values => values.map(value => escapeHTML(actionName(value))).join(' · ');
-  let details = '';
-  if (multi) {
-    const right = selected.filter(value => item.answer.includes(value));
-    if (right.length) details += '<p><strong>Correct selections</strong> · ' + list(right) + '</p>';
-    if (missed.length) details += '<p><strong>Missed</strong> · ' + list(missed) + '</p>';
-    if (extra.length) details += '<p><strong>Unnecessary</strong> · ' + list(extra) + '</p>';
-    const reasons = item.explanations || alternatives;
-    const explainChoices = item.explanations ? item.choices : extra;
-    if (explainChoices.length) details += '<ul>' + explainChoices.map(value => {
-      const verdict = item.answer.includes(value) ? 'Required' : 'Omit';
-      return `<li><strong>${verdict} · ${list([value])}</strong> · ${reasons[value]}</li>`;
-    }).join('') + '</ul>';
-  } else {
-    if (extra.length) details += '<p><strong>Your choice</strong> · ' + list(extra) + '</p>';
-    details += '<p><strong>Expected</strong> · ' + list([item.answer]) + '</p>';
-  }
-  return `<article class="result ${status === 'Correct' ? 'correct' : ''}">
-    <h4>${escapeHTML(item.label)} · ${status} (${points}/${max})</h4>
-    ${details}${item.why ? `<p>${item.why}</p>` : ''}
+function explain({ label, chosen, expected, points, max, why }) {
+  const status = !chosen ? 'Unanswered' : points === max ? 'Correct' : points ? 'Partial credit' : 'Incorrect';
+  const correction = points === max ? '' : `<p><strong>Correct answer</strong> · ${escapeHTML(expected)}</p>`;
+  return `<article class="result ${points === max ? 'correct' : ''}">
+    <h4>${escapeHTML(label)}</h4>
+    <p><strong>${status} (${points}/${max})</strong> · ${escapeHTML(chosen || 'No answer selected')}</p>
+    ${correction}<p>${escapeHTML(why)}</p>
   </article>`;
 }
 
 form.onsubmit = event => {
   event.preventDefault();
-  const result = grade(current, answers());
+  const result = grade(current, Object.fromEntries(new FormData(form)));
   form.querySelectorAll('input, select, #submit').forEach(control => control.disabled = true);
   byId('score').textContent = `Score ${result.percent}% · ${result.earned}/${result.total} points`;
   byId('breakdown').innerHTML = result.sections.map(section =>
@@ -167,9 +150,7 @@ function start(index, redraw = true) {
   byId('activity').scrollIntoView();
 }
 
-// The full case title appears in the brief. Short labels also fit narrow native selects.
-const scenarioLabels = ['Enterprise policy review', 'Attacks and lockouts', 'Compromised credentials', 'Modern authentication'];
-byId('scenario').innerHTML = scenarioLabels.map((title, i) => `<option value="${i}">${title}</option>`).join('');
+byId('scenario').innerHTML = titles.map((title, i) => `<option value="${i}">${title}</option>`).join('');
 byId('evidence').onclick = () => {
   byId('records').showModal();
   byId('records').scrollTop = 0;

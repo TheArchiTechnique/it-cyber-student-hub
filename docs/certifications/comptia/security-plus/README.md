@@ -84,7 +84,7 @@ hub:hidden -->
 
 - [Password Policy & Account Security](../../../practice/pbqs/security-plus/password-policy-account-security/README.md)
 
-    Audit password settings, interpret sign-in events and remediate accounts in four simulated security reviews.
+    Choose the policy settings that resolve reported incidents and determine which passwords the current system would accept.
 <!-- END GENERATED PBQ LISTINGS -->
 
 ## Lab Areas
