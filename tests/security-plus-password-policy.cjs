@@ -15,6 +15,15 @@ const expected = [
   { points: 19, events: ['Policy enforcement'], accounts: ['mfa', 'none', 'none', 'rights'], controls: [0, 1] }
 ];
 
+// Bind actions to evidence, so a swap between two users cannot pass by preserving totals.
+const ticketActions = {
+  'HR-09': ['rights'], 'HR-18': ['disable'], 'CH-31': ['mfa'], Roster: ['none'],
+  'HD-52': ['unlock'], 'SOC-12': ['investigate'], 'SOC-13': ['investigate'],
+  'IR-81': ['investigate', 'reset', 'revoke', 'mfa'], 'IR-82': ['investigate'],
+  'OP-42': ['rotate'], 'OP-07': ['none']
+};
+const eventTickets = [['Roster'], ['HD-52', 'SOC-12', 'SOC-13'], ['IR-82', 'IR-81'], ['CH-31']];
+
 function verify(data) {
   const { index, policy, accounts, events, passwords } = data;
   const key = expected[index];
@@ -34,14 +43,19 @@ function verify(data) {
   assert.deepEqual(data.remedy.answer, key.controls.map(i => data.controls[i][0]));
   if (data.auth) assert.match(data.auth.answer, index === 0 ? /app code/ : /FIDO2.*fingerprint/);
   for (const item of accounts) {
+    assert.deepEqual(item.answer, ticketActions[item.evidence.split(' ')[0]]);
     if (item.role === 'Service') assert.ok(!item.choices.some(c => ['reset', 'mfa', 'unlock'].includes(c)));
     if (item.answer.includes('unlock')) assert.equal(item.status, 'Locked');
     if (item.answer.includes('rights')) assert.match(item.group, /Admins/);
     if (item.answer.includes('mfa')) assert.equal(item.mfa, 'Off');
     if (item.answer.includes('revoke')) assert.ok(events.some(e => e.user === item.label && e.result === 'Success'));
   }
-  for (const item of events) {
-    assert.ok(accounts.some(a => item.user.split(' ')[0] === a.label));
+  for (const [i, item] of events.entries()) {
+    const record = accounts.find(a => item.user.split(' ')[0] === a.label);
+    assert.equal(record.evidence.split(' ')[0], eventTickets[index][i]);
+    if (i) assert.ok(item.time > events[i - 1].time);
+    if (item.result === 'Success') assert.equal(record.last, item.time);
+    if (item.result.includes('denied')) assert.equal(record.failures, 0);
     assert.match(item.ip, /^(192\.0\.2|198\.51\.100|203\.0\.113)\.\d+$/);
   }
   const minimum = index === 0 ? parseInt(targets[index][0]) : index === 3 ? 15 : 12;
@@ -74,6 +88,28 @@ function verify(data) {
   assert.equal(grade(data, wrong).earned, 0);
   assert.equal(grade(data, perfect).percent, 100);
   assert.equal(grade(data, perfect).total, key.points);
+  const maxima = [[6, 4, 4, 1, 3], [4, 3, 4, 3, 2], [3, 4, 7, 2, 3], [6, 5, 4, 1, 3]];
+  assert.deepEqual(grade(data, perfect).sections.map(section => section.points), maxima[index]);
+  for (const group of grade(data, all).sections) {
+    for (const row of group.rows) {
+      assert.ok(row.points >= 0);
+      if (Array.isArray(row.item.answer)) assert.ok(row.points < row.max);
+    }
+  }
+  if (index === 2) {
+    // Two warranted actions, one unnecessary and two missed on the compromised identity.
+    // A penalty on the job record cannot cancel credit from another account.
+    const incident = accounts.find(a => a.evidence.startsWith('IR-81'));
+    const job = accounts.find(a => a.role === 'Service');
+    const mixed = grade(data, { ...perfect, [incident.id]: ['reset', 'revoke', 'disable'],
+      [job.id]: ['suspend', 'disable', 'investigate'] });
+    assert.deepEqual(mixed.sections.map(s => s.points), [3, 4, 3, 2, 3]);
+    assert.equal(mixed.earned, 15);
+    assert.equal(mixed.percent, 79);
+    const row = mixed.sections[2].rows.find(r => r.item === incident);
+    assert.deepEqual(row.missed, ['investigate', 'mfa']);
+    assert.deepEqual(row.extra, ['disable']);
+  }
   assert.ok(grade(data, all).percent < 100);
   const group = data.remedy.id;
   const partial = grade(data, { ...perfect, [group]: [...perfect[group], ...wrong[group]] });
@@ -124,6 +160,7 @@ async function browserChecks() {
         await fits();
         await click('#evidence');
         assert.ok(await page.locator('#records').isVisible());
+        assert.ok((await page.innerText('#file')).includes(data.brief));
         await page.keyboard.press('Escape');
         assert.equal(await page.evaluate(() => document.activeElement.id), 'evidence');
       }
@@ -133,6 +170,7 @@ async function browserChecks() {
       await cleared();
       assert.deepEqual(await page.evaluate(() => current), data);
       const first = page.locator('#policy select').first();
+      await first.selectOption(data.policy[0].choices.find(value => value !== data.policy[0].answer));
       await first.selectOption(data.policy[0].answer);
       await page.focus('#activity-tab');
       await page.keyboard.press('ArrowRight');
@@ -143,6 +181,37 @@ async function browserChecks() {
       assert.match(await page.innerText('#score'), /· 1\//);
       assert.match(await page.innerText('#breakdown'), /Missed/);
       await click('#revise');
+      if (index === 1) {
+        const locked = page.locator('#accounts tr').filter({ hasText: 'HD-52' });
+        const select = action => locked.locator(`input[value="${action}"]`).check();
+        const checked = () => locked.locator('input:checked').evaluateAll(nodes => nodes.map(n => n.value).sort());
+        await select('none');
+        await select('investigate');
+        await select('disable');
+        await select('unlock');
+        assert.deepEqual(await checked(), ['investigate', 'unlock']);
+        await select('disable');
+        assert.deepEqual(await checked(), ['disable', 'investigate']);
+        await select('none');
+        assert.deepEqual(await checked(), ['none']);
+        await click('#reset');
+        await cleared();
+      }
+      if (index === 2) {
+        const compromised = page.locator('#accounts tr').filter({ hasText: 'IR-81' });
+        for (const action of ['revoke', 'reset', 'disable']) {
+          await compromised.locator(`input[value="${action}"]`).check();
+        }
+        await click('#submit');
+        assert.equal(await page.innerText('#score'), 'Score 5% · 1/19 points');
+        const row = page.locator('.result').filter({ hasText: 'Partial (1/4)' });
+        const feedback = await row.innerText();
+        assert.match(feedback, /Correct selections.*Revoke active sessions/);
+        assert.match(feedback, /Correct selections.*Require password reset/);
+        assert.match(feedback, /Missed.*Investigate sign-ins.*Enroll in MFA/);
+        assert.match(feedback, /Unnecessary.*Disable account/);
+        await click('#retry');
+      }
       for (const mode of ['incorrect', 'every', 'perfect']) {
         await page.evaluate(mode => {
           for (const item of Object.values(current.sections).flat()) {
@@ -170,6 +239,7 @@ async function browserChecks() {
           }
         }
         assert.equal(await page.locator('#breakdown details').count(), 5);
+        assert.doesNotMatch(await page.innerText('#breakdown'), /undefined|NaN/);
         await page.setViewportSize({ width: 320, height: 750 });
         await fits();
         await click('#retry');
@@ -177,6 +247,7 @@ async function browserChecks() {
       await click('#reset');
       await cleared();
       assert.notDeepEqual(await page.evaluate(() => current), data);
+      await click('#submit');
       await click('#random');
       assert.notEqual(await page.locator('#scenario').inputValue(), String(index));
       await cleared();

@@ -81,7 +81,8 @@ function render() {
     data.events.map(item => [incident(item), item.finding, dropdown(item)]));
   byId('controls').innerHTML = options(data.remedy, 'Select all controls that address this review.') +
     (data.auth ? options(data.auth, data.auth.label, 'radio') : '');
-  byId('file').innerHTML = `<h3>Security Requirements</h3><ul>${byId('rules').innerHTML}</ul>
+  byId('file').innerHTML = `<h3>${data.title}</h3><p>${data.brief}</p>
+    <h3>Security Requirements</h3><ul>${byId('rules').innerHTML}</ul>
     <h3>Current policy</h3><ul>${data.policy.map(item => `<li>${item.label} · ${item.current}</li>`).join('')}</ul>
     <h3>Accounts and findings</h3>${data.accounts.map(item => `<p>${identity(item)}<span>${item.evidence}</span></p>`).join('')}
     <h3>Authentication Events</h3>${data.events.map(item => `<p>${incident(item)}<span>${item.finding}</span></p>`).join('')}`;
@@ -108,10 +109,12 @@ function updateProgress() {
 
 form.onchange = event => {
   const input = event.target;
-  // “No action required” excludes other selections for the same account.
-  if (input.type === 'checkbox' && input.checked) {
+  if (input.type === 'checkbox' && input.checked && input.closest('#accounts')) {
+    // Preserve independent containment steps when changing the final access state.
+    const opposite = { disable: 'unlock', unlock: 'disable' };
     for (const box of input.closest('fieldset').querySelectorAll('input')) {
-      if (box !== input && (box.value === 'none' || input.value === 'none')) box.checked = false;
+      if (box !== input && (input.value === 'none' || box.value === 'none' ||
+          box.value === opposite[input.value])) box.checked = false;
     }
   }
   updateProgress();
@@ -131,8 +134,10 @@ function explain(row) {
     if (extra.length) details += '<p><strong>Unnecessary</strong> · ' + list(extra) + '</p>';
     const reasons = item.explanations || alternatives;
     const explainChoices = item.explanations ? item.choices : extra;
-    if (explainChoices.length) details += '<ul>' + explainChoices.map(value =>
-      `<li><strong>${list([value])}</strong> · ${reasons[value]}</li>`).join('') + '</ul>';
+    if (explainChoices.length) details += '<ul>' + explainChoices.map(value => {
+      const verdict = item.answer.includes(value) ? 'Required' : 'Omit';
+      return `<li><strong>${verdict} · ${list([value])}</strong> · ${reasons[value]}</li>`;
+    }).join('') + '</ul>';
   } else {
     if (extra.length) details += '<p><strong>Your choice</strong> · ' + list(extra) + '</p>';
     details += '<p><strong>Expected</strong> · ' + list([item.answer]) + '</p>';
@@ -162,7 +167,9 @@ function start(index, redraw = true) {
   byId('activity').scrollIntoView();
 }
 
-byId('scenario').innerHTML = titles.map((title, i) => `<option value="${i}">${title}</option>`).join('');
+// The full case title appears in the brief. Short labels also fit narrow native selects.
+const scenarioLabels = ['Enterprise policy review', 'Attacks and lockouts', 'Compromised credentials', 'Modern authentication'];
+byId('scenario').innerHTML = scenarioLabels.map((title, i) => `<option value="${i}">${title}</option>`).join('');
 byId('evidence').onclick = () => {
   byId('records').showModal();
   byId('records').scrollTop = 0;

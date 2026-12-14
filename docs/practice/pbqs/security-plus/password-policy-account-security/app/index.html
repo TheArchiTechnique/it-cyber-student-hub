@@ -58,12 +58,12 @@
           </section>
           <section class="panel brief" aria-labelledby="samples-title">
             <h2 id="samples-title">Password Assessment</h2>
-            <p>Apply the target policy to each independent proposal. These test values are separate from live account records. A history position of 1 means the most recent password. A list match applies to the whole value.</p>
+            <p>Apply the target policy to each independent proposal. These offline test accounts use a separate history, even if the live directory keeps none. Position 1 means the most recent password. A list match applies to the whole value.</p>
             <div id="samples"></div>
           </section>
           <section class="panel brief" aria-labelledby="accounts-title">
             <h2 id="accounts-title">User Accounts</h2>
-            <p>Check all warranted actions for each record, or choose no action. Staff are active unless HR indicates otherwise. See Authentication Events and the evidence panel for related activity.</p>
+            <p>Select every action still needed for each account, or choose no action. Disable leaves access off indefinitely. Unlock clears a temporary hold. Staff are active unless HR indicates otherwise. See Authentication Events and the evidence panel for related activity.</p>
             <div id="accounts"></div>
           </section>
           <section class="panel brief" aria-labelledby="events-title">
@@ -114,7 +114,7 @@
         <dt>Maximum age</dt>
         <dd>This sets a scheduled change deadline. An old password is overdue only if the applicable lifetime says so. A new password can already be compromised.</dd>
         <dt>Lockout threshold, duration and counter reset</dt>
-        <dd>The threshold counts failures before a hold. Duration sets how long the hold lasts. The reset interval clears accumulated failures after a quiet period before lockout. A very low threshold can turn ordinary mistakes into outages.</dd>
+        <dd>The threshold counts failures before a hold. Duration sets how long the hold lasts. The reset interval clears accumulated failures after a quiet period before lockout. A very low threshold can turn ordinary mistakes into outages. A gateway may also reject requests before the directory sees them. Compare the two logs before interpreting a zero failure count.</dd>
       </dl>
       <p class="example"><strong>Example</strong> · A counter clears after six quiet minutes. Two misses at 09:00 and 09:02 followed by silence until 09:10 leave the next miss as number one, assuming no lockout occurred. A separate 20-minute lockout duration matters only after reaching the threshold.</p>
     </article>
@@ -122,8 +122,8 @@
       <h2>Traditional Versus Modern Password Security</h2>
       <p>A legacy contract may specify character classes, history and expiration dates. Apply that contract where it governs. Check whether the system allows any password-only path before choosing a modern minimum.</p>
       <p><a href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank" rel="noopener">NIST SP 800-63B-4, section 3.1.1</a> requires at least <strong>15 characters</strong> for a password used alone. A verifier may allow as few as <strong>eight</strong> only when the password is always part of MFA. A local key activation PIN serves a different purpose.</p>
-      <p>Under this guidance, avoid mandatory character mixtures and routine expiration. Require a change on evidence of compromise. Compare the complete proposed value with a blocklist of common, expected and exposed passwords. A familiar word inside a longer phrase does not by itself establish a match.</p>
-      <p>Allow password managers and autofill. Rate-limit failed attempts against an account. Slowing repeated guesses protects online sign-in, while monitoring across accounts can reveal activity that stays below any one user’s threshold.</p>
+      <p>Under this guidance, verifiers must not require a mix of character classes or scheduled password changes. Require a change on evidence of compromise. Compare the complete proposed value with a blocklist of common, expected and exposed passwords. A familiar word inside a longer phrase does not by itself establish a match.</p>
+      <p>Allow password managers and autofill. Support paste when autofill is unavailable. Rate-limit failed attempts against an account. Slowing repeated guesses protects online sign-in, while monitoring across accounts can reveal activity that stays below any one user’s threshold.</p>
       <a href="../../../../../certifications/comptia/security-plus/objective-breakdown/#passwords-and-privileged-access" target="_blank" rel="noopener">4.6 · Passwords and privileged access</a>
     </article>
     <article class="panel brief" id="attacks">
@@ -143,7 +143,7 @@
     <article class="panel brief" id="recovery">
       <h2>Account Security and Remediation</h2>
       <ul>
-        <li><strong>Provision and review.</strong> Assign only approved role permissions. On a transfer, remove old memberships even if the password is healthy. On departure, disable access, terminate sessions and preserve audit records under retention policy.</li>
+        <li><strong>Provision and review.</strong> Verify the new user’s identity, assign only approved role permissions and enroll required factors before activating access. On a transfer, remove old memberships even if the password is healthy. On departure, disable access, terminate sessions and preserve audit records under retention policy.</li>
         <li><strong>Verify before recovery.</strong> Use a trusted channel already on file. An unlock clears a temporary hold. A reset replaces a secret. Investigate unexplained attempts even if they were blocked.</li>
         <li><strong>Contain compromise.</strong> Stop unauthorized access, revoke sessions and tokens, replace exposed credentials and review factor registrations and subsequent activity. A password reset alone may leave a valid session in use.</li>
         <li><strong>Protect services.</strong> Check the owner, job dependencies and vault. Coordinate rotation with consumers, retire the old secret and verify that processing continues. Interactive user recovery can break unattended jobs.</li>
@@ -153,7 +153,7 @@
     <article class="panel brief" id="factors">
       <h2>Authentication Improvements</h2>
       <p><strong>Something you know</strong> includes a password or PIN. <strong>Something you have</strong> includes an enrolled authenticator app or security key. <strong>Something you are</strong> includes a fingerprint. Two memorized secrets still use one factor type.</p>
-      <p>A manager can create a different random password for every account. A password plus an app-generated code provides two factors, but a fraudulent site can relay a typed code. A FIDO2 authenticator binds its proof to the intended site.</p>
+      <p>A password manager can create a different random password for every account. A password plus an app-generated code provides two factors, but a fraudulent site can relay a typed code. A FIDO2 authenticator binds its proof to the intended site.</p>
       <p><strong>Passwordless</strong> describes sign-in without a password. A key that requires local fingerprint verification can combine possession and inherence in one sign-in. Simply touching a key to signal presence does not prove who touched it.</p>
       <a href="../../../../../certifications/comptia/security-plus/objective-breakdown/#46-identity-and-access-management" target="_blank" rel="noopener">4.6 · Identity and access management</a>
     </article>

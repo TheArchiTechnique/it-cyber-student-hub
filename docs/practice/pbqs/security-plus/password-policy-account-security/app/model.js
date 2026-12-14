@@ -42,7 +42,7 @@ const decisions = {
 };
 
 function proposal(user, value, reason, why, previous = 0) {
-  const match = { breach: 'Breach list', predictable: 'Common / expected', username: 'Username derivative' };
+  const match = { breach: 'Breach list', predictable: 'Common / expected' };
   return { user, value, label: user + ' · ' + value, match: match[reason] || 'None', previous,
     answer: decisions[reason], why };
 }
@@ -92,8 +92,8 @@ function departed(user) {
 }
 
 function admin(user) {
-  return account(user, 'Privileged', 'Admins', 'CH-31 · On-call engineer approved for admin duty. Enrollment incomplete.',
-    ['mfa'], 'The admin role is approved but the account lacks a second factor. Removing the role would block required duties.',
+  return account(user, 'Privileged', 'Admins', 'CH-31 · New admin role approved for the on-call engineer. Identity verified. Provisioning review pending.',
+    ['mfa'], 'CH-31 authorizes the admin role. MFA is off, so finish enrollment before granting privileged access. Removing the role would block required duties.',
     { mfa: 'Off', extra: ['mfa', 'rights'] });
 }
 
@@ -105,10 +105,10 @@ function excess(user) {
 
 function service(exposed) {
   return account('svc_fares', 'Service', 'Fare import',
-    exposed ? 'OP-42 · Live secret found in a ticket. Hot rotation available. Jobs must continue. No misuse observed.'
+    exposed ? 'OP-42 · Active secret exposed in a ticket. Security reviewed all sign-ins since exposure and found only approved jobs. Rotation is possible without downtime.'
       : 'OP-07 · Vault rotation verified. Noninteractive import only. Healthy job.',
     exposed ? ['rotate'] : ['none'],
-    exposed ? 'Replace the exposed secret through the vault, update consumers, verify the job and retire the old secret without stopping imports.'
+    exposed ? 'The sign-in review is complete, but the secret is exposed. Issue a replacement through the vault, update and verify the job, then retire the old secret without stopping imports.'
       : 'Managed rotation and scoped access meet the job requirements. Human enrollment and unlock procedures do not apply.',
     { mfa: 'N/A', last: '08:00', age: 4 });
 }
@@ -136,8 +136,8 @@ function buildCase(index, rng = Math.random) {
   const office = '192.0.2.16';
   const random = alt ? 'u7@G4t!Mv2Zp9#Rq' : '8qR$2jY!3whN6vKs';
   const phrase = alt ? 'marble fern orbit sleigh' : 'cobalt kettle dune violin';
-  const reused = proposal(b, random, 'history', 'A generated string can still be a repeat. Its position falls inside the protected history.', 3);
-  const clean = proposal(a, random, 'accept', 'The generated value clears the length and character rules, with no blocklist or reuse hit.');
+  const reused = proposal(b, random, 'history', 'History position 3 falls within the last eight. A generated string still fails the reuse check even when it clears the breach list.', 3);
+  const clean = proposal(a, random, 'accept', 'The 16-character value meets the target length and any required character classes. The test shows no list or history match. Passing these checks alone cannot prove a password is unpredictable.');
   const long = proposal(d, phrase, 'accept', 'This long phrase passes the length check and has no full-value match. Lowercase words alone do not disqualify a phrase here.');
   const breach = proposal(c, alt ? 'Drift!37StoneRoom' : 'Frost!61RadioMill', 'breach',
     'The entire value was exposed. Length and character variety cannot make a disclosed secret private again.');
@@ -150,9 +150,9 @@ function buildCase(index, rng = Math.random) {
     Object.assign(data, {
       brief: 'A depot merger left a local directory on an older configuration. Reconcile it with the signed enterprise standard before the next change window.',
       rules: [
-        'The labor agreement sets a ' + length + '-character floor and requires uppercase, lowercase, a digit and a symbol. Reject usernames within passwords.',
-        'Keep the last ' + history + ' passwords out of circulation. Allow another voluntary change after one full day. The contract sets a ' + expiry + '-day lifetime.',
-        'MFA is mandatory for privileged roles and voluntary for other staff. Keep only active staff in their approved groups. Enforce one central baseline and verify the effective settings.'
+        'The signed standard for domain-joined Windows systems sets a ' + length + '-character floor and requires uppercase, lowercase, a digit and a symbol. Reject usernames within passwords.',
+        'Keep the last ' + history + ' passwords out of circulation. Users must wait 24 hours between voluntary changes. The contract sets a ' + expiry + '-day lifetime.',
+        'MFA is mandatory for privileged roles and voluntary for other staff. Keep only active staff in their approved groups. The audit requires consistent enforcement across depots and proof that endpoints received the baseline.'
       ],
       policy: [
         policy('length', '6', length, 'Match the contractual floor. A shorter minimum permits undersized secrets and a higher one refuses permitted values.'),
@@ -174,9 +174,9 @@ function buildCase(index, rng = Math.random) {
         ['Maintain independent local exceptions for each depot', false, 'Separate baselines restore the inconsistency the merger review identified.'],
         ['Shorten expiration to compensate for missing history', false, 'Changing more often does not prevent returning to a previous value.']
       ],
-      auth: ['The depot has managed phones. Choose a second factor for its existing password sign-in.',
-        'Password + authenticator app code', ['Password + PIN', 'Password + second passphrase'],
-        'The app proves possession of an enrolled device. Both a PIN and a second passphrase repeat the knowledge factor.']
+      auth: ['Which sign-in combines two distinct factors for privileged staff?',
+        'Password + authenticator app code', ['Password + separate directory PIN', 'Password + second memorized passphrase'],
+        'The password demonstrates knowledge and the app code demonstrates possession of an enrolled device. A separately entered directory PIN or another passphrase only repeats knowledge.']
     });
   }
 
@@ -187,8 +187,8 @@ function buildCase(index, rng = Math.random) {
       brief: 'Dispatch reports a lockout during shift change. Compare gateway denials and directory events before adjusting the recovery policy.',
       rules: [
         'The new dispatch standard tolerates ' + (Number(limit) - 1) + ' consecutive misses. The next failure starts a ' + hold + '-minute hold. Forget earlier misses after ' + decay + ' quiet minutes.',
-        'Slow requests by both identity and origin. Alert on activity spanning identities. Only verified owners may recover early. Investigate hostile attempts even when blocked.',
-        'Current directory lockout starts on failure 3. Gateway denials never reach the directory. Passwords need at least 12 characters and must clear the expected-value list. No class quotas.'
+        'Slow repeated failures against one user from many sources and against many users from one source. Alert on patterns spanning users. Only verified owners may recover early. Investigate hostile attempts even when blocked.',
+        'The current directory policy applies to the recorded events. Gateway denials never reach the directory. Passwords need at least 12 characters and must clear the expected-value list. No class quotas.'
       ],
       policy: [
         policy('threshold', '3', limit, 'Lock on the first failure beyond the tolerated count. A lower threshold creates avoidable shift outages. A higher one permits extra guesses.'),
@@ -199,7 +199,7 @@ function buildCase(index, rng = Math.random) {
       passwords: [proposal(a, 'Q4!tau', 'length', 'The six characters fall below the floor even though four classes appear.'),
         proposal(b, 'Summer2028!!', 'predictable', 'The full seasonal pattern appears on the expected-value list. Its symbols do not remove that hit.'), long],
       accounts: [
-        account(a, 'Standard', 'Dispatch', 'HD-52 · Owner verified by callback. Confirms three typos and requests immediate access. See 08:10.',
+        account(a, 'Standard', 'Dispatch', 'HD-52 · Owner verified by callback to the number on file. Confirms three typos and requests immediate access. See 08:10.',
           ['unlock'], 'The owner confirmed the errors and passed verification. Early release restores access without an unsupported reset.',
           { status: 'Locked', failures: 3, last: 'Yesterday', extra: ['unlock'] }),
         account(b, 'Standard', 'Sales', 'SOC-12 · Unknown source at 08:11. User denies attempts.',
@@ -209,8 +209,8 @@ function buildCase(index, rng = Math.random) {
         normal(d)
       ],
       events: [
-        event('08:10', a, office, 'Password', '3 failures · locked', 'Wrong password on assigned device. See verified ticket HD-52.',
-          'Legitimate lockout', 'Three errors meet the current threshold. Verified ownership and the matching device explain this lockout.'),
+        event('08:10', a, office, 'Password', '3 failures · locked', 'Three incorrect entries within 40 seconds on the assigned device. See HD-52.',
+          'Legitimate lockout', 'Three misses within 40 seconds reach the current threshold before the one-minute counter reset. The verified callback and matching device support user error. The new threshold did not apply at 08:10.'),
         event('08:11', b, ip, 'Password', guesses + ' denied', 'Gateway detected distinct guesses against this user alone. No success.',
           'Brute-force guessing', 'Many different guesses concentrate on one identity. There is no multi-user pattern or evidence of leaked pairs.'),
         event('08:13', c + ' + 18 others', '203.0.113.103', 'Password', '19 denied', 'Gateway reports one identical common candidate across 19 identities.',
@@ -218,7 +218,7 @@ function buildCase(index, rng = Math.random) {
       ],
       controls: [
         ['Correlate denials across multiple usernames', true, 'A per-user threshold may miss a single guess per identity.'],
-        ['Require an independent identity check before early release', true, 'A verified callback prevents a caller from bypassing recovery safeguards.'],
+        ['Require an independent identity check before early release', true, 'A callback to a registered number checks ownership independently of the request.'],
         ['Release any lock when the request comes from a familiar IP', false, 'Shared addresses do not prove who is calling.'],
         ['Replace temporary holds with manual release for all users', false, 'This exceeds the agreed outage window and adds a support dependency.'],
         ['Trigger a password reset for each blocked attempt', false, 'A blocked guess alone provides no proof of disclosure and can cause needless interruptions.']
@@ -231,17 +231,17 @@ function buildCase(index, rng = Math.random) {
       brief: 'A partner disclosed a breach. Security has correlated two alerts with sign-in records. Operations also found a secret in a support ticket.',
       rules: [
         'Staff passwords need at least 12 characters, no class quota and no match in the last eight passwords. Refuse exposed or expected values. Protect every employee with two factors.',
-        'Investigate unresolved alerts. For a stolen staff password, replace the secret and contain every open session. Preserve active employment access.',
+        'Investigate unresolved alerts. For a stolen staff password, replace the secret and contain every open session. Restore access for verified active staff after containment. Reserve indefinite disablement for departures.',
         'Maintain continuous fare imports. Use the managed vault for jobs and unique manager-generated passwords across services. Avoid disrupting accounts with no supporting evidence.'
       ],
       policy: [screen, policy('history', alt ? '4' : '8', '8', 'Four records miss older repeats inside the approved eight. More than eight would exceed the defined reuse window.'), allMfa],
       passwords: [breach, reused, long, proposal(a, 'P@ssw0rd1234', 'predictable', 'This common substitution appears as a complete entry on the expected-value list.')],
       accounts: [
-        account(a, 'Standard', 'Sales', 'IR-81 · Owner confirms reuse of the exposed partner password and denies the 08:22 session. Session still open.',
-          ['investigate', 'reset', 'revoke', 'mfa'], 'The exposed password, unrecognized sign-in and live session require investigation, reset and session revocation. Enroll the verified owner in MFA before restoring access.',
+        account(a, 'Standard', 'Sales', 'IR-81 · Verified owner confirms reuse of the exposed partner password and denies the 08:22 session. Session still open.',
+          ['investigate', 'reset', 'revoke', 'mfa'], 'The owner denies the 08:22 sign-in and confirms password reuse. Revoke the live session, investigate the export and reset the exposed password. A reset alone may leave sessions valid. Enroll the verified owner in MFA before restoring access.',
           { last: '08:22', mfa: 'Off', extra: ['mfa'] }),
-        account(b, 'Standard', 'Sales', 'IR-82 · Gateway alert at 08:20. Partner password differs here. No accepted pair.',
-          ['investigate'], 'Investigate the breach correlation. There is no successful access or evidence that this local password was exposed.'),
+        account(b, 'Standard', 'Sales', 'IR-82 · Gateway blocked the 08:20 attempts before directory validation. This user has a different local password. Review pending.',
+          ['investigate'], 'Review the related gateway activity. The blocked pair differs from the local credentials. There is no associated successful session to revoke or evidence of a local secret to replace.'),
         normal(c), service(true)
       ],
       events: [
@@ -264,21 +264,21 @@ function buildCase(index, rng = Math.random) {
     Object.assign(data, {
       brief: 'A portal modernization pilot still supports password-only access for some staff. Review the shared password policy and a separate passwordless rollout for administrators.',
       rules: [
-        'Adopt the lowest shared minimum permitted by NIST SP 800-63B-4 for the remaining sign-in paths. Allow phrases and manager autofill. Screen whole values against expected and breached entries.',
-        'Use evidence of compromise as the trigger for mandatory changes. Limit guesses per account. The shared office address must not trigger an IP-wide throttle.',
-        'Admins need phishing-resistant passwordless MFA with a fingerprint-activated hardware key. Keep group assignments aligned with the roster.'
+        'Apply NIST SP 800-63B-4 to staff passwords. Choose the lowest shared minimum allowed across all remaining sign-in paths. Staff use long phrases and a password manager.',
+        'A spike in guesses against one account must slow further attempts against it without slowing everyone at the shared office address.',
+        'Admins need phishing-resistant passwordless MFA combining possession and a biometric. Keep group assignments aligned with the roster.'
       ],
       policy: [
         policy('length', '8', '15', 'Password-only access still exists. Fifteen is the lowest shared floor. Eight applies only when a password is always part of MFA. Twenty exceeds the requested minimum.'),
         policy('composition', 'All four classes', 'None', 'Character quotas would reject valid phrases and encourage predictable substitutions. Screen the full value instead.'),
         policy('maxAge', '30', 'None', 'Routine rotation can encourage small, predictable edits. Require a change on evidence of compromise.'),
         screen, policy('manager', alt ? 'Blocked' : 'Allow autofill and paste', 'Allow autofill and paste', 'Manual-only entry obstructs the approved manager and makes unique generated values harder to use.'),
-        policy('throttle', 'Off', 'Per account', 'Limit attempts against each identity. An origin-wide throttle could block the entire shared office.')
+        policy('throttle', 'Off', 'Per account', 'Limit attempts against each identity. A source-only limit misses distributed attempts. Either option with a source limit could slow the entire shared office.')
       ],
       passwords: [long, clean, breach, proposal(b, 'transportation', 'length', 'This single dictionary word has only 14 characters. It misses the shared minimum even without a list match.'),
         proposal(b, 'passwordpassword', 'predictable', 'The repeated dictionary word matches a complete common entry despite its length.')],
       accounts: [admin(a), excess(b), normal(c), service(false)],
-      events: [event('08:35', a, office, 'Password only', 'Denied · factor missing', 'Pilot admin portal requires a key. Owner confirms the attempt. See CH-31.',
+      events: [event('08:35', a, office, 'Password only', 'Denied · factor missing', 'Admin pilot requires MFA. Verified owner confirms the attempt. See CH-31.',
         'Policy enforcement', 'The service refused a missing factor on a verified request. No streak of wrong passwords or unauthorized success appears.')],
       controls: [
         ['Support unique passphrases and generated passwords', true, 'Users can avoid reuse without memorizing many artificial class patterns.'],
@@ -288,9 +288,9 @@ function buildCase(index, rng = Math.random) {
         ['Apply the MFA-only length floor across the portal', false, 'Some staff can still authenticate with just a password.']
       ],
       auth: ['Which enrollment meets the admin pilot requirements?',
-        'FIDO2 security key with local fingerprint verification',
-        ['Password + authenticator app code', 'Password + fingerprint on a managed laptop', 'Touch-only key without user verification'],
-        'The key proves possession and verifies a biometric locally. FIDO2 binds the proof to the site. Typed codes can be relayed, passwords violate the pilot, and a touch alone only shows presence.']
+        'FIDO2 key with local fingerprint verification',
+        ['FIDO2 key with local PIN verification', 'Password + fingerprint on a managed laptop', 'Touch-only FIDO2 key without user verification'],
+        'The key proves possession, verifies a fingerprint locally and binds the proof to the site. A key with a PIN also provides MFA but lacks the required biometric. A touch alone signals presence. The laptop option still uses a password.']
     });
   }
 
