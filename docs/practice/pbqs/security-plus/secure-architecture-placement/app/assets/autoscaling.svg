@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="118" viewBox="0 0 180 118" role="img" aria-labelledby="title desc">
+  <title id="title">Autoscaling group</title>
+  <desc id="desc">Three server instances surrounded by scaling arrows.</desc>
+  <defs><linearGradient id="rack" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#eaf1f6"/><stop offset="1" stop-color="#cfdde7"/></linearGradient></defs>
+  <g fill="url(#rack)" stroke="#214b6c" stroke-width="2">
+    <rect x="30" y="38" width="30" height="49" rx="4"/><rect x="75" y="28" width="30" height="59" rx="4"/><rect x="120" y="38" width="30" height="49" rx="4"/>
+  </g>
+  <g stroke="#8ea5b6" stroke-width="2"><path d="M36 49h18M36 60h18M36 71h18M81 42h18M81 54h18M81 66h18M81 77h18M126 49h18M126 60h18M126 71h18"/></g>
+  <g fill="#48a66b"><circle cx="51" cy="80" r="2.5"/><circle cx="96" cy="80" r="2.5"/><circle cx="141" cy="80" r="2.5"/></g>
+  <path d="M28 30c18-20 47-24 69-13M107 18c19 3 35 12 45 27" fill="none" stroke="#2e7ca8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M90 12l9 5-8 7M153 38l-1 11-10-4" fill="none" stroke="#2e7ca8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M152 95c-18 14-43 17-64 9M76 103c-20-2-37-11-48-25" fill="none" stroke="#2e7ca8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M91 111l-7-7 8-6M27 85l1-11 10 4" fill="none" stroke="#2e7ca8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="154" cy="19" r="13" fill="#eaf6ef" stroke="#48a66b" stroke-width="2"/><path d="M148 19h12M154 13v12" stroke="#48a66b" stroke-width="3" stroke-linecap="round"/>
+</svg>

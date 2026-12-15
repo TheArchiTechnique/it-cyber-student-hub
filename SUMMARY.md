@@ -46,6 +46,7 @@
       - [VLSM Merger Address Allocation PBQ](docs/practice/pbqs/network-plus/vlsm-merger-address-allocation/README.md)
     - [Security+](docs/practice/pbqs/security-plus/README.md)
       - [Password Policy & Account Security](docs/practice/pbqs/security-plus/password-policy-account-security/README.md)
+      - [Secure Architecture Placement](docs/practice/pbqs/security-plus/secure-architecture-placement/README.md)
   - [Practice Tests](docs/practice/tests/README.md)
     - [Network+ Practice Tests](docs/practice/tests/network-plus.md)
 - [Labs](docs/labs/README.md)

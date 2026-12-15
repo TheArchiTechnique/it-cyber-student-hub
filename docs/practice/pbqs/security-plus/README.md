@@ -13,6 +13,10 @@ Performance-based practice for this certification.
 - [Password Policy & Account Security](password-policy-account-security/README.md)
 
     Choose the policy settings that resolve reported incidents and determine which passwords the current system would accept.
+
+- [Secure Architecture Placement](secure-architecture-placement/README.md)
+
+    Place components across two availability zones to protect a public checkout service, handle changes in demand and keep customer data private.
 <!-- END GENERATED PBQ LISTINGS -->
 
 - [Return to Security+](../../../certifications/comptia/security-plus/README.md)
