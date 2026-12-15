@@ -48,6 +48,8 @@ const solution = ['waf', 'load-balancer', 'autoscaling', 'instance', 'instance',
     await checkScore('Score: 0 / 8');
     assert.equal(await page.locator('#review h3').filter({ hasText: 'Empty' }).count(), 8);
 
+    const firstReview = page.locator('#review article').first();
+    assert.equal(await firstReview.locator('strong').innerText(), 'Correct placement · Web Application Firewall');
     await bank('vpn').press('Enter');
     await slot('a').press('Space');
     await ungraded();
@@ -56,6 +58,8 @@ const solution = ['waf', 'load-balancer', 'autoscaling', 'instance', 'instance',
     await submit();
     await checkScore('Score: 1 / 8');
     assert.match(await page.locator('#review').innerText(), /You selected VPN Concentrator/);
+    assert.equal(await firstReview.locator('h3').innerText(), 'A · Incorrect');
+    assert.equal(await firstReview.locator('strong').innerText(), 'Correct placement · Web Application Firewall');
     await slot('a').press('Enter');
     await slot('b').press('Space');
     assert.deepEqual((await state()).slice(0, 2), ['load-balancer', 'vpn']);
@@ -86,6 +90,45 @@ const solution = ['waf', 'load-balancer', 'autoscaling', 'instance', 'instance',
     await page.click('#return');
     assert.equal((await state())[0], 'waf');
 
+    // Cancel selections from the bank and the diagram without changing the design.
+    for (const control of [bank('proxy'), slot('a')]) {
+      await control.press('Space');
+      assert.equal(await control.getAttribute('aria-pressed'), 'true');
+      await control.press('Enter');
+      assert.equal(await control.getAttribute('aria-pressed'), 'false');
+    }
+    assert.deepEqual(await state(), ['waf', ...Array(7).fill(null)]);
+    await page.click('#reset');
+    assert.deepEqual(await state(), Array(8).fill(null));
+    await ungraded();
+
+    // A complete diagram can be only partially correct, even with all slots filled.
+    const mixed = ['load-balancer', 'waf', 'autoscaling', 'instance', 'instance', 'instance', 'proxy', 'vpn'];
+    for (const [i, kind] of mixed.entries()) {
+      await bank(kind).click();
+      await slot('abcdefgh'[i]).click();
+    }
+    await submit();
+    await checkScore('Score: 4 / 8');
+    assert.equal(await page.locator('#review article.incorrect').count(), 4);
+    assert.equal(await page.locator('#review article.correct').count(), 4);
+    await page.click('#lesson-tab');
+    await page.click('#activity-tab');
+    await checkScore('Score: 4 / 8');
+    assert.deepEqual(await state(), mixed);
+    await slot('a').click();
+    await slot('b').click();
+    await ungraded();
+    await page.click('#reset');
+
+    await page.setViewportSize({ width: 320, height: 568 });
+    const card = bank('waf');
+    await card.scrollIntoViewIfNeeded();
+    const bankOffset = () => card.evaluate(button => button.offsetTop);
+    const top = await bankOffset();
+    await card.tap();
+    assert.equal(await bankOffset(), top, 'Selecting a long name keeps bank buttons in place');
+    await card.tap();
     await page.setViewportSize({ width: 390, height: 844 });
     for (const [i, kind] of solution.entries()) {
       await bank(kind).tap();

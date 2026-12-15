@@ -27,23 +27,23 @@
       <div>
         <h2 id="scenario-heading">Scenario</h2>
         <p>Northstar Retail is launching a public checkout application in the cloud. Choose the components that meet all five requirements. Routing, security groups and network access control lists (ACLs) are already configured.</p>
-        <p>Each symbol represents a logical function or resource. A cloud service can provide more than one function.</p>
+        <p>Each symbol represents one function or resource. A single cloud service can perform multiple functions. Assume either zone has enough capacity to handle checkout on its own.</p>
       </div>
       <div>
         <h2>Requirements</h2>
         <ul>
           <li>Customers must be able to use checkout over HTTPS from the Internet.</li>
-          <li>Block malicious web requests before the application processes them.</li>
+          <li>Block malicious web requests before distributing traffic to checkout hosts.</li>
           <li>Share requests among healthy hosts, keep checkout available if a host fails and adjust capacity as demand changes.</li>
           <li>Prevent direct Internet access to application hosts and stored data.</li>
-          <li>Keep order data available if either availability zone fails.</li>
+          <li>Keep order data available if either availability zone fails. A brief interruption during recovery is acceptable.</li>
         </ul>
       </div>
       <div class="instructions">
         <p><strong>Fill all eight positions.</strong> Drag a component or select it and then select a position. You can reuse components and leave others unused. Select <strong>Submit</strong> to check your work or <strong>Reset</strong> to clear the diagram.</p>
         <details>
           <summary>Moving, replacing and removing components</summary>
-          <p>Select a bank component and an occupied position to replace its contents. Select a placed component and another position to move it or swap the two. Select it again to cancel. Use the × button to remove it, or drag it back to the bank.</p>
+          <p>Select a bank component and an occupied position to replace its contents. Select a placed component, then choose another position to move it or swap the two. To cancel before moving, select the same component again. Use the × button to remove it, or drag it back to the bank.</p>
           <p>Use Tab to move between controls, Enter or Space to select and Delete to clear a position. Each correct placement earns one point. You can edit your design and submit again.</p>
         </details>
       </div>
@@ -85,9 +85,9 @@
           <div class="flow-arrow" aria-hidden="true">↓</div>
 
           <section class="tier public-tier">
-            <h3 class="tier-label">Public subnet</h3>
+            <h3 class="tier-label">Public subnets · both zones</h3>
             <div class="single-slot">
-              <div class="drop-zone compact" id="zone-b" role="group" aria-label="Position B, public service subnet">
+              <div class="drop-zone compact" id="zone-b" role="group" aria-label="Position B, public subnets in both zones">
                 <button class="slot"><span class="slot-id">B</span> <span class="slot-prompt">Place component</span></button>
               </div>
             </div>
@@ -231,7 +231,7 @@
     </article>
     <article class="panel" id="availability">
       <h2>High availability and scalability</h2>
-      <p>An <strong>availability zone</strong> is an isolated location within a cloud region. Two hosts in one zone can survive a single host failure but may share the same power outage. Distributing resources across zones reduces that risk. Check that the surviving resources can still handle the workload.</p>
+      <p>An <strong>availability zone</strong> is an isolated location within a cloud region. Two hosts in one zone can keep a service running if one host fails, but a power outage could affect both. Distributing resources across zones reduces that risk. Check that the surviving resources can still handle the workload.</p>
       <h3>What happens during a failure?</h3>
       <ul>
         <li><strong>Redundancy</strong> provides spare or duplicate resources. A second host gives the service another place to run.</li>

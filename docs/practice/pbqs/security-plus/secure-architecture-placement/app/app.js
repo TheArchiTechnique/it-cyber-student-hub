@@ -35,19 +35,19 @@ let dragged = null;
 
 const solutions = {
   A: ['waf', 'Inspect incoming HTTP and HTTPS requests before they reach checkout. A managed WAF can screen requests at the edge or on the load balancer after TLS termination. The diagram shows inspection order, even when the two services share an endpoint.'],
-  B: ['load-balancer', 'Give shoppers a public HTTPS endpoint that distributes accepted requests among healthy private hosts. If one host fails its health checks, the others can still receive orders.'],
+  B: ['load-balancer', 'The public HTTPS endpoint spans both zones. It distributes accepted requests among healthy private hosts. If a host or zone fails, the load balancer uses health checks to route new requests to the remaining hosts.'],
   C: ['autoscaling', 'The dashed boundary identifies the hosts managed together. The group replaces failed instances and adjusts capacity as demand changes. Requests travel to the hosts without passing through the group as a network hop.'],
   D: ['instance', 'A private host in Zone 1 runs the checkout software. The public endpoint can reach it, while routing and access rules prevent shoppers from bypassing the front end.'],
   E: ['instance', 'A second host runs the same software in Zone 2. With sufficient capacity it can keep serving checkout if the host in Zone 1 fails.'],
   F: ['instance', 'A third host adds processing capacity. It can run in either zone because the group already spans both. This is a snapshot of the pool, whose size can change with demand.'],
   G: ['database', 'Keep order records in the private data tier. The application needs access to the service, but customers do not need a direct connection. The Zone 1 member can be the primary or the standby.'],
-  H: ['database', 'The Zone 2 member belongs to the same service. Replication keeps a standby up to date, and failover promotes it if the primary zone fails. Independent copies or a read replica alone would not guarantee that takeover.']
+  H: ['database', 'Both zones serve one database system. Replication keeps the standby up to date. If the primary zone fails, automatic failover promotes the standby and the application reconnects. If the standby zone fails, the primary keeps serving orders. Two independent databases would lack this coordination.']
 };
 const roles = {
   vpn: 'A VPN concentrator terminates private tunnels for authorized users or sites.',
   proxy: 'A forward proxy represents clients making outbound requests.',
-  waf: 'A WAF checks web requests against security rules. It cannot supply processing capacity or store orders.',
-  'load-balancer': 'A load balancer selects a healthy target. That decision alone neither checks for malicious input nor adds new hosts.',
+  waf: 'A WAF filters web requests. It does not choose which healthy host receives each request.',
+  'load-balancer': 'A load balancer selects a healthy host. Distributing requests alone does not filter malicious input or add hosts.',
   autoscaling: 'An autoscaling group manages host capacity. The hosts themselves receive and process requests.',
   instance: 'An application instance runs the checkout software and handles requests.',
   database: 'A database stores order records for the application.'
@@ -195,9 +195,14 @@ byId('submit').onclick = () => {
     card.className = matches ? 'correct' : 'incorrect';
     const title = document.createElement('h3');
     const result = matches ? 'Correct' : answer ? 'Incorrect' : 'Empty';
-    title.textContent = id + ' · ' + nameOf(expected) + ' · ' + result;
+    title.textContent = id + ' · ' + result + (matches ? ' · ' + nameOf(answer) : '');
     card.append(title);
     if (answer && !matches) paragraph(card, 'You selected ' + nameOf(answer) + '. ' + roles[answer]);
+    if (!matches) {
+      const correction = document.createElement('strong');
+      correction.textContent = 'Correct placement · ' + nameOf(expected);
+      card.append(correction);
+    }
     paragraph(card, explanation);
     review.append(card);
   }

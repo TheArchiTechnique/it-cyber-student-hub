@@ -215,6 +215,7 @@ summary { cursor: pointer; margin-top: 6px; color: #12575d; }
 .review-grid article { background: #f6f9fb; border-radius: 8px; padding: 14px; border-left: 4px solid var(--green); }
 .review-grid .incorrect { border-color: var(--red); }
 .review-grid h3, .devices h3 { margin: 0; }
+.review-grid strong { display: block; margin-top: 8px; }
 .lesson { max-width: 1050px; margin: auto; font-size: 15px; }
 .topics { gap: 8px 20px; }
 .devices { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; margin-top: 18px; }
@@ -279,6 +280,10 @@ th:first-child { width: 30%; }
   .compute-grid { grid-template-columns: 1fr 1fr; }
   .compute-grid .failure-zone:last-child { grid-column: 1 / -1; }
   .compute-grid .failure-zone:last-child .drop-zone { max-width: 210px; margin: auto; }
+}
+/* Keep the bank still when the selected component has a long name. */
+@media (max-width: 389px) {
+  .status { display: block; margin: 0; }
 }
 @media (max-height: 560px) {
   .palette-panel { position: static; }
