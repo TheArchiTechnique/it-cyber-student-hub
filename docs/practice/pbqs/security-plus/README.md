@@ -17,6 +17,10 @@ Performance-based practice for this certification.
 - [Secure Architecture Placement](secure-architecture-placement/README.md)
 
     Place components across two availability zones to protect a public checkout service, handle changes in demand and keep customer data private.
+
+- [Threat Intelligence & Remediation](threat-intelligence-remediation/README.md)
+
+    Correlate threat intelligence with connections on two Linux servers, stop malicious processes and remove their files while preserving patient services.
 <!-- END GENERATED PBQ LISTINGS -->
 
 - [Return to Security+](../../../certifications/comptia/security-plus/README.md)

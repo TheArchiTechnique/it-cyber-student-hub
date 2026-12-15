@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Threat Intelligence &amp; Remediation | Security+</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="skip" href="#activity-tab">Skip to activity</a>
+  <div class="top-inner">
+    <p class="eyebrow">SECURITY+ SY0-701 · SECURITY OPERATIONS</p>
+    <h1>Threat Intelligence &amp; Remediation</h1>
+    <p>Investigate possible patient data exposure at Riverside Regional Health.</p>
+  </div>
+</header>
+<main class="app">
+  <nav class="tabs" role="tablist" aria-label="Activity sections">
+    <button id="activity-tab" role="tab" aria-controls="activity" aria-selected="true">PBQ</button>
+    <button id="lesson-tab" role="tab" aria-controls="lesson" aria-selected="false" tabindex="-1">Lesson</button>
+  </nav>
+  <section id="activity" role="tabpanel" aria-labelledby="activity-tab">
+    <noscript>Enable JavaScript to use this simulation.</noscript>
+    <section class="scenario" aria-labelledby="scenario-heading">
+      <div>
+        <h2 id="scenario-heading">Scenario</h2>
+        <p class="scenario-copy">You are investigating a dark web post that offers patient records for sale. The Exposure Index identifies possible victims. A listing alone cannot confirm a breach. The Malware Infrastructure Feed lists remote addresses associated with suspicious activity.</p>
+        <ol class="task-list">
+          <li>Check both servers. Match the public addresses to the asset map and compare each server’s remote connections with the feed.</li>
+          <li>Identify the process and executable behind each suspicious connection. Only the backup and claims applications are authorized to initiate connections to external systems.</li>
+          <li>Stop confirmed malicious processes and remove their executables. Keep legitimate processes running and preserve their files and startup settings.</li>
+          <li>Verify both servers, then select <strong>Submit</strong> to review your results.</li>
+        </ol>
+      </div>
+
+      <aside class="asset-map" aria-label="Asset address map">
+        <h2>Asset address map</h2>
+        <p class="map-key">Public IP → Private IP</p>
+        <div class="asset-row">
+          <div class="server-art" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div>
+            <div class="asset-label">WEB-01 | Patient portal</div>
+            <div class="asset-ips">203.0.113.20 → 10.42.10.20</div>
+          </div>
+        </div>
+        <div class="asset-row">
+          <div class="server-art" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div>
+            <div class="asset-label">EMR-01 | Electronic medical records</div>
+            <div class="asset-ips">203.0.113.21 → 10.42.20.15</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="workspace-wrap" aria-label="Analyst workstation">
+      <div class="workspace-heading">
+        <h2>Analyst workstation</h2>
+        <span class="workspace-note">Type <code>help</code> for commands. Use ↑ and ↓ for history. Scroll sideways or enlarge a window to see long lines.</span>
+      </div>
+
+      <div class="workspace" id="workspace">
+        <article class="window" data-window="dark">
+          <div class="window-bar">
+            <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="window-title">Browser | Dark Web Exposure Index</span>
+            <button class="focus-button" type="button" data-focus="dark" data-label="Dark Web Exposure Index window" aria-label="Enlarge Dark Web Exposure Index window" title="Enlarge window">□</button>
+          </div>
+          <div class="browser-toolbar">
+            <span class="browser-controls" aria-hidden="true">‹ › ↻</span>
+            <span class="address-bar">http://exposure-index7x.onion/claims</span>
+          </div>
+          <div class="browser-body" tabindex="0">
+            <div class="dark-page">
+              <div class="dark-brand">
+                <strong>EXPOSURE INDEX</strong>
+                <span class="onion-seal">● dark web monitor</span>
+              </div>
+              <p class="dark-sub">Observed victim listings collected by the threat-intelligence team.</p>
+              <label class="terminal-hint" for="dark-search">Search exposure listings</label>
+              <input class="browser-search" id="dark-search" type="search" placeholder="Public IP, sector or evidence">
+
+              <div class="listing" data-dark-record="198.51.100.210 retail point of sale customer data 2026-08-09">
+                <div class="listing-ip">198.51.100.210</div>
+                <div class="listing-detail"><b>Retail</b><br>Point-of-sale archive claimed</div>
+                <div class="listing-date">Observed<br>2026-08-09 18:42 UTC</div>
+              </div>
+              <div class="listing" data-dark-record="192.0.2.180 education identity documents 2026-08-08">
+                <div class="listing-ip">192.0.2.180</div>
+                <div class="listing-detail"><b>Education</b><br>Identity documents claimed</div>
+                <div class="listing-date">Observed<br>2026-08-08 07:26 UTC</div>
+              </div>
+              <div class="listing" data-dark-record="203.0.113.155 finance payroll archive employee records 2026-08-08">
+                <div class="listing-ip">203.0.113.155</div>
+                <div class="listing-detail"><b>Finance</b><br>Payroll archive and employee records claimed</div>
+                <div class="listing-date">Observed<br>2026-08-08 02:51 UTC</div>
+              </div>
+              <div class="listing" data-dark-record="198.51.100.41 government municipal permit database 2026-08-07">
+                <div class="listing-ip">198.51.100.41</div>
+                <div class="listing-detail"><b>Government</b><br>Municipal permit database claimed</div>
+                <div class="listing-date">Observed<br>2026-08-07 23:18 UTC</div>
+              </div>
+              <div class="listing" data-dark-record="203.0.113.20 healthcare patient portal configuration patient records 2026-08-09">
+                <div class="listing-ip">203.0.113.20</div>
+                <div class="listing-detail"><b>Healthcare</b><br>Patient portal configuration and record sample claimed</div>
+                <div class="listing-date">Observed<br>2026-08-09 21:14 UTC</div>
+              </div>
+              <div class="listing" data-dark-record="192.0.2.73 legal case files client documents 2026-08-07">
+                <div class="listing-ip">192.0.2.73</div>
+                <div class="listing-detail"><b>Legal</b><br>Case files and client documents claimed</div>
+                <div class="listing-date">Observed<br>2026-08-07 11:39 UTC</div>
+              </div>
+              <div class="listing" data-dark-record="203.0.113.66 manufacturing vpn configuration engineering files 2026-08-06">
+                <div class="listing-ip">203.0.113.66</div>
+                <div class="listing-detail"><b>Manufacturing</b><br>VPN configuration and engineering files claimed</div>
+                <div class="listing-date">Observed<br>2026-08-06 16:04 UTC</div>
+              </div>
+              <div class="listing" data-dark-record="198.51.100.133 hospitality guest exports reservation data 2026-08-06">
+                <div class="listing-ip">198.51.100.133</div>
+                <div class="listing-detail"><b>Hospitality</b><br>Guest exports and reservation data claimed</div>
+                <div class="listing-date">Observed<br>2026-08-06 09:47 UTC</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="window" data-window="intel">
+          <div class="window-bar">
+            <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="window-title">Browser | Malware Infrastructure Feed</span>
+            <button class="focus-button" type="button" data-focus="intel" data-label="Malware Infrastructure Feed window" aria-label="Enlarge Malware Infrastructure Feed window" title="Enlarge window">□</button>
+          </div>
+          <div class="browser-toolbar">
+            <span class="browser-controls" aria-hidden="true">‹ › ↻</span>
+            <span class="address-bar">https://ioc.health-isac.example/active-infrastructure</span>
+          </div>
+          <div class="browser-body" tabindex="0">
+            <div class="intel-page">
+              <div class="intel-header">
+                <strong>Malware Infrastructure Feed</strong>
+                <span class="feed-status">feed current</span>
+              </div>
+              <label class="terminal-hint" for="ioc-search">Search malware indicators</label>
+              <input class="browser-search" id="ioc-search" type="search" placeholder="IP, family, role, status or confidence">
+              <div class="ioc-table" role="table" aria-label="Malware IP indicators">
+                <div class="ioc-head" role="row"><span role="columnheader">IP address</span><span role="columnheader">Family</span><span role="columnheader">Role / status</span><span role="columnheader">Confidence</span></div>
+                <div class="ioc-row" role="row" data-ioc-record="192.0.2.201 winterfox command and control inactive medium">
+                  <span role="cell" class="ioc-ip">192.0.2.201</span><span role="cell">WinterFox</span><span role="cell">C2 | Inactive</span><span role="cell" class="confidence medium">MEDIUM</span>
+                </div>
+                <div class="ioc-row" role="row" data-ioc-record="203.0.113.44 adloader sinkhole low">
+                  <span role="cell" class="ioc-ip">203.0.113.44</span><span role="cell">AdLoader</span><span role="cell">Sinkhole | Unknown</span><span role="cell" class="confidence low">LOW</span>
+                </div>
+                <div class="ioc-row" role="row" data-ioc-record="198.51.100.199 cobaltmesh command and control c2 active high">
+                  <span role="cell" class="ioc-ip">198.51.100.199</span><span role="cell">CobaltMesh</span><span role="cell">C2 | Active</span><span role="cell" class="confidence high">HIGH</span>
+                </div>
+                <div class="ioc-row" role="row" data-ioc-record="203.0.113.91 medrelay exfiltration active medium">
+                  <span role="cell" class="ioc-ip">203.0.113.91</span><span role="cell">MedRelay</span><span role="cell">Exfiltration | Active</span><span role="cell" class="confidence medium">MEDIUM</span>
+                </div>
+                <div class="ioc-row" role="row" data-ioc-record="192.0.2.144 redwillow loader active medium">
+                  <span role="cell" class="ioc-ip">192.0.2.144</span><span role="cell">RedWillow</span><span role="cell">Loader | Active</span><span role="cell" class="confidence medium">MEDIUM</span>
+                </div>
+                <div class="ioc-row" role="row" data-ioc-record="203.0.113.171 nightledger exfiltration inactive medium">
+                  <span role="cell" class="ioc-ip">203.0.113.171</span><span role="cell">NightLedger</span><span role="cell">Exfiltration | Inactive</span><span role="cell" class="confidence medium">MEDIUM</span>
+                </div>
+                <div class="ioc-row" role="row" data-ioc-record="198.51.100.9 steelrat sinkhole low">
+                  <span role="cell" class="ioc-ip">198.51.100.9</span><span role="cell">SteelRat</span><span role="cell">Sinkhole | Unknown</span><span role="cell" class="confidence low">LOW</span>
+                </div>
+                <div class="ioc-row" role="row" data-ioc-record="198.51.100.77 quartzdrop command and control c2 active high">
+                  <span role="cell" class="ioc-ip">198.51.100.77</span><span role="cell">QuartzDrop</span><span role="cell">C2 | Active</span><span role="cell" class="confidence high">HIGH</span>
+                </div>
+                <div class="ioc-row" role="row" data-ioc-record="192.0.2.111 silentriver exfiltration active high">
+                  <span role="cell" class="ioc-ip">192.0.2.111</span><span role="cell">SilentRiver</span><span role="cell">Exfiltration | Active</span><span role="cell" class="confidence high">HIGH</span>
+                </div>
+                <div class="ioc-row" role="row" data-ioc-record="203.0.113.52 emberdrop staging active medium">
+                  <span role="cell" class="ioc-ip">203.0.113.52</span><span role="cell">EmberDrop</span><span role="cell">Staging | Active</span><span role="cell" class="confidence medium">MEDIUM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="window terminal-window" data-window="web">
+          <div class="window-bar">
+            <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="window-title">Terminal | WEB-01 | 10.42.10.20</span>
+            <button class="focus-button" type="button" data-focus="web" data-label="WEB-01 terminal" aria-label="Enlarge WEB-01 terminal" title="Enlarge window">□</button>
+          </div>
+          <div class="terminal-body">
+            <pre class="terminal-output" tabindex="0" id="web-output" role="log" aria-live="polite" aria-label="WEB-01 terminal output"></pre>
+            <label class="terminal-input-row" for="web-input">
+              <span class="prompt">root@WEB-01:~#</span>
+              <input class="terminal-input" id="web-input" data-terminal="web" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="enter command">
+            </label>
+          </div>
+        </article>
+
+        <article class="window terminal-window" data-window="emr">
+          <div class="window-bar">
+            <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="window-title">Terminal | EMR-01 | 10.42.20.15</span>
+            <button class="focus-button" type="button" data-focus="emr" data-label="EMR-01 terminal" aria-label="Enlarge EMR-01 terminal" title="Enlarge window">□</button>
+          </div>
+          <div class="terminal-body">
+            <pre class="terminal-output" tabindex="0" id="emr-output" role="log" aria-live="polite" aria-label="EMR-01 terminal output"></pre>
+            <label class="terminal-input-row" for="emr-input">
+              <span class="prompt">root@EMR-01:~#</span>
+              <input class="terminal-input" id="emr-input" data-terminal="emr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="enter command">
+            </label>
+          </div>
+        </article>
+      </div>
+      <p class="synthetic-note">Simulated incident · August 9, 2026, 21:20 UTC. All records and terminal commands stay in this browser.</p>
+    </section>
+
+    <div class="action-bar">
+      <button type="button" id="reset">Reset</button>
+      <button class="primary" type="button" id="submit">Submit</button>
+    </div>
+
+    <section class="results" id="results" hidden tabindex="-1" aria-labelledby="result-title">
+      <div class="score-banner" id="score-banner">
+        <div>
+          <h2 class="score-title" id="result-title">Submission results</h2>
+          <div class="score-copy" id="score-copy"></div>
+        </div>
+        <div class="score-number" id="score-number" role="status"></div>
+      </div>
+      <div class="checks" id="checks"></div>
+
+      <h3>How the evidence fits together</h3>
+      <p>The healthcare claim names <code>203.0.113.20</code>, the public address for WEB-01. It gives you a place to start. The claim also mentions patient records, so check the records server even though its public IP is absent from the listing.</p>
+      <div class="explanation-grid">
+        <article class="explanation">
+          <h3>WEB-01 · Patient portal</h3>
+          <p><code>netstat -antp</code> identified the owner of the connection to <code>198.51.100.77:443</code> as <strong>4821/cachemon</strong>. The IP matches an active, high-confidence QuartzDrop command and control indicator. The process ran as root from <code>/usr/local/bin/cachemon</code>, a recently modified executable. The service entry explains how the program can start automatically. Only backup and claims applications may initiate external connections.</p>
+        </article>
+        <article class="explanation">
+          <h3>EMR-01 · Electronic medical records</h3>
+          <p><strong>5174/patient_sync</strong> connected to <code>203.0.113.91:9443</code>. The active MedRelay exfiltration indicator has medium confidence. An unauthorized destination and a root process running a hidden file, <code>/tmp/.patient_sync</code>, support containment. The socket alone cannot establish which records, if any, left the network.</p>
+        </article>
+      </div>
+      <p>Before stopping a process, use its PID with <code>ps -fp</code> to check the account and arguments. Match the <code>txt</code> path and TCP peer in <code>lsof -p</code> with the connection. Check the file with <code>ls -l</code>. In this simulation, <code>chkconfig --list</code> includes <code>cachemon</code> but no service for <code>patient_sync</code>, so terminate the standalone process directly.</p>
+
+      <details class="learning-panel" open>
+        <summary>Multiple correct solution paths</summary>
+        <div class="learning-body path-grid">
+          <article class="path-card">
+            <h3>Path A · Terminate both processes by PID</h3>
+            <pre>WEB-01
+kill -9 4821
+rm /usr/local/bin/cachemon
+
+EMR-01
+kill -9 5174
+rm /tmp/.patient_sync</pre>
+            <p>Both PIDs belong to running processes. Verify each PID on its own host before terminating it.</p>
+          </article>
+          <article class="path-card">
+            <h3>Path B · Stop the registered service on WEB-01</h3>
+            <pre>WEB-01
+service cachemon stop
+rm /usr/local/bin/cachemon
+
+EMR-01
+kill -9 5174
+rm /tmp/.patient_sync</pre>
+            <p>For optional startup cleanup, use <span class="mono">chkconfig cachemon off</span>. This does not affect your score.</p>
+          </article>
+        </div>
+      </details>
+
+      <h3>Verify the result</h3>
+      <p>Run <code>netstat -antp</code> again on both hosts. The two flagged connections should be gone. Check that the affected PIDs no longer appear and that <code>ls -l</code> reports both paths missing. The portal, records API, logging, backups and claims processing still need their connections. Stopping them could interrupt patient care or monitoring.</p>
+      <p>If you stopped a legitimate service, start it again and check its startup settings. If you removed a legitimate file, select <strong>Reset</strong> to restore the original servers and try again.</p>
+    </section>
+  </section>
+
+  <section class="lesson" id="lesson" role="tabpanel" aria-labelledby="lesson-tab" hidden>
+    <nav class="topics" aria-label="Lesson topics">
+      <a href="#intelligence">Threat intelligence</a>
+      <a href="#infrastructure">Infrastructure</a>
+      <a href="#connections">Connections</a>
+      <a href="#processes">Processes and files</a>
+      <a href="#commands">Command reference</a>
+      <a href="#correlation">Evidence correlation</a>
+      <a href="#response">Response</a>
+      <a href="#approach">How to approach the PBQ</a>
+    </nav>
+
+    <article class="panel" id="intelligence">
+      <h2>Understanding threat intelligence</h2>
+      <p>A post offers to sell customer records and lists an IP address. Before looking for that address in a firewall log, ask whose address it is. A victim listing may identify one of your own servers. An infrastructure report may identify a remote system that contacted it.</p>
+      <p><strong>Cyber threat intelligence (CTI)</strong> adds context to observations so an analyst can decide what to investigate. An <strong>indicator of compromise (IOC)</strong> is a clue such as an IP address, domain or file hash associated with suspicious activity. Even an exact match needs context. An address can change hands or host several unrelated sites.</p>
+      <ul>
+        <li><strong>Threat intelligence feeds</strong> collect indicators and assessments from vendors, researchers or sharing partners. A monitoring tool can compare these records with firewall or endpoint events and alert an analyst.</li>
+        <li><strong>Dark web monitoring</strong> services report claims from forums and marketplaces. Validate the named asset and check access logs before concluding that data was stolen.</li>
+        <li><strong>Open-source intelligence (OSINT)</strong> comes from publicly available sources such as advisories, research reports and public registration records. Check the original source and publication date.</li>
+        <li><strong>Information Sharing and Analysis Centers (ISACs)</strong> let organizations in a sector share incident details and indicators. A healthcare ISAC may warn hospitals about activity reported by another provider.</li>
+      </ul>
+      <p>Check <strong>freshness</strong> by comparing the observation time with the indicator’s last reported use. Check <strong>relevance</strong> against the host’s role and approved destinations. Confidence describes how strongly evidence supports a judgment. Incident severity describes the potential or actual harm. Even a medium-confidence report can warrant urgent investigation when sensitive records are involved.</p>
+    </article>
+
+    <article class="panel" id="infrastructure">
+      <h2>Understanding malicious infrastructure</h2>
+      <p>Read the role, status and confidence together. A feed describes previous observations. The evidence on your network tells you what happened locally.</p>
+      <table>
+        <thead><tr><th scope="col">Feed entry</th><th scope="col">What it suggests and how to check it</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Command and control (C2)</th><td>A compromised host communicates with an attacker’s system to receive instructions or return results. Check repeated outbound sessions against the owning program, its arguments and expected update schedule.</td></tr>
+          <tr><th scope="row">Data exfiltration</th><td>Someone transfers information without authorization. Compare outbound byte counts and destination ownership with file access events and approved transfers. An open socket cannot tell you which data moved.</td></tr>
+          <tr><th scope="row">Malware loader</th><td>A loader is software that loads or launches another malicious component. A feed may label a server that distributes it. Correlate a download with file creation, the file hash and subsequent process launches.</td></tr>
+          <tr><th scope="row">Staging infrastructure</th><td>A system hosts or prepares content for later distribution. Look for downloads just before a new file or process appeared. Check proxy logs and compare the retrieved file with trusted releases.</td></tr>
+          <tr><th scope="row">Sinkhole</th><td>Defenders redirect traffic to a controlled destination for disruption or analysis. A connection may reveal an infected client. Verify who operates the sinkhole, when redirection began and which local program contacted it.</td></tr>
+          <tr><th scope="row">Active indicator</th><td>The source currently considers the indicator relevant. Check its last observation and look for an exact match in recent host or network activity.</td></tr>
+          <tr><th scope="row">Inactive indicator</th><td>The source no longer reports current activity. Check historical logs for the period when it was active and confirm whether ownership has changed. An unknown status leaves that timing unresolved.</td></tr>
+          <tr><th scope="row">Confidence rating</th><td>High, medium or low describes how certain the source is about the association. Compare independent reports and local evidence before deciding whether to act.</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="panel" id="connections">
+      <h2>Understanding network connection output</h2>
+      <p>Suppose a report names public address <code>203.0.113.80</code>. The network address translation (NAT) record for that time maps it to <code>10.8.4.12</code>. Examine the private host and look for remote peers in the <strong>Foreign Address</strong> column.</p>
+      <pre tabindex="0" aria-label="Sample TCP socket table">Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name
+tcp        0      0 10.8.4.12:443           0.0.0.0:*               LISTEN      630/httpd
+tcp        0      0 10.8.4.12:443           192.0.2.18:50817        ESTABLISHED 630/httpd
+tcp       12     64 10.8.4.12:50231         192.0.2.126:443         ESTABLISHED 3620/reportd</pre>
+      <ul>
+        <li><strong>Proto</strong> identifies the transport protocol. Each row here describes one TCP socket.</li>
+        <li><strong>Recv-Q and Send-Q</strong> on the last row show 12 bytes waiting for the application to read and 64 bytes awaiting acknowledgment. On listeners the queues describe the connection backlog. The simulator simplifies these counters to zero.</li>
+        <li><strong>Local Address</strong> is the host’s IP and port. <strong>Foreign Address</strong> is the peer’s IP and port. A listening socket has no specific peer.</li>
+        <li><strong>State</strong> describes TCP progress. <strong>PID/Program name</strong> ties a socket to the running program. The last row belongs to process 3620, named <code>reportd</code>.</li>
+      </ul>
+      <p><strong>Inbound</strong> means a peer initiated the connection. The second row looks like a client contacting the listener in the first row. <strong>Outbound</strong> means the local host initiated it. The high local port in the last row suggests a client reaching a remote web service. Confirm direction with the first TCP SYN or a firewall log. Port 443 alone proves neither HTTPS nor legitimate use.</p>
+      <p><strong>LISTEN</strong> means a socket is waiting for connections. <strong>ESTABLISHED</strong> means the handshake completed. <strong>CLOSE_WAIT</strong> means the peer has closed its sending side and the local application still needs to close. <strong>TIME_WAIT</strong> briefly protects a closed connection from delayed packets and often has no owning PID. None of these states establishes malicious intent.</p>
+    </article>
+
+    <article class="panel" id="processes">
+      <h2>Understanding Linux processes, services and files</h2>
+      <p>A <strong>process</strong> is a running instance of a program. Its process identifier (PID) is local to the host and can be reused. Check the account and command line while the process is still running. In the example, <code>ps -fp 3620</code> shows who runs the program and which arguments it received.</p>
+      <p>Use <code>lsof -p 3620</code> to compare the socket with the program’s <code>txt</code> entry. In this simulation, that entry gives the executable path. Use the full path to inspect the file. The process account can differ from the file owner.</p>
+      <div class="example">
+        <code>-rwxr-x--- 1 root reports 48320 Aug 8 09:12 /opt/reports/reportd</code>
+        <p>The first character identifies a regular file. The owner, root, can read, write and execute it. The reports group can read and execute it. Other users have no access. The remaining fields include the size, modification time and path.</p>
+      </div>
+      <p>Names that begin with a dot are hidden from ordinary directory listings. A temporary directory such as <code>/tmp</code> can contain legitimate working files. A hidden executable there deserves a closer look, especially if it runs with elevated privileges. Check its origin and behavior before acting.</p>
+      <p>A <strong>registered service</strong> has a management entry that can start or stop a program. Its service name can differ from the process name. A <strong>standalone process</strong> can run without a service entry. Startup settings control future launches. They do not tell you whether a process is running now.</p>
+    </article>
+
+    <article class="panel" id="commands">
+      <h2>Linux command reference</h2>
+      <p>Enter one command at a time. Replace <code>&lt;PID&gt;</code>, <code>&lt;name&gt;</code> and <code>&lt;path&gt;</code> with values from the same host, omitting the brackets. The terminals simulate a limited set of commands and a fixed inventory. They do not execute commands on your computer.</p>
+      <h3>Inspection and display</h3>
+      <p>These commands leave the simulated server unchanged.</p>
+      <table>
+        <thead><tr><th scope="col">Command</th><th scope="col">When to use it and what to read</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>help</code></th><td>Check available syntax. <code>--help</code> shows the same guide.</td></tr>
+          <tr><th scope="row"><code>netstat</code></th><td>Review connections and their states. The default simulation shows numeric TCP sockets except listeners.</td></tr>
+          <tr><th scope="row"><code>netstat -p</code></th><td>Identify the owning PID and program. A dash means there is no owner to display. Real hosts may require elevated privileges to see other users’ processes.</td></tr>
+          <tr><th scope="row"><code>netstat -antp</code></th><td>Include listeners (<code>-a</code>), numeric endpoints (<code>-n</code>), TCP (<code>-t</code>) and ownership (<code>-p</code>). You can separate the flags. The simulation already limits output to numeric TCP endpoints.</td></tr>
+          <tr><th scope="row"><code>lsof -p &lt;PID&gt;</code></th><td>Find open resources for a running process. This abbreviated view shows the executable and TCP sockets. A deleted file may remain in use.</td></tr>
+          <tr><th scope="row"><code>ps -fp &lt;PID&gt;</code></th><td>Check the running account, parent PID and command line. The simulator accepts <code>ps -p &lt;PID&gt;</code> for the same detailed view.</td></tr>
+          <tr><th scope="row"><code>ls -l &lt;path&gt;</code></th><td>Check file permissions, ownership, size and modification time. Use the exact path for hidden files. Directory listings omit dotfiles.</td></tr>
+          <tr><th scope="row"><code>service &lt;name&gt; status</code></th><td>Check whether a registered service is running. An unrecognized name may mean the service uses a different name or the process runs independently.</td></tr>
+          <tr><th scope="row"><code>chkconfig --list</code></th><td>Review startup settings by runlevel. Append a service name to check one entry. An <code>on</code> value indicates automatic startup for that runlevel.</td></tr>
+          <tr><th scope="row"><code>clear</code></th><td>Clear the displayed session. The banner and command history remain. Use the Up and Down arrows to recall commands.</td></tr>
+        </tbody>
+      </table>
+      <div class="example">
+        <strong>On Linux</strong>
+        <p><code>netstat -p</code> shows process ownership. <code>netstat -o</code> shows timers. For compatibility, this simulator also accepts <code>-o</code> as an alias for <code>-p</code>. On modern Linux, <code>ss -antp</code> is another way to inspect TCP sockets and owners. The simulator does not provide <code>ss</code>.</p>
+      </div>
+      <h3>Commands that change the server</h3>
+      <p>The exercise uses traditional <code>service</code> and <code>chkconfig</code> commands. Modern systemd distributions commonly use <code>systemctl</code>, which is outside this simulation.</p>
+      <table>
+        <thead><tr><th scope="col">Command</th><th scope="col">Effect and precautions</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>service &lt;name&gt; stop</code></th><td>Stop a registered service and its process. Check the status afterward. Its startup settings and file remain.</td></tr>
+          <tr><th scope="row"><code>service &lt;name&gt; start</code></th><td>Restart a needed service if its executable still exists. The simulation reuses the same PID and connections. A real restart may assign a new PID.</td></tr>
+          <tr><th scope="row"><code>kill -9 &lt;PID&gt;</code></th><td>Send SIGKILL to force termination without normal cleanup. This is the direct termination option here. On real systems, preserve evidence and use an orderly stop when safe and appropriate.</td></tr>
+          <tr><th scope="row"><code>chkconfig &lt;name&gt; off</code></th><td>Disable automatic startup at simulated runlevels 2 through 5. A running service continues to run.</td></tr>
+          <tr><th scope="row"><code>chkconfig &lt;name&gt; on</code></th><td>Restore automatic startup for those runlevels. This does not launch the service now.</td></tr>
+          <tr><th scope="row"><code>rm &lt;path&gt;</code></th><td>Remove one file by its exact path. A process can continue using the deleted executable. Confirm the target carefully. Only a full reset restores deleted files here.</td></tr>
+        </tbody>
+      </table>
+      <p>Some successful commands produce no message. Check the result with a fresh query. Pipes, wildcards and shell scripts are unavailable.</p>
+    </article>
+
+    <article class="panel" id="correlation">
+      <h2>Evidence correlation</h2>
+      <p>Return to the sample connection table. A victim report names <code>203.0.113.80</code>. The NAT record points to <code>10.8.4.12</code>. A current feed identifies <code>192.0.2.126</code> as a staging host. Only the last row has that exact remote IP.</p>
+      <p>PID 3620 connects the socket to <code>reportd</code>. Its open files show <code>/opt/reports/reportd</code>. The name looks familiar, but the application owner says this program should never contact an external server. The connection is suspicious.</p>
+      <p>Now suppose the incident team verifies that the executable’s hash matches a known malicious sample and confirms that the approved binary was replaced. That independent evidence supports containment. If the address were your only match, you would need more evidence before removing the file.</p>
+    </article>
+
+    <article class="panel" id="response">
+      <h2>Containment, eradication and verification</h2>
+      <ol>
+        <li><strong>Detection and analysis.</strong> Correlate alerts with process and network evidence. Record the host, time, peer, PID and path before terminating a process. Obtain authorization and preserve evidence according to the incident response plan.</li>
+        <li><strong>Containment.</strong> Limit further harm. Isolation may be necessary. Stopping a registered service or terminating a standalone process releases its sockets when no other process holds them. Deleting the file first can leave the process running in memory.</li>
+        <li><strong>Eradication.</strong> Remove confirmed malicious files and investigate persistence. Disabling startup alone leaves a running process intact. Check for other ways it could return, such as scheduled jobs or a second service.</li>
+        <li><strong>Recovery.</strong> Restore trusted files or rebuild affected systems as needed. Confirm that authorized applications and monitoring work before returning systems to normal use.</li>
+        <li><strong>Verification.</strong> Check a fresh connection listing, confirm the process is gone and check the exact file path. Verify expected services and watch for the activity to return.</li>
+      </ol>
+      <p>This PBQ focuses on targeted containment and file removal. Startup cleanup for a confirmed malicious service is optional. A real response also needs appropriate forensic investigation, impact assessment and recovery validation.</p>
+    </article>
+
+    <article class="panel" id="approach">
+      <h2>How to approach this type of PBQ</h2>
+      <ol>
+        <li>Read the required outcomes and identify what must stay available.</li>
+        <li>Map each public address to its internal host.</li>
+        <li>Separate victim claims from infrastructure indicators. Check status and confidence.</li>
+        <li>Inspect connections on each host. Keep your findings separate by server.</li>
+        <li>Compare exact remote IPs with the feed, regardless of port.</li>
+        <li>Identify the PID and account behind each suspicious connection.</li>
+        <li>Locate its executable and check the evidence against the host’s expected role.</li>
+        <li>Choose a containment method appropriate to the process or service.</li>
+        <li>Remove only confirmed malicious files.</li>
+        <li>Verify the connections, files and legitimate services on both hosts before submitting.</li>
+      </ol>
+      <h3>Security+ objective breakdown</h3>
+      <ul>
+        <li><a href="../../../../../certifications/comptia/security-plus/objective-breakdown/#24-indicators-of-malicious-activity" target="_blank" rel="noopener">2.4 · Indicators of malicious activity</a></li>
+        <li><a href="../../../../../certifications/comptia/security-plus/objective-breakdown/#43-vulnerability-management-and-remediation" target="_blank" rel="noopener">4.3 · Vulnerability management and remediation</a></li>
+        <li><a href="../../../../../certifications/comptia/security-plus/objective-breakdown/#44-monitoring-alerting-and-response" target="_blank" rel="noopener">4.4 · Monitoring, alerting, and response</a></li>
+        <li><a href="../../../../../certifications/comptia/security-plus/objective-breakdown/#48-incident-response-and-digital-forensics" target="_blank" rel="noopener">4.8 · Incident response and digital forensics</a></li>
+        <li><a href="../../../../../certifications/comptia/security-plus/objective-breakdown/#49-logs-and-evidence-in-investigations" target="_blank" rel="noopener">4.9 · Logs and evidence in investigations</a></li>
+      </ul>
+      <button class="primary" id="return">Return to PBQ</button>
+    </article>
+  </section>
+</main>
+</body>
+</html>

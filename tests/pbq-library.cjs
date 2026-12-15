@@ -108,9 +108,10 @@ const server = http.createServer(async (request, response) => {
       await count(core2.length);
       assert.deepEqual(new Set(await cards.evaluateAll(nodes => nodes.map(n => n.dataset.pbqId))), new Set(core2.map(a => a.id)));
       await control('certification').selectOption('security-plus');
-      await count(2);
+      await count(3);
       assert.deepEqual(await cards.evaluateAll(nodes => nodes.map(node => node.dataset.pbqId)),
-        ['security-plus-password-policy-account-security', 'security-plus-secure-architecture-placement']);
+        ['security-plus-password-policy-account-security', 'security-plus-secure-architecture-placement',
+          'security-plus-threat-intelligence-remediation']);
       await control('certification').selectOption('cysa-plus');
       await count(0);
       assert.match(await page.locator('.pbq-library-empty').textContent(), /No published activities/);

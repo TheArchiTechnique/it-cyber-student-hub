@@ -656,6 +656,25 @@
         "security-architecture"
       ],
       "status": "published"
+    },
+    {
+      "id": "security-plus-threat-intelligence-remediation",
+      "title": "Threat Intelligence & Remediation",
+      "description": "Correlate threat intelligence with connections on two Linux servers, stop malicious processes and remove their files while preserving patient services.",
+      "activityPath": "practice/pbqs/security-plus/threat-intelligence-remediation/",
+      "launchPath": "practice/pbqs/security-plus/threat-intelligence-remediation/app/",
+      "primaryCertification": "security-plus",
+      "certificationAssociations": [
+        {
+          "certification": "security-plus",
+          "relevance": "direct",
+          "reason": "Analyze malicious activity (SY0-701 2.4), interpret threat feeds (4.3), monitor hosts (4.4) and use investigation evidence (4.9) for containment and eradication (4.8)."
+        }
+      ],
+      "topics": [
+        "malware-response"
+      ],
+      "status": "published"
     }
   ]
 }
