@@ -122,6 +122,7 @@ nav:
     - Security+:
       - Overview: practice/pbqs/security-plus/README.md
       - Password Policy & Account Security: practice/pbqs/security-plus/password-policy-account-security/README.md
+      - Secure Architecture Placement: practice/pbqs/security-plus/secure-architecture-placement/README.md
     - CySA+: practice/pbqs/cysa-plus/README.md
   # END GENERATED PBQ NAVIGATION
   - Scenarios:

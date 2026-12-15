@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="118" viewBox="0 0 180 118" role="img" aria-labelledby="title desc">
+  <title id="title">Load balancer appliance</title>
+  <desc id="desc">A network appliance distributing one connection across three targets.</desc>
+  <defs><linearGradient id="case" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2a5677"/><stop offset="1" stop-color="#163b57"/></linearGradient></defs>
+  <rect x="12" y="18" width="156" height="83" rx="9" fill="url(#case)" stroke="#0c2c45" stroke-width="3"/>
+  <rect x="25" y="30" width="130" height="46" rx="5" fill="#f7fafc" stroke="#9fb6c6" stroke-width="2"/>
+  <circle cx="90" cy="42" r="7" fill="#68a7cc" stroke="#276b99" stroke-width="2"/>
+  <path d="M90 49v8M90 57H50v7M90 57h40v7M90 57v7" fill="none" stroke="#276b99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M45 61l5 6 5-6M85 61l5 6 5-6M125 61l5 6 5-6" fill="none" stroke="#47a66b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="26" y="84" width="20" height="8" rx="1" fill="#8fb4cc"/>
+  <rect x="51" y="84" width="20" height="8" rx="1" fill="#8fb4cc"/>
+  <rect x="76" y="84" width="20" height="8" rx="1" fill="#8fb4cc"/>
+  <circle cx="149" cy="88" r="4" fill="#51c878"/>
+</svg>

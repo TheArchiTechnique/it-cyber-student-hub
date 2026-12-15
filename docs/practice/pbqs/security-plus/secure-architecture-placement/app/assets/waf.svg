@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="118" viewBox="0 0 180 118" role="img" aria-labelledby="title desc">
+  <title id="title">Web application firewall appliance</title>
+  <desc id="desc">A network appliance with a brick wall and protected web symbol.</desc>
+  <defs>
+    <linearGradient id="case" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#234d70"/><stop offset="1" stop-color="#143652"/></linearGradient>
+  </defs>
+  <rect x="12" y="16" width="156" height="86" rx="9" fill="url(#case)" stroke="#0c2c45" stroke-width="3"/>
+  <rect x="24" y="28" width="94" height="49" rx="4" fill="#f6fafc" stroke="#a8bbc9" stroke-width="2"/>
+  <path d="M24 44h94M24 60h94M47 28v16M71 44v16M95 28v16" stroke="#c45c49" stroke-width="4"/>
+  <path d="M139 27l18 7v16c0 16-8 25-18 31-10-6-18-15-18-31V34Z" fill="#eaf6ef" stroke="#48a36b" stroke-width="3"/>
+  <circle cx="139" cy="50" r="10" fill="#ffffff" stroke="#2e7ca8" stroke-width="2"/>
+  <path d="M129 50h20M139 40c4 4 5 7 5 10s-1 6-5 10M139 40c-4 4-5 7-5 10s1 6 5 10" fill="none" stroke="#2e7ca8" stroke-width="1.5"/>
+  <rect x="25" y="86" width="19" height="7" rx="1" fill="#8fb4cc"/>
+  <rect x="49" y="86" width="19" height="7" rx="1" fill="#8fb4cc"/>
+  <circle cx="150" cy="89" r="4" fill="#51c878"/>
+</svg>

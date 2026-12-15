@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Secure Architecture Placement | Security+</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="skip" href="#activity-tab">Skip to activity</a>
+  <div class="top-inner">
+    <p class="eyebrow">SECURITY+ SY0-701 · SECURITY ARCHITECTURE</p>
+    <h1>Secure Architecture Placement</h1>
+    <p>Design a secure, highly available checkout service for Northstar Retail.</p>
+  </div>
+</header>
+<main class="app">
+  <nav class="tabs" role="tablist" aria-label="Activity sections">
+    <button id="activity-tab" role="tab" aria-controls="activity" aria-selected="true">PBQ</button>
+    <button id="lesson-tab" role="tab" aria-controls="lesson" aria-selected="false" tabindex="-1">Lesson</button>
+  </nav>
+  <section id="activity" role="tabpanel" aria-labelledby="activity-tab">
+    <noscript>Enable JavaScript to use this simulation.</noscript>
+    <section class="prompt panel" aria-labelledby="scenario-heading">
+      <div>
+        <h2 id="scenario-heading">Scenario</h2>
+        <p>Northstar Retail is launching a public checkout application in the cloud. Choose the components that meet all five requirements. Routing, security groups and network access control lists (ACLs) are already configured.</p>
+        <p>Each symbol represents one function or resource. A single cloud service can perform multiple functions. Assume either zone has enough capacity to handle checkout on its own.</p>
+      </div>
+      <div>
+        <h2>Requirements</h2>
+        <ul>
+          <li>Customers must be able to use checkout over HTTPS from the Internet.</li>
+          <li>Block malicious web requests before distributing traffic to checkout hosts.</li>
+          <li>Share requests among healthy hosts, keep checkout available if a host fails and adjust capacity as demand changes.</li>
+          <li>Prevent direct Internet access to application hosts and stored data.</li>
+          <li>Keep order data available if either availability zone fails. A brief interruption during recovery is acceptable.</li>
+        </ul>
+      </div>
+      <div class="instructions">
+        <p><strong>Fill all eight positions.</strong> Drag a component or select it and then select a position. You can reuse components and leave others unused. Select <strong>Submit</strong> to check your work or <strong>Reset</strong> to clear the diagram.</p>
+        <details>
+          <summary>Moving, replacing and removing components</summary>
+          <p>Select a bank component and an occupied position to replace its contents. Select a placed component, then choose another position to move it or swap the two. To cancel before moving, select the same component again. Use the × button to remove it, or drag it back to the bank.</p>
+          <p>Use Tab to move between controls, Enter or Space to select and Delete to clear a position. Each correct placement earns one point. You can edit your design and submit again.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Architecture placement workspace">
+      <aside class="palette-panel">
+        <h2 class="panel-heading">Component bank</h2>
+        <p class="panel-note">Select a component, then a position.</p>
+        <p class="status" id="status" role="status">0 of 8 filled</p>
+        <div id="palette" class="palette" role="group" aria-label="Available components">
+          <button class="component" id="card-vpn" data-kind="vpn" draggable="true" aria-pressed="false"><img src="assets/vpn.svg" alt=""><span>VPN Concentrator</span></button>
+          <button class="component" id="card-instance" data-kind="instance" draggable="true" aria-pressed="false"><img src="assets/app-instance.svg" alt=""><span>Application Instance</span></button>
+          <button class="component" id="card-waf" data-kind="waf" draggable="true" aria-pressed="false"><img src="assets/waf.svg" alt=""><span>Web Application Firewall</span></button>
+          <button class="component" id="card-database" data-kind="database" draggable="true" aria-pressed="false"><img src="assets/database.svg" alt=""><span>Database</span></button>
+          <button class="component" id="card-proxy" data-kind="proxy" draggable="true" aria-pressed="false"><img src="assets/proxy.svg" alt=""><span>Forward Proxy</span></button>
+          <button class="component" id="card-asg" data-kind="autoscaling" draggable="true" aria-pressed="false"><img src="assets/autoscaling.svg" alt=""><span>Autoscaling Group</span></button>
+          <button class="component" id="card-lb" data-kind="load-balancer" draggable="true" aria-pressed="false"><img src="assets/load-balancer.svg" alt=""><span>Load Balancer</span></button>
+        </div>
+      </aside>
+
+      <section class="diagram-panel" aria-labelledby="diagram-heading">
+        <div class="diagram-title-row">
+          <h2 id="diagram-heading">Cloud application diagram</h2>
+          <p>Arrows show the logical request path across tiers.</p>
+        </div>
+        <div class="architecture">
+          <div class="internet-row"><img src="assets/internet.svg" alt="Public Internet users"></div>
+          <div class="flow-arrow" aria-hidden="true">↓</div>
+
+          <section class="tier edge-tier">
+            <h3 class="tier-label">Edge services</h3>
+            <div class="single-slot">
+              <div class="drop-zone compact" id="zone-a" role="group" aria-label="Position A, edge services">
+                <button class="slot"><span class="slot-id">A</span> <span class="slot-prompt">Place component</span></button>
+              </div>
+            </div>
+          </section>
+          <div class="flow-arrow" aria-hidden="true">↓</div>
+
+          <section class="tier public-tier">
+            <h3 class="tier-label">Public subnets · both zones</h3>
+            <div class="single-slot">
+              <div class="drop-zone compact" id="zone-b" role="group" aria-label="Position B, public subnets in both zones">
+                <button class="slot"><span class="slot-id">B</span> <span class="slot-prompt">Place component</span></button>
+              </div>
+            </div>
+          </section>
+          <div class="flow-arrow" aria-hidden="true">↓</div>
+
+          <section class="tier app-tier">
+            <h3 class="tier-label">Private application subnets</h3>
+            <div class="group-frame">
+              <p class="boundary">The green dashed outline groups resources under one management policy. Requests go to the hosts inside it.</p>
+              <div class="group-head">
+                <div class="drop-zone group-slot" id="zone-c" role="group" aria-label="Position C, management boundary">
+                  <button class="slot"><span class="slot-id">C</span> <span class="slot-prompt">Place component</span></button>
+                </div>
+              </div>
+              <div class="compute-grid">
+                <div class="failure-zone">
+                  <h4>Zone 1</h4>
+                  <div class="drop-zone" id="zone-d" role="group" aria-label="Position D, private application subnet in zone 1">
+                    <button class="slot"><span class="slot-id">D</span> <span class="slot-prompt">Place component</span></button>
+                  </div>
+                </div>
+                <div class="failure-zone">
+                  <h4>Zone 2</h4>
+                  <div class="drop-zone" id="zone-e" role="group" aria-label="Position E, private application subnet in zone 2">
+                    <button class="slot"><span class="slot-id">E</span> <span class="slot-prompt">Place component</span></button>
+                  </div>
+                </div>
+                <div class="failure-zone">
+                  <h4>Zone 1 or 2</h4>
+                  <div class="drop-zone" id="zone-f" role="group" aria-label="Position F, private application subnet in either availability zone">
+                    <button class="slot"><span class="slot-id">F</span> <span class="slot-prompt">Place component</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <div class="flow-arrow" aria-hidden="true">↓</div>
+
+          <section class="tier data-tier">
+            <h3 class="tier-label">Private data subnets</h3>
+            <div class="data-grid">
+              <div class="failure-zone">
+                <h4>Zone 1</h4>
+                <div class="drop-zone" id="zone-g" role="group" aria-label="Position G, private data subnet in zone 1">
+                  <button class="slot"><span class="slot-id">G</span> <span class="slot-prompt">Place component</span></button>
+                </div>
+              </div>
+              <div class="failure-zone">
+                <h4>Zone 2</h4>
+                <div class="drop-zone" id="zone-h" role="group" aria-label="Position H, private data subnet in zone 2">
+                  <button class="slot"><span class="slot-id">H</span> <span class="slot-prompt">Place component</span></button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </section>
+
+    <div class="controls">
+      <button type="button" class="primary" id="submit">Submit</button>
+      <button type="button" id="reset">Reset</button>
+      <div class="score" id="score" tabindex="-1">Not submitted</div>
+    </div>
+
+    <section class="debrief panel" id="debrief" hidden>
+      <h2>Placement review</h2>
+      <p id="summary"></p>
+      <div class="review-grid" id="review"></div>
+      <h3>Why leave two components unused?</h3>
+      <p>A forward proxy would help Northstar control employees’ outbound browsing. A VPN concentrator would connect remote staff or branch networks to private resources. Public shoppers need neither an employee browsing policy nor a private network tunnel to check out.</p>
+      <button id="edit">Return to diagram</button>
+    </section>
+  </section>
+  <section class="lesson" id="lesson" role="tabpanel" aria-labelledby="lesson-tab" hidden>
+    <nav class="topics" aria-label="Lesson topics">
+      <a href="#tiers">Architecture</a>
+      <a href="#components">Components</a>
+      <a href="#flow">Traffic flow</a>
+      <a href="#availability">Availability and scaling</a>
+      <a href="#compare">Comparisons</a>
+      <a href="#approach">How to approach the PBQ</a>
+    </nav>
+    <article class="panel" id="tiers">
+      <h2>Secure application architecture</h2>
+      <p>Think about what happens when a shopper checks an order. The browser needs a way to request the order status. It has no reason to connect to the system that stores every customer’s orders.</p>
+      <p>Separate the work into <strong>tiers</strong>. A public-facing service accepts connections. The application tier checks who is asking and whether that person can view the order. The data tier stores the records. Exposing just the required entry point reduces the <strong>attack surface</strong>, the set of places an attacker can try to reach or exploit.</p>
+      <p><strong>Network segmentation</strong> separates these tiers into security zones. In this cloud model a public subnet has a direct route to an Internet gateway. A private subnet lacks that direct route. Actual reachability also depends on addressing, routes and access rules. A private host may still initiate outbound connections through a gateway.</p>
+      <p><strong>Defense in depth</strong> gives each layer a job. For example, restrict incoming application traffic to the approved front end, allow only authorized application hosts to reach the database port and limit what the application account can read. If a malicious request passes the first filter, other controls still limit what it can do.</p>
+    </article>
+    <article class="panel" id="components">
+      <h2>Understanding the components</h2>
+      <p>Identify the action each component performs and who needs it. A request for more capacity calls for a different response than a request to block malicious input.</p>
+      <div class="devices">
+        <section>
+          <img src="assets/app-instance.svg" alt="">
+          <h3>Application Instance</h3>
+          <p>A running copy of application software handles requests, checks permissions and calculates results. Place copies in private application subnets so users reach them through the approved entry point. Another copy can process the next request if a host fails. Keep durable order records in shared storage so replacing a host does not erase them.</p>
+        </section>
+        <section>
+          <img src="assets/database.svg" alt="">
+          <h3>Database</h3>
+          <p>A database stores and retrieves persistent records such as orders. Isolate it in a private data subnet and allow only required connections from trusted services. The application decides which order a shopper may see. The database preserves the record after the request ends.</p>
+        </section>
+        <section>
+          <img src="assets/proxy.svg" alt="">
+          <h3>Forward Proxy</h3>
+          <p>A forward proxy makes requests on behalf of clients. An organization can direct employee web traffic through one on the way out of its network to enforce browsing rules and log destinations. A reverse proxy faces the other direction and accepts requests on behalf of servers.</p>
+        </section>
+        <section>
+          <img src="assets/waf.svg" alt="">
+          <h3>Web Application Firewall (WAF)</h3>
+          <p>A WAF checks inbound HTTP requests against web security rules. For example, it can block suspicious input in a form even though the network allows web traffic. For HTTPS, the service must have access to the decrypted request at or after TLS termination. A managed WAF can attach to a supported edge service or load balancer.</p>
+        </section>
+        <section>
+          <img src="assets/vpn.svg" alt="">
+          <h3>VPN Concentrator</h3>
+          <p>A virtual private network (VPN) concentrator terminates encrypted tunnels at a network boundary. Use it to connect authorized remote staff or a branch office to private resources. A shopper using HTTPS already has an encrypted connection to a web service and needs no access to the company network.</p>
+        </section>
+        <section>
+          <img src="assets/load-balancer.svg" alt="">
+          <h3>Load Balancer</h3>
+          <p>A load balancer sits in front of a pool of servers. It uses health checks to decide which targets can accept requests and distributes work among them. It can provide a single public address for a web service or an internal endpoint for private services. It can redirect work when a host fails, but the surviving hosts still need enough capacity.</p>
+        </section>
+        <section>
+          <img src="assets/autoscaling.svg" alt="">
+          <h3>Autoscaling Group</h3>
+          <p>An autoscaling group manages a set of instances. It can replace unhealthy hosts and add or remove instances within set limits as demand changes. Use it when traffic varies throughout the day. Draw the group around the hosts it manages. The hosts process requests directly.</p>
+        </section>
+      </div>
+    </article>
+    <article class="panel" id="flow">
+      <h2>Component placement and traffic flow</h2>
+      <p>First choose a boundary. <strong>Inbound</strong> traffic enters that boundary and <strong>outbound</strong> traffic leaves it. Both directions between the Internet and a cloud environment are examples of <strong>north-south</strong> traffic. Connections between services inside the environment are usually called <strong>east-west</strong> traffic.</p>
+      <div class="example">
+        <p><strong>Follow one request.</strong> A browser sends an HTTPS request to the public endpoint. The service inspects the web request and directs permitted traffic to a healthy private host. This describes the logical order. One managed endpoint can perform both functions.</p>
+        <p><strong>Follow the data lookup.</strong> The host opens a separate internal connection to retrieve an order. Only the application needs that path to the data tier. The browser receives a response through the public endpoint.</p>
+      </div>
+      <p>Trace arrows for connections and read outlines for membership. An inspection control needs to see the request to block it. A policy that manages the number of hosts can act on utilization measurements without ever receiving the shopper’s request.</p>
+    </article>
+    <article class="panel" id="availability">
+      <h2>High availability and scalability</h2>
+      <p>An <strong>availability zone</strong> is an isolated location within a cloud region. Two hosts in one zone can keep a service running if one host fails, but a power outage could affect both. Distributing resources across zones reduces that risk. Check that the surviving resources can still handle the workload.</p>
+      <h3>What happens during a failure?</h3>
+      <ul>
+        <li><strong>Redundancy</strong> provides spare or duplicate resources. A second host gives the service another place to run.</li>
+        <li><strong>High availability</strong> minimizes downtime. Health checks and automatic recovery help keep a service available, though a short interruption is possible.</li>
+        <li><strong>Fault tolerance</strong> allows service to continue without interruption through a specified failure. Test what happens to requests already in progress.</li>
+        <li><strong>Failover</strong> transfers work to a healthy resource when the active one fails.</li>
+      </ul>
+      <h3>How does the data survive?</h3>
+      <p>In a primary/standby design, the primary accepts writes. <strong>Replication</strong> copies changes to a standby in a different zone. On failure, the service can promote the standby and direct clients to it. Applications may need to reconnect. Two unrelated databases cannot take over for one another just because they occupy different zones.</p>
+      <p>A <strong>read replica</strong> handles read queries, often with a delay before changes appear. Some replicas can be promoted, but read scaling alone provides no guarantee of automatic failover. Verify the recovery behavior the service supports.</p>
+      <h3>What happens when demand changes?</h3>
+      <p><strong>Scalability</strong> is the ability to handle more work. Scale <strong>up</strong> by adding CPU or memory to a host. Scale <strong>out</strong> by adding hosts. <strong>Elasticity</strong> means capacity can grow and shrink with demand.</p>
+      <p>During a sale, load balancing spreads requests over the hosts already running. If all are busy, autoscaling can start additional hosts. Once they pass health checks, they can share the work. When the sale ends, the group can remove excess capacity.</p>
+    </article>
+    <article class="panel" id="compare">
+      <h2>Common component comparisons</h2>
+      <table>
+        <caption>Traffic and access decisions</caption>
+        <thead><tr><th scope="col">Decision</th><th scope="col">How to distinguish the options</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">What is being filtered?</th><td>A <strong>traditional network firewall</strong> checks addresses, protocols and ports. A <strong>WAF</strong> examines web content such as headers and submitted fields.</td></tr>
+          <tr><th scope="row">Who does the proxy represent?</th><td>A <strong>forward proxy</strong> represents clients going out. A <strong>reverse proxy</strong> represents servers receiving requests.</td></tr>
+          <tr><th scope="row">Should the request pass?</th><td>A <strong>WAF</strong> enforces web rules. A <strong>load balancer</strong> decides which healthy target should handle allowed traffic.</td></tr>
+          <tr><th scope="row">Who needs access?</th><td>A <strong>VPN concentrator</strong> provides tunnel access to private resources. A <strong>public application endpoint</strong> exposes a specific service to Internet clients.</td></tr>
+          <tr><th scope="row">Is a direct Internet route needed?</th><td>A <strong>public subnet</strong> provides that route. A <strong>private subnet</strong> keeps resources off the direct path. Both require access controls.</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <caption>Capacity and recovery decisions</caption>
+        <thead><tr><th scope="col">Decision</th><th scope="col">How to distinguish the options</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Are the hosts overloaded?</th><td>A <strong>load balancer</strong> shares the work. An <strong>autoscaling group</strong> changes how many hosts can share it.</td></tr>
+          <tr><th scope="row">Recovery or more reads?</th><td>A <strong>standby</strong> is ready to take over the primary role. A <strong>read replica</strong> offloads queries that can tolerate its replication delay.</td></tr>
+        </tbody>
+      </table>
+    </article>
+    <article class="panel" id="approach">
+      <h2>How to approach an architecture placement PBQ</h2>
+      <ol>
+        <li>Start with the business goal and security requirements. What must still work during a failure?</li>
+        <li>Identify the users and the service they must reach from outside.</li>
+        <li>Decide what traffic needs inspection and where the control can see it.</li>
+        <li>Trace how permitted requests reach healthy resources.</li>
+        <li>Consider a traffic surge and a failure separately. Look for capacity limits and shared points of failure.</li>
+        <li>Identify resources that need isolation and the specific connections they still require.</li>
+        <li>Set aside any component you cannot justify with a stated requirement.</li>
+        <li>Trace the finished design again with one zone unavailable. Check every requirement before submitting.</li>
+      </ol>
+      <h3>Security+ objective breakdown</h3>
+      <ul>
+        <li><a href="../../../../../certifications/comptia/security-plus/objective-breakdown/#31-architecture-models-and-their-security-tradeoffs" target="_blank" rel="noopener">3.1 · Architecture models and their security tradeoffs</a></li>
+        <li><a href="../../../../../certifications/comptia/security-plus/objective-breakdown/#32-infrastructure-placement-and-secure-access" target="_blank" rel="noopener">3.2 · Infrastructure placement and secure access</a></li>
+        <li><a href="../../../../../certifications/comptia/security-plus/objective-breakdown/#34-availability-resilience-and-recovery" target="_blank" rel="noopener">3.4 · Availability, resilience, and recovery</a></li>
+      </ul>
+      <button class="primary" id="return">Return to PBQ</button>
+    </article>
+  </section>
+</main>
+</body>
+</html>

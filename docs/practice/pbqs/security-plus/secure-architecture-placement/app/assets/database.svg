@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="118" viewBox="0 0 180 118" role="img" aria-labelledby="title desc">
+  <title id="title">Database server</title>
+  <desc id="desc">A rack server with a database cylinder.</desc>
+  <defs><linearGradient id="rack" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#eaf1f6"/><stop offset="1" stop-color="#cbdbe6"/></linearGradient></defs>
+  <rect x="42" y="8" width="96" height="101" rx="7" fill="url(#rack)" stroke="#1c4768" stroke-width="3"/>
+  <ellipse cx="90" cy="34" rx="28" ry="12" fill="#ffffff" stroke="#7f95a6" stroke-width="2.5"/>
+  <path d="M62 34v44c0 7 13 12 28 12s28-5 28-12V34" fill="#ffffff" stroke="#7f95a6" stroke-width="2.5"/>
+  <path d="M62 49c0 7 13 12 28 12s28-5 28-12M62 64c0 7 13 12 28 12s28-5 28-12" fill="none" stroke="#7f95a6" stroke-width="2.5"/>
+  <path d="M77 34h26" stroke="#2e7ca8" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="122" cy="97" r="4" fill="#48a66b"/>
+</svg>
