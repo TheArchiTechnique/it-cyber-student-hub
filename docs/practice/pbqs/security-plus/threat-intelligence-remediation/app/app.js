@@ -122,6 +122,7 @@ const banners = {
 
 const histories = { web: [], emr: [] };
 const historyIndexes = { web: 0, emr: 0 };
+const drafts = { web: "", emr: "" };
 const outputs = { web: [], emr: [] };
 let state = structuredClone(initial);
 let focusedWindow = null;
@@ -219,7 +220,7 @@ function listFile(file, path) {
 
 function helpText() {
   return [
-    "Restricted Linux simulation · replace <placeholders> with values",
+    "Case-sensitive commands · replace <placeholders> with values",
     "netstat                 numeric TCP connections",
     "netstat -p              include PID/program",
     "netstat -antp           include listeners (-a), numeric (-n), TCP (-t), owners (-p)",
@@ -240,32 +241,45 @@ function helpText() {
   ].join("\n");
 }
 
+const syntax = {
+  help: "help",
+  clear: "clear",
+  netstat: "netstat [-a] [-n] [-t] [-p] [-o]",
+  ps: "ps -fp <PID> or ps -p <PID>",
+  lsof: "lsof -p <PID>",
+  ls: "ls -l <path>",
+  kill: "kill -9 <PID>",
+  service: "service <name> status|stop|start",
+  chkconfig: "chkconfig --list [name] or chkconfig <name> on|off",
+  rm: "rm <path>"
+};
+
 function parseCommand(hostKey, raw) {
   const server = state[hostKey];
   const command = raw.trim().replace(/\s+/g, " ");
   if (!command) return "";
-  const lower = command.toLowerCase();
+  const verb = command.split(" ")[0];
 
-  if (lower === "help" || lower === "--help") return helpText();
-  if (lower === "clear") return "__CLEAR__";
+  if (command === "help" || command === "--help") return helpText();
+  if (command === "clear") return "__CLEAR__";
 
-  if (lower === "netstat" || lower.startsWith("netstat ")) {
+  if (verb === "netstat") {
     const tokens = command.split(" ").slice(1);
     const valid = tokens.every(token => /^-[antpo]+$/.test(token));
-    if (!valid) return "usage: netstat [-a] [-n] [-t] [-o|-p]";
+    if (!valid) return "usage: " + syntax.netstat;
     const flags = tokens.map(token => token.slice(1)).join("");
     return netstat(server, flags);
   }
 
-  let match = command.match(/^ps\s+-f?p\s+(\d+)$/i);
+  let match = command.match(/^ps\s+-f?p\s+(\d+)$/);
   if (match) return psOutput(server.processes[match[1]]);
 
-  match = command.match(/^lsof\s+-p\s+(\d+)$/i);
+  match = command.match(/^lsof\s+-p\s+(\d+)$/);
   if (match) return lsofOutput(server, server.processes[match[1]]);
 
-  match = command.match(/^ls\s+-l\s+(.+)$/i);
+  match = command.match(/^ls\s+-l\s+(\S+)$/);
   if (match) {
-    const path = match[1].trim();
+    const path = match[1];
     if (lookup(server.files, path)) {
       return server.files[path].exists ? listFile(server.files[path], path) : `ls: cannot access '${path}': No such file or directory`;
     }
@@ -276,7 +290,7 @@ function parseCommand(hostKey, raw) {
     return visible.map(([filePath, file]) => listFile(file, filePath.split("/").pop())).join("\n") || "total 0";
   }
 
-  match = command.match(/^kill\s+-9\s+(\d+)$/i);
+  match = command.match(/^kill\s+-9\s+(\d+)$/);
   if (match) {
     const process = server.processes[match[1]];
     if (!process || !process.running) return `kill: (${match[1]}) - No such process`;
@@ -284,10 +298,10 @@ function parseCommand(hostKey, raw) {
     return "";
   }
 
-  match = command.match(/^service\s+([a-z0-9_-]+)\s+(status|stop|start)$/i);
+  match = command.match(/^service\s+([a-z0-9_-]+)\s+(status|stop|start)$/);
   if (match) {
-    const name = match[1].toLowerCase();
-    const action = match[2].toLowerCase();
+    const name = match[1];
+    const action = match[2];
     const service = lookup(server.services, name);
     if (!service) return `${name}: unrecognized service`;
     const process = server.processes[String(service.pid)];
@@ -299,37 +313,39 @@ function parseCommand(hostKey, raw) {
     return `${action === "start" ? "Starting" : "Stopping"} ${name}: [  OK  ]`;
   }
 
-  match = command.match(/^chkconfig\s+--list(?:\s+([a-z0-9_-]+))?$/i);
+  match = command.match(/^chkconfig\s+--list(?:\s+([a-z0-9_-]+))?$/);
   if (match) {
-    const name = match[1] && match[1].toLowerCase();
-    if (name) return lookup(server.services, name) ? chkLine(name, server.services[name]) : `service ${name} supports chkconfig: no`;
+    const name = match[1];
+    if (name) return lookup(server.services, name) ? chkLine(name, server.services[name]) : `chkconfig: no registered service named ${name}`;
     return Object.entries(server.services).map(([serviceName, service]) => chkLine(serviceName, service)).join("\n");
   }
 
-  match = command.match(/^chkconfig\s+([a-z0-9_-]+)\s+(off|on)$/i);
+  match = command.match(/^chkconfig\s+([a-z0-9_-]+)\s+(off|on)$/);
   if (match) {
-    const name = match[1].toLowerCase();
+    const name = match[1];
     const service = lookup(server.services, name);
-    if (!service) return `service ${name} supports chkconfig: no`;
-    update(service, "enabled", match[2].toLowerCase() === "on");
+    if (!service) return `chkconfig: no registered service named ${name}`;
+    update(service, "enabled", match[2] === "on");
     return "";
   }
 
-  match = command.match(/^rm\s+(.+)$/i);
+  match = command.match(/^rm\s+(\S+)$/);
   if (match) {
-    const path = match[1].trim();
+    const path = match[1];
     const file = lookup(server.files, path);
     if (!file || !file.exists) return `rm: cannot remove '${path}': No such file or directory`;
     update(file, "exists", false);
     return "";
   }
 
-  return `${command.split(" ")[0]}: command not available. Type help.`;
+  const usage = lookup(syntax, verb);
+  return usage ? "usage: " + usage : `${verb}: command not available. Type help.`;
 }
 
 function runCommand(hostKey, raw) {
   const trimmed = raw.trim();
   if (!trimmed) return;
+  drafts[hostKey] = "";
   histories[hostKey].push(trimmed);
   historyIndexes[hostKey] = histories[hostKey].length;
   const response = parseCommand(hostKey, trimmed);
@@ -401,6 +417,7 @@ function reset() {
     outputs[host] = [];
     histories[host] = [];
     historyIndexes[host] = 0;
+    drafts[host] = "";
     byId(host + "-input").value = "";
     renderTerminal(host);
   }
@@ -445,14 +462,15 @@ document.querySelectorAll("[data-terminal]").forEach(input => {
       event.preventDefault();
       runCommand(hostKey, input.value);
       input.value = "";
-    } else if (event.key === "ArrowUp") {
+    } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
       event.preventDefault();
-      historyIndexes[hostKey] = Math.max(0, historyIndexes[hostKey] - 1);
-      input.value = histories[hostKey][historyIndexes[hostKey]] || "";
-    } else if (event.key === "ArrowDown") {
-      event.preventDefault();
-      historyIndexes[hostKey] = Math.min(histories[hostKey].length, historyIndexes[hostKey] + 1);
-      input.value = histories[hostKey][historyIndexes[hostKey]] || "";
+      const history = histories[hostKey];
+      const index = historyIndexes[hostKey];
+      if (index === history.length) drafts[hostKey] = input.value;
+      const step = event.key === "ArrowUp" ? -1 : 1;
+      const next = Math.max(0, Math.min(history.length, index + step));
+      historyIndexes[hostKey] = next;
+      input.value = history[next] ?? drafts[hostKey];
     }
   });
 });

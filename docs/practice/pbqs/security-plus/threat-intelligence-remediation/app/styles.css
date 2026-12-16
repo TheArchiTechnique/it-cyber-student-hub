@@ -555,6 +555,10 @@ th, td { border: 1px solid var(--line); text-align: left; vertical-align: top; p
 th { background: var(--tint); }
 th:first-child { width: 30%; }
 
+/* Keep the owner column in view on a 1280px laptop without shrinking the type. */
+@container (min-width: 590px) and (max-width: 639px) {
+  .terminal-output { letter-spacing: -0.04em; padding-inline: 6px; }
+}
 @container (max-width: 535px) {
   .listing { grid-template-columns: 1fr; gap: 4px; }
   .listing-date { text-align: left; }

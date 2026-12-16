@@ -58,7 +58,7 @@
     <section class="workspace-wrap" aria-label="Analyst workstation">
       <div class="workspace-heading">
         <h2>Analyst workstation</h2>
-        <span class="workspace-note">Type <code>help</code> for commands. Use ↑ and ↓ for history. Scroll sideways or enlarge a window to see long lines.</span>
+        <span class="workspace-note">Type <code>help</code> in either terminal and press Enter. Use ↑ and ↓ for history. Enlarge a window or scroll sideways to read long lines.</span>
       </div>
 
       <div class="workspace" id="workspace">
@@ -142,8 +142,8 @@
                 <strong>Malware Infrastructure Feed</strong>
                 <span class="feed-status">feed current</span>
               </div>
-              <label class="terminal-hint" for="ioc-search">Search malware indicators</label>
-              <input class="browser-search" id="ioc-search" type="search" placeholder="IP, family, role, status or confidence">
+              <label class="terminal-hint" for="ioc-search">Search malware indicators by IP, family, role, status or confidence</label>
+              <input class="browser-search" id="ioc-search" type="search" placeholder="Search by IP, family or role">
               <div class="ioc-table" role="table" aria-label="Malware IP indicators">
                 <div class="ioc-head" role="row"><span role="columnheader">IP address</span><span role="columnheader">Family</span><span role="columnheader">Role / status</span><span role="columnheader">Confidence</span></div>
                 <div class="ioc-row" role="row" data-ioc-record="192.0.2.201 winterfox command and control inactive medium">
@@ -234,14 +234,14 @@
       <div class="explanation-grid">
         <article class="explanation">
           <h3>WEB-01 · Patient portal</h3>
-          <p><code>netstat -antp</code> identified the owner of the connection to <code>198.51.100.77:443</code> as <strong>4821/cachemon</strong>. The IP matches an active, high-confidence QuartzDrop command and control indicator. The process ran as root from <code>/usr/local/bin/cachemon</code>, a recently modified executable. The service entry explains how the program can start automatically. Only backup and claims applications may initiate external connections.</p>
+          <p><code>netstat -antp</code> identified the owner of the connection to <code>198.51.100.77:443</code> as <strong>4821/cachemon</strong>. The remote IP matches an active, high-confidence QuartzDrop command and control indicator. The process ran as root from <code>/usr/local/bin/cachemon</code>, a recently modified executable. The service entry explains how the program can start automatically. Only backup and claims applications may initiate external connections.</p>
         </article>
         <article class="explanation">
           <h3>EMR-01 · Electronic medical records</h3>
-          <p><strong>5174/patient_sync</strong> connected to <code>203.0.113.91:9443</code>. The active MedRelay exfiltration indicator has medium confidence. An unauthorized destination and a root process running a hidden file, <code>/tmp/.patient_sync</code>, support containment. The socket alone cannot establish which records, if any, left the network.</p>
+          <p><strong>5174/patient_sync</strong> connected to <code>203.0.113.91:9443</code>. The remote IP exactly matches the active MedRelay exfiltration indicator. Even with medium confidence, this match matters because the records server contacted an unapproved destination. The process also ran as root from a hidden file, <code>/tmp/.patient_sync</code>. Together, these findings support containment. The socket alone cannot establish which records, if any, left the network.</p>
         </article>
       </div>
-      <p>Before stopping a process, use its PID with <code>ps -fp</code> to check the account and arguments. Match the <code>txt</code> path and TCP peer in <code>lsof -p</code> with the connection. Check the file with <code>ls -l</code>. In this simulation, <code>chkconfig --list</code> includes <code>cachemon</code> but no service for <code>patient_sync</code>, so terminate the standalone process directly.</p>
+      <p>Before stopping a process, use its PID with <code>ps -fp</code> to check the account and arguments. Match the <code>txt</code> path and TCP peer in <code>lsof -p</code> with the connection. Check the file with <code>ls -l</code>. On WEB-01, <code>service cachemon status</code> identifies PID 4821 before containment. On EMR-01, use <code>chkconfig --list</code> to find the service names. Check their PIDs with <code>service &lt;name&gt; status</code>. None matches PID 5174. Terminate that standalone process directly.</p>
 
       <details class="learning-panel" open>
         <summary>Multiple correct solution paths</summary>
@@ -299,7 +299,7 @@ rm /tmp/.patient_sync</pre>
         <li><strong>Open-source intelligence (OSINT)</strong> comes from publicly available sources such as advisories, research reports and public registration records. Check the original source and publication date.</li>
         <li><strong>Information Sharing and Analysis Centers (ISACs)</strong> let organizations in a sector share incident details and indicators. A healthcare ISAC may warn hospitals about activity reported by another provider.</li>
       </ul>
-      <p>Check <strong>freshness</strong> by comparing the observation time with the indicator’s last reported use. Check <strong>relevance</strong> against the host’s role and approved destinations. Confidence describes how strongly evidence supports a judgment. Incident severity describes the potential or actual harm. Even a medium-confidence report can warrant urgent investigation when sensitive records are involved.</p>
+      <p>Check <strong>freshness</strong> by comparing the observation time with the indicator’s last reported use. Check <strong>relevance</strong> against the host’s role and approved destinations. Confidence describes how strongly evidence supports a judgment. Incident severity describes the potential or actual harm. Use the likely impact and urgency to set the investigation priority. A medium-confidence report can warrant prompt attention when sensitive records are involved.</p>
     </article>
 
     <article class="panel" id="infrastructure">
@@ -351,7 +351,7 @@ tcp       12     64 10.8.4.12:50231         192.0.2.126:443         ESTABLISHED 
 
     <article class="panel" id="commands">
       <h2>Linux command reference</h2>
-      <p>Enter one command at a time. Replace <code>&lt;PID&gt;</code>, <code>&lt;name&gt;</code> and <code>&lt;path&gt;</code> with values from the same host, omitting the brackets. The terminals simulate a limited set of commands and a fixed inventory. They do not execute commands on your computer.</p>
+      <p>Commands, options, service names and paths are case-sensitive. Enter one command at a time. Replace <code>&lt;PID&gt;</code>, <code>&lt;name&gt;</code> and <code>&lt;path&gt;</code> with values from the same host, omitting the brackets. The terminals simulate a limited set of commands and a fixed inventory. They do not execute commands on your computer.</p>
       <h3>Inspection and display</h3>
       <p>These commands leave the simulated server unchanged.</p>
       <table>

@@ -91,6 +91,10 @@ const overview = index + 'threat-intelligence-remediation/';
       assert.equal(await page.locator('.window:visible').count(), 4);
     }
 
+    // Empty history and a round trip through history must preserve unsubmitted input.
+    await input('web').fill('ps -fp ');
+    await input('web').press('ArrowUp');
+    assert.equal(await input('web').inputValue(), 'ps -fp ');
     const help = await web('help');
     assert.equal(await web('--help'), help);
     for (const command of ['netstat -antp', 'ps -fp', 'lsof -p', 'ls -l', 'kill -9', 'service', 'chkconfig', 'rm', 'clear']) {
@@ -117,6 +121,16 @@ const overview = index + 'threat-intelligence-remediation/';
     assert.equal(await input('web').inputValue(), 'ls -l /usr/local/bin/');
     await input('web').press('ArrowDown');
     assert.equal(await input('web').inputValue(), '');
+    await input('web').fill('ps -fp ');
+    await input('emr').fill('ls -l ');
+    await input('web').press('ArrowUp');
+    await input('emr').press('ArrowUp');
+    assert.equal(await input('web').inputValue(), 'ls -l /usr/local/bin/');
+    assert.equal(await input('emr').inputValue(), 'ls -l /tmp/.patient_sync');
+    await input('web').press('ArrowDown');
+    await input('emr').press('ArrowDown');
+    assert.equal(await input('web').inputValue(), 'ps -fp ');
+    assert.equal(await input('emr').inputValue(), 'ls -l ');
     await web('clear');
     assert.doesNotMatch(await output('web').textContent(), /netstat/);
     assert.match(await output('emr').textContent(), /netstat/);
@@ -130,6 +144,14 @@ const overview = index + 'threat-intelligence-remediation/';
       'service constructor stop', 'rm /usr/sbin/nginx extra', 'ss -antp', 'systemctl stop nginx']) {
       assert.match(await web(invalid), /usage|not found|no process|No such|not available|unrecognized|chkconfig: no/, invalid);
     }
+    for (const invalid of ['ps -fp', 'lsof -P 4821', 'ls -L /usr/sbin/nginx', 'kill -9', 'rm',
+      'service cachemon', 'service CACHEMON STOP', 'chkconfig nginx OFF']) {
+      assert.ok((await web(invalid)).startsWith('usage: ' + invalid.split(' ')[0]), invalid);
+    }
+    assert.match(await web('KILL -9 4821'), /not available/);
+    assert.match(await emr('RM /tmp/.patient_sync'), /not available/);
+    assert.match(await emr('ls -l /tmp/.patient_sync'), /-rwx------/);
+    assert.match(await web('chkconfig --list nginx'), /3:on/);
     assert.match(await emr('service patient_sync stop'), /unrecognized/);
     assert.doesNotMatch(await emr('chkconfig --list'), /patient_sync/);
     assert.equal(await web('netstat -antp'), webSockets);
@@ -199,7 +221,7 @@ const overview = index + 'threat-intelligence-remediation/';
     assert.match(await emr('ls -l /usr/sbin/sshd'), /rwx/);
     await score(4);
 
-    for (const width of [1440, 1366, 1024, 768, 390, 320]) {
+    for (const width of [1440, 1366, 1280, 1024, 768, 390, 320]) {
       await page.setViewportSize({ width, height: 840 });
       const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
       assert.ok(await fits(), 'Workstation overflow at ' + width);
@@ -213,7 +235,7 @@ const overview = index + 'threat-intelligence-remediation/';
         const box = await output(host).boundingBox();
         const prompt = await input(host).boundingBox();
         assert.ok(prompt.width > 100 && box.y + box.height <= prompt.y);
-        if (width >= 1366) assert.ok(await output(host).evaluate(el => el.scrollWidth <= el.clientWidth), host + ' ' + width);
+        if (width >= 1280) assert.ok(await output(host).evaluate(el => el.scrollWidth <= el.clientWidth), host + ' ' + width);
         else assert.ok(await output(host).evaluate(el => getComputedStyle(el).overflowX === 'auto'));
       }
       await page.tap('#lesson-tab');
