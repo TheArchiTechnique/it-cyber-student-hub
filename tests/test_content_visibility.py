@@ -69,8 +69,8 @@ class VisibilityTests(unittest.TestCase):
                         'labs/cybersecurity/cryptography-and-honeytokens/README.md'):
             self.assertIn(visible, a.visible)
         published = [item for item in a.catalog['activities'] if item['status'] == 'published']
-        self.assertEqual(len(published), 24)
-        self.assertEqual(len(a.associations['practice/pbqs/security-plus/README.md']), 2)
+        self.assertEqual(len(published), 25)
+        self.assertEqual(len(a.associations['practice/pbqs/security-plus/README.md']), 3)
         self.assertEqual(len(a.associations['practice/pbqs/a-plus-core-2/README.md']), 7)
         self.assertEqual(len(a.associations['practice/pbqs/network-plus/README.md']), 11)
         for item in published:
