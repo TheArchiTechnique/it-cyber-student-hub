@@ -18,6 +18,10 @@ Performance-based practice for this certification.
 
     Place components across two availability zones to protect a public checkout service, handle changes in demand and keep customer data private.
 
+- [Site-to-Site VPN Configuration](site-to-site-vpn-configuration/README.md)
+
+    Use a security policy and network diagram to configure IKE and IPsec on two VPN concentrators and limit protection to the approved networks.
+
 - [Threat Intelligence & Remediation](threat-intelligence-remediation/README.md)
 
     Correlate threat intelligence with connections on two Linux servers, stop malicious processes and remove their files while preserving patient services.

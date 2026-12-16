@@ -123,6 +123,7 @@ nav:
       - Overview: practice/pbqs/security-plus/README.md
       - Password Policy & Account Security: practice/pbqs/security-plus/password-policy-account-security/README.md
       - Secure Architecture Placement: practice/pbqs/security-plus/secure-architecture-placement/README.md
+      - Site-to-Site VPN Configuration: practice/pbqs/security-plus/site-to-site-vpn-configuration/README.md
       - Threat Intelligence & Remediation: practice/pbqs/security-plus/threat-intelligence-remediation/README.md
     - CySA+: practice/pbqs/cysa-plus/README.md
   # END GENERATED PBQ NAVIGATION

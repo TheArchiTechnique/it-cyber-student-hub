@@ -658,6 +658,25 @@
       "status": "published"
     },
     {
+      "id": "security-plus-site-to-site-vpn-configuration",
+      "title": "Site-to-Site VPN Configuration",
+      "description": "Use a security policy and network diagram to configure IKE and IPsec on two VPN concentrators and limit protection to the approved networks.",
+      "activityPath": "practice/pbqs/security-plus/site-to-site-vpn-configuration/",
+      "launchPath": "practice/pbqs/security-plus/site-to-site-vpn-configuration/app/",
+      "primaryCertification": "security-plus",
+      "certificationAssociations": [
+        {
+          "certification": "security-plus",
+          "relevance": "direct",
+          "reason": "Apply secure access principles (SY0-701 3.2) and cryptographic controls (1.4) to protect traffic between two offices."
+        }
+      ],
+      "topics": [
+        "security-architecture"
+      ],
+      "status": "published"
+    },
+    {
       "id": "security-plus-threat-intelligence-remediation",
       "title": "Threat Intelligence & Remediation",
       "description": "Correlate threat intelligence with connections on two Linux servers, stop malicious processes and remove their files while preserving patient services.",
