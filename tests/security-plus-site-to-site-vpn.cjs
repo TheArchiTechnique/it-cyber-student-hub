@@ -70,7 +70,14 @@ const answers = i => ({
       }
       await page.click('#close');
     };
+    for (const i of [0, 1]) {
+      const lan = await page.locator('.lan').nth(i).innerText();
+      assert.ok(lan.includes(pool[i + 2]) && lan.includes(pool[i + 4]));
+      assert.ok((await device(i).innerText()).includes(pool[i]));
+    }
     await device(0).press('Enter');
+    assert.match(await page.innerText('#progress'), /^0 of 20/);
+    assert.ok(await page.locator('#results').isHidden());
     await page.click('#editor .policy');
     assert.ok(await page.isVisible('dialog'));
     assert.doesNotMatch(await page.textContent('dialog'), /AES|SHA-|ESP|Tunnel Mode|pre-shared/i);
@@ -78,6 +85,8 @@ const answers = i => ({
     await page.click('#close');
     await submit(0);
     assert.equal(await page.locator('.unanswered').count(), 20);
+    assert.match(await page.innerText('#review'), /incomplete/i);
+    assert.doesNotMatch(await page.innerText('#review'), /selected keyed check|meet the policy|tunnel established/i);
     await page.click('#retry');
 
     const orders = [];
@@ -101,6 +110,13 @@ const answers = i => ({
     await page.press('#activity-tab', 'ArrowRight');
     assert.equal(await page.locator('#lesson article').count(), 11);
     const lesson = await page.textContent('#lesson');
+    const packets = page.locator('#modes .packet');
+    assert.deepEqual(await packets.nth(1).locator('.sealed').allTextContents(), ['Original payload', 'ESP trailer']);
+    assert.deepEqual(await packets.nth(2).locator('.sealed').allTextContents(), ['Original IP header', 'Original payload', 'ESP trailer']);
+    for (const i of [1, 2]) {
+      const packet = packets.nth(i);
+      assert.deepEqual(await packet.locator('.checked').allTextContents(), ['ESP header', ...await packet.locator('.sealed').allTextContents()]);
+    }
     for (const address of pool.slice(0, 6)) assert.ok(!lesson.includes(address));
     const links = page.locator('#approach a');
     for (const [i, heading] of ['3.2 Infrastructure placement and secure access', '1.4 Cryptography, keys, and certificates'].entries()) {
@@ -131,6 +147,13 @@ const answers = i => ({
       assert.ok(feedback.includes(key), key);
     }
     await page.click('#retry');
+
+    // A mirrored pair can still place both LANs behind the wrong gateways.
+    for (const i of [0, 1]) await configure(i, { local: answers(i).remote, remote: answers(i).local });
+    await submit(16);
+    assert.match(await page.innerText('#review'), /mirror each other, but/);
+    await page.click('#retry');
+    await configure(1);
     await configure(0);
     await device(0).click();
     await page.click('#ipsec-tab');
@@ -139,6 +162,8 @@ const answers = i => ({
     assert.equal(await page.inputValue('#encryption'), '');
     await submit(18);
     assert.equal(await page.locator('.inactive').count(), 1);
+    assert.match(await page.innerText('.inactive'), /AH has no encryption/);
+    assert.match(await page.innerText('#review'), /disagree on ipsec protocol/);
     await page.click('#retry');
     await device(0).click();
     await page.click('#next');
@@ -153,12 +178,46 @@ const answers = i => ({
     assert.equal(await page.locator('#review-1:target').count(), 1);
     await page.getByRole('button', { name: 'Back to score' }).click();
     assert.equal(await page.locator('#score:focus').count(), 1);
+    // Inspecting an answer preserves the review. Editing it invalidates the score immediately.
+    await device(1).click();
+    assert.ok(await page.isVisible('#results'));
+    await select('peer', pool[1]);
+    assert.ok(await page.isHidden('#results'));
+    await submit(19);
+    assert.match(await page.innerText('.incorrect'), /points back/);
+    await device(1).click();
+    await select('peer', pool[0]);
+    await page.click('#next');
+    await select('protocol', 'AH');
+    const order = await options('remote');
+    page.once('dialog', dialog => dialog.dismiss());
+    await page.click('#reset-device');
+    assert.equal(await page.inputValue('#protocol'), 'AH');
+    page.once('dialog', dialog => dialog.accept());
+    await page.press('#reset-device', 'Enter');
+    assert.ok(await page.isVisible('#ipsec'));
+    assert.ok(await page.isEnabled('#encryption'));
+    assert.deepEqual(await options('remote'), order);
+    assert.match(await page.innerText('#progress'), /^10 of 20/);
+    await select('protocol', 'ESP');
+    assert.equal(await page.inputValue('#encryption'), '', 'Reset also clears the cipher previously hidden by AH');
+    await select('protocol', '');
+    await submit(10);
+    assert.equal(await page.locator('.unanswered').count(), 10);
+    assert.equal(await page.locator('.reviews section').first().locator('.correct').count(), 10);
+    await device(1).click();
+    page.once('dialog', dialog => dialog.accept());
+    await page.click('#reset-device');
+    assert.ok(await page.isHidden('#results'));
+    await configure(1);
+    await submit(20);
     page.once('dialog', dialog => dialog.dismiss());
     await page.click('#reset');
     assert.ok(await page.isVisible('#results'));
     for (const width of [1024, 768, 390, 320]) {
       await page.setViewportSize({ width, height: 740 });
       await layout();
+      assert.ok((await page.locator('.topology').boundingBox()).height < 568);
       await page.tap('#lesson-tab');
       await layout();
       await page.tap('#activity-tab');

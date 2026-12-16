@@ -10,7 +10,7 @@ The **Lesson** follows a packet between sites, compares IPsec protection options
 
 In the **PBQ**, select each concentrator and configure both phases. Use Tab to move between controls and the arrow keys to switch tabs. Your selections stay in the open page while you consult the policy, diagram or Lesson. All addresses are simulated.
 
-Select **Submit Assessment** to review your score out of 20 and compare the two configurations. **Retry** keeps your choices for revision. **Reset** clears both devices.
+Select **Submit Assessment** to review your score out of 20 and compare the two configurations. **Retry** keeps your choices for revision. **Reset this concentrator** clears both phases on the selected device. **Reset all** clears both devices.
 
 ## Security+ objective breakdown
 

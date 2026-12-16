@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -18,8 +18,8 @@
 </header>
 <main class="app">
   <nav class="tabs" role="tablist" aria-label="Activity sections">
-    <button id="activity-tab" role="tab" aria-controls="activity" aria-selected="true">PBQ</button>
-    <button id="lesson-tab" role="tab" aria-controls="lesson" aria-selected="false" tabindex="-1">Lesson</button>
+    <button type="button" id="activity-tab" role="tab" aria-controls="activity" aria-selected="true">PBQ</button>
+    <button type="button" id="lesson-tab" role="tab" aria-controls="lesson" aria-selected="false" tabindex="-1">Lesson</button>
   </nav>
   <section id="activity" role="tabpanel" aria-labelledby="activity-tab">
     <noscript>Enable JavaScript to use this simulation.</noscript>
@@ -31,8 +31,8 @@
       </div>
       <div>
         <h2>Instructions</h2>
-        <p>Review the security policy. Select each concentrator in the diagram and configure both phases to meet the company’s requirements. Restrict protection to traffic between the two office networks. Your selections are saved automatically on this page.</p>
-        <button class="policy" aria-haspopup="dialog">View security policy</button>
+        <p>Review the security policy, then select each concentrator in the diagram. Configure both phases so that only traffic between the two office networks uses the VPN. Your choices are saved while this page stays open.</p>
+        <button type="button" class="policy" aria-haspopup="dialog">View security policy</button>
       </div>
     </section>
 
@@ -48,10 +48,10 @@
           <small>Internal gateway</small>
           <span>10.20.10.1</span>
         </div>
-        <button class="device" aria-controls="editor" aria-expanded="false">
+        <button type="button" class="device" aria-controls="editor" aria-expanded="false">
           <svg viewBox="0 0 90 36" aria-hidden="true"><use href="#appliance"/></svg>
-          <strong>Headquarters</strong>VPN concentrator
-          <small>Public IP</small>64.28.15.10
+          <strong>Headquarters</strong> <span>VPN concentrator</span>
+          <span class="public"><small>Public IP</small> 64.28.15.10</span>
           <span class="count"></span>
         </button>
         <div class="internet">
@@ -61,10 +61,10 @@
           </svg>
           Public Internet
         </div>
-        <button class="device" aria-controls="editor" aria-expanded="false">
+        <button type="button" class="device" aria-controls="editor" aria-expanded="false">
           <svg viewBox="0 0 90 36" aria-hidden="true"><use href="#appliance"/></svg>
-          <strong>Regional office</strong>VPN concentrator
-          <small>Public IP</small>72.46.82.20
+          <strong>Regional office</strong> <span>VPN concentrator</span>
+          <span class="public"><small>Public IP</small> 72.46.82.20</span>
           <span class="count"></span>
         </button>
         <div class="lan">
@@ -74,7 +74,7 @@
           <span>10.40.20.1</span>
         </div>
       </div>
-      <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <svg width="0" height="0" aria-hidden="true" class="symbols">
         <symbol id="appliance" viewBox="0 0 90 36">
           <rect x="2" y="8" width="86" height="25" rx="5" fill="#173d53"/>
           <path d="M10 21h6m4 0h6m38 0h6m4 0h6" stroke="#a8d0ce" stroke-width="6"/>
@@ -83,20 +83,20 @@
           <circle cx="45" cy="21" r="3" fill="#096e65"/>
         </symbol>
       </svg>
-      <p class="note">Counts show completed fields. This simulation compares settings locally and sends no traffic to the addresses shown.</p>
+      <p class="note">The counts show how many fields you’ve filled in. The simulation sends no traffic to the addresses shown.</p>
     </section>
 
     <section id="editor" class="panel" hidden aria-labelledby="device-name">
       <div class="row">
-        <h2 id="device-name" tabindex="-1"></h2>
+        <h2 id="device-name" tabindex="-1">VPN concentrator</h2>
         <div class="actions">
-          <button class="policy" aria-haspopup="dialog">View security policy</button>
-          <button id="close">Close configuration</button>
+          <button type="button" class="policy" aria-haspopup="dialog">View security policy</button>
+          <button type="button" id="close">Close configuration</button>
         </div>
       </div>
       <div class="tabs" role="tablist" aria-label="Configuration phases">
-        <button role="tab" id="ike-tab" aria-controls="ike" aria-selected="true">Phase 1 (IKE Policy)</button>
-        <button role="tab" id="ipsec-tab" aria-controls="ipsec" aria-selected="false" tabindex="-1">Phase 2 (IPsec Configuration)</button>
+        <button type="button" role="tab" id="ike-tab" aria-controls="ike" aria-selected="true">Phase 1 (IKE Policy)</button>
+        <button type="button" role="tab" id="ipsec-tab" aria-controls="ipsec" aria-selected="false" tabindex="-1">Phase 2 (IPsec Configuration)</button>
       </div>
       <div role="tabpanel" id="ike" aria-labelledby="ike-tab">
         <div class="fields"></div>
@@ -106,23 +106,24 @@
         <div class="fields"></div>
       </div>
       <div class="actions">
-        <button class="primary" id="next">Next phase</button>
-        <button id="diagram">Back to diagram</button>
+        <button type="button" class="primary" id="next">Next phase</button>
+        <button type="button" id="diagram">Back to diagram</button>
+        <button type="button" id="reset-device">Reset this concentrator</button>
       </div>
     </section>
     <div class="panel row">
       <p>Each correct field earns one point. You can submit an incomplete configuration.</p>
       <div class="actions">
-        <button class="primary" id="submit">Submit Assessment</button>
-        <button id="reset">Reset</button>
+        <button type="button" class="primary" id="submit">Submit Assessment</button>
+        <button type="button" id="reset">Reset all</button>
       </div>
     </div>
     <section id="results" class="panel" aria-labelledby="score" hidden>
       <div class="row">
-        <h2 id="score" tabindex="-1"></h2>
-        <button id="retry" class="primary">Retry</button>
+        <h2 id="score" tabindex="-1">Assessment results</h2>
+        <button type="button" id="retry" class="primary">Retry</button>
       </div>
-      <p>Retry keeps your selections for revision. Reset clears both devices.</p>
+      <p>Select Retry to revise your choices. Reset all clears both devices.</p>
       <div id="review"></div>
     </section>
   </section>
@@ -130,11 +131,11 @@
   <dialog id="policy" aria-labelledby="policy-title">
     <div class="row">
       <h2 id="policy-title">Security policy</h2>
-      <form method="dialog"><button autofocus>Close</button></form>
+      <form method="dialog"><button type="submit" autofocus>Close</button></form>
     </div>
     <p class="note">Harbor Freightways · Interoffice communications</p>
     <h3>Gateway identity</h3>
-    <p>IT securely installed the same randomly generated secret on both concentrators. Use that credential to authenticate the gateways to each other. No additional credentials are available.</p>
+    <p>IT generated a random secret and securely installed it on both concentrators. Use that credential to authenticate the gateways to each other. No additional credentials are available.</p>
     <h3>Cryptographic standards</h3>
     <p>Both negotiation and data protection require a modern symmetric cipher with a 256-bit key. In both phases the underlying hash must produce a 256-bit digest. Legacy algorithms are prohibited. Each protected data packet must carry a keyed integrity check.</p>
     <h3>Traffic protection</h3>
@@ -192,34 +193,34 @@
 
     <article class="panel" id="modes">
       <h2>5. Tunnel mode and transport mode</h2>
-      <p>Follow the same packet through two possible designs. These simplified examples use ESP with encryption and a separate integrity check. Follow the blocks in order from the first header to the end of each packet.</p>
-      <figure aria-label="ESP packet layout comparison">
-        <figcaption>Original IP packet</figcaption>
+      <p>Compare the original packet with the two ways ESP can carry it. These examples use encryption and a separate integrity check.</p>
+      <figure>
+        <h3>Original IP packet</h3>
         <div class="packet"><span>Original IP header</span><span>Original payload</span></div>
-        <figcaption>Transport mode</figcaption>
-        <div class="packet"><span>Original IP header</span><span>ESP header</span><span class="sealed">Original payload</span><span class="sealed">ESP trailer</span><span>Integrity tag</span></div>
-        <figcaption>Tunnel mode</figcaption>
-        <div class="packet"><span>New outer IP header</span><span>ESP header</span><span class="sealed">Original IP header</span><span class="sealed">Original payload</span><span class="sealed">ESP trailer</span><span>Integrity tag</span></div>
-        <p><strong>Dark blocks are encrypted.</strong> Light blocks remain visible. The keyed integrity check covers the ESP header and encrypted portion. The tag carries the result. Padding and other details are omitted.</p>
+        <h3>Transport mode</h3>
+        <div class="packet"><span>Original IP header</span><span class="checked">ESP header</span><span class="sealed checked">Original payload</span><span class="sealed checked">ESP trailer</span><span>Integrity tag</span></div>
+        <h3>Tunnel mode</h3>
+        <div class="packet"><span>New outer IP header</span><span class="checked">ESP header</span><span class="sealed checked">Original IP header</span><span class="sealed checked">Original payload</span><span class="sealed checked">ESP trailer</span><span>Integrity tag</span></div>
+        <figcaption><strong>Dark blocks are encrypted.</strong> The orange line marks the integrity check, which covers the ESP header and the entire encrypted portion through the trailer. The integrity tag carries the result. The outer routing header remains visible and outside the ESP integrity check.</figcaption>
       </figure>
       <p><strong>Transport mode</strong> keeps the original IP header visible for routing. It often suits two hosts that protect their own communications.</p>
       <p><strong>Tunnel mode</strong> encapsulates the entire original packet. With ESP encryption, the original host addresses travel inside the encrypted portion. Internet routers see a new, readable outer header with the gateway addresses. This lets two gateways carry traffic for many private hosts.</p>
     </article>
 
     <article class="panel" id="phase1">
-      <h2>6. IKE Phase 1 | Establish trust</h2>
-      <p><strong>Internet Key Exchange (IKE)</strong> lets peers agree on cryptographic parameters, derive shared key material and authenticate each other. In traditional IKEv1 Phase 1, the result is an <strong>IKE SA</strong> that protects subsequent negotiations. Main Mode is an IKEv1 Phase 1 exchange.</p>
+      <h2>6. Establishing trust in IKE Phase 1</h2>
+      <p><strong>Internet Key Exchange (IKE)</strong> lets peers agree on cryptographic parameters, derive shared key material and authenticate each other. In traditional IKEv1 Phase 1, the result is an <strong>IKE SA</strong> that protects subsequent negotiations. In IKEv1 Main Mode, the gateways agree on a proposal and exchange key material before sending their encrypted identity and authentication information.</p>
       <p><strong>Diffie-Hellman</strong> lets two parties derive a shared secret without sending that secret across the network. The group determines the mathematical parameters. The peers still need to establish each other’s identities to prevent impersonation.</p>
       <ul>
         <li>With a <strong>pre-shared key</strong>, both peers prove knowledge of a secret provisioned in advance. The secret must be strong and delivered securely.</li>
-        <li>With <strong>digital certificates</strong>, each gateway validates a trusted identity binding and verifies proof that the peer controls the corresponding private key.</li>
-        <li><strong>RADIUS</strong> can support centralized user authentication for remote access. A user sign-in service alone does not establish the identity of the two gateways.</li>
+        <li>With <strong>digital certificates</strong>, each gateway checks that it trusts the issuer, that the certificate identifies the expected peer and that the peer can prove it holds the matching private key.</li>
+        <li><strong>Remote Authentication Dial-In User Service (RADIUS)</strong> can centralize user authentication for remote access. A user sign-in service alone does not establish the identity of the two gateways.</li>
       </ul>
-      <p class="example">The simulated equipment uses legacy IKEv1 terminology. IKEv1 is deprecated. Modern IKEv2 uses IKE_SA_INIT and IKE_AUTH to establish the IKE SA and normally the first Child SA. Further Child SAs can be negotiated separately. Main Mode belongs to IKEv1.</p>
+      <p class="example">This exercise uses the phase names from IKEv1, which is deprecated. In IKEv2, the peers exchange key material and authenticate each other without Main Mode. They establish an IKE SA for negotiations and usually a first Child SA for data traffic.</p>
     </article>
 
     <article class="panel" id="phase2">
-      <h2>7. IPsec Phase 2 | Protect the data</h2>
+      <h2>7. Protecting data in IPsec Phase 2</h2>
       <p>In IKEv1 Phase 2, the gateways use the protected channel to negotiate IPsec SAs. They must find a common proposal for the data traffic. Check the protocol, mode, permitted cipher and integrity mechanism together. An encryption setting for negotiation does not carry over automatically to data packets.</p>
       <p><strong>Traffic selectors</strong> identify which packets the SAs cover. In this exercise, each side specifies a local and a remote network. A scanner sending inventory to the server matches the warehouse’s outbound policy. A request to an unrelated public website should fall outside that policy.</p>
       <details class="example"><summary>Both gateways support the same cipher. One proposes only transport mode and the other only tunnel mode. Is there a common proposal?</summary>
@@ -233,9 +234,9 @@
         <caption>How to read a cryptographic requirement</caption>
         <thead><tr><th scope="col">Mechanism</th><th scope="col">What to check</th></tr></thead>
         <tbody>
-          <tr><th scope="row">AES-128 and AES-256</th><td>Both are symmetric ciphers. The number specifies the key length in bits. Both use 128-bit blocks. A policy can require the longer key even when the shorter one is otherwise acceptable.</td></tr>
-          <tr><th scope="row">DES and 3DES</th><td>DES has only 56 effective key bits. Triple DES repeats DES operations but retains a small 64-bit block size. Both are obsolete choices for new encryption.</td></tr>
-          <tr><th scope="row">MD5, SHA-1 and SHA-256</th><td>These hashes produce 128-, 160- and 256-bit digests respectively. MD5 and SHA-1 have known collision weaknesses. SHA-256 belongs to the SHA-2 family. A plain hash neither conceals the message nor proves who sent it.</td></tr>
+          <tr><th scope="row">AES-128 and AES-256</th><td>The Advanced Encryption Standard (AES) is a symmetric cipher. The number specifies the key length in bits. Both use 128-bit blocks. A policy can require the longer key even when the shorter one is otherwise acceptable.</td></tr>
+          <tr><th scope="row">DES and 3DES</th><td>The Data Encryption Standard (DES) has only 56 effective key bits. Triple DES repeats DES operations but retains a small 64-bit block size. Both are obsolete choices for new encryption.</td></tr>
+          <tr><th scope="row">MD5, SHA-1 and SHA-256</th><td>Message Digest 5 (MD5) produces 128 bits. The Secure Hash Algorithm (SHA) family includes SHA-1 with a 160-bit digest and SHA-256 with a 256-bit digest. MD5 and SHA-1 have known collision weaknesses. SHA-256 belongs to the SHA-2 family. A plain hash neither conceals the message nor proves who sent it.</td></tr>
           <tr><th scope="row">HMAC</th><td>A hash-based message authentication code combines a secret key with a hash function. The receiver recomputes the tag to check integrity and origin. The hash name identifies the underlying digest. IPsec can transmit a shortened tag.</td></tr>
           <tr><th scope="row">Diffie-Hellman</th><td>Provides key agreement. A group size such as 2048 bits describes exchange parameters. It does not specify the symmetric key length or authenticate the gateway.</td></tr>
         </tbody>
@@ -248,8 +249,8 @@
       <p>The <strong>peer</strong> is the other VPN endpoint. In this example, the two gateways use public-facing interfaces to reach each other. The original packet travels between private hosts behind them. Private addresses can be reused in unrelated organizations and do not route across the public Internet.</p>
       <div class="example">
         <strong>Worked example · Warehouse and distribution center</strong>
-        <p>A scanner at 172.16.8.45 sends a count to 192.168.60.12. Its internal gateway is 172.16.8.1. The warehouse VPN interface faces the Internet at 192.0.2.18. The distribution center uses 198.51.100.9. These public-facing addresses are documentation examples.</p>
-        <p>The scanner’s <strong>/24</strong> CIDR prefix fixes the first 24 bits. Its network is 172.16.8.0/24. The gateway’s .1 address identifies one interface. It cannot represent all the scanners on that LAN.</p>
+        <p>A scanner at 172.16.8.45 sends a count to a server at 192.168.60.12. The scanner uses 172.16.8.1 as its internal gateway. Both sites use /24 networks. The warehouse VPN interface faces the Internet at 192.0.2.18. The distribution center uses 198.51.100.9. These public-facing addresses are documentation examples.</p>
+        <p>In Classless Inter-Domain Routing (CIDR) notation, <strong>/24</strong> means the first 24 bits identify the network. Its network is 172.16.8.0/24. The gateway’s .1 address identifies one interface. It cannot represent all the scanners on that LAN.</p>
       </div>
       <table>
         <caption>How each concentrator describes the same connection</caption>
@@ -260,7 +261,7 @@
           <tr><th scope="row">Remote LAN</th><td>192.168.60.0/24</td><td>172.16.8.0/24</td></tr>
         </tbody>
       </table>
-      <p>Local means behind the gateway you are configuring. The warehouse is local to its own gateway and remote to the distribution center. When you change seats, the network labels reverse. A default prefix of <strong>0.0.0.0/0</strong> matches every IPv4 address, including destinations outside either facility.</p>
+      <p>Local means behind the gateway you are configuring. The warehouse is local to its own gateway and remote to the distribution center. Switching to the other gateway reverses those labels. A default prefix of <strong>0.0.0.0/0</strong> matches every IPv4 address, including destinations outside either facility.</p>
       <details class="example"><summary>A new scanner uses 172.16.9.45. Will the warehouse selector cover it?</summary>
         <p>No. The third octet differs, so the scanner is outside 172.16.8.0/24. Confirm which networks are authorized before expanding the scope.</p>
       </details>
@@ -280,7 +281,7 @@
     <article class="panel" id="approach">
       <h2>11. How to approach the PBQ</h2>
       <ol>
-        <li>Underline the security outcomes and record the limits in the policy.</li>
+        <li>Identify what must stay private, what must be verified and which traffic the policy allows.</li>
         <li>Trace the path from a host at one office to a host at the other.</li>
         <li>Separate the addresses used to reach gateways from the networks that generate traffic.</li>
         <li>Identify what credential each gateway already has and how it can prove its identity.</li>
@@ -294,7 +295,7 @@
         <li><a href="../../../../../certifications/comptia/security-plus/objective-breakdown/#32-infrastructure-placement-and-secure-access" target="_blank" rel="noopener">3.2 · Infrastructure placement and secure access</a></li>
         <li><a href="../../../../../certifications/comptia/security-plus/objective-breakdown/#14-cryptography-keys-and-certificates" target="_blank" rel="noopener">1.4 · Cryptography, keys, and certificates</a></li>
       </ul>
-      <button class="primary" id="return">Return to PBQ</button>
+      <button type="button" class="primary" id="return">Return to PBQ</button>
     </article>
   </section>
 </main>

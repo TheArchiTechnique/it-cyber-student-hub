@@ -91,7 +91,7 @@ function updateCipher() {
   select.value = off ? '' : values.encryption || '';
 }
 
-function openDevice(index) {
+function openDevice(index, phase = 'ike-tab') {
   active = index;
   const { values, lists } = attempt[index];
   byId('editor').hidden = false;
@@ -103,7 +103,7 @@ function openDevice(index) {
     select.value = values[field.id] || '';
   }
   updateCipher();
-  activate(byId('ike-tab'), false);
+  activate(byId(phase), false);
   byId('device-name').focus();
   byId('editor').scrollIntoView({ block: 'nearest' });
 }
@@ -119,10 +119,7 @@ byId('editor').onkeydown = event => {
 };
 
 devices.forEach((button, i) => {
-  button.onclick = () => {
-    if (submitted) clearReview();
-    openDevice(i);
-  };
+  button.onclick = () => openDevice(i);
 });
 
 for (const phase of phases) {
@@ -132,6 +129,7 @@ for (const phase of phases) {
     const select = document.createElement('select');
     select.id = field.id;
     select.onchange = () => {
+      if (submitted) clearReview();
       attempt[active].values[field.id] = select.value;
       if (field.id === 'protocol') updateCipher();
       updateCounts();
@@ -140,6 +138,14 @@ for (const phase of phases) {
     byId(phase.id).querySelector('.fields').append(label);
   }
 }
+
+byId('reset-device').onclick = () => {
+  if (!confirm('Clear both phases on the ' + sites[active].name + ' concentrator only?')) return;
+  clearReview();
+  attempt[active].values = {};
+  openDevice(active, byId('ike').hidden ? 'ipsec-tab' : 'ike-tab');
+  updateCounts();
+};
 
 function explain(id, value, index) {
   const here = sites[index];
@@ -159,7 +165,7 @@ function explain(id, value, index) {
       return 'The gateways can authenticate each other by proving knowledge of the same secret provisioned before negotiation.';
     case 'cipher':
     case 'encryption': {
-      const purpose = id === 'cipher' ? 'the IKE exchange' : 'the original data packets';
+      const purpose = id === 'cipher' ? 'the gateway identity messages in Main Mode' : 'data traffic';
       if (value === 'AES-128') return 'AES-128 is a modern cipher, but its 128-bit key falls short of the 256 bits required for ' + purpose + '.';
       if (value && value !== 'AES-256') return value + ' is a legacy cipher and cannot provide the required 256-bit key for ' + purpose + '.';
       return 'AES-256 provides the required 256-bit symmetric key to protect ' + purpose + '.';
@@ -168,9 +174,11 @@ function explain(id, value, index) {
       return (value === 'MD5' ? 'MD5 produces 128 bits. ' : value === 'SHA-1' ? 'SHA-1 produces 160 bits. ' : '') +
         'SHA-256 supplies the 256-bit digest required for IKE’s cryptographic calculations. The cipher handles confidentiality.';
     case 'protocol':
-      return 'ESP can encrypt the packet and verify integrity with the selected keyed check. AH can authenticate traffic but would leave the shipment records readable.';
+      if (value === 'AH') return 'AH can authenticate the packet, but it leaves the shipment records readable. ESP supports both encryption and a keyed integrity check.';
+      return 'ESP can keep records private and detect changes when you configure both encryption and a keyed integrity check.';
     case 'mode':
-      return 'Tunnel mode puts the original header and payload inside the encrypted ESP portion when encryption is enabled. Transport mode leaves the original addresses visible. Routers need only the new outer header.';
+      if (value === 'Transport Mode') return 'Transport mode leaves the original IP addresses visible. Tunnel mode lets ESP encrypt the original header along with the payload.';
+      return 'Tunnel mode adds a new outer header for routing. To conceal the original addresses inside it, the gateway also needs ESP encryption.';
     case 'integrity':
       return (value && value !== 'HMAC-SHA-256' ? 'The underlying hash in ' + value + ' has a shorter digest than policy allows. ' : '') +
         'HMAC-SHA-256 uses a secret key and a 256-bit hash to detect changes and verify the sender holds the key. The transmitted tag can be shorter.';
@@ -201,8 +209,8 @@ function compatibility(a, b) {
     const mismatch = common.filter(f => a[f.id] && b[f.id] && a[f.id] !== b[f.id]);
     const missing = common.some(f => !a[f.id] || !b[f.id]);
     let finding = 'Both devices propose the same settings.';
-    if (mismatch.length) finding = 'The gateways disagree on ' + mismatch.map(f => f.label.toLowerCase()).join(' and ') +
-      '. Without a common proposal, ' + (phase.id === 'ike' ? 'the gateways may fail to establish trust.' : 'the data SAs may fail even if IKE succeeds.');
+    if (mismatch.length) finding = 'The gateways disagree on ' + mismatch.map(f => f.label.toLowerCase()).join(', ') +
+      '. Without a common proposal, ' + (phase.id === 'ike' ? 'the gateways may fail to establish trust.' : 'the gateways may fail to agree on data protection even if IKE succeeds.');
     else if (missing) finding = 'Some settings are missing, so the proposals cannot be fully compared.';
     else if (phase.id === 'ike' && a.auth !== 'Pre-shared key') {
       finding += ' The chosen method cannot use the secret IT installed on these devices.';
@@ -217,7 +225,7 @@ function compatibility(a, b) {
   }
   const pair = [a.local, a.remote, b.local, b.remote];
   if (!pair.every(Boolean)) checks.push('Missing selectors prevent a full comparison of the two LANs.');
-  else if (a.local !== b.remote || a.remote !== b.local) checks.push('The selectors do not mirror each other. The gateways may reject the data SAs or leave intended traffic outside the tunnel.');
+  else if (a.local !== b.remote || a.remote !== b.local) checks.push('The selectors do not mirror each other. The gateways may reject the proposed traffic selectors or leave intended traffic outside the tunnel.');
   else if (a.local !== sites[0].lan || b.local !== sites[1].lan) checks.push('The selectors mirror each other, but they do not cover exactly the approved LANs at the correct sites.');
   else checks.push('Each local network matches the opposite remote network and the approved LAN at that site.');
   return checks;
@@ -239,7 +247,7 @@ function submit() {
   const review = byId('review');
   review.replaceChildren();
   add(review, 'h3', 'Endpoint compatibility');
-  add(review, 'p', 'Matching settings can still violate policy. This comparison does not negotiate a tunnel or test credentials.');
+  const assessment = add(review, 'p');
   const checks = add(review, 'ul');
   for (const item of compatibility(...attempt.map(a => a.values))) add(checks, 'li', item);
   const summary = add(review, 'ul', '', 'breakdown');
@@ -274,6 +282,12 @@ function submit() {
     add(add(summary, 'li'), 'a', heading.textContent + ' (' + phaseScores.join(', ') + ')').href = '#' + heading.id;
     score += subtotal;
   });
+  const missing = review.querySelectorAll('.unanswered').length;
+  const policy = score === fields.length * sites.length
+    ? 'Both configurations meet the policy and agree on the traffic to protect.'
+    : missing ? 'Configuration incomplete. You left ' + missing + (missing === 1 ? ' field' : ' fields') + ' unanswered.'
+      : 'The configuration does not meet all requirements. Review the settings below.';
+  assessment.textContent = policy + ' This simulation compares settings only. It does not verify credentials or establish a tunnel.';
   add(review, 'button', 'Back to score').onclick = () => byId('score').focus();
   byId('score').textContent = 'Score: ' + score + '/20 (' + score * 5 + '%)';
   byId('score').focus();
@@ -299,6 +313,7 @@ function reset() {
 byId('submit').onclick = submit;
 byId('retry').onclick = () => {
   clearReview();
+  closeDevice();
   devices[0].focus();
 };
 byId('reset').onclick = () => {
