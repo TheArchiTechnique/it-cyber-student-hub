@@ -90,6 +90,10 @@ hub:hidden -->
 
     Place components across two availability zones to protect a public checkout service, handle changes in demand and keep customer data private.
 
+- [Site-to-Site VPN Configuration](../../../practice/pbqs/security-plus/site-to-site-vpn-configuration/README.md)
+
+    Use a security policy and network diagram to configure IKE and IPsec on two VPN concentrators and limit protection to the approved networks.
+
 - [Threat Intelligence & Remediation](../../../practice/pbqs/security-plus/threat-intelligence-remediation/README.md)
 
     Correlate threat intelligence with connections on two Linux servers, stop malicious processes and remove their files while preserving patient services.
