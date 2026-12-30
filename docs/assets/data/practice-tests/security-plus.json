@@ -6,7 +6,7 @@
   "objectivesVersion": "5.0",
   "source": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf",
   "verifiedOn": "2026-12-30",
-  "questionBankTarget": 85,
+  "questionBankTarget": 90,
   "questionSchema": "primary-secondary",
   "reviewNavigation": true,
   "certificationMode": {
@@ -22,36 +22,31 @@
       "id": "1.0",
       "name": "General Security Concepts",
       "weight": 12,
-      "bankTarget": 11,
-      "pbqTarget": 0
+      "bankTarget": 11
     },
     {
       "id": "2.0",
       "name": "Threats, Vulnerabilities, and Mitigations",
       "weight": 22,
-      "bankTarget": 19,
-      "pbqTarget": 1
+      "bankTarget": 20
     },
     {
       "id": "3.0",
       "name": "Security Architecture",
       "weight": 18,
-      "bankTarget": 15,
-      "pbqTarget": 1
+      "bankTarget": 16
     },
     {
       "id": "4.0",
       "name": "Security Operations",
       "weight": 28,
-      "bankTarget": 23,
-      "pbqTarget": 2
+      "bankTarget": 25
     },
     {
       "id": "5.0",
       "name": "Security Program Management and Oversight",
       "weight": 20,
-      "bankTarget": 17,
-      "pbqTarget": 1
+      "bankTarget": 18
     }
   ],
   "objectives": [
@@ -78,47 +73,47 @@
     {
       "id": "2.1",
       "domain": "2.0",
-      "name": "Threat actors, capabilities, and motives"
+      "name": "Compare and contrast common threat actors and motivations."
     },
     {
       "id": "2.2",
       "domain": "2.0",
-      "name": "Threat vectors, exposure, and social engineering"
+      "name": "Explain common threat vectors and attack surfaces."
     },
     {
       "id": "2.3",
       "domain": "2.0",
-      "name": "Vulnerabilities across systems and applications"
+      "name": "Explain various types of vulnerabilities."
     },
     {
       "id": "2.4",
       "domain": "2.0",
-      "name": "Indicators of malicious activity"
+      "name": "Given a scenario, analyze indicators of malicious activity."
     },
     {
       "id": "2.5",
       "domain": "2.0",
-      "name": "Mitigations and enterprise hardening"
+      "name": "Explain the purpose of mitigation techniques used to secure the enterprise."
     },
     {
       "id": "3.1",
       "domain": "3.0",
-      "name": "Architecture models and their security tradeoffs"
+      "name": "Compare and contrast security implications of different architecture models."
     },
     {
       "id": "3.2",
       "domain": "3.0",
-      "name": "Infrastructure placement and secure access"
+      "name": "Given a scenario, apply security principles to secure enterprise infrastructure."
     },
     {
       "id": "3.3",
       "domain": "3.0",
-      "name": "Classifying and protecting data"
+      "name": "Compare and contrast concepts and strategies to protect data."
     },
     {
       "id": "3.4",
       "domain": "3.0",
-      "name": "Availability, resilience, and recovery"
+      "name": "Explain the importance of resilience and recovery in security architecture."
     },
     {
       "id": "4.1",

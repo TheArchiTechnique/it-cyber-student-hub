@@ -1,7 +1,7 @@
 {
   "certification": "security-plus",
   "examVersion": "SY0-701",
-  "version": "2026-12-30.1",
+  "version": "2026-12-30.2",
   "questions": [
     {
       "id": "sec-001",
@@ -842,6 +842,2835 @@
       "validation": {
         "checkedOn": "2026-12-30",
         "review": "The processor controls the mapping. The stem requires substitution and continued transaction use, which distinguishes display masking and local encryption.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-012",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "2.0",
+      "objectives": [
+        "2.1"
+      ],
+      "concepts": [
+        "Insider threat",
+        "Revenge",
+        "Internal access"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "applied",
+      "stem": "After receiving a termination notice, a contractor uses assigned publishing rights to remove the company’s product catalog. A message to a coworker reads, “They’ll regret cutting my contract.” Which TWO terms BEST describe the threat actor and the motivation?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Hacktivist",
+          "explanation": "Hacktivists use disruption or disclosure to advance a political or social cause. The message identifies a personal grievance with the company."
+        },
+        {
+          "id": "b",
+          "text": "Insider threat",
+          "explanation": "A contractor can be an insider when the organization entrusts that person with access. The contractor used existing publishing privileges to harm the company while those privileges were still valid."
+        },
+        {
+          "id": "c",
+          "text": "Blackmail",
+          "explanation": "Blackmail uses the threat of harm to pressure a target into meeting a demand. The contractor deleted the catalog without asking for payment or reinstatement."
+        },
+        {
+          "id": "d",
+          "text": "Revenge",
+          "explanation": "The timing and the contractor’s own message connect the damage to the loss of the contract. Retaliation explains why the contractor chose to interrupt the company’s business."
+        },
+        {
+          "id": "e",
+          "text": "Organized crime",
+          "explanation": "An organized crime group typically coordinates people and resources to profit from fraud or extortion. The evidence points to an individual acting over a contract dispute."
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "explanation": "Employment status alone can be misleading. Look at how the person obtained access, then use the message to distinguish the reason for the act from its effect on the business.",
+      "resources": [
+        {
+          "title": "Exam objective 2.1 — Compare and contrast common threat actors and motivations.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#21-threat-actors-capabilities-and-motives"
+        },
+        {
+          "title": "Flashcard — Insider threat",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-3/cards/insider"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The contractor retains authorized access and explicitly identifies a retaliatory motive.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-013",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "2.0",
+      "objectives": [
+        "2.1"
+      ],
+      "concepts": [
+        "Espionage",
+        "Resources and funding",
+        "Data exfiltration"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "An investigation finds that a well-funded group spent eight months quietly collecting a manufacturer’s research notes and negotiating positions ahead of international trade talks. The group left production systems running. Which motivation BEST explains its choice of targets?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Financial gain",
+          "explanation": "Stolen research can be sold. Evidence of a buyer, fraudulent transactions or a demand for payment would strengthen that interpretation. The collection follows the agenda of the negotiations."
+        },
+        {
+          "id": "b",
+          "text": "Service disruption",
+          "explanation": "A group seeking disruption would benefit from interfering with production or communications. Keeping the systems available allowed continued collection of information."
+        },
+        {
+          "id": "c",
+          "text": "Espionage",
+          "explanation": "Espionage gathers protected information for a strategic advantage. Research details and negotiating limits could help another party anticipate the manufacturer’s position at the talks."
+        },
+        {
+          "id": "d",
+          "text": "Political beliefs",
+          "explanation": "An advocacy campaign often seeks public attention for a cause through a leak or a visible protest. Quietly gathering bargaining information serves a different audience and purpose."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "The files selected and the timing explain the likely purpose. Funding and persistence help describe capability, but several kinds of actors could finance a long operation.",
+      "resources": [
+        {
+          "title": "Exam objective 2.1 — Compare and contrast common threat actors and motivations.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#21-threat-actors-capabilities-and-motives"
+        },
+        {
+          "title": "Flashcard — Espionage",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-3/cards/espionage"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Collection priorities establish the objective even though sponsor attribution remains uncertain.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-014",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "2.0",
+      "objectives": [
+        "2.2"
+      ],
+      "concepts": [
+        "Business email compromise",
+        "Email",
+        "Impersonation"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "Accounts payable receives this message in an existing invoice thread. The supplier traces it to an unauthorized session in its billing mailbox. Which technique BEST describes the incident?",
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Message details",
+          "headers": [
+            "Field",
+            "Value"
+          ],
+          "rows": [
+            [
+              "From",
+              "billing@harbor.example"
+            ],
+            [
+              "Subject",
+              "Re: Invoice 4187"
+            ],
+            [
+              "Attachments",
+              "None"
+            ],
+            [
+              "Message",
+              "Please send today’s payment to the new account below. The amount and due date are unchanged."
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Typosquatting",
+          "explanation": "A typing error or subtly altered domain can take a victim to an impostor. Here the supplier traced the request to its own mailbox under the correct domain."
+        },
+        {
+          "id": "b",
+          "text": "Brand impersonation",
+          "explanation": "A sender can copy a supplier’s branding to make an unrelated account look authentic. The message came from the supplier’s actual account inside a real transaction, which points to direct misuse of business email."
+        },
+        {
+          "id": "c",
+          "text": "Business email compromise",
+          "explanation": "An intruder has taken over a trusted business conversation to redirect payment. A valid sender address and genuine invoice details make the change request appear routine."
+        },
+        {
+          "id": "d",
+          "text": "Malicious attachment",
+          "explanation": "An attachment can deliver harmful software when a recipient opens it. The message asks for a change to payment instructions in the body of the email and includes no file to open."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "Verify payment changes through a previously established contact. Replying to the same thread could put the verification request in the hands of the person who sent the fraudulent instructions.",
+      "resources": [
+        {
+          "title": "Exam objective 2.2 — Explain common threat vectors and attack surfaces.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#22-threat-vectors-exposure-and-social-engineering"
+        },
+        {
+          "title": "Flashcard — Business email compromise (BEC)",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-3/cards/bec"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Verified sender account abuse and a payment diversion separate BEC from look-alike domains and other delivery paths.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-015",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "2.0",
+      "objectives": [
+        "2.2"
+      ],
+      "concepts": [
+        "Watering hole",
+        "Web-based delivery"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "Several engineers at unrelated firms received the same malicious browser content after visiting a professional association’s website from saved bookmarks. Investigators found unauthorized changes on the association’s server. Which attack vector was used?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Watering hole",
+          "explanation": "A watering hole reaches a target population through a website its members already frequent. The professional association provided one common point of exposure across several employers."
+        },
+        {
+          "id": "b",
+          "text": "Phishing",
+          "explanation": "Phishing typically uses a deceptive message to prompt an action. The engineers followed their usual browsing routines and received the content at a site they had already bookmarked."
+        },
+        {
+          "id": "c",
+          "text": "Typosquatting",
+          "explanation": "This tactic depends on a name that resembles the intended destination. The bookmarked address resolved to the correct association server."
+        },
+        {
+          "id": "d",
+          "text": "Brand impersonation",
+          "explanation": "An attacker can copy a trusted organization’s appearance to lend credibility to a fake page. The engineers reached the association’s genuine site, where the content had been altered."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "The strongest connection between the victims is their shared professional resource. An investigation can use the period of unauthorized changes to identify other potentially exposed visitors.",
+      "resources": [
+        {
+          "title": "Exam objective 2.2 — Explain common threat vectors and attack surfaces.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#22-threat-vectors-exposure-and-social-engineering"
+        },
+        {
+          "title": "Flashcard — Watering-hole attack",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-3/cards/watering-hole"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The genuine shared destination is established independently of any invitation or spelling error.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-016",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "2.0",
+      "objectives": [
+        "2.2"
+      ],
+      "concepts": [
+        "Attack surface",
+        "Open service ports",
+        "Default credentials",
+        "Unsupported systems"
+      ],
+      "secondaryObjectives": [
+        "2.5"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "A company wants to reduce the number of services reachable from the Internet without interrupting orders. Which change would meet this goal while preserving the documented business requirements?",
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Service inventory",
+          "headers": [
+            "Service",
+            "Reachable from",
+            "Required access"
+          ],
+          "rows": [
+            [
+              "Checkout",
+              "Internet",
+              "Public orders"
+            ],
+            [
+              "Support portal",
+              "Internet and staff VPN",
+              "Staff on VPN"
+            ],
+            [
+              "Camera with factory password",
+              "Facilities LAN",
+              "Facilities LAN"
+            ],
+            [
+              "Unsupported inventory server",
+              "Warehouse LAN",
+              "Warehouse LAN"
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Replace the camera’s factory password",
+          "explanation": "A unique password helps prevent unauthorized camera access from the facilities network. The camera already lacks an Internet path, so the number of externally reachable services stays the same."
+        },
+        {
+          "id": "b",
+          "text": "Limit the support portal to the staff VPN",
+          "explanation": "Support staff already connect through the VPN. Removing the direct public path takes one service off the Internet while retaining the route staff need and leaving customer orders available."
+        },
+        {
+          "id": "c",
+          "text": "Upgrade the warehouse operating system",
+          "explanation": "An upgrade restores access to security fixes for the unsupported system. Its warehouse-only listener already sits outside the public attack surface."
+        },
+        {
+          "id": "d",
+          "text": "Require stronger authentication at checkout",
+          "explanation": "Additional authentication can reduce account misuse. Customers would still need to reach the same public checkout service to present those credentials."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Start with services that accept traffic from outside. Of the two public services, only the support portal has a business audience that already uses a private access path.",
+      "resources": [
+        {
+          "title": "Exam objective 2.2 — Explain common threat vectors and attack surfaces.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#22-threat-vectors-exposure-and-social-engineering"
+        },
+        {
+          "title": "Flashcard — Unnecessary open service",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-3/cards/open-port"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The stem isolates reachability from software age, password policy and network direction.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-017",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "2.0",
+      "objectives": [
+        "2.3"
+      ],
+      "concepts": [
+        "Race conditions",
+        "Time-of-check",
+        "Time-of-use"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A file service checks whether an employee may print a document and queues the job by filename. While the job waits, another process replaces the file. The service prints the replacement under the original approval. Which vulnerability MOST likely caused this behavior?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Race condition",
+          "explanation": "The service checks one version of the document and later acts on another. A change between the permission check and the actual use makes the original decision stale."
+        },
+        {
+          "id": "b",
+          "text": "Directory traversal",
+          "explanation": "Traversal lets a request reach a file outside the intended directory by mishandling a path. The filename and directory stayed the same throughout this job."
+        },
+        {
+          "id": "c",
+          "text": "Buffer overflow",
+          "explanation": "An overflow occurs when a program writes beyond a buffer’s capacity. This behavior follows a change to a queued file and requires no unusually large input or memory corruption."
+        },
+        {
+          "id": "d",
+          "text": "Memory injection",
+          "explanation": "Memory injection places code or data into another process’s memory to alter its behavior. The service followed its normal queue logic using a file that had changed on disk."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "The approval should remain tied to the document that was checked. Holding a reference to the approved version or verifying the document again at print time addresses this timing problem.",
+      "resources": [
+        {
+          "title": "Exam objective 2.3 — Explain various types of vulnerabilities.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#23-vulnerabilities-across-systems-and-applications"
+        },
+        {
+          "title": "Flashcard — Time-of-check to time-of-use (TOCTOU)",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-4/cards/stale-check"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "A stale approval depends on event ordering. The resource changes after authorization.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-018",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "2.0",
+      "objectives": [
+        "2.3"
+      ],
+      "concepts": [
+        "Firmware",
+        "Hardware",
+        "Operating system vulnerabilities"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A server vendor reports a flaw in the remote management component built into a system board. Affected servers exhibit the issue before the operating system loads, even with the boot drive removed. Which component should the administrator update?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Operating system kernel",
+          "explanation": "A kernel fix can correct a flaw in the running operating system. The controller remains reachable before the kernel starts and even when its storage is absent."
+        },
+        {
+          "id": "b",
+          "text": "Management controller firmware",
+          "explanation": "The controller runs its own embedded code on the board, independently of the boot drive. Updating that code addresses the affected component even when the host operating system is offline."
+        },
+        {
+          "id": "c",
+          "text": "Network adapter driver",
+          "explanation": "A host driver controls how the operating system communicates with a device. The management component provides its own preboot service without loading that driver."
+        },
+        {
+          "id": "d",
+          "text": "Virtualization software",
+          "explanation": "A hypervisor update can repair defects in guest isolation or virtual hardware. The issue also occurs on a server with no hypervisor running."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Match the vendor advisory to the software that actually runs when the failure occurs. Replacing the server’s operating system leaves the management controller’s installed code in place.",
+      "resources": [
+        {
+          "title": "Exam objective 2.3 — Explain various types of vulnerabilities.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#23-vulnerabilities-across-systems-and-applications"
+        },
+        {
+          "title": "Flashcard — Firmware vulnerability",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-4/cards/firmware-flaw"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Preboot execution, component version and persistence across replacement disks identify the affected layer.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-019",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "2.0",
+      "objectives": [
+        "2.3"
+      ],
+      "concepts": [
+        "Virtualization",
+        "Resource reuse",
+        "Cloud-specific vulnerabilities"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A cloud customer attaches a newly allocated blank volume to a virtual machine. The volume contains fragments of another customer’s retired database. The provider confirms the volume was reassigned and the new customer accessed only its own storage. Which weakness BEST explains the finding?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "VM escape",
+          "explanation": "An escape crosses the guest isolation boundary into the host environment. The customer read blocks presented as part of its own assigned disk through ordinary storage operations."
+        },
+        {
+          "id": "b",
+          "text": "Excessive cloud permissions",
+          "explanation": "An overly broad role might let a customer open another tenant’s volume. The provider verified that all reads stayed within the new allocation."
+        },
+        {
+          "id": "c",
+          "text": "Exposed snapshots",
+          "explanation": "Sharing a saved disk image with the wrong tenant could disclose a database. The customer received a newly assigned blank volume rather than a restored image."
+        },
+        {
+          "id": "d",
+          "text": "Improper resource reuse",
+          "explanation": "Storage can retain data from its previous assignment. If the platform fails to clear or otherwise render those remnants inaccessible before reallocation, a new tenant can read them within its own boundary."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "The allocation record explains how one customer could encounter another’s data without crossing a live access boundary. Storage sanitization belongs in the reassignment process.",
+      "resources": [
+        {
+          "title": "Exam objective 2.3 — Explain various types of vulnerabilities.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#23-vulnerabilities-across-systems-and-applications"
+        },
+        {
+          "title": "Flashcard — Resource reuse vulnerability",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-4/cards/reuse-remnants"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Allocated storage contains old data without any live access to another tenant or the host.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-020",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "2.0",
+      "objectives": [
+        "2.3"
+      ],
+      "concepts": [
+        "Supply chain",
+        "Software provider",
+        "Malicious update"
+      ],
+      "secondaryObjectives": [
+        "2.2",
+        "1.4"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "applied",
+      "stem": "Several companies report the same unexpected process after an automatic software upgrade. The vendor confirms that an intruder altered its build before the normal signing step. Customers installed the signed release through the approved channel. Which TWO terms describe the source and delivery of the compromise?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Software supply chain compromise",
+          "explanation": "The intruder changed code at a supplier whose output many organizations trust. That position explains how independent customers received the same unwanted component."
+        },
+        {
+          "id": "b",
+          "text": "Side loading",
+          "explanation": "Side loading installs software outside the usual distribution mechanism. The affected customers used their approved automatic updater."
+        },
+        {
+          "id": "c",
+          "text": "Malicious update",
+          "explanation": "The distributed release included unauthorized functionality. A normal installation delivered the harmful code along with the expected upgrade."
+        },
+        {
+          "id": "d",
+          "text": "On-path attack",
+          "explanation": "An on-path attacker could interfere with delivery between the vendor and customers. The vendor located the alteration earlier, inside its own build process."
+        },
+        {
+          "id": "e",
+          "text": "Stolen signing key",
+          "explanation": "Possession of a stolen key could let an outsider sign a separate release. The vendor’s regular signing process signed the altered build, which accounts for the valid signature without key theft."
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "explanation": "A valid signature can confirm who signed those exact bytes. Reviewing what entered the build before signing is essential when a trusted release itself contains the unexpected behavior.",
+      "resources": [
+        {
+          "title": "Exam objective 2.3 — Explain various types of vulnerabilities.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#23-vulnerabilities-across-systems-and-applications"
+        },
+        {
+          "title": "Flashcard — Compromised software update",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-4/cards/update-provenance"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Distinguishes where the compromise occurred from how affected customers received code.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-021",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "2.0",
+      "objectives": [
+        "2.3"
+      ],
+      "concepts": [
+        "Cryptographic vulnerabilities",
+        "Misconfiguration",
+        "Private key protection"
+      ],
+      "secondaryObjectives": [
+        "1.4"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A manufacturer discovers that losing one appliance could require replacing the identity credentials of every appliance it has sold. Which finding BEST explains the scope of the exposure?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "All appliances trust the same root certificate",
+          "explanation": "A fleet commonly shares a public trust anchor to verify certificates. Possessing that public certificate gives a device no authority to sign as the issuer or authenticate as its peers."
+        },
+        {
+          "id": "b",
+          "text": "All appliances contact the same certificate authority",
+          "explanation": "A central authority can issue a separate key-bound certificate to each appliance. A lost endpoint can then have its own certificate revoked while other devices keep theirs."
+        },
+        {
+          "id": "c",
+          "text": "All appliances support the same encryption algorithm",
+          "explanation": "Standard algorithms allow different products to communicate securely. They can be used with independent keys, so losing one device need not expose the credentials of others."
+        },
+        {
+          "id": "d",
+          "text": "All appliances use the same private identity key",
+          "explanation": "The private key proves possession of a device identity. If every unit holds the same secret, a suspected disclosure on one unit affects confidence in the entire fleet and complicates individual revocation."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "The security team needs to know which secrets are unique to each unit. Separate device identities allow a manufacturer to retire one credential without replacing those on unrelated units.",
+      "resources": [
+        {
+          "title": "Exam objective 2.3 — Explain various types of vulnerabilities.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#23-vulnerabilities-across-systems-and-applications"
+        },
+        {
+          "title": "Flashcard — Public key infrastructure (PKI)",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-2/cards/pki"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Key distribution, rather than normal public trust material, explains the need for fleet-wide replacement.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-022",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "2.0",
+      "objectives": [
+        "2.4"
+      ],
+      "concepts": [
+        "Worm",
+        "Malware",
+        "Network activity"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "During an outbreak, each affected workstation starts running the same standalone program within seconds of a connection from another affected host. No user signs in or opens a file. Which type of malware BEST explains the spread?",
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Correlated endpoint events",
+          "headers": [
+            "Time",
+            "Source",
+            "Observation"
+          ],
+          "rows": [
+            [
+              "10:04:02",
+              "WS-12",
+              "New connection to WS-27"
+            ],
+            [
+              "10:04:05",
+              "WS-27",
+              "Same program starts and contacts WS-41"
+            ],
+            [
+              "10:04:09",
+              "WS-41",
+              "Same program starts and contacts WS-52"
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Worm",
+          "explanation": "A worm can propagate automatically from one system to others. Each new workstation becomes a source of the same activity, including machines with no interactive session."
+        },
+        {
+          "id": "b",
+          "text": "Virus",
+          "explanation": "A virus attaches to a host such as an executable or document and spreads as infected hosts run. The event sequence shows autonomous copies moving between peers without evidence of an infected host file."
+        },
+        {
+          "id": "c",
+          "text": "Trojan",
+          "explanation": "A Trojan appears to offer legitimate functionality while concealing harmful behavior. That could explain why someone installed the first copy, but the repeated unattended spread requires another capability."
+        },
+        {
+          "id": "d",
+          "text": "Logic bomb",
+          "explanation": "A logic bomb activates when a specified condition occurs. A shared trigger might cause simultaneous events, whereas these events follow successive connections from newly affected peers."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Read the events in time order. Each receiving system starts the same sequence with another workstation seconds later, which points to a self-propagating program.",
+      "resources": [
+        {
+          "title": "Exam objective 2.4 — Given a scenario, analyze indicators of malicious activity.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#24-indicators-of-malicious-activity"
+        },
+        {
+          "title": "Flashcard — Virus vs. worm",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-4/cards/virus-worm"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The propagation pattern is assessed separately from any payload or initial delivery method.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-023",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "2.0",
+      "objectives": [
+        "2.4"
+      ],
+      "concepts": [
+        "Password attacks",
+        "Brute force",
+        "Account lockout"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "An employee reports repeated account lockouts. The identity provider indicates that the password submitted on each attempt was different. Which activity MOST likely explains these events?",
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Identity provider summary, 08:00–12:00",
+          "headers": [
+            "Metric",
+            "Result"
+          ],
+          "rows": [
+            [
+              "User accounts targeted",
+              "1"
+            ],
+            [
+              "Failed password checks",
+              "64"
+            ],
+            [
+              "Successful sign-ins",
+              "0"
+            ],
+            [
+              "Source",
+              "Unrecognized external device"
+            ],
+            [
+              "Lockout events",
+              "6"
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Password spraying",
+          "explanation": "Spraying distributes a few common guesses across many identities. The report shows only one targeted identity even though the submitted values keep changing."
+        },
+        {
+          "id": "b",
+          "text": "Brute-force password guessing",
+          "explanation": "Repeatedly trying different candidate passwords against one identity is a concentrated guessing attack. The repeated lockouts and renewed failures against that same user support this interpretation."
+        },
+        {
+          "id": "c",
+          "text": "Stale service credentials",
+          "explanation": "An old saved credential can repeatedly lock an account, often on a predictable schedule. A job retrying the same stored value would produce repeated identical submissions."
+        },
+        {
+          "id": "d",
+          "text": "Credential replay",
+          "explanation": "Replay reuses captured authentication material. The many different password submissions and absence of a successful session fit a search for a valid password much better."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "An account lockout has several possible causes. Comparing the number of identities with the variety of the attempted credentials separates a repeated configuration error from a focused guessing pattern.",
+      "resources": [
+        {
+          "title": "Exam objective 2.4 — Given a scenario, analyze indicators of malicious activity.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#24-indicators-of-malicious-activity"
+        },
+        {
+          "title": "Flashcard — Password spraying vs. concentrated guessing",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-4/cards/spray-concentrated"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Concentrated guesses at a single account and no accepted session distinguish the alternatives.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-024",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "2.0",
+      "objectives": [
+        "2.4"
+      ],
+      "concepts": [
+        "Reflected DDoS",
+        "Amplified DDoS",
+        "Resource consumption"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "analysis",
+      "stem": "A retailer’s Internet link is saturated with unsolicited replies from hundreds of public servers. One server operator supplies the following measurements. The retailer confirms it sent no requests. Which TWO characteristics of the attack are supported by the evidence?",
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Traffic sample from a responding server",
+          "headers": [
+            "Field",
+            "Observed value"
+          ],
+          "rows": [
+            [
+              "Request source address",
+              "Retailer’s public address"
+            ],
+            [
+              "Request size",
+              "80 bytes"
+            ],
+            [
+              "Reply destination",
+              "Retailer’s public address"
+            ],
+            [
+              "Reply size",
+              "1,600 bytes"
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "On-path interception",
+          "explanation": "An on-path attack involves observing or changing traffic between communicating parties. The retailer never started the exchanges that produced these replies."
+        },
+        {
+          "id": "b",
+          "text": "Reflection",
+          "explanation": "The servers reply to the source address in each request. Using the retailer’s address causes independent servers to direct their responses to the retailer, explaining the many apparent sources."
+        },
+        {
+          "id": "c",
+          "text": "Direct flooding",
+          "explanation": "In a direct flood, the systems generating the attack traffic send it straight to the target. The operator instead observed a request for information and a corresponding reply to the retailer."
+        },
+        {
+          "id": "d",
+          "text": "DNS poisoning",
+          "explanation": "Poisoning inserts incorrect resolution information so clients receive misleading answers. A surge in reply traffic alone tells the analyst nothing about the correctness of cached records."
+        },
+        {
+          "id": "e",
+          "text": "Amplification",
+          "explanation": "Each small request produces a much larger response. At the measured sizes the response contains twenty times as many bytes, increasing the traffic that reaches the retailer."
+        }
+      ],
+      "correct": [
+        "b",
+        "e"
+      ],
+      "explanation": "The destination of the replies explains how the traffic reaches the retailer. Comparing request and response sizes explains why the incoming traffic can consume so much capacity.",
+      "resources": [
+        {
+          "title": "Exam objective 2.4 — Given a scenario, analyze indicators of malicious activity.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#24-indicators-of-malicious-activity"
+        },
+        {
+          "title": "Flashcard — Reflection vs. amplification",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-4/cards/reflection-amplification"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "A provider confirms spoofing and measures both traffic sizes so each property has independent support.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-025",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "2.0",
+      "objectives": [
+        "2.4"
+      ],
+      "concepts": [
+        "RFID cloning",
+        "Physical attacks",
+        "Impossible travel"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "Two offices 300 miles apart record successful use of the same RFID badge within a minute. Synchronized video shows different people presenting cards at both readers. The employee still has the original badge. Which activity MOST likely occurred?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "RFID cloning",
+          "explanation": "A second card can present the same credential identifier as the original. That explains two successful presentations far apart while the employee retains the issued card."
+        },
+        {
+          "id": "b",
+          "text": "Badge theft",
+          "explanation": "A stolen physical badge could explain a different person entering one office. A single card could not be presented at both locations in the recorded interval."
+        },
+        {
+          "id": "c",
+          "text": "Tailgating",
+          "explanation": "A person follows someone through a controlled door without presenting a separate credential. Both doors recorded a successful badge read for the people shown on video."
+        },
+        {
+          "id": "d",
+          "text": "Physical brute force",
+          "explanation": "Forcing a door or enclosure defeats the physical barrier and may trigger a door alarm. Both readers accepted a credential and released their doors normally."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Distance and timing make ordinary travel implausible. The video adds the evidence needed to distinguish two card presentations from duplicate events in a logging system.",
+      "resources": [
+        {
+          "title": "Exam objective 2.4 — Given a scenario, analyze indicators of malicious activity.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#24-indicators-of-malicious-activity"
+        },
+        {
+          "title": "Flashcard — RFID badge cloning",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-4/cards/badge-copy"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Independent footage and synchronized reader logs establish separate physical presentations.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-026",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "2.0",
+      "objectives": [
+        "2.4"
+      ],
+      "concepts": [
+        "Application attacks",
+        "Cross-site scripting",
+        "Browser execution"
+      ],
+      "secondaryObjectives": [
+        "2.3"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A support portal stores a customer comment. Each time a technician views the ticket, the browser runs unauthorized script embedded in the comment under the portal’s origin. Which attack BEST explains the behavior?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "SQL injection",
+          "explanation": "SQL injection changes the meaning of a database command. A database can store a comment exactly as submitted and still return content that a browser will interpret unsafely."
+        },
+        {
+          "id": "b",
+          "text": "Stored cross-site scripting",
+          "explanation": "The application saves untrusted content and later includes it in a page where a browser treats it as executable script. Repeated execution for different readers is characteristic of the stored form."
+        },
+        {
+          "id": "c",
+          "text": "Cross-site request forgery",
+          "explanation": "Request forgery induces a signed-in browser to submit an unwanted request using its existing privileges. The observed event is execution of content inside a rendered ticket, before any such request is described."
+        },
+        {
+          "id": "d",
+          "text": "Directory traversal",
+          "explanation": "Traversal abuses file path handling to reach files outside an allowed directory. Opening the same ticket repeatedly triggers script execution without evidence of a file path being manipulated."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Identify where the content becomes executable. Here the browser interprets a saved field as part of a web page. Safe output handling must match the context in which that field appears.",
+      "resources": [
+        {
+          "title": "Exam objective 2.4 — Given a scenario, analyze indicators of malicious activity.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#24-indicators-of-malicious-activity"
+        },
+        {
+          "title": "Flashcard — SQL injection vs. cross-site scripting",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-4/cards/database-v-browser"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Persistent browser execution is separated from database query manipulation and forged requests.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-027",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "2.0",
+      "objectives": [
+        "2.4"
+      ],
+      "concepts": [
+        "Application replay",
+        "Duplicate transactions"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "A customer authorized one payment. Investigators rule out automatic retries and confirm the two messages had identical, valid digital signatures. The second message arrived from an unauthorized device. Which application attack occurred?",
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Payment audit trail",
+          "headers": [
+            "Time",
+            "Request ID",
+            "Signed amount",
+            "Payment created"
+          ],
+          "rows": [
+            [
+              "14:05",
+              "R-382",
+              "$460",
+              "P-619"
+            ],
+            [
+              "14:32",
+              "R-382",
+              "$460",
+              "P-645"
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Privilege escalation",
+          "explanation": "Escalation gives a principal capabilities beyond its assigned rights. The entries show the same approved instruction being accepted twice without a change in permissions."
+        },
+        {
+          "id": "b",
+          "text": "Injection",
+          "explanation": "Injection causes application input to be interpreted as new instructions. The second payment used the original signed contents unchanged."
+        },
+        {
+          "id": "c",
+          "text": "Replay",
+          "explanation": "A replay repeats a previously valid message to produce another effect. Both entries have the same signed contents and request identifier, yet the service created two separate payments."
+        },
+        {
+          "id": "d",
+          "text": "Request forgery",
+          "explanation": "A forged request can trick a signed-in browser into submitting an action the user never approved. The repeated signed content and matching request identifier point to reuse of the original instruction."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "A valid signature establishes integrity of the signed fields. The service also needs to track whether an instruction has already been processed so the same request cannot create a second payment.",
+      "resources": [
+        {
+          "title": "Exam objective 2.4 — Given a scenario, analyze indicators of malicious activity.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#24-indicators-of-malicious-activity"
+        },
+        {
+          "title": "Flashcard — Credential replay vs. request replay",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-4/cards/replay-types"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The duplicate business operation is tied to one captured signed request. The evidence excludes ordinary client retries.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-028",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "2.0",
+      "objectives": [
+        "2.5"
+      ],
+      "concepts": [
+        "Isolation",
+        "Monitoring",
+        "Endpoint protection"
+      ],
+      "secondaryObjectives": [
+        "4.8"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "An endpoint agent confirms that a wired workstation is sending unauthorized traffic to multiple destinations. Responders need to stop all ordinary network communication immediately and continue collecting evidence through the agent. Which action BEST meets both requirements?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Block the observed destinations at the perimeter",
+          "explanation": "A perimeter deny list interrupts known external connections. The workstation can still contact internal peers or destinations the team has yet to identify."
+        },
+        {
+          "id": "b",
+          "text": "Move the workstation to the guest network",
+          "explanation": "A guest network commonly restricts access to corporate resources while retaining Internet access. The unwanted external communication could continue."
+        },
+        {
+          "id": "c",
+          "text": "Disconnect the workstation’s network cable",
+          "explanation": "Removing the only wired connection can stop traffic on that interface. It also removes the path the remote agent needs for evidence collection unless a separate channel exists."
+        },
+        {
+          "id": "d",
+          "text": "Isolate the workstation through the endpoint agent",
+          "explanation": "Managed isolation can deny normal inbound and outbound traffic while retaining a tightly restricted connection to the response service. The team can contain the workstation and collect evidence remotely."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Choose the smallest set of connections that must survive containment. In this case only the agent’s management traffic needs to remain available.",
+      "resources": [
+        {
+          "title": "Exam objective 2.5 — Explain the purpose of mitigation techniques used to secure the enterprise.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#25-mitigations-and-enterprise-hardening"
+        },
+        {
+          "title": "Flashcard — Endpoint quarantine",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-5/cards/quarantine"
+        },
+        {
+          "title": "Related practice — Threat Intelligence & Remediation",
+          "path": "practice/pbqs/security-plus/threat-intelligence-remediation/README.md#what-you-will-practice"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Retaining response access while blocking ordinary communication rules out complete removal and partial blocking.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-029",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "2.0",
+      "objectives": [
+        "2.5"
+      ],
+      "concepts": [
+        "Patching",
+        "Configuration enforcement",
+        "Operating system vulnerabilities"
+      ],
+      "secondaryObjectives": [
+        "2.3",
+        "4.1"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "analysis",
+      "stem": "A monthly review produces the following findings. The service must remain available during rolling maintenance, and administrators need a lasting correction for each issue. Which TWO actions should they take?",
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Server review",
+          "headers": [
+            "Finding",
+            "Evidence"
+          ],
+          "rows": [
+            [
+              "Kernel defect",
+              "Vendor fix tested and approved for rolling deployment"
+            ],
+            [
+              "Unused file service",
+              "Disabled by policy but re-enabled after each maintenance cycle"
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Deploy the approved operating system update",
+          "explanation": "The inventory shows a vulnerable kernel with a tested fix ready for deployment. Installing that update during a rolling maintenance cycle addresses the defect on each server."
+        },
+        {
+          "id": "b",
+          "text": "Automatically reapply the approved service baseline",
+          "explanation": "Configuration enforcement compares running settings with the approved state and corrects deviations. This addresses the repeated return of the unnecessary service after maintenance."
+        },
+        {
+          "id": "c",
+          "text": "Increase the frequency of vulnerability scans",
+          "explanation": "More frequent scans could shorten the time before a recurrence is discovered. Scans alone leave both the affected kernel and the unwanted service in place."
+        },
+        {
+          "id": "d",
+          "text": "Block external access to the management subnet",
+          "explanation": "Restricting reachability can reduce exposure while a fix is pending. Internal clients could still reach the service, and the affected software would remain installed."
+        },
+        {
+          "id": "e",
+          "text": "Disable the service once on each affected server",
+          "explanation": "A one-time change closes the listener immediately. Previous maintenance cycles have reversed that same action, so recurrence remains likely without continuing enforcement."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "Treat the software version and the running configuration as separate findings. Verify the installed kernel after deployment and check that the approved service state survives the next maintenance cycle.",
+      "resources": [
+        {
+          "title": "Exam objective 2.5 — Explain the purpose of mitigation techniques used to secure the enterprise.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#25-mitigations-and-enterprise-hardening"
+        },
+        {
+          "title": "Flashcard — Configuration enforcement vs. drift monitoring",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-5/cards/drift-response"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The two controls address different findings, with approved patches and an existing baseline available.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-030",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "2.0",
+      "objectives": [
+        "2.5"
+      ],
+      "concepts": [
+        "Segmentation",
+        "Access control lists",
+        "Least privilege"
+      ],
+      "secondaryObjectives": [
+        "3.2"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A warehouse has 80 IoT sensors that cannot run endpoint software. They need to send readings to one collector and must have no access to employee workstations. Which design BEST enforces these requirements?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Place sensors on a separate subnet with unrestricted routing",
+          "explanation": "Separate addressing simplifies inventory and creates a place to apply controls. Unrestricted routing still allows the sensors to reach employee networks."
+        },
+        {
+          "id": "b",
+          "text": "Encrypt sensor traffic to the collector",
+          "explanation": "Encryption reduces disclosure of measurements in transit. A sensor could still initiate a separate connection to a workstation over an allowed network path."
+        },
+        {
+          "id": "c",
+          "text": "Use a sensor zone with an ACL permitting only the collector",
+          "explanation": "A boundary ACL can restrict traffic by source, destination and service. Permitting the required flow and denying other paths keeps the sensors useful while limiting their reach."
+        },
+        {
+          "id": "d",
+          "text": "Restrict sensor switch ports to registered device addresses",
+          "explanation": "Port security reduces the chance that someone can substitute an unauthorized device. A registered sensor would retain whatever network reachability the switch provides."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "The key decision is which connections a registered sensor can initiate. Enforce that decision at a network boundary shared by the sensors, where it can apply even to devices with limited software support.",
+      "resources": [
+        {
+          "title": "Exam objective 2.5 — Explain the purpose of mitigation techniques used to secure the enterprise.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#25-mitigations-and-enterprise-hardening"
+        },
+        {
+          "title": "Flashcard — Network segmentation",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-5/cards/network-tier"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Only the collector requires connectivity. No inspection or endpoint installation is required on the sensors.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-031",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "2.0",
+      "objectives": [
+        "2.5"
+      ],
+      "concepts": [
+        "Application allow list",
+        "Hardening"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "foundation",
+      "stem": "A kiosk must run only applications approved by the operations team. Newly downloaded programs must be blocked even if antivirus software has never seen them. Which control BEST meets the requirement?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Host-based intrusion prevention",
+          "explanation": "A HIPS can interrupt activity matching an exploit or suspicious behavior. A harmless but unapproved utility could run without triggering a behavioral rule."
+        },
+        {
+          "id": "b",
+          "text": "Application allow list",
+          "explanation": "An allow list authorizes execution only for software meeting the team’s approval rules. An unfamiliar executable is denied by default even if it has no known malware signature."
+        },
+        {
+          "id": "c",
+          "text": "Removal of unnecessary software",
+          "explanation": "Removing unused programs reduces the number of installed components that require maintenance. It does little to prevent a different program from running tomorrow."
+        },
+        {
+          "id": "d",
+          "text": "Host-based firewall",
+          "explanation": "A local firewall controls network communication. A program that operates entirely on local files could still start and perform work without opening a connection."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "The kiosk policy depends on explicit software approval. Blocking known threats alone would leave a gap for legitimate programs that the operations team never authorized.",
+      "resources": [
+        {
+          "title": "Exam objective 2.5 — Explain the purpose of mitigation techniques used to secure the enterprise.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#25-mitigations-and-enterprise-hardening"
+        },
+        {
+          "title": "Flashcard — Application allowlisting",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-5/cards/allowlist"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The requirement is default denial for unfamiliar executables regardless of origin.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-032",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "3.0",
+      "objectives": [
+        "3.1"
+      ],
+      "concepts": [
+        "Hybrid cloud",
+        "Serverless",
+        "Responsibility matrix"
+      ],
+      "secondaryObjectives": [
+        "2.5"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "applied",
+      "stem": "An on-premises order system invokes a cloud function that updates a shipping database. The function’s role also permits it to read payroll data. The service agreement assigns the runtime and underlying infrastructure to the provider. Which TWO responsibilities remain with the customer?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Patch the operating system on the function hosts",
+          "explanation": "The provider selects and maintains the hosts that run the function. Operating system patching on those hosts falls within the infrastructure commitment."
+        },
+        {
+          "id": "b",
+          "text": "Update the provider’s managed runtime",
+          "explanation": "A runtime update can correct flaws in the execution environment. The agreement places management of that environment with the provider, though the customer should test application compatibility."
+        },
+        {
+          "id": "c",
+          "text": "Restrict the function’s database permissions",
+          "explanation": "The customer determines which data the shipping workflow needs. Removing payroll access from the function’s role reduces the impact of a defect or misuse in customer code."
+        },
+        {
+          "id": "d",
+          "text": "Maintain the physical network at the cloud facility",
+          "explanation": "The provider operates the facility and its physical networking. The customer manages its own on-premises network and its side of the connection to the cloud service."
+        },
+        {
+          "id": "e",
+          "text": "Validate order data in the function code",
+          "explanation": "The customer owns the business logic. Checking incoming fields against order requirements helps prevent invalid updates even when the source is a trusted on-premises application."
+        }
+      ],
+      "correct": [
+        "c",
+        "e"
+      ],
+      "explanation": "Trace ownership layer by layer. The provider maintains the execution environment, while the customer controls what the deployed function accepts and what its identity permits it to do.",
+      "resources": [
+        {
+          "title": "Exam objective 3.1 — Compare and contrast security implications of different architecture models.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#31-architecture-models-and-their-security-tradeoffs"
+        },
+        {
+          "title": "Flashcard — Serverless responsibility",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-7/cards/serverless-customer"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The agreement assigns infrastructure and runtime to the provider. The customer retains code and role ownership.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-033",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "3.0",
+      "objectives": [
+        "3.1"
+      ],
+      "concepts": [
+        "Containerization",
+        "Virtualization",
+        "Shared kernel"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "foundation",
+      "stem": "Two teams share a physical host. Each team must be able to install and restart its own operating system kernel without restarting the other team’s kernel. Which design meets the requirement?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Separate application containers on one operating system",
+          "explanation": "Ordinary containers can bundle different libraries and applications while sharing the host kernel. Replacing that kernel affects both teams."
+        },
+        {
+          "id": "b",
+          "text": "Separate service accounts on one operating system",
+          "explanation": "Distinct accounts support file and process permissions. Both teams still rely on the same operating system and its kernel maintenance schedule."
+        },
+        {
+          "id": "c",
+          "text": "Separate virtual machines on one hypervisor",
+          "explanation": "Each virtual machine runs a guest operating system with its own kernel. A team can update and reboot its guest independently while the other guest continues running."
+        },
+        {
+          "id": "d",
+          "text": "Separate virtual networks on one operating system",
+          "explanation": "Network separation can limit traffic between workloads. It leaves the processes on the same kernel, so it cannot provide independent kernel restarts."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "An independent guest operating system gives each team its own maintenance boundary. Hardware and hypervisor maintenance can still affect both guests.",
+      "resources": [
+        {
+          "title": "Exam objective 3.1 — Compare and contrast security implications of different architecture models.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#31-architecture-models-and-their-security-tradeoffs"
+        },
+        {
+          "title": "Flashcard — Virtual machine vs. container",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-7/cards/guest-v-container"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The requirement concerns independent kernels inside one physical host, excluding ordinary shared-kernel containers.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          },
+          {
+            "title": "NIST SP 800-190 — Application Container Security Guide",
+            "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-190.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-034",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "3.0",
+      "objectives": [
+        "3.1"
+      ],
+      "concepts": [
+        "Infrastructure as code",
+        "Deployment consistency",
+        "Ease of recovery"
+      ],
+      "secondaryObjectives": [
+        "1.3"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "A cloud engineer removes public access from a storage service. Every time the service is rebuilt, public access returns. Which change would MOST effectively prevent this from recurring in future deployments?",
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Deployment history",
+          "headers": [
+            "Time",
+            "Event",
+            "Access"
+          ],
+          "rows": [
+            [
+              "09:00",
+              "Deploy template v12",
+              "Public"
+            ],
+            [
+              "09:12",
+              "Manual change",
+              "Private"
+            ],
+            [
+              "10:00",
+              "Rebuild from v12",
+              "Public"
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Apply the private setting to every current instance",
+          "explanation": "This corrects the running environment. Rebuilding from the same definition would recreate the original public setting on each replacement."
+        },
+        {
+          "id": "b",
+          "text": "Increase the frequency of exposure reports",
+          "explanation": "A shorter reporting interval helps the team discover the next public instance sooner. A vulnerable period would still begin each time the deployment runs."
+        },
+        {
+          "id": "c",
+          "text": "Restore the last private instance from a snapshot",
+          "explanation": "A snapshot may recover a working instance quickly. Subsequent automated builds would still read the unchanged settings that produced the exposure."
+        },
+        {
+          "id": "d",
+          "text": "Correct and test the versioned infrastructure template",
+          "explanation": "Infrastructure as code uses a stored definition to provision resources. Changing the template and verifying a fresh deployment removes the recurring source of public access across future builds."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Compare the declared state with the running state. A successful manual fix followed by the same regression at deployment points to the definition used during provisioning.",
+      "resources": [
+        {
+          "title": "Exam objective 3.1 — Compare and contrast security implications of different architecture models.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#31-architecture-models-and-their-security-tradeoffs"
+        },
+        {
+          "title": "Flashcard — Infrastructure as code (IaC)",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-6/cards/iac-drift"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "A new deployment must inherit the fix through the authoritative definition.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-035",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "3.0",
+      "objectives": [
+        "3.1"
+      ],
+      "concepts": [
+        "Embedded systems",
+        "ICS",
+        "RTOS",
+        "Responsiveness"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "An industrial controller must complete every control cycle within 10 ms. Engineers test a security agent on a spare controller. Based on the pilot results, which concern should the engineer raise before deployment?",
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Disconnected pilot test",
+          "headers": [
+            "Measurement",
+            "Baseline",
+            "With agent"
+          ],
+          "rows": [
+            [
+              "Mean cycle",
+              "4 ms",
+              "6 ms"
+            ],
+            [
+              "Longest cycle",
+              "8 ms",
+              "14 ms"
+            ],
+            [
+              "Peak memory use",
+              "45%",
+              "64%"
+            ],
+            [
+              "Free storage",
+              "2 GB",
+              "1.4 GB"
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "The controller needs additional persistent storage.",
+          "explanation": "Storage capacity affects whether the agent can be installed and retain logs. The measurements show space remains available and identify a problem with processing time."
+        },
+        {
+          "id": "b",
+          "text": "The agent requires more memory than the controller provides.",
+          "explanation": "Memory exhaustion could cause instability on an embedded device. Peak use remains well within installed capacity during this test, so the measurements do not establish a memory shortage."
+        },
+        {
+          "id": "c",
+          "text": "The agent depends on continuous cloud connectivity.",
+          "explanation": "Remote dependencies can interrupt local control during a network outage. The controller completed the same pilot while disconnected, including the cycles that exceeded the deadline."
+        },
+        {
+          "id": "d",
+          "text": "Control cycles could miss their real-time deadline.",
+          "explanation": "The longest cycle with the agent takes 14 ms. A real-time process that requires every cycle to finish within 10 ms can fail even when most cycles are shorter."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "For a process with a hard deadline, compare the worst observed time with the allowed limit. An average of 6 ms hides occasional cycles that take too long.",
+      "resources": [
+        {
+          "title": "Exam objective 3.1 — Compare and contrast security implications of different architecture models.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#31-architecture-models-and-their-security-tradeoffs"
+        },
+        {
+          "title": "Flashcard — A controller requires deterministic timing and has limited compute. What should be verified before introducing a security control?",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-6/cards/embedded-constraint"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Worst-case timing is compared against a firm control deadline with ordinary resource use below capacity.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          },
+          {
+            "title": "NIST SP 800-82r3 — Guide to Operational Technology Security",
+            "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-036",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "3.0",
+      "objectives": [
+        "3.2"
+      ],
+      "concepts": [
+        "Device placement",
+        "WAF",
+        "TLS termination",
+        "Layer 7"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "A hospital needs to block malicious form submissions before they reach a patient portal. The existing proxy must retain the TLS keys. Based on the traffic path, where should an administrator place a WAF that needs to inspect the form fields?",
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Inbound path in forwarding order",
+          "headers": [
+            "From",
+            "To",
+            "Traffic"
+          ],
+          "rows": [
+            [
+              "Internet router",
+              "Perimeter firewall",
+              "HTTPS"
+            ],
+            [
+              "Perimeter firewall",
+              "Reverse proxy",
+              "HTTPS"
+            ],
+            [
+              "Reverse proxy",
+              "Portal servers",
+              "HTTP"
+            ],
+            [
+              "Portal servers",
+              "Database",
+              "Encrypted database session"
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Between the Internet router and the perimeter firewall",
+          "explanation": "An external appliance could filter source addresses or observe connection attempts. The browser’s TLS session still protects the form contents on this link."
+        },
+        {
+          "id": "b",
+          "text": "Between the perimeter firewall and the reverse proxy",
+          "explanation": "The firewall permits HTTPS to the proxy, but the request is still encrypted here. The WAF has no access to the proxy’s private keys or decrypted request at this point."
+        },
+        {
+          "id": "c",
+          "text": "Between the reverse proxy and the portal servers",
+          "explanation": "The reverse proxy has already terminated TLS and passes HTTP to the portal. An inline WAF here can inspect the form fields and block a request before the application processes it."
+        },
+        {
+          "id": "d",
+          "text": "Between the portal servers and the database",
+          "explanation": "This segment carries database operations generated by the portal after it receives a request. The original web form is no longer available for HTTP inspection here."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "Trace the request until both conditions hold. The WAF needs readable HTTP content and a position where it can still stop the request before it reaches the portal.",
+      "resources": [
+        {
+          "title": "Exam objective 3.2 — Given a scenario, apply security principles to secure enterprise infrastructure.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#32-infrastructure-placement-and-secure-access"
+        },
+        {
+          "title": "Flashcard — Web application firewall (WAF)",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-6/cards/web-firewall"
+        },
+        {
+          "title": "Related practice — Secure Architecture Placement",
+          "path": "practice/pbqs/security-plus/secure-architecture-placement/README.md#what-you-will-practice"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The only cleartext HTTP segment is between the existing TLS terminator and the application.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-037",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "3.0",
+      "objectives": [
+        "3.2"
+      ],
+      "concepts": [
+        "Inline inspection",
+        "IPS",
+        "Fail-closed"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "applied",
+      "stem": "A payroll network must block traffic that matches known intrusion signatures. Policy also prohibits traffic from entering the network whenever the inspection appliance loses power. Which TWO design choices satisfy this policy?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Place an IPS inline on the payroll path.",
+          "explanation": "An inline intrusion prevention system sees the original packets as they traverse the boundary. It can discard a matching packet before that packet reaches payroll."
+        },
+        {
+          "id": "b",
+          "text": "Connect an IDS to a mirrored switch port.",
+          "explanation": "A mirrored port supplies a copy for analysis. An IDS can alert on a match, but the original packet can reach its destination before anyone acts on that alert."
+        },
+        {
+          "id": "c",
+          "text": "Enable automatic bypass on power loss.",
+          "explanation": "A bypass can preserve availability by allowing traffic through a failed appliance. It would permit precisely the uninspected traffic the payroll policy forbids."
+        },
+        {
+          "id": "d",
+          "text": "Configure the inspection path to fail closed.",
+          "explanation": "A fail-closed path stops forwarding when the inspection function becomes unavailable. This preserves the inspection requirement during an outage at the cost of connectivity."
+        },
+        {
+          "id": "e",
+          "text": "Deploy a passive sensor on a network tap.",
+          "explanation": "A tap provides visibility without requiring the sensor to forward traffic. That independence makes the sensor useful for monitoring, but it cannot enforce a drop on the original traffic."
+        }
+      ],
+      "correct": [
+        "a",
+        "d"
+      ],
+      "explanation": "Evaluate the healthy and failed states separately. Blocking a signature match requires active enforcement during normal operation. The power-loss rule determines whether any traffic can pass during failure.",
+      "resources": [
+        {
+          "title": "Exam objective 3.2 — Given a scenario, apply security principles to secure enterprise infrastructure.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#32-infrastructure-placement-and-secure-access"
+        },
+        {
+          "title": "Flashcard — Fail-closed",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-6/cards/fail-closed-choice"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Two separate design decisions cover normal enforcement and loss of inspection.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-038",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "3.0",
+      "objectives": [
+        "3.2"
+      ],
+      "concepts": [
+        "Site-to-site VPN",
+        "IPsec",
+        "Tunneling"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A branch office needs to exchange private IP traffic with headquarters over the Internet. Several devices use legacy protocols and cannot run VPN clients. Both sites have managed gateways. Which solution BEST meets the requirement?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A site-to-site IPsec tunnel between the gateways",
+          "explanation": "The gateways can encrypt and authenticate traffic between the selected private networks. Devices continue sending ordinary IP traffic through their gateways without running client software."
+        },
+        {
+          "id": "b",
+          "text": "A remote access VPN on each employee laptop",
+          "explanation": "A remote access client protects the participating laptop’s traffic. Printers and other devices that cannot run the client would remain outside those sessions."
+        },
+        {
+          "id": "c",
+          "text": "A TLS reverse proxy for the headquarters web portal",
+          "explanation": "The proxy protects sessions to the web application it publishes. Other protocols between the private networks would need their own protection."
+        },
+        {
+          "id": "d",
+          "text": "A dedicated VLAN for branch equipment",
+          "explanation": "A VLAN separates local traffic into a logical network. It supplies neither an encrypted Internet path nor a way for the headquarters gateway to authenticate the branch gateway."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "The managed gateways are the common endpoints for all required traffic. A network tunnel protects the intersite segment without changing each application.",
+      "resources": [
+        {
+          "title": "Exam objective 3.2 — Given a scenario, apply security principles to secure enterprise infrastructure.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#32-infrastructure-placement-and-secure-access"
+        },
+        {
+          "title": "Flashcard — IPsec vs. TLS",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-6/cards/ipsec-tls"
+        },
+        {
+          "title": "Related practice — Site-to-Site VPN Configuration",
+          "path": "practice/pbqs/security-plus/site-to-site-vpn-configuration/README.md#what-you-will-practice"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Two fixed networks and unmanaged endpoints require gateway protection across multiple application protocols.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          },
+          {
+            "title": "NIST SP 800-77r1 — Guide to IPsec VPNs",
+            "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-77r1.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-039",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "3.0",
+      "objectives": [
+        "3.2"
+      ],
+      "concepts": [
+        "Security zones",
+        "Jump server",
+        "Administrative access"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "Administrators need interactive access to servers in a restricted zone. Policy prohibits direct sessions from user workstations to those servers and requires all administrative sessions to originate from a monitored host in the management zone. Which device should be deployed?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Jump server",
+          "explanation": "Administrators sign in to the monitored jump server and start a separate session from there to the protected systems. Boundary rules can permit management connections from that host alone."
+        },
+        {
+          "id": "b",
+          "text": "Remote access VPN concentrator",
+          "explanation": "A concentrator authenticates remote devices and terminates their tunnels. Giving those devices a route directly to the protected servers would violate the rule about session origin."
+        },
+        {
+          "id": "c",
+          "text": "Load balancer",
+          "explanation": "A load balancer distributes requests among available servers. Its forwarding function does not create a controlled administrative workspace with individual sign-ins."
+        },
+        {
+          "id": "d",
+          "text": "Forward proxy",
+          "explanation": "A forward proxy controls outbound requests on behalf of clients, commonly for web access. It does not provide the monitored interactive desktop from which administrators must initiate their sessions."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Follow both connections. The workstation reaches the management host, and the management host reaches the restricted zone. Each step can have its own access rules and audit records.",
+      "resources": [
+        {
+          "title": "Exam objective 3.2 — Given a scenario, apply security principles to secure enterprise infrastructure.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#32-infrastructure-placement-and-secure-access"
+        },
+        {
+          "title": "Flashcard — Jump server vs. web proxy",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-6/cards/jump-v-proxy"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Only an intermediate management host can originate the permitted sessions under the stated policy.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-040",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "3.0",
+      "objectives": [
+        "3.2"
+      ],
+      "concepts": [
+        "802.1X",
+        "Port security",
+        "EAP"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "foundation",
+      "stem": "A university wants a wired switch port to admit any managed laptop with a valid device certificate, even when the laptop moves between classrooms. Which control should the administrator configure?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A VLAN assigned to each classroom",
+          "explanation": "Classroom VLANs can separate traffic by location. A device connected to a port could still join its assigned segment without proving that the university manages it."
+        },
+        {
+          "id": "b",
+          "text": "Port security with a learned MAC address",
+          "explanation": "The switch can limit which hardware addresses appear on a port. A learned address provides no certificate validation and can complicate routine moves between rooms."
+        },
+        {
+          "id": "c",
+          "text": "802.1X with certificate-based EAP",
+          "explanation": "The switch controls admission while an authentication service validates the laptop’s certificate and proof of key possession. A managed device can authenticate at any port using the same policy."
+        },
+        {
+          "id": "d",
+          "text": "An ACL permitting university IP addresses",
+          "explanation": "An IP-based ACL can restrict routed traffic to selected addresses. The address alone cannot demonstrate device identity during initial port admission."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "The school wants admission to follow a verified device identity across locations. Port authentication can enforce that decision before the laptop receives normal network access.",
+      "resources": [
+        {
+          "title": "Exam objective 3.2 — Given a scenario, apply security principles to secure enterprise infrastructure.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#32-infrastructure-placement-and-secure-access"
+        },
+        {
+          "title": "Flashcard — MAC port security vs. 802.1X",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-6/cards/port-v-identity"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "A certificate-based identity decision is required before normal wired access.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-041",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "3.0",
+      "objectives": [
+        "3.3"
+      ],
+      "concepts": [
+        "Public data",
+        "Critical data",
+        "Classification"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "foundation",
+      "stem": "A city classifies information separately by who may read it and how quickly service must be restored. Its evacuation routes are approved for publication. Residents must be able to retrieve them during an emergency, and any interruption requires immediate restoration. How should the city classify the routes?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Restricted access and critical recovery",
+          "explanation": "Immediate restoration fits the emergency requirement. Restricting the routes to a small group of approved readers would prevent residents from using them as intended."
+        },
+        {
+          "id": "b",
+          "text": "Public access and critical recovery",
+          "explanation": "The city has approved unrestricted reading, and the emergency use makes a service interruption urgent. Public information can carry a high operational priority and still require strong integrity controls."
+        },
+        {
+          "id": "c",
+          "text": "Public access and routine recovery",
+          "explanation": "Publication permits residents to read the information. Routine restoration could leave them without routes during the emergency when timely access matters most."
+        },
+        {
+          "id": "d",
+          "text": "Confidential access and routine recovery",
+          "explanation": "Confidential handling suits information intended for a limited audience. Both the intended citywide audience and the restoration deadline conflict with this combination."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "A disclosure decision answers who may see the information. A recovery decision depends on what happens if people lose access. The city has a different requirement for each.",
+      "resources": [
+        {
+          "title": "Exam objective 3.3 — Compare and contrast concepts and strategies to protect data.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#33-classifying-and-protecting-data"
+        },
+        {
+          "title": "Flashcard — Data criticality vs. confidentiality",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-7/cards/critical-public"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Separate handling dimensions are explicit and the service must remain available during a disruption.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-042",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "3.0",
+      "objectives": [
+        "3.3"
+      ],
+      "concepts": [
+        "Data in use",
+        "Permission restrictions",
+        "Data states"
+      ],
+      "secondaryObjectives": [
+        "2.5"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "An application receives encrypted medical records, decrypts them in memory to calculate a result, and saves the result to an encrypted volume. During the calculation, a diagnostic utility can read the plaintext from application memory. Which change would MOST directly reduce this exposure?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Encrypt the application’s temporary files.",
+          "explanation": "File encryption protects intermediate copies written to disk. The utility is reading the live process while the calculation is underway."
+        },
+        {
+          "id": "b",
+          "text": "Restrict which processes can inspect application memory.",
+          "explanation": "The records are in use while the application processes them. Limiting debugging and process inspection rights prevents unnecessary utilities from reading the plaintext in that address space."
+        },
+        {
+          "id": "c",
+          "text": "Require TLS for connections to the database.",
+          "explanation": "TLS protects records as they cross the network. The application still needs readable data after the connection delivers it, which is when the utility gains access."
+        },
+        {
+          "id": "d",
+          "text": "Use a separate key for each backup set.",
+          "explanation": "Independent backup keys limit the scope of a storage key exposure. They have no effect on a diagnostic utility’s permission to read a running process."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Select the control for the point where disclosure occurs. Transport and storage encryption can both work correctly while a local process has more access than it needs.",
+      "resources": [
+        {
+          "title": "Exam objective 3.3 — Compare and contrast concepts and strategies to protect data.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#33-classifying-and-protecting-data"
+        },
+        {
+          "title": "Flashcard — Data in use",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-7/cards/data-in-use"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The observation point is process memory after transport decryption and before storage.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-043",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "3.0",
+      "objectives": [
+        "3.3"
+      ],
+      "concepts": [
+        "Geographic restrictions",
+        "Data sovereignty",
+        "Backups"
+      ],
+      "secondaryObjectives": [
+        "3.4"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "analysis",
+      "stem": "A customer contract requires all copies of its records to stay in Region A, including encrypted copies. The storage review shows the following locations. Which TWO changes will bring the environment into compliance while preserving disaster recovery and analytics?",
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Storage review",
+          "headers": [
+            "Copy",
+            "Location"
+          ],
+          "rows": [
+            [
+              "Primary database",
+              "Region A, site 1"
+            ],
+            [
+              "Live replica",
+              "Region A, site 2"
+            ],
+            [
+              "Encrypted backup vault",
+              "Region B"
+            ],
+            [
+              "Nightly analytics exports",
+              "Region B"
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Relocate the backup vault to a second site in Region A.",
+          "explanation": "A separate site inside the permitted region maintains a recovery copy without storing records in Region B. The team must verify the new copies and retire the old ones under the approved process."
+        },
+        {
+          "id": "b",
+          "text": "Restrict analyst sign-ins to Region A.",
+          "explanation": "A sign-in policy can limit where users connect from. It leaves the existing analytics files in Region B and changes nothing about backup placement."
+        },
+        {
+          "id": "c",
+          "text": "Move the database encryption keys to Region A.",
+          "explanation": "Local key custody can limit who controls decryption. The contract also covers encrypted copies, so the backup files themselves would remain out of bounds."
+        },
+        {
+          "id": "d",
+          "text": "Disable replication between the two local database sites.",
+          "explanation": "Both database sites already meet the location requirement. Removing that replica would reduce resilience without addressing either copy in Region B."
+        },
+        {
+          "id": "e",
+          "text": "Move analytics files and redirect the export job to Region A.",
+          "explanation": "The exports contain customer records and fall under the same storage restriction. Moving existing files and changing the scheduled job handles both current and future copies."
+        }
+      ],
+      "correct": [
+        "a",
+        "e"
+      ],
+      "explanation": "Inventory each location where records persist. The backup vault and the export destination require attention even though the primary database and its local replica already comply.",
+      "resources": [
+        {
+          "title": "Exam objective 3.3 — Compare and contrast concepts and strategies to protect data.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#33-classifying-and-protecting-data"
+        },
+        {
+          "title": "Flashcard — A record must stay in an approved geographic region. Which copies must be considered?",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-7/cards/retention-replicas"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The contract addresses storage locations for all copies, including derived exports and backups.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-044",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "3.0",
+      "objectives": [
+        "3.4"
+      ],
+      "concepts": [
+        "High availability",
+        "Clustering",
+        "Load balancing"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A billing service allows only one process to update its ledger at a time. If the active server fails, a second server must take over automatically. Which architecture BEST meets these requirements?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Two independent servers behind a round-robin load balancer",
+          "explanation": "Round-robin distribution sends work to both servers. Without coordination between the writers, the design risks simultaneous updates to a ledger that permits only one writer."
+        },
+        {
+          "id": "b",
+          "text": "A warm recovery site with a recent ledger backup",
+          "explanation": "A warm site reduces the time needed to bring recovery resources online. Restoring a backup and starting the service still requires a recovery process when the primary fails."
+        },
+        {
+          "id": "c",
+          "text": "A continuously replicated copy of the ledger",
+          "explanation": "Replication can keep a second copy up to date. The copy alone cannot decide when to start the standby service or ensure that the previous writer has stopped."
+        },
+        {
+          "id": "d",
+          "text": "An active-passive cluster with exclusive write ownership",
+          "explanation": "The cluster monitors service health and coordinates takeover. It can prevent the failed node from writing before the standby assumes ownership, keeping one writer active at a time."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "The standby needs both current data and authority to take over safely. Coordinating exclusive ownership is especially important if a communication failure makes the original server appear offline.",
+      "resources": [
+        {
+          "title": "Exam objective 3.4 — Explain the importance of resilience and recovery in security architecture.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#34-availability-resilience-and-recovery"
+        },
+        {
+          "title": "Flashcard — Clustering vs. load balancing",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-7/cards/cluster-v-balance"
+        },
+        {
+          "title": "Related practice — Secure Architecture Placement",
+          "path": "practice/pbqs/security-plus/secure-architecture-placement/README.md#what-you-will-practice"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Exclusive write ownership and automatic takeover distinguish the cluster requirement from traffic distribution.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-045",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "3.0",
+      "objectives": [
+        "3.4"
+      ],
+      "concepts": [
+        "Journaling",
+        "Backups",
+        "Replication",
+        "Recovery"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "A database administrator must recover all valid transactions up to the moment before an accidental deletion. The journal records each transaction in order and supports selective stopping during recovery. Which action BEST meets the recovery goal?",
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Recovery inventory",
+          "headers": [
+            "Time",
+            "Event"
+          ],
+          "rows": [
+            [
+              "00:00",
+              "Full backup completed"
+            ],
+            [
+              "00:00–10:30",
+              "Complete transaction journal available"
+            ],
+            [
+              "10:12",
+              "Accidental deletion committed"
+            ],
+            [
+              "10:13",
+              "Deletion confirmed on replica"
+            ],
+            [
+              "10:15",
+              "Only available snapshot taken"
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Restore the backup and stop journal recovery just before deletion.",
+          "explanation": "The backup supplies a consistent starting point. Stopping journal processing immediately before the deletion preserves the valid orders entered after the backup without repeating the damaging operation."
+        },
+        {
+          "id": "b",
+          "text": "Promote the secondary database to serve production traffic.",
+          "explanation": "A replica can take over after a server failure. The status report confirms that the secondary already processed the deletion, so promotion would expose the same missing records."
+        },
+        {
+          "id": "c",
+          "text": "Restore the full backup without applying the journal.",
+          "explanation": "The full backup contains the deleted records as they existed at midnight. It omits all valid transactions accepted later that morning."
+        },
+        {
+          "id": "d",
+          "text": "Recover the most recent storage snapshot.",
+          "explanation": "A snapshot returns the database to the state at capture time. The available snapshot was taken after the deletion had already occurred."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Place each recovery source on the timeline. The last clean full copy is too old by itself, but the ordered journal bridges the gap between that copy and the last good transaction.",
+      "resources": [
+        {
+          "title": "Exam objective 3.4 — Explain the importance of resilience and recovery in security architecture.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#34-availability-resilience-and-recovery"
+        },
+        {
+          "title": "Flashcard — Transaction journal",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-7/cards/journal-point"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The backup precedes the incident, the journal is complete, and the deletion reached the live replica.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-046",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "3.0",
+      "objectives": [
+        "3.4"
+      ],
+      "concepts": [
+        "Parallel processing",
+        "Recovery testing"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A payroll team wants to verify that its recovery environment produces the same totals as production using the same pay period. Production must remain responsible for issuing payments, and the recovery environment must suppress payment delivery. Which test should the team perform?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Tabletop exercise",
+          "explanation": "A tabletop lets staff talk through responsibilities and identify missing steps. It produces no second set of calculated totals for comparison."
+        },
+        {
+          "id": "b",
+          "text": "Full failover test",
+          "explanation": "Failover moves responsibility for the live workload to the recovery environment. The payroll team requires production to retain that responsibility during the test."
+        },
+        {
+          "id": "c",
+          "text": "Parallel processing test",
+          "explanation": "Both environments process the same inputs so the team can reconcile totals and individual results. Suppressing outbound payments on the recovery side prevents duplicate disbursements."
+        },
+        {
+          "id": "d",
+          "text": "Backup restoration test",
+          "explanation": "Restoring a backup verifies that saved data can be read and recovered. The team also needs evidence that the alternate application processes the current payroll correctly."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "The team needs two independently calculated outputs from one pay period. Comparing them while only production sends payments validates the alternate workflow without changing the live service.",
+      "resources": [
+        {
+          "title": "Exam objective 3.4 — Explain the importance of resilience and recovery in security architecture.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#34-availability-resilience-and-recovery"
+        },
+        {
+          "title": "Flashcard — Parallel processing test",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-7/cards/parallel-validation"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The test must execute the actual batch on both systems without transferring production responsibility.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-047",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "3.0",
+      "objectives": [
+        "3.4"
+      ],
+      "concepts": [
+        "Power",
+        "UPS",
+        "Generators",
+        "Capacity planning"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "analysis",
+      "stem": "A site must keep its application servers and network switches running throughout a two-hour utility outage. The generator feeds both circuits after it starts. Based on the power inventory, which TWO changes are needed?",
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Power inventory at peak load",
+          "headers": [
+            "Component",
+            "Measured capability"
+          ],
+          "rows": [
+            [
+              "Generator transfer",
+              "75 seconds from utility loss"
+            ],
+            [
+              "Generator capacity",
+              "Both circuits at full load for 4 hours"
+            ],
+            [
+              "Server UPS",
+              "45 seconds"
+            ],
+            [
+              "Switch circuit",
+              "No UPS"
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Increase the generator’s fuel supply.",
+          "explanation": "Additional fuel extends operation after the generator starts. The existing four-hour supply already exceeds the two-hour requirement and leaves the startup interruption unchanged."
+        },
+        {
+          "id": "b",
+          "text": "Add a second generator with the same startup delay.",
+          "explanation": "A second generator improves redundancy if the first one fails. Both still need time to start, leaving the initial interruption on the switch and server circuits."
+        },
+        {
+          "id": "c",
+          "text": "Install a UPS on the switch circuit rated for five minutes.",
+          "explanation": "The switches lose power immediately because their circuit has no battery support. A properly sized UPS can carry them through the full generator startup and transfer interval."
+        },
+        {
+          "id": "d",
+          "text": "Increase the server battery runtime to two minutes.",
+          "explanation": "The installed UPS provides 45 seconds under the current load. A longer runtime with a safety margin bridges the full 75 seconds until generator power reaches the servers."
+        },
+        {
+          "id": "e",
+          "text": "Increase the generator’s continuous output rating.",
+          "explanation": "A higher rating supports a larger sustained electrical load. The generator already carries both circuits at once, so more output would leave the short battery runtime unresolved."
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "explanation": "Check each circuit for uninterrupted power before considering fuel endurance. The switches have no bridge at all, and the server batteries run out 30 seconds before transfer completes.",
+      "resources": [
+        {
+          "title": "Exam objective 3.4 — Explain the importance of resilience and recovery in security architecture.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#34-availability-resilience-and-recovery"
+        },
+        {
+          "title": "Flashcard — UPS vs. generator",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-7/cards/ups-generator"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The existing generator has adequate runtime and capacity. Each selected change closes a separate short-duration gap.",
         "sources": [
           {
             "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
