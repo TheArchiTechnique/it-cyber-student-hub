@@ -29,6 +29,8 @@ async function browser(base) {
     await p.screenshot({ path: path.join(process.env.EXAM_QA_SCREENSHOT_DIR, `certification-${name}.png`), fullPage: true });
   };
   try {
+    if (!process.argv.includes('--network-only')) await require('./security-plus-exam.cjs')(b, base);
+    if (process.argv.includes('--security-only')) return;
     if (process.argv.includes('--network-only')) {
       await networkPlusBrowser(b, base);
       return;

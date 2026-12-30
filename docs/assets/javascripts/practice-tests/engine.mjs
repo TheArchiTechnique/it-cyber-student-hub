@@ -20,6 +20,12 @@ const isCertification = session => session?.config?.mode === 'certification';
 
 export const selectionCount = question => question.selectCount ?? question.correct.length;
 
+function validResourcePath(path) {
+  if (!text(path) || path.includes('..')) return false;
+  return /^[a-z0-9][a-z0-9/_-]*(?:README)?\.md(?:#[a-z0-9-]+)?$/.test(path)
+    || /^certifications\/comptia\/[a-z0-9-]+\/study-plan\/app\/index\.html#day-[1-9]\d*\/cards\/[a-z0-9-]+$/.test(path);
+}
+
 function validExhibit(exhibit, assetExists) {
   if (!object(exhibit) || !text(exhibit.title)) return false;
   switch (exhibit.type) {
@@ -73,7 +79,7 @@ export function validateBank(exam, bank, { assetExists } = {}) {
     if ((primarySecondary || q.selectCount !== undefined) && (!Number.isInteger(q.selectCount) || q.selectCount !== q.correct?.length)) fail(`Invalid selection count ${label}`);
     if (!['foundation', 'applied', 'analysis'].includes(q.difficulty)) fail(`Invalid difficulty ${label}`);
     if (q.status !== 'validated' || !object(q.validation) || !/^\d{4}-\d{2}-\d{2}$/.test(q.validation.checkedOn) || !text(q.validation.review) || !Array.isArray(q.validation.sources) || !q.validation.sources.length || q.validation.sources.some(s => !object(s) || !text(s.title) || !/^https:\/\//.test(s.url))) fail(`Missing validation ${label}`);
-    if (!Array.isArray(q.resources) || q.resources.some(r => !object(r) || !text(r.title) || !/^[a-z0-9][a-z0-9/_-]*(?:README)?\.md(?:#[a-z0-9-]+)?$/.test(r.path) || r.path.includes('..'))) fail(`Invalid resources ${label}`);
+    if (!Array.isArray(q.resources) || q.resources.some(r => !object(r) || !text(r.title) || !validResourcePath(r.path))) fail(`Invalid resources ${label}`);
   }
   return errors;
 }

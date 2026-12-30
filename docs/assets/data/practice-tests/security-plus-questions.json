@@ -1,0 +1,854 @@
+{
+  "certification": "security-plus",
+  "examVersion": "SY0-701",
+  "version": "2026-12-30.1",
+  "questions": [
+    {
+      "id": "sec-001",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "1.0",
+      "objectives": [
+        "1.1"
+      ],
+      "concepts": [
+        "Operational",
+        "Detective"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "At the end of each shift, a supervisor compares the accounts created that day with approved onboarding requests. The supervisor reports any discrepancies to the security team. Which of the following BEST classifies the supervisor’s review?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Managerial and directive",
+          "explanation": "A policy that requires supervisors to reconcile accounts would set expectations for staff. The question concerns the work the supervisor performs once that policy is in place."
+        },
+        {
+          "id": "b",
+          "text": "Technical and detective",
+          "explanation": "Software could compare the two lists and generate an alert automatically. Here the systems supply the records, but the supervisor performs the comparison that uncovers an exception."
+        },
+        {
+          "id": "c",
+          "text": "Operational and detective",
+          "explanation": "An employee carries out a recurring security procedure, making the review operational. Comparing existing accounts with approvals can uncover accounts created without authorization, which gives the review a detective function."
+        },
+        {
+          "id": "d",
+          "text": "Operational and preventive",
+          "explanation": "A supervisor who checks a request before allowing account creation can prevent an unauthorized account from being opened. This review takes place after the accounts already exist."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "Classify the review by how it is performed. Here, a person compares the records manually. The timing of the review explains what it can accomplish. A discrepancy can come to light even if the account has already been used.",
+      "resources": [
+        {
+          "title": "Exam objective 1.1 — Compare and contrast various types of security controls.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#11-security-control-categories-and-functions"
+        },
+        {
+          "title": "Flashcard — Operational control",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-1/cards/operational"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Distinguishes the human review from its authorizing policy, the systems supplying records and any subsequent remediation.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-002",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "1.0",
+      "objectives": [
+        "1.1"
+      ],
+      "concepts": [
+        "Compensating",
+        "Preventive"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "Company policy requires individual badge readers on server racks. The owner of a leased facility prohibits rack modifications. An auditor approves an exception allowing a locked cage around each rack and a checkout log for individual keys. Which control type BEST describes the approved alternative?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Compensating",
+          "explanation": "The lease rules out the prescribed equipment. The cage restricts access and the checkout record ties each key to a person, giving the auditor an alternative way to meet the original control objectives."
+        },
+        {
+          "id": "b",
+          "text": "Preventive",
+          "explanation": "The locked cage can stop a person without a key. That describes the barrier’s immediate effect, but leaves out why the auditor accepted this arrangement in place of the required equipment."
+        },
+        {
+          "id": "c",
+          "text": "Detective",
+          "explanation": "A reviewer could use the checkout log to investigate access after an incident. That use of the records accounts for only one part of the approved arrangement."
+        },
+        {
+          "id": "d",
+          "text": "Directive",
+          "explanation": "A written instruction requiring staff to check out keys would direct behavior. The installed cage and controlled release of keys also enforce the access restriction."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "A control can serve more than one purpose. In an exception review, the key question is whether an alternative provides adequate protection when the prescribed safeguard is impractical.",
+      "resources": [
+        {
+          "title": "Exam objective 1.1 — Compare and contrast various types of security controls.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#11-security-control-categories-and-functions"
+        },
+        {
+          "title": "Flashcard — Compensating control",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-1/cards/compensating"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The audit decision explicitly concerns substitution. The barrier also prevents entry, so the stem asks about its role in the exception.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-003",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "1.0",
+      "objectives": [
+        "1.2"
+      ],
+      "concepts": [
+        "Authentication",
+        "Authorization",
+        "Accounting"
+      ],
+      "secondaryObjectives": [
+        "4.9"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "An auditor needs to determine which employee exported a customer list. Each employee signs in with an individual account. The application checks export permissions on every request. The following entries are the only records for the export. Which change would BEST address the gap in the audit trail?",
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Application audit log",
+          "headers": [
+            "Time",
+            "Event",
+            "Account",
+            "Result"
+          ],
+          "rows": [
+            [
+              "09:12:04",
+              "Sign-in",
+              "jlee",
+              "Success"
+            ],
+            [
+              "09:12:31",
+              "Sign-in",
+              "rpatel",
+              "Success"
+            ],
+            [
+              "09:12:58",
+              "Customer list export",
+              "—",
+              "Success"
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Require a second factor at sign-in",
+          "explanation": "A second factor strengthens confidence in the identity of the person who signs in. Two valid sessions would still be open, and the export record would still lack a link to either one."
+        },
+        {
+          "id": "b",
+          "text": "Restrict exports to a dedicated role",
+          "explanation": "Role membership narrows the group allowed to export data. If several employees hold the role, a list of eligible users cannot identify the person who initiated a particular export."
+        },
+        {
+          "id": "c",
+          "text": "Shorten the session inactivity timeout",
+          "explanation": "A shorter timeout reduces the time an abandoned session stays usable. Two active employees can still work at the same time, leaving the same ambiguity in the records."
+        },
+        {
+          "id": "d",
+          "text": "Record the account ID with each export",
+          "explanation": "Accounting ties an action to an identity and a time. Recording the authenticated account on the export event lets the auditor connect that specific operation to an employee even when sessions overlap."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Both sign-ins succeeded before the export. Choosing the employee who signed in most recently would be a guess. The application already knows the account when it checks permissions and can include that identifier in the audit event.",
+      "resources": [
+        {
+          "title": "Exam objective 1.2 — Summarize fundamental security concepts.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#12-how-organizations-establish-and-enforce-trust"
+        },
+        {
+          "title": "Flashcard — Accounting (AAA)",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-1/cards/accounting"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Overlapping sessions make attribution from sign-in time unreliable. The required change concerns accounting, with authentication and permissions already in place.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          },
+          {
+            "title": "RFC 2903, Generic AAA Architecture",
+            "url": "https://www.rfc-editor.org/rfc/rfc2903"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-004",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "1.0",
+      "objectives": [
+        "1.2"
+      ],
+      "concepts": [
+        "Zero Trust",
+        "Control plane",
+        "Policy administrator"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A device falls out of compliance during a remote session. The Zero Trust system has already decided to revoke access. Which component sends the instruction to the gateway to close the connection?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Policy engine",
+          "explanation": "The engine evaluates device health against access rules and makes the revocation decision. The scenario picks up after that evaluation has finished."
+        },
+        {
+          "id": "b",
+          "text": "Policy administrator",
+          "explanation": "The policy administrator translates the decision into a command for the gateway. This control plane component coordinates the setup and teardown of communication paths as access decisions change."
+        },
+        {
+          "id": "c",
+          "text": "Policy enforcement point",
+          "explanation": "The gateway serves as the enforcement point. It receives the command and terminates traffic on the data path, so it is the recipient of the instruction in this scenario."
+        },
+        {
+          "id": "d",
+          "text": "Identity provider",
+          "explanation": "An identity provider supplies verified identity information that can inform a policy decision. Its authentication role is separate from directing the gateway to terminate an established connection."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Follow the revocation through the system. The policy engine decides, the policy administrator issues the command, and the enforcement point closes the connection.",
+      "resources": [
+        {
+          "title": "Exam objective 1.2 — Summarize fundamental security concepts.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#12-how-organizations-establish-and-enforce-trust"
+        },
+        {
+          "title": "Flashcard — Policy administrator",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-1/cards/zt-administrator"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Verified the three logical roles and direction of the command against NIST SP 800-207 section 3.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          },
+          {
+            "title": "NIST SP 800-207, Zero Trust Architecture, section 3",
+            "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-005",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "1.0",
+      "objectives": [
+        "1.2"
+      ],
+      "concepts": [
+        "Deception and disruption technology",
+        "Honeytoken"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "foundation",
+      "stem": "A retailer wants an alert if someone uses information copied from its customer database. An analyst adds a fictitious customer record with a unique email address. Any message sent to that address triggers an alert. Which deception technique is the analyst using?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Honeyfile",
+          "explanation": "A honeyfile is a decoy document, such as a monitored customer export placed on a file share. The signal here comes from use of an address, even if the sender never opens a monitored file."
+        },
+        {
+          "id": "b",
+          "text": "Honeypot",
+          "explanation": "A honeypot presents a decoy system or service for someone to interact with. The retailer keeps its real database in place and plants a single piece of traceable data inside it."
+        },
+        {
+          "id": "c",
+          "text": "Honeytoken",
+          "explanation": "A honeytoken is a decoy value with a monitored use. The unique address has no business purpose, so mail arriving there gives the team a specific lead to investigate."
+        },
+        {
+          "id": "d",
+          "text": "Honeynet",
+          "explanation": "A honeynet connects multiple decoy systems so defenders can observe activity across them. One planted customer record requires no such network."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "The trigger is a message sent to a planted address. A copy that is never used to send mail could go undetected, an important limit when interpreting the alert history.",
+      "resources": [
+        {
+          "title": "Exam objective 1.2 — Summarize fundamental security concepts.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#12-how-organizations-establish-and-enforce-trust"
+        },
+        {
+          "title": "Flashcard — Honeytoken",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-1/cards/honeytoken"
+        },
+        {
+          "title": "Cryptography and Honeytoken Detection Lab — Optional honeytoken detection",
+          "path": "labs/cybersecurity/cryptography-and-honeytokens/README.md#part-5-optional-honeytoken-detection"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The trigger is use of a value inside a live database. No file-open event or interaction with a decoy host is required.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-006",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "1.0",
+      "objectives": [
+        "1.3"
+      ],
+      "concepts": [
+        "Impact analysis",
+        "Dependencies",
+        "Test results",
+        "Allow lists"
+      ],
+      "secondaryObjectives": [
+        "4.5"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "analysis",
+      "stem": "A network team proposes removing a legacy subnet from a database allow list. The change board wants evidence that all required jobs will still run and that the retired subnet will lose access. Which TWO items should the administrator provide?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A copy of the last approved database allow list",
+          "explanation": "The prior revision gives the team a recovery point if the change fails. It shows the rules in effect today but cannot demonstrate how the proposed rules affect traffic."
+        },
+        {
+          "id": "b",
+          "text": "An inventory of scheduled jobs and their source addresses",
+          "explanation": "Mapping each job to its source address exposes dependencies on the retiring subnet. It also tells the tester which connections to include, especially for jobs that run only at month-end."
+        },
+        {
+          "id": "c",
+          "text": "A maintenance schedule approved by the database owner",
+          "explanation": "The owner can choose a window that reduces disruption and ensures staff are available. Scheduling alone gives the board no evidence of which database connections will succeed."
+        },
+        {
+          "id": "d",
+          "text": "A report of denied connections under the current rules",
+          "explanation": "Existing denials can reveal previous access problems. A required job that succeeds today would be absent from that report even if the new rules would block it."
+        },
+        {
+          "id": "e",
+          "text": "Results of positive and negative tests with the new rules",
+          "explanation": "Running the identified jobs in a representative test environment verifies that required work still succeeds. Attempts from the retired subnet should fail, providing evidence for the restriction as well."
+        }
+      ],
+      "correct": [
+        "b",
+        "e"
+      ],
+      "explanation": "The inventory defines the scope of the change. Test results then show whether the proposed rules preserve the required connections and deny the retired ones. Testing only the busiest application could miss a scheduled dependency.",
+      "resources": [
+        {
+          "title": "Exam objective 1.3 — Explain the importance of change management processes and the impact to security.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#13-change-management-and-security-impact"
+        },
+        {
+          "title": "Flashcard — Impact analysis",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-1/cards/impact-analysis"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Each selection supplies distinct evidence for the decision. Current denials, scheduling and recovery records cannot establish the impact of proposed rules.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          },
+          {
+            "title": "NIST SP 800-128, Security-Focused Configuration Management",
+            "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-128.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-007",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "1.0",
+      "objectives": [
+        "1.3"
+      ],
+      "concepts": [
+        "Backout plan",
+        "Maintenance window",
+        "Service restart"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "At 22:20, a login test still fails after an approved authentication service update. The team must restore and verify access by the end of the maintenance window. Based on the change record, which action should the administrator take NEXT?",
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Approved change record",
+          "headers": [
+            "Item",
+            "Details"
+          ],
+          "rows": [
+            [
+              "Maintenance window",
+              "22:00–22:40, fixed end time"
+            ],
+            [
+              "First restart",
+              "Completed at 22:15"
+            ],
+            [
+              "Restart and retest",
+              "10 minutes"
+            ],
+            [
+              "Diagnostic trace",
+              "5 minutes"
+            ],
+            [
+              "Authorized backout",
+              "Restore prior release (15 minutes), then verify logins (5 minutes)"
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Repeat the service restart and run the login test again",
+          "explanation": "Another restart could help if the service had failed to load its settings. It would consume ten minutes, leaving only ten for a recovery procedure that requires twenty."
+        },
+        {
+          "id": "b",
+          "text": "Request an extension before beginning recovery",
+          "explanation": "An extension could allow further diagnosis if the owner permitted a longer outage. The current deadline is firm, and waiting for a decision would consume time already needed for recovery."
+        },
+        {
+          "id": "c",
+          "text": "Collect a diagnostic trace before restoring the service",
+          "explanation": "A trace could help isolate the fault for a later change. Its collection time would push verification beyond the approved window. The team can retain existing logs for that investigation."
+        },
+        {
+          "id": "d",
+          "text": "Restore the previous release and verify user access",
+          "explanation": "The approved backout plan requires 15 minutes to restore the prior release and five more to verify access. Starting at 22:20 uses the entire remaining window and meets the recovery deadline."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Work backward from the required service time. Verification must start by 22:35, so restoration must begin at 22:20. A running process alone would leave the original login failure untested.",
+      "resources": [
+        {
+          "title": "Exam objective 1.3 — Explain the importance of change management processes and the impact to security.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#13-change-management-and-security-impact"
+        },
+        {
+          "title": "Flashcard — Backout plan",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-1/cards/backout"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Verified the recovery cutoff with sequential restoration and validation. The window is fixed and backout is preauthorized.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          },
+          {
+            "title": "NIST SP 800-128, Security-Focused Configuration Management",
+            "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-128.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-008",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "1.0",
+      "objectives": [
+        "1.4"
+      ],
+      "concepts": [
+        "Digital signatures",
+        "Public key",
+        "Private key"
+      ],
+      "secondaryObjectives": [
+        "1.2"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A publisher distributes software through several independent mirrors. Customers must be able to verify the publisher and detect changes to a downloaded package even if a mirror replaces both the package and its accompanying files. Which approach BEST meets these requirements?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Compare each package with a SHA-256 digest from the mirror",
+          "explanation": "A digest can identify a changed package when customers obtain the expected value through a trusted channel. A mirror that supplies both files can replace the digest along with the package."
+        },
+        {
+          "id": "b",
+          "text": "Verify package signatures using a preinstalled publisher key",
+          "explanation": "The publisher signs the package with its private key. Customers verify the signature using an independently authenticated public key. Changing the package invalidates the original signature, and the mirror cannot substitute its own verification key."
+        },
+        {
+          "id": "c",
+          "text": "Validate the TLS certificate of each mirror before downloading",
+          "explanation": "TLS authenticates the mirror to the customer and protects the transfer. A mirror can still deliver a modified package over a properly secured connection."
+        },
+        {
+          "id": "d",
+          "text": "Encrypt each package using the customer’s public key",
+          "explanation": "Encryption for a particular recipient limits who can read the package. Anyone with the customer’s public key could encrypt a replacement, so successful decryption would leave the publisher’s identity unresolved."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "The customer needs evidence that stays with the package as it passes through other systems. An independently trusted signing identity lets the customer check the publisher’s approval of those exact contents after download.",
+      "resources": [
+        {
+          "title": "Exam objective 1.4 — Explain the importance of using appropriate cryptographic solutions.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#14-cryptography-keys-and-certificates"
+        },
+        {
+          "title": "Flashcard — Digital signature",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-2/cards/signature"
+        },
+        {
+          "title": "Cryptography and Honeytoken Detection Lab — Hashing and integrity",
+          "path": "labs/cybersecurity/cryptography-and-honeytokens/README.md#part-2-hashing-and-integrity"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Checked the signing and verification key roles and the independent trust requirement for an untrusted mirror.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          },
+          {
+            "title": "NIST FIPS 186-5, Digital Signature Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/186-5/final"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-009",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "1.0",
+      "objectives": [
+        "1.4"
+      ],
+      "concepts": [
+        "Salting",
+        "Key stretching"
+      ],
+      "secondaryObjectives": [
+        "4.6"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "applied",
+      "stem": "A developer is redesigning password storage. Accounts that share a password should have different stored verifiers. The team also wants to increase the cost of each verification as hardware improves. Which TWO changes meet these requirements?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Generate a unique random salt for each password",
+          "explanation": "The salt becomes an input to the password hashing function. Different salts make identical passwords produce different verifiers. Each account can store its salt alongside the verifier for use at sign-in."
+        },
+        {
+          "id": "b",
+          "text": "Encrypt the volume containing the account database",
+          "explanation": "Volume encryption protects data when the storage is locked. Once the application can read the database, the verifier values and the cost of checking a password remain unchanged."
+        },
+        {
+          "id": "c",
+          "text": "Increase the minimum password length",
+          "explanation": "A longer minimum can make passwords harder to guess. Two users can still choose the same password, and the length rule gives the developer no adjustable cost setting for verification."
+        },
+        {
+          "id": "d",
+          "text": "Use a password hash with a tunable work factor",
+          "explanation": "Key stretching deliberately increases the work needed to derive a verifier. The team can raise the cost for newly generated verifiers as hardware improves and upgrade older records on successful sign-in."
+        },
+        {
+          "id": "e",
+          "text": "Reduce the account lockout threshold",
+          "explanation": "Lockout limits repeated attempts through the sign-in service. It leaves the stored values and the processing cost of each individual check unchanged."
+        }
+      ],
+      "correct": [
+        "a",
+        "d"
+      ],
+      "explanation": "The salt varies the input for each account. The work factor controls the expense of deriving the verifier. A password record can include both parameters so the service can repeat the calculation at sign-in.",
+      "resources": [
+        {
+          "title": "Exam objective 1.4 — Explain the importance of using appropriate cryptographic solutions.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#14-cryptography-keys-and-certificates"
+        },
+        {
+          "title": "Flashcard — Key stretching",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-2/cards/stretching"
+        },
+        {
+          "title": "Cryptography and Honeytoken Detection Lab — Password salting",
+          "path": "labs/cybersecurity/cryptography-and-honeytokens/README.md#part-3-password-salting"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Checked independent roles of the salt and work factor against password verifier guidance. The alternatives affect storage, password choice or online retries.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          },
+          {
+            "title": "NIST SP 800-63B-4, Password Verifiers",
+            "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-010",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "1.0",
+      "objectives": [
+        "1.4"
+      ],
+      "concepts": [
+        "Certificates",
+        "Certificate revocation lists",
+        "OCSP"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "A facility checks employee certificates at entry gates. Each gate can download signed updates once per shift but has no network connection during badge checks. Policy allows revocation information to be up to one shift old. Which approach should the administrator implement?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Distribute a current CRL to each gate",
+          "explanation": "A certificate revocation list contains serial numbers of certificates revoked within its scope. Each gate can verify the issuer’s signature, check the list’s freshness and look up a presented certificate locally between updates."
+        },
+        {
+          "id": "b",
+          "text": "Query an OCSP responder at each entry",
+          "explanation": "An OCSP responder returns status for a specific certificate. The gate would have to contact that responder at the very time it is offline."
+        },
+        {
+          "id": "c",
+          "text": "Refresh the trusted root certificates each shift",
+          "explanation": "Trusted roots allow the gate to verify a certificate chain. Revoking one employee’s certificate generally leaves the issuing chain intact, so updating the roots would miss that individual revocation."
+        },
+        {
+          "id": "d",
+          "text": "Check the expiration date on each badge certificate",
+          "explanation": "The validity period identifies when the certificate expires. A badge reported lost today can still have months of validity remaining even after the issuer revokes it."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "The gates need issuer-signed information they can consult offline. The update schedule must keep each list within the policy limit and the issuer’s validity window. A newly revoked badge may remain usable until the next update.",
+      "resources": [
+        {
+          "title": "Exam objective 1.4 — Explain the importance of using appropriate cryptographic solutions.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#14-cryptography-keys-and-certificates"
+        },
+        {
+          "title": "Flashcard — Certificate revocation list vs. OCSP",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-2/cards/revocation"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The offline interval and acceptable age are explicit. The OCSP alternative specifically requires a live request at entry.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          },
+          {
+            "title": "RFC 5280, Certificate and CRL Profile",
+            "url": "https://www.rfc-editor.org/rfc/rfc5280"
+          },
+          {
+            "title": "RFC 6960, Online Certificate Status Protocol",
+            "url": "https://www.rfc-editor.org/rfc/rfc6960"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-011",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "1.0",
+      "objectives": [
+        "1.4"
+      ],
+      "concepts": [
+        "Obfuscation",
+        "Tokenization",
+        "Data masking"
+      ],
+      "secondaryObjectives": [
+        "3.3"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A retailer wants to issue refunds without storing card numbers in its order database. The payment processor keeps the original numbers and issues a random reference for each card. The retailer submits that reference with a refund request. Which technique BEST supports this workflow?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Data masking",
+          "explanation": "Displaying only the last four digits helps support staff recognize a card while limiting exposure. Many cards can share those digits, making them unsuitable as the processor’s unique lookup reference."
+        },
+        {
+          "id": "b",
+          "text": "Record-level encryption",
+          "explanation": "Encrypting the card number in each order would protect that field from readers without the key. The retailer would still retain an encrypted copy of the number and would need a way to use the ciphertext for refunds."
+        },
+        {
+          "id": "c",
+          "text": "Tokenization",
+          "explanation": "The processor issues a substitute value and controls the mapping to the card number. The retailer stores that value with the order and returns it for an authorized refund while the processor handles the original number."
+        },
+        {
+          "id": "d",
+          "text": "Hashing",
+          "explanation": "A hash produces a digest that can help compare two values. A digest alone supplies no way to retrieve the original card number. The refund workflow depends on the processor maintaining a separate mapping."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "The processor holds the sensitive value and resolves the reference. The retailer can use the reference for an approved transaction without ever retrieving the card number. Access to the refund function still needs to be restricted.",
+      "resources": [
+        {
+          "title": "Exam objective 1.4 — Explain the importance of using appropriate cryptographic solutions.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#14-cryptography-keys-and-certificates"
+        },
+        {
+          "title": "Flashcard — Tokenization",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-2/cards/tokenize"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The processor controls the mapping. The stem requires substitution and continued transaction use, which distinguishes display masking and local encryption.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -305,6 +305,42 @@ function scoreTable(title, rows, name) {
   return node('div', { class: 'table-scroll', tabindex: '0', 'aria-label': title }, table);
 }
 
+// Before submission only response state is available. Graded filters require
+// a submitted score and respect the student's Practice Mode feedback settings.
+function reviewNavigation(score) {
+  const rows = session.questionIds.map((id, index) => {
+    const answered = session.answers[id].length > 0;
+    const flagged = session.flags.includes(id);
+    const outcome = score && session.config.showAnswers ? score.rows[index] : null;
+    const status = !answered ? 'Unanswered' : !outcome ? 'Answered' : outcome.correct ? 'Correct' : 'Incorrect';
+    return { index, flagged, status };
+  });
+  const filter = node('select', { 'aria-label': 'Review questions' });
+  const links = node('div', { class: 'inline-controls' });
+  const groups = ['All', 'Flagged', 'Unanswered', ...(score && session.config.showAnswers ? ['Incorrect'] : ['Answered'])];
+  const matches = (row, group) => group === 'All' || (group === 'Flagged' ? row.flagged : row.status === group);
+  for (const group of groups) {
+    const count = rows.filter(row => matches(row, group)).length;
+    filter.append(node('option', { value: group, disabled: !count }, `${group} (${count})`));
+  }
+  function showGroup() {
+    links.replaceChildren(...rows.filter(row => matches(row, filter.value)).map(({ index, status, flagged }) => {
+      const label = `Question ${index + 1}, ${status}${flagged ? ', flagged' : ''}`;
+      const button = node('button', { type: 'button', 'aria-label': label, title: label },
+        `${index + 1}${status === 'Unanswered' ? ' –' : ' ✓'}${flagged ? ' F' : ''}`);
+      button.addEventListener('click', () => {
+        if (!score) { pendingAction = null; $('confirmation').close(); }
+        navigate(index);
+      });
+      return button;
+    }));
+  }
+  filter.addEventListener('change', showGroup);
+  showGroup();
+  return node('section', { class: 'review-navigation', 'aria-label': 'Question review' },
+    node('h3', {}, 'Review questions'), node('p', { class: 'muted' }, 'Select a question to revisit it. ✓ indicates a response, – an unanswered question, and F a flag.'), filter, links);
+}
+
 function renderResults() {
   const score = grade(session, exam, bank);
   if (!score) return;
@@ -320,6 +356,7 @@ function renderResults() {
   if (missed.length) $('results').append(node('p', {}, `Areas to revisit in this test: ${missed.join(', ')}.`));
   const flagged = session.questionIds.map((id, index) => session.flags.includes(id) ? index + 1 : null).filter(Boolean);
   $('results').append(node('p', {}, `Flagged for review: ${flagged.length ? flagged.join(', ') : 'none'}. All ${score.total} questions are available in the question navigator below.`));
+  if (exam.reviewNavigation) $('results').append(reviewNavigation(score));
   if (!timed() && !session.config.showAnswers) $('results').append(node('p', { class: 'muted' }, 'Correct answers and explanations are hidden by your selected settings. Review shows your submitted selections.'));
   else if (!timed() && !session.config.showExplanations) $('results').append(node('p', { class: 'muted' }, 'Correct answers are available in review. Explanations are hidden by your selected settings.'));
 }
@@ -328,6 +365,8 @@ function confirmAction(title, message, label, callback, showTime = false) {
   $('confirmation-title').textContent = title; $('confirmation-text').textContent = message; $('confirm-action').textContent = label;
   $('confirmation-time').hidden = !showTime;
   if (showTime) $('confirmation-time').textContent = `Time remaining: ${formatTime(remainingTime(session, now()))}.`;
+  $('confirmation').querySelector('.review-navigation')?.remove();
+  if (showTime && exam.reviewNavigation) $('confirmation-time').after(reviewNavigation());
   pendingAction = callback; $('confirmation').showModal(); $('cancel-action').focus();
 }
 
@@ -340,7 +379,7 @@ $('cancel-action').addEventListener('click', () => { pendingAction = null; $('co
 $('confirmation').addEventListener('cancel', () => { pendingAction = null; });
 $('confirmation').addEventListener('keydown', event => {
   if (event.key !== 'Tab') return;
-  const first = $('cancel-action'), last = $('confirm-action');
+  const first = $('confirmation').querySelector('select, button'), last = $('confirm-action');
   if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
   else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
 });
@@ -415,7 +454,10 @@ async function start() {
     const title = `${exam.title} Practice Tests`;
     $('page-title').textContent = title;
     document.title = `${title} | IT & Cybersecurity Student Hub`;
-    $('practice-description').textContent = `Use the ${bank.questions.length}-question bank to practice across ${exam.domains.length} domains. Select the areas you want to practice.`;
+    const covered = new Set(bank.questions.map(q => q.domain)).size;
+    $('practice-description').textContent = covered === 1
+      ? `Practice ${bank.questions.length} questions on ${exam.domains.find(d => d.id === bank.questions[0].domain).name}. Choose the objectives you want to review.`
+      : `Use the ${bank.questions.length}-question bank to practice across ${covered} domains. Select the areas you want to practice.`;
   }
   buildConfiguration();
   const saved = loadSession(storage, exam, bank, now());
