@@ -1,7 +1,7 @@
 {
   "certification": "security-plus",
   "examVersion": "SY0-701",
-  "version": "2026-12-30.2",
+  "version": "2026-12-30.3",
   "questions": [
     {
       "id": "sec-001",
@@ -3671,6 +3671,1976 @@
       "validation": {
         "checkedOn": "2026-12-30",
         "review": "The existing generator has adequate runtime and capacity. Each selected change closes a separate short-duration gap.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-048",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "4.0",
+      "objectives": [
+        "4.1"
+      ],
+      "concepts": [
+        "WPA3",
+        "RADIUS",
+        "Wireless authentication"
+      ],
+      "secondaryObjectives": [
+        "3.2"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A hotel uses a shared wireless password for staff. Management wants to revoke one employee’s access without changing credentials on other devices. The existing RADIUS service must record each employee’s wireless authentication. Which configuration should the administrator deploy?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "WPA3-Personal with a rotating passphrase",
+          "explanation": "Rotating a shared passphrase limits how long an old password works. Everyone using that password needs the replacement, and RADIUS receives no individual authentication request."
+        },
+        {
+          "id": "b",
+          "text": "WPA3-Enterprise with individual staff accounts",
+          "explanation": "The access point can relay each employee’s authentication to RADIUS. The administrator can disable a departing employee’s account and retain a record of individual connection attempts without changing anyone else’s credentials."
+        },
+        {
+          "id": "c",
+          "text": "WPA3-Personal with a device address filter",
+          "explanation": "An address filter can exclude a known device. It identifies a network interface, so a shared laptop still leaves the administrator without a record of which employee authenticated."
+        },
+        {
+          "id": "d",
+          "text": "WPA3-Enterprise with one departmental account",
+          "explanation": "RADIUS can authenticate the department’s shared credentials, but its records would identify the same account for every employee. Disabling that account would affect the entire department."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "The wireless mode determines how the network authenticates clients. The account assigned to each user determines whether the hotel can revoke and audit access individually.",
+      "resources": [
+        {
+          "title": "Exam objective 4.1 — Given a scenario, apply common security techniques to computing resources.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#41-securing-computing-resources"
+        },
+        {
+          "title": "Flashcard — WPA3 vs. RADIUS",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-5/cards/wpa3-radius"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The company requires individual revocation at association time and centralized authentication records.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-049",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "4.0",
+      "objectives": [
+        "4.1"
+      ],
+      "concepts": [
+        "BYOD",
+        "Mobile device management",
+        "Secure baselines"
+      ],
+      "secondaryObjectives": [
+        "4.6"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "applied",
+      "stem": "A company permits personal phones to access corporate email. Its mobile management platform supports work profiles. Access must be denied when a phone lacks a screen lock, and offboarding must remove downloaded company mail while preserving personal files. Which TWO measures should the administrator implement?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Enforce a screen lock through the email access policy.",
+          "explanation": "The management platform can report whether a screen lock is enabled. Making that setting a condition of access prevents a noncompliant phone from downloading corporate mail."
+        },
+        {
+          "id": "b",
+          "text": "Revoke the user’s mail sessions at departure.",
+          "explanation": "Revoking sessions cuts off further access to the mailbox. Messages already downloaded for offline use may remain readable on the phone."
+        },
+        {
+          "id": "c",
+          "text": "Require encryption of the entire phone.",
+          "explanation": "Storage encryption helps protect a lost device while it is locked. It leaves personal and company files on the same device and provides no selective removal procedure."
+        },
+        {
+          "id": "d",
+          "text": "Issue a factory reset when employment ends.",
+          "explanation": "A factory reset removes work data along with the owner’s photos, applications and personal files. It would violate the company’s requirement to preserve personal content."
+        },
+        {
+          "id": "e",
+          "text": "Keep mail in a work profile that supports selective wipe.",
+          "explanation": "The managed profile separates the mail application and its local data from personal content. Removing the profile at departure clears the corporate copy without resetting the phone."
+        }
+      ],
+      "correct": [
+        "a",
+        "e"
+      ],
+      "explanation": "Enforce the screen-lock requirement when granting access and keep the resulting downloads inside a boundary the company can remove later. Each measure addresses a different point in the device’s life cycle.",
+      "resources": [
+        {
+          "title": "Exam objective 4.1 — Given a scenario, apply common security techniques to computing resources.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#41-securing-computing-resources"
+        },
+        {
+          "title": "Flashcard — Mobile device management (MDM)",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-5/cards/mdm-posture"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Separate the compliance check from selective removal on supported personal devices.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-050",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "4.0",
+      "objectives": [
+        "4.1"
+      ],
+      "concepts": [
+        "Application security",
+        "Input validation"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "foundation",
+      "stem": "A returns portal limits refund amounts to the original purchase price. The browser enforces the limit, but refunds submitted through a mobile app sometimes exceed it. Where should the company enforce the limit for all clients?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "In the browser’s form validation",
+          "explanation": "Form validation gives customers immediate feedback about an invalid amount. A mobile app that submits directly to the service never runs that browser code."
+        },
+        {
+          "id": "b",
+          "text": "In the mobile app’s input controls",
+          "explanation": "Checking the amount in the app would improve that client’s behavior. Older installations and future integrations could still submit values without the same check."
+        },
+        {
+          "id": "c",
+          "text": "In the session cookie settings",
+          "explanation": "Secure cookie settings help protect the session identifier during transport or restrict how a browser uses it. Even an authenticated customer can submit a refund amount that exceeds the purchase price."
+        },
+        {
+          "id": "d",
+          "text": "In the service that authorizes refunds",
+          "explanation": "The service can look up the original transaction and compare the requested amount with the permitted refund before approving it. Every client uses this decision point, so the rule applies consistently."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "The purchase record supplies the trusted limit. A server-side check can reject an excessive amount regardless of which interface submitted it.",
+      "resources": [
+        {
+          "title": "Exam objective 4.1 — Given a scenario, apply common security techniques to computing resources.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#41-securing-computing-resources"
+        },
+        {
+          "title": "Flashcard — Input validation",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-5/cards/input-trust"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The server must apply a business rule to every client, including clients without the browser form.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-051",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "4.0",
+      "objectives": [
+        "4.2"
+      ],
+      "concepts": [
+        "Inventory",
+        "Enumeration",
+        "Ownership",
+        "Asset tracking"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "An asset analyst compares the inventory with a device discovery report. A transfer ticket shows that the laptop was sent to Finance last week, but the receiving employee has yet to confirm delivery. Which action would BEST reconcile the records?",
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Laptop reconciliation",
+          "headers": [
+            "Source",
+            "Hostname",
+            "Serial number",
+            "Recorded detail"
+          ],
+          "rows": [
+            [
+              "Inventory",
+              "SAL-17",
+              "K4T-8821",
+              "Assigned to Sales"
+            ],
+            [
+              "Discovery",
+              "FIN-08",
+              "K4T-8821",
+              "Last sign-in by IT support"
+            ],
+            [
+              "Transfer ticket",
+              "SAL-17",
+              "K4T-8821",
+              "Finance receipt pending"
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Create a second asset record for FIN-08.",
+          "explanation": "A new record is appropriate for a newly acquired device. Both reports show the same manufacturer serial number, so another entry would count one laptop twice."
+        },
+        {
+          "id": "b",
+          "text": "Retire the asset assigned to Sales.",
+          "explanation": "Retirement closes the life cycle of equipment removed from service. The recent discovery shows that the same laptop is still active under a different name."
+        },
+        {
+          "id": "c",
+          "text": "Confirm receipt and update the existing assignment.",
+          "explanation": "The serial number connects the discovered laptop to the recorded asset. Confirming the recipient before changing the custodian preserves the transfer history and establishes who is accountable for it now."
+        },
+        {
+          "id": "d",
+          "text": "Assign the laptop to the last signed-in user.",
+          "explanation": "Recent sign-in activity helps locate a device. A technician preparing the transfer could have signed in, so that account alone would be a poor basis for recording permanent custody."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "A hostname can change during a transfer. Use the stable hardware identifier to reconcile the two entries and the handoff record to confirm responsibility.",
+      "resources": [
+        {
+          "title": "Exam objective 4.2 — Explain the security implications of proper hardware, software, and data asset management.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#42-asset-ownership-and-life-cycle"
+        },
+        {
+          "title": "Flashcard — Asset enumeration vs. inventory",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-10/cards/enumeration-v-inventory"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "A matching serial number links a renamed device to a prior assignment. The receiving department must confirm custody.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-052",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "4.0",
+      "objectives": [
+        "4.2"
+      ],
+      "concepts": [
+        "Decommissioning",
+        "Data retention",
+        "Sanitization",
+        "Destruction"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A clinic is reassigning working storage drives to its training department. Records that must be retained have already been transferred to a verified archive. Policy requires documented removal of patient data and reuse of the drives. Which action should the technician take?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Perform and verify an approved sanitization procedure.",
+          "explanation": "A media-appropriate method can make the previous data infeasible to recover while keeping the drive usable. Recording the drive identifier, method and verification result gives the clinic evidence for each reassignment."
+        },
+        {
+          "id": "b",
+          "text": "Delete the patient folders and empty the recycle bin.",
+          "explanation": "Deleting files removes ordinary access through the file system. Recoverable data may remain on the media, leaving the clinic without evidence that its removal standard was met."
+        },
+        {
+          "id": "c",
+          "text": "Obtain a certificate of destruction for each drive.",
+          "explanation": "A destruction certificate documents disposal of a specific asset. Physical destruction would prevent the training department from using the drives as required."
+        },
+        {
+          "id": "d",
+          "text": "Retain the drives until the archive’s retention period ends.",
+          "explanation": "Keeping the original media may be necessary when it holds the only required copy. The clinic has already verified the archive and authorized the drives for reuse."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Retention applies to the patient records. Once the clinic has preserved those records, the intended destination of the media determines which disposal or reuse procedure fits.",
+      "resources": [
+        {
+          "title": "Exam objective 4.2 — Explain the security implications of proper hardware, software, and data asset management.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#42-asset-ownership-and-life-cycle"
+        },
+        {
+          "title": "Flashcard — Sanitization vs. deletion",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-10/cards/verified-sanitization"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Required records have been verified elsewhere, and the approved process permits internal reuse.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          },
+          {
+            "title": "NIST SP 800-88 Rev. 2, Guidelines for Media Sanitization",
+            "url": "https://csrc.nist.gov/pubs/sp/800/88/r2/final"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-053",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "4.0",
+      "objectives": [
+        "4.3"
+      ],
+      "concepts": [
+        "CVSS",
+        "Threat intelligence",
+        "Risk-based prioritization"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "A security team can patch one system during an emergency window. It prioritizes credible threats to services that the business cannot interrupt. All four findings are confirmed and have tested fixes. Based on the assessment, which system should the team patch FIRST?",
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Confirmed findings",
+          "headers": [
+            "System",
+            "CVSS base",
+            "Affected interface",
+            "Operational and threat context"
+          ],
+          "rows": [
+            [
+              "Training lab",
+              "9.8",
+              "Isolated lab only",
+              "Disposable data"
+            ],
+            [
+              "Employee directory",
+              "8.8",
+              "Privileged admin network",
+              "Internal staff lookup"
+            ],
+            [
+              "Marketing site",
+              "8.1",
+              "Public",
+              "Standby ready, no reported exploitation"
+            ],
+            [
+              "Order gateway",
+              "7.5",
+              "Public, no login",
+              "Only order path, active exploitation reported in sector"
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Training lab",
+          "explanation": "The highest base score reflects severe potential consequences on an affected system. Limited network exposure and disposable training data sharply reduce both current exposure and the operational cost of losing this lab."
+        },
+        {
+          "id": "b",
+          "text": "Employee directory",
+          "explanation": "The directory supports important internal work. The affected interface requires privileged access from the administration network, limiting the immediate opportunity compared with a publicly exposed service under active attack elsewhere."
+        },
+        {
+          "id": "c",
+          "text": "Marketing site",
+          "explanation": "Public access increases exposure, and an outage could affect the company’s reputation. The marketing site has a ready replacement and the team has no reports of exploitation of this finding."
+        },
+        {
+          "id": "d",
+          "text": "Order gateway",
+          "explanation": "The gateway accepts unauthenticated Internet traffic and supports all live orders. Reports of exploitation against matching deployments make the threat immediate, and losing the only gateway would stop sales."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "A CVSS base score describes technical severity. Prioritization also depends on who can reach the vulnerable function, whether anyone is exploiting it and what the business stands to lose.",
+      "resources": [
+        {
+          "title": "Exam objective 4.3 — Explain various activities associated with vulnerability management.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#43-vulnerability-management-and-remediation"
+        },
+        {
+          "title": "Flashcard — Vulnerability severity vs. remediation priority",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-9/cards/severity-v-impact"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The public production service has confirmed exposure and current exploitation in the sector. Base severity alone does not settle the order.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          },
+          {
+            "title": "FIRST, CVSS v4.0 Specification Document",
+            "url": "https://www.first.org/cvss/v4-0/specification-document"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-054",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "4.0",
+      "objectives": [
+        "4.3"
+      ],
+      "concepts": [
+        "CVE",
+        "False positive",
+        "Confirmation"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A scanner flags a server because its service banner lists a version associated with a CVE. The vendor issued a corrected package without changing that banner. An authenticated check confirms the corrected build is running and includes the fix for this CVE. How should the analyst classify the finding?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "False positive",
+          "explanation": "The scanner inferred exposure from the banner. The vendor’s build record and the running package establish that this specific defect is absent, so the analyst can document why the alert was inaccurate."
+        },
+        {
+          "id": "b",
+          "text": "False negative",
+          "explanation": "A false negative occurs when an assessment misses an existing weakness. In this case the scanner raised an alert for a defect the installed build already corrects."
+        },
+        {
+          "id": "c",
+          "text": "Accepted risk",
+          "explanation": "A risk owner can accept a known exposure under defined conditions. The verified package evidence resolves whether the defect exists, leaving no outstanding exposure from this CVE to accept."
+        },
+        {
+          "id": "d",
+          "text": "Compensating control",
+          "explanation": "An alternative safeguard can limit the impact of an unresolved flaw. The vendor incorporated the correction into the software itself, so the finding does not depend on a substitute safeguard."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "The CVE identifies the issue to investigate. The exact running build and the vendor’s fix history carry more weight than a public version string that several builds share.",
+      "resources": [
+        {
+          "title": "Exam objective 4.3 — Explain various activities associated with vulnerability management.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#43-vulnerability-management-and-remediation"
+        },
+        {
+          "title": "Flashcard — False positive",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-9/cards/backport-finding"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The installed build and vendor advisory resolve a finding based only on a version banner.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-055",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "4.0",
+      "objectives": [
+        "4.3"
+      ],
+      "concepts": [
+        "Remediation validation",
+        "Rescanning",
+        "Verification"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "applied",
+      "stem": "A patch job reports success on six application servers. In the past, the installer updated files on disk while services continued using an older library. Which TWO records would BEST demonstrate that the scan finding is resolved and the fix is active on all six servers?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The deployment tool’s successful exit codes",
+          "explanation": "Exit codes show that the installer completed its task. A running process may still be using an older library, and the installation record contains no follow-up scan results."
+        },
+        {
+          "id": "b",
+          "text": "A credentialed rescan showing the check passed on all six hosts",
+          "explanation": "Repeating the relevant check with successful authentication verifies that the scanner examined each server and no longer reports the original finding. The per-host results also establish coverage."
+        },
+        {
+          "id": "c",
+          "text": "A per-process report of the library builds currently in use",
+          "explanation": "The loaded library version shows what each service is actually using. This catches a server that received the patch on disk but still needs its application restarted."
+        },
+        {
+          "id": "d",
+          "text": "The vendor bulletin listing corrected package versions",
+          "explanation": "The bulletin supplies the reference version for the analyst’s comparison. It cannot establish which version a particular server has loaded or whether the scanner could inspect it."
+        },
+        {
+          "id": "e",
+          "text": "A dashboard showing no new intrusion alerts since deployment",
+          "explanation": "A quiet dashboard may help monitor the service after the change. A vulnerable library could remain in use for weeks without producing an intrusion alert."
+        }
+      ],
+      "correct": [
+        "b",
+        "c"
+      ],
+      "explanation": "The two checks answer different questions. The rescan verifies the original finding across the fleet, while the process report confirms that the update has taken effect in memory.",
+      "resources": [
+        {
+          "title": "Exam objective 4.3 — Explain various activities associated with vulnerability management.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#43-vulnerability-management-and-remediation"
+        },
+        {
+          "title": "Flashcard — Rescanning vs. remediation verification",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-9/cards/rescan-v-verify"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The ticket requires both assessment coverage and evidence that all running instances use the corrected package.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-056",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "4.0",
+      "objectives": [
+        "4.4"
+      ],
+      "concepts": [
+        "SIEM",
+        "Log aggregation",
+        "Monitoring"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "A SIEM should alert within two minutes of a successful administrative sign-in followed by a privilege change. The rule runs every 30 seconds and uses a 20-minute lookback. All clocks are synchronized. Based on the timestamps, what should the analyst investigate FIRST?",
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Event delivery timeline",
+          "headers": [
+            "Source",
+            "Event",
+            "Recorded",
+            "Received"
+          ],
+          "rows": [
+            [
+              "Identity server",
+              "Admin sign-in",
+              "09:00:20",
+              "09:00:23 by SIEM"
+            ],
+            [
+              "Directory server",
+              "Privilege change",
+              "09:01:05",
+              "09:09:12 by SIEM"
+            ],
+            [
+              "SIEM",
+              "Alert generated",
+              "09:09:30",
+              "09:09:33 by analyst"
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "The rule’s lookback period",
+          "explanation": "The two events occurred less than a minute apart and were still within the 20-minute window when the rule ran. A longer window would not make the second event available any sooner."
+        },
+        {
+          "id": "b",
+          "text": "Clock drift on the identity server",
+          "explanation": "Incorrect clocks can put related events in the wrong order. The systems share a verified time source, and the sign-in record reached the SIEM within seconds."
+        },
+        {
+          "id": "c",
+          "text": "Log forwarding from the directory server",
+          "explanation": "The directory server recorded the privilege change at 09:01:05, but the SIEM received it more than eight minutes later. A forwarding queue or batch schedule on that path could explain the delay."
+        },
+        {
+          "id": "d",
+          "text": "The notification channel used by the analyst",
+          "explanation": "A delivery problem would create a gap between alert creation and receipt by the analyst. Those timestamps differ by only three seconds."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "Compare event time, ingestion time and notification time separately. The SIEM generated the alert on the next scheduled run after both records became available.",
+      "resources": [
+        {
+          "title": "Exam objective 4.4 — Explain security alerting and monitoring concepts and tools.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#44-monitoring-alerting-and-response"
+        },
+        {
+          "title": "Flashcard — Log aggregation",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-9/cards/log-aggregation"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Synchronized event timestamps isolate ingestion delays from clock errors and query latency.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-057",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "4.0",
+      "objectives": [
+        "4.4"
+      ],
+      "concepts": [
+        "Alert tuning",
+        "Monitoring baseline",
+        "Validation"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "A security team is tuning a transfer alert to suppress notifications for an approved backup while retaining every event for review. All four transfers below use svc_backup and originate from FILE-02. Based on the approved profile, which transfer should the rule exclude from notifications?",
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Approved backup profile",
+          "headers": [
+            "Condition",
+            "Expected value"
+          ],
+          "rows": [
+            [
+              "Account",
+              "svc_backup"
+            ],
+            [
+              "Source",
+              "FILE-02"
+            ],
+            [
+              "Destination",
+              "VAULT-01"
+            ],
+            [
+              "Window",
+              "01:00–01:30 daily"
+            ],
+            [
+              "Volume",
+              "75–90 GB"
+            ],
+            [
+              "Current alert threshold",
+              "50 GB per transfer"
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "An 82 GB transfer to VAULT-02 at 01:12",
+          "explanation": "The size and time match the backup, but the destination is a different server. An exception based on the account and schedule alone could hide data sent to an unauthorized destination."
+        },
+        {
+          "id": "b",
+          "text": "An 86 GB transfer to VAULT-01 at 01:25",
+          "explanation": "This transfer matches the account, source, destination, time window and expected volume. Suppressing its notification while retaining the event reduces routine alerts and preserves the record for later investigation."
+        },
+        {
+          "id": "c",
+          "text": "A 79 GB transfer to VAULT-01 at 00:55",
+          "explanation": "The transfer has the expected size and destination. It begins five minutes before the approved window, so the team should receive an alert even if the same account runs the job."
+        },
+        {
+          "id": "d",
+          "text": "A 62 GB transfer to VAULT-01 at 01:08",
+          "explanation": "This transfer exceeds the 50 GB alert threshold but falls below the 75 GB minimum for the approved backup. Suppressing all traffic to the vault during the scheduled window would hide this deviation."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Test the exception with an approved run and a transfer that changes just one condition, such as the destination. The second event should still generate an alert.",
+      "resources": [
+        {
+          "title": "Exam objective 4.4 — Explain security alerting and monitoring concepts and tools.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#44-monitoring-alerting-and-response"
+        },
+        {
+          "title": "Flashcard — Alert tuning",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-9/cards/alert-tuning"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The exception covers only the approved account, endpoints, time window and volume. The underlying records remain available.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-058",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "4.0",
+      "objectives": [
+        "4.4"
+      ],
+      "concepts": [
+        "NetFlow",
+        "Network monitoring"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "foundation",
+      "stem": "A network analyst needs to rank source and destination pairs by the number of bytes exchanged over the last week. Policy prohibits retaining packet payloads. Which data should the routers export?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "NetFlow records",
+          "explanation": "Flow records summarize conversations using fields such as addresses, ports, timestamps and byte counts. The analyst can group those records by address pair and total their bytes without storing application content."
+        },
+        {
+          "id": "b",
+          "text": "SNMP link-state traps",
+          "explanation": "A trap can notify the monitoring server when an interface goes down or comes back up. Those events identify state changes without breaking traffic volume down by communicating hosts."
+        },
+        {
+          "id": "c",
+          "text": "Interface byte counters",
+          "explanation": "Counters show how much traffic crossed an interface. They combine the traffic of many clients, so the analyst cannot recover individual source and destination pairs from the totals."
+        },
+        {
+          "id": "d",
+          "text": "DNS query logs",
+          "explanation": "Name resolution logs help identify which names a client requested. A lookup may produce no connection or several connections, and the log lacks the byte count for each exchange."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "The required unit of measurement is a conversation. Interface totals lose that detail, while full packet payloads would exceed the collection policy.",
+      "resources": [
+        {
+          "title": "Exam objective 4.4 — Explain security alerting and monitoring concepts and tools.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#44-monitoring-alerting-and-response"
+        },
+        {
+          "title": "Flashcard — Flow record vs. packet capture",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-9/cards/flow-v-packet"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The requirement is a historical per-conversation byte count without storing packet contents.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-059",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "4.0",
+      "objectives": [
+        "4.5"
+      ],
+      "concepts": [
+        "Firewall rules",
+        "Access lists",
+        "Ports and protocols"
+      ],
+      "secondaryObjectives": [
+        "2.5"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "A reporting server must retrieve files from an internal archive over HTTPS. The stateful firewall denies new connections unless explicitly allowed. Which rule should the administrator add to permit this workflow with the least additional access?",
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Firewall event and asset records",
+          "headers": [
+            "Field",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Reporting server",
+              "10.8.4.20"
+            ],
+            [
+              "Archive server",
+              "10.8.5.12"
+            ],
+            [
+              "Source",
+              "10.8.4.20 port 51432"
+            ],
+            [
+              "Destination",
+              "10.8.5.12 port 443"
+            ],
+            [
+              "Protocol and state",
+              "TCP, new"
+            ],
+            [
+              "Action",
+              "Deny"
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Allow 10.8.5.12 to 10.8.4.20 on TCP 443",
+          "explanation": "This permits the archive to start a new session toward the reporting server. The reporting server initiates the observed connection, and the stateful firewall already handles the return traffic."
+        },
+        {
+          "id": "b",
+          "text": "Allow 10.8.4.0/24 to 10.8.5.12 on TCP 443",
+          "explanation": "A subnet-wide rule would let the job succeed. It would also permit other devices on the reporting subnet to connect to the archive even though only one server needs access."
+        },
+        {
+          "id": "c",
+          "text": "Allow 10.8.4.20 to 10.8.5.12 on TCP 51432",
+          "explanation": "The logged value 51432 is the client’s temporary source port. Matching that value as a destination port would miss the archive’s HTTPS service and could expose an unrelated listener."
+        },
+        {
+          "id": "d",
+          "text": "Allow 10.8.4.20 to 10.8.5.12 on TCP 443",
+          "explanation": "The reporting server is the source of the new session. Limiting the destination to the archive host and its HTTPS port permits the observed flow without extending access to adjacent systems."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Read the destination port from the denied session. The client can choose a different source port on its next connection, while the archive continues listening on TCP 443.",
+      "resources": [
+        {
+          "title": "Exam objective 4.5 — Given a scenario, modify enterprise capabilities to enhance security.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#45-adjusting-enterprise-defensive-controls"
+        },
+        {
+          "title": "Flashcard — Firewall rule validation",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-10/cards/rules-verification"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The stateful return path is covered and the permit must match only the authorized initiating host and service.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-060",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "4.0",
+      "objectives": [
+        "4.5"
+      ],
+      "concepts": [
+        "DMARC",
+        "SPF",
+        "DKIM"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "A company uses an outside service to send order confirmations. A recipient reports that the messages fail DMARC. Which finding BEST explains the failure?",
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Receiving gateway results",
+          "headers": [
+            "Field",
+            "Value"
+          ],
+          "rows": [
+            [
+              "From",
+              "orders@cedar.example"
+            ],
+            [
+              "Envelope sender",
+              "bounce@mailer.example"
+            ],
+            [
+              "SPF",
+              "pass for mailer.example"
+            ],
+            [
+              "DKIM",
+              "pass for d=mailer.example"
+            ],
+            [
+              "DMARC",
+              "fail for cedar.example"
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "The sending server lacks authorization under the envelope domain.",
+          "explanation": "The SPF result shows that the receiver accepted the sending server for the envelope sender’s domain. Changing that domain’s list of permitted senders would address an SPF failure."
+        },
+        {
+          "id": "b",
+          "text": "Neither authenticated domain aligns with the visible From domain.",
+          "explanation": "SPF authenticates the provider’s envelope domain and DKIM verifies the provider’s signature. Neither identity matches the company domain in the visible From address, so neither passing result satisfies DMARC."
+        },
+        {
+          "id": "c",
+          "text": "The signature no longer matches the message content.",
+          "explanation": "A modification to a signed field can invalidate DKIM verification. The receiver successfully verified the signature, which points to the identity behind that signature as the issue."
+        },
+        {
+          "id": "d",
+          "text": "The signing domain differs from the envelope sender domain.",
+          "explanation": "The two provider domains in this record match each other. DMARC compares each passing identity with the visible From domain, so matching the provider identities alone cannot establish alignment."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "One aligned pass is sufficient. For example, the provider could sign with an authorized key for the company’s From domain while continuing to use its own envelope sender.",
+      "resources": [
+        {
+          "title": "Exam objective 4.5 — Given a scenario, modify enterprise capabilities to enhance security.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#45-adjusting-enterprise-defensive-controls"
+        },
+        {
+          "title": "Flashcard — DMARC alignment",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-10/cards/from-alignment"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Both authentication results pass for a different organizational domain from the visible From domain.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          },
+          {
+            "title": "RFC 9989, DMARC identifier alignment",
+            "url": "https://www.rfc-editor.org/rfc/rfc9989"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-061",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "4.0",
+      "objectives": [
+        "4.5"
+      ],
+      "concepts": [
+        "EDR",
+        "XDR",
+        "Email security"
+      ],
+      "secondaryObjectives": [
+        "4.4"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A company’s EDR platform already traces processes and isolates laptops. Analysts still open separate consoles to connect a suspicious attachment to mailbox activity and stolen account sessions. Which solution would BEST help analysts investigate these events together and coordinate a response?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Host-based intrusion prevention",
+          "explanation": "A host prevention tool can stop suspicious activity locally. Adding another host control leaves the analysts responsible for connecting mailbox and identity events to that activity."
+        },
+        {
+          "id": "b",
+          "text": "User behavior analytics",
+          "explanation": "Behavior analytics can identify activity that differs from a user’s normal pattern. That insight helps prioritize an account, but the team also needs to investigate the delivery path and coordinate actions across tools."
+        },
+        {
+          "id": "c",
+          "text": "Extended detection and response",
+          "explanation": "An XDR platform with the relevant integrations can connect the original message, endpoint activity and identity events in one incident. Analysts can then coordinate supported response actions across those systems."
+        },
+        {
+          "id": "d",
+          "text": "Email security gateway",
+          "explanation": "A gateway can inspect attachments and quarantine messages during delivery. On its own it lacks the full history of processes and account sessions that followed delivery."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "Check that the platform supports the organization’s actual mail, endpoint and identity products. Those integrations determine which events the analyst can connect and which response actions are available.",
+      "resources": [
+        {
+          "title": "Exam objective 4.5 — Given a scenario, modify enterprise capabilities to enhance security.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#45-adjusting-enterprise-defensive-controls"
+        },
+        {
+          "title": "Flashcard — EDR vs. XDR",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-10/cards/edr-xdr-scope"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The requested extension connects incident evidence and response across existing endpoint, identity and mail tools.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-062",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "4.0",
+      "objectives": [
+        "4.5"
+      ],
+      "concepts": [
+        "DLP",
+        "File integrity monitoring"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "applied",
+      "stem": "A payroll team may upload documents to personal storage sites unless the files contain employee tax identifiers. Security must enforce this restriction and alert on changes to the payroll service’s configuration file. Which TWO capabilities should the team implement?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Content-aware data loss prevention",
+          "explanation": "A DLP policy can inspect uploads for protected identifiers and apply a block based on the destination. It can leave legitimate local editing and approved transfers available."
+        },
+        {
+          "id": "b",
+          "text": "DNS filtering by domain reputation",
+          "explanation": "A DNS filter can restrict access to a storage domain. It cannot distinguish a permitted document from a salary report sent to the same site by examining a name lookup."
+        },
+        {
+          "id": "c",
+          "text": "Full-disk encryption",
+          "explanation": "Encryption helps protect files on a lost device when the disk is locked. A signed-in user working with readable reports can still upload their contents through an application."
+        },
+        {
+          "id": "d",
+          "text": "File integrity monitoring",
+          "explanation": "Monitoring the service configuration against a trusted baseline can alert on a content or metadata change. That gives the team a specific event to compare with authorized maintenance."
+        },
+        {
+          "id": "e",
+          "text": "Application allowlisting",
+          "explanation": "An allow list can restrict which programs may run. An approved browser could still send sensitive content, and an approved editor could change the configuration without generating a file-change alert."
+        }
+      ],
+      "correct": [
+        "a",
+        "d"
+      ],
+      "explanation": "Match each control to the event it must evaluate. The upload decision depends on the data and its destination, while the alert depends on a change to a particular file.",
+      "resources": [
+        {
+          "title": "Exam objective 4.5 — Given a scenario, modify enterprise capabilities to enhance security.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#45-adjusting-enterprise-defensive-controls"
+        },
+        {
+          "title": "Flashcard — DLP vs. file integrity monitoring",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-10/cards/dlp-v-fim"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The file must remain readable, but external transfer and a change to an unrelated configuration require different controls.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-063",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "4.0",
+      "objectives": [
+        "4.6"
+      ],
+      "concepts": [
+        "Federation",
+        "Single sign-on",
+        "SAML"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "Employees already sign in once to use several internal applications. A partner now wants its portal to accept identity assertions issued by the employees’ organization. Employees must keep using their existing credentials, and the partner will manage portal permissions. What should the two organizations establish?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Identity federation",
+          "explanation": "Federation establishes trust between the employee’s identity provider and the partner’s application. The portal can validate a signed SAML assertion from the employer and apply its own permissions to that identity."
+        },
+        {
+          "id": "b",
+          "text": "Password synchronization",
+          "explanation": "Synchronization would maintain matching credentials in separate account stores. The partner wants to rely on an assertion from the employer and has no need to verify a second copy of the password."
+        },
+        {
+          "id": "c",
+          "text": "A local single sign-on session at the partner",
+          "explanation": "A partner session can spare users repeated prompts within the partner’s services. It still needs a trusted way to accept the authentication performed by the employer."
+        },
+        {
+          "id": "d",
+          "text": "Delegated authorization using OAuth",
+          "explanation": "An OAuth access token can authorize an application to use a particular resource. That delegation alone does not establish a trusted sign-in identity for the partner’s portal."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "The employer authenticates the person, and the partner decides what that person may do. Single sign-on describes the resulting experience when the partner can reuse an existing sign-in.",
+      "resources": [
+        {
+          "title": "Exam objective 4.6 — Given a scenario, implement and maintain identity and access management.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#46-identity-and-access-management"
+        },
+        {
+          "title": "Flashcard — Federation vs. single sign-on",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-8/cards/federation-v-sso"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The required change is cross-organization trust, separate from the existing sign-on experience.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-064",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "4.0",
+      "objectives": [
+        "4.6"
+      ],
+      "concepts": [
+        "Attribute-based access control",
+        "Authorization"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "All claims adjusters have the same job role. The claims system evaluates each request using the information in the decision log. Which access control model BEST explains why the outcomes differ?",
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Claim access decisions",
+          "headers": [
+            "Adjuster region",
+            "Claim region",
+            "Device",
+            "Decision"
+          ],
+          "rows": [
+            [
+              "West",
+              "West",
+              "Compliant",
+              "Allow"
+            ],
+            [
+              "West",
+              "East",
+              "Compliant",
+              "Deny"
+            ],
+            [
+              "West",
+              "West",
+              "Noncompliant",
+              "Deny"
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Role-based access control",
+          "explanation": "A job role can grant the basic ability to review claims. Role membership alone would give these adjusters the same decision for the same operation, yet access changes with the claim and device."
+        },
+        {
+          "id": "b",
+          "text": "Discretionary access control",
+          "explanation": "A resource owner could choose which colleagues may open a claim. The recorded decisions follow centrally evaluated conditions without the owner granting individual access."
+        },
+        {
+          "id": "c",
+          "text": "Mandatory access control",
+          "explanation": "A mandatory label policy commonly compares a subject’s clearance with the protected object’s classification. These decisions compare business assignments and live device conditions without a clearance hierarchy."
+        },
+        {
+          "id": "d",
+          "text": "Attribute-based access control",
+          "explanation": "The system evaluates properties of the requester, the individual claim and the device together. A regional match is necessary, and a device that falls out of compliance can change the decision immediately."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Compare the first request with each denial. Changing the claim’s region is enough to deny one request, while changing device compliance explains the other denial.",
+      "resources": [
+        {
+          "title": "Exam objective 4.6 — Given a scenario, implement and maintain identity and access management.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#46-identity-and-access-management"
+        },
+        {
+          "title": "Flashcard — Attribute-based access control (ABAC)",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-8/cards/role-attribute-choice"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Role is constant while subject region, resource region, and endpoint posture determine the outcome.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          },
+          {
+            "title": "NIST SP 800-162, Guide to Attribute Based Access Control",
+            "url": "https://csrc.nist.gov/pubs/sp/800/162/upd2/final"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-065",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "4.0",
+      "objectives": [
+        "4.6"
+      ],
+      "concepts": [
+        "Multifactor authentication",
+        "Authentication factors"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "foundation",
+      "stem": "A portal already requires a password. Which additional requirement would introduce a second authentication factor?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Enter a separate memorized transaction PIN.",
+          "explanation": "A PIN can protect a sensitive operation with a second secret. Entering it directly into the portal still tests knowledge, the same factor as the password."
+        },
+        {
+          "id": "b",
+          "text": "Provide the answer to a personal security question.",
+          "explanation": "A stored answer tests information the claimant knows. It may also be discoverable from public records, and it adds no independent possession or biometric check."
+        },
+        {
+          "id": "c",
+          "text": "Enter a current code from an assigned hardware token.",
+          "explanation": "The changing code demonstrates access to an enrolled physical token. Combined with the memorized password, this checks both possession and knowledge."
+        },
+        {
+          "id": "d",
+          "text": "Supply selected characters from a second passphrase.",
+          "explanation": "A partial passphrase prompt changes how the portal collects a secret. The claimant still supplies information from memory, so both checks fall into the knowledge category."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "Count the types of evidence required at sign-in. The number of screens or secrets entered can increase without introducing another factor.",
+      "resources": [
+        {
+          "title": "Exam objective 4.6 — Given a scenario, implement and maintain identity and access management.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#46-identity-and-access-management"
+        },
+        {
+          "title": "Flashcard — Authentication factor vs. authentication mechanism",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-8/cards/factor-v-mechanism"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Both checks must use independent factor categories. Possession is demonstrated with an enrolled token.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          },
+          {
+            "title": "NIST SP 800-63B-4, Authentication and Authenticator Management",
+            "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-066",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "4.0",
+      "objectives": [
+        "4.6"
+      ],
+      "concepts": [
+        "Privileged access management",
+        "Just-in-time permissions",
+        "Password vaulting"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "applied",
+      "stem": "Support engineers need administrator rights on a server only during approved 30-minute repair windows. A legacy management tool also requires a shared password that engineers must never see. Which TWO controls meet these requirements?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Restrict administrator sign-ins to business hours.",
+          "explanation": "A daily login window can limit access outside staffed hours. It still permits access throughout the day without tying the privilege to an individual approved repair."
+        },
+        {
+          "id": "b",
+          "text": "Activate just-in-time permissions for each repair.",
+          "explanation": "An approved request can activate an engineer’s administrative role on the specified server for 30 minutes. Automatic expiration removes the standing entitlement between repairs."
+        },
+        {
+          "id": "c",
+          "text": "Let engineers retrieve the password from a shared entry.",
+          "explanation": "Sharing an entry can simplify credential distribution. Retrieving the password exposes it to the engineer and allows reuse outside the monitored tool."
+        },
+        {
+          "id": "d",
+          "text": "Review standing administrator memberships every month.",
+          "explanation": "Periodic attestation helps find unnecessary access. An engineer could retain administrative rights between reviews and well beyond the end of a repair."
+        },
+        {
+          "id": "e",
+          "text": "Use a privileged vault that injects credentials into sessions.",
+          "explanation": "A vault with session integration can supply the legacy password directly to the management tool. Engineers can use an approved session without viewing or copying the reusable secret."
+        }
+      ],
+      "correct": [
+        "b",
+        "e"
+      ],
+      "explanation": "The repair window limits the lifetime of a permission. The legacy tool creates a separate requirement to control who can retrieve and use its credential.",
+      "resources": [
+        {
+          "title": "Exam objective 4.6 — Given a scenario, implement and maintain identity and access management.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#46-identity-and-access-management"
+        },
+        {
+          "title": "Flashcard — Just-in-time access",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-8/cards/jit-admin"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The named account needs expiring privileges while a legacy service requires a managed reusable password.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-067",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "4.0",
+      "objectives": [
+        "4.7"
+      ],
+      "concepts": [
+        "Orchestration",
+        "Ticket creation",
+        "Escalation",
+        "Guard rails"
+      ],
+      "secondaryObjectives": [
+        "4.8"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A security team wants to automate alert enrichment and ticket creation. Policy requires the application owner’s approval before a production service account can be disabled. Which workflow BEST reduces response time while meeting policy?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Disable the account on a high-severity alert and ask the owner to confirm.",
+          "explanation": "Severity can help prioritize the response, but this sequence interrupts the service before the owner has authorized that action. Later confirmation cannot prevent the initial outage."
+        },
+        {
+          "id": "b",
+          "text": "Hold enrichment and ticket creation until the owner approves the alert.",
+          "explanation": "Waiting protects against an early account change. It also delays the low-risk work that could provide the owner with useful context for the decision."
+        },
+        {
+          "id": "c",
+          "text": "Record the owner’s notification and disable the account after a timeout.",
+          "explanation": "A timeout can trigger an escalation when an approver is unavailable. A delivered notification or a period of silence supplies no affirmative approval to disable the account."
+        },
+        {
+          "id": "d",
+          "text": "Enrich and route the ticket, then require owner approval to disable access.",
+          "explanation": "An orchestration workflow can collect context and route a ticket immediately. It can then check the owner’s decision before invoking the account action, leaving an audit trail for the response."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Separate the steps by their effect on production. Gathering evidence can proceed as soon as the alert arrives. A delayed approval should trigger escalation while the disruptive action remains on hold.",
+      "resources": [
+        {
+          "title": "Exam objective 4.7 — Explain the importance of automation and orchestration related to secure operations.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#47-automation-and-orchestration"
+        },
+        {
+          "title": "Flashcard — An automated containment workflow may interrupt production. What control should govern the disruptive step?",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-10/cards/escalation-approval"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The policy requires an explicit approval for a disruptive action, with automated enrichment and ticket routing preserved.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-068",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "4.0",
+      "objectives": [
+        "4.8"
+      ],
+      "concepts": [
+        "Containment",
+        "Eradication",
+        "Recovery"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "Responders isolated a compromised server, preserved the required evidence and confirmed that a malicious scheduled task recreates a removed executable. The incident plan requires the team to eliminate persistence before returning the server to service. Which action should the team take NEXT?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Extend the network block to the server’s external destination.",
+          "explanation": "An additional block could restrict communication if the host reconnects. The scheduled task can still recreate the file locally while the server remains isolated."
+        },
+        {
+          "id": "b",
+          "text": "Remove the malicious task and its payload, then verify that neither returns.",
+          "explanation": "The scheduled task explains why deleting the executable failed. Removing both components and checking for recurrence addresses the identified persistence mechanism during eradication."
+        },
+        {
+          "id": "c",
+          "text": "Reconnect the server under enhanced endpoint monitoring.",
+          "explanation": "Closer observation is useful when returning a cleaned system to service. Reconnecting now would give a known persistent component another opportunity to communicate."
+        },
+        {
+          "id": "d",
+          "text": "Hold a lessons learned meeting to revise the response procedure.",
+          "explanation": "A review can identify why the initial cleanup missed the scheduled task. The team already has enough evidence to act on the confirmed persistence before completing that review."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Containment limited the server’s reach. The immediate task is to remove what keeps restoring the executable and verify the result before beginning the controlled return to service.",
+      "resources": [
+        {
+          "title": "Exam objective 4.8 — Explain appropriate incident response activities.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#48-incident-response-and-digital-forensics"
+        },
+        {
+          "title": "Flashcard — Containment vs. eradication",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-11/cards/contain-v-eradicate"
+        },
+        {
+          "title": "Related practice — Threat Intelligence & Remediation",
+          "path": "practice/pbqs/security-plus/threat-intelligence-remediation/README.md#what-you-will-practice"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Isolation and collection are complete. A verified persistence mechanism remains and must be removed before restoration.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-069",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "4.0",
+      "objectives": [
+        "4.8"
+      ],
+      "concepts": [
+        "Threat hunting",
+        "Analysis"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "foundation",
+      "stem": "After reading an industry advisory, analysts develop a hypothesis about unusual parent and child process relationships. They search six months of endpoint records across the company for that behavior even though no alert has fired. What activity are they performing?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Threat hunting",
+          "explanation": "The analysts are using a hypothesis to search existing evidence for activity that routine detections may have missed. Findings can prompt an investigation or lead to a new detection rule."
+        },
+        {
+          "id": "b",
+          "text": "Root cause analysis",
+          "explanation": "Root cause analysis examines why an established problem occurred and which conditions allowed it. Here the analysts are still trying to determine whether the behavior occurred anywhere in the company."
+        },
+        {
+          "id": "c",
+          "text": "Vulnerability scanning",
+          "explanation": "A scan looks for weaknesses such as missing patches or unsafe settings. The team is examining historical process behavior for signs of activity on the systems."
+        },
+        {
+          "id": "d",
+          "text": "Incident simulation",
+          "explanation": "A simulation introduces a controlled scenario to exercise response procedures. The analysts are querying genuine historical events for previously unnoticed behavior."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "The advisory provides a reason to look. The defining activity is the proactive search for evidence across the environment before a specific alert or incident has been identified.",
+      "resources": [
+        {
+          "title": "Exam objective 4.8 — Explain appropriate incident response activities.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#48-incident-response-and-digital-forensics"
+        },
+        {
+          "title": "Flashcard — Threat hunting vs. incident response",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-11/cards/hunt-v-response"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The team proactively tests a hypothesis across historical activity without an alert or confirmed incident.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-070",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "4.0",
+      "objectives": [
+        "4.8"
+      ],
+      "concepts": [
+        "Digital forensics",
+        "Preservation",
+        "Chain of custody"
+      ],
+      "secondaryObjectives": [
+        "1.4"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "applied",
+      "stem": "An investigator has acquired a disk image, recorded its SHA-256 digest and secured the original drive. A second investigator receives the image for analysis. Which TWO actions will document the handoff and verify that the received image matches the one acquired?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Record the evidence ID, both investigators and the transfer time.",
+          "explanation": "A custody entry ties a specific evidence item to the people releasing and accepting it. The transfer time allows a reviewer to reconstruct responsibility for the image throughout the investigation."
+        },
+        {
+          "id": "b",
+          "text": "Compare the sizes of the original and received image files.",
+          "explanation": "A size comparison can reveal a truncated transfer. Two files of the same length can contain different data, so this check would miss some changes to the image."
+        },
+        {
+          "id": "c",
+          "text": "Recompute the image hash and compare it with the original digest.",
+          "explanation": "Recomputing SHA-256 over the received image allows the examiner to verify its contents against the trusted acquisition record. A mismatch warrants investigation before analysis proceeds."
+        },
+        {
+          "id": "d",
+          "text": "Create another image from the original drive.",
+          "explanation": "A second acquisition may be justified if the first image is unusable. It introduces a separate evidence item and leaves the transfer of the existing image undocumented."
+        },
+        {
+          "id": "e",
+          "text": "Place the image in a read-only evidence repository.",
+          "explanation": "Read-only storage helps prevent future changes. It cannot establish whether the received bytes changed in transit or identify the two people who handled the transfer."
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "explanation": "The custody record establishes who handled the evidence. The digest comparison checks the contents across the transfer. A reviewer needs both kinds of evidence to evaluate the handoff.",
+      "resources": [
+        {
+          "title": "Exam objective 4.8 — Explain appropriate incident response activities.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#48-incident-response-and-digital-forensics"
+        },
+        {
+          "title": "Flashcard — Chain of custody vs. evidence integrity",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-11/cards/custody-v-integrity"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Acquisition has finished. Transfer documentation and verification against the original digest answer separate questions.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-071",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "4.0",
+      "objectives": [
+        "4.9"
+      ],
+      "concepts": [
+        "Packet captures",
+        "Application logs",
+        "Metadata"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A customer disputes a change to a shipping address. Investigators have the exact time and the customer’s authenticated session ID. The web service uses HTTPS, and the network capture was taken outside the TLS terminator. Which source would BEST establish whether the service saved the new address for that session?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The perimeter firewall’s allowed connection records",
+          "explanation": "A permitted session establishes that traffic could reach the service. The firewall’s connection record lacks the application’s decision to accept or reject the address update."
+        },
+        {
+          "id": "b",
+          "text": "The packet capture from the external link",
+          "explanation": "Packet timing and sizes could corroborate an exchange. With encrypted traffic and no session keys, the capture cannot show which account field changed or whether the application committed it."
+        },
+        {
+          "id": "c",
+          "text": "The identity provider’s successful sign-in events",
+          "explanation": "Authentication records can link an identity to a session. The user could have signed in and abandoned the form, so a successful sign-in leaves the outcome of the address change unresolved."
+        },
+        {
+          "id": "d",
+          "text": "The application’s transaction audit log",
+          "explanation": "A transaction audit record can link the session ID to the address-change operation, the affected record and the commit result. Those fields distinguish a saved change from a request that failed validation."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Follow the event to the system responsible for the final decision. A web request can reach the service and receive a response even when the underlying update fails.",
+      "resources": [
+        {
+          "title": "Exam objective 4.9 — Given a scenario, use data sources to support an investigation.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#49-logs-and-evidence-in-investigations"
+        },
+        {
+          "title": "Flashcard — Encrypted traffic capture",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-11/cards/packet-visibility"
+        },
+        {
+          "title": "Related practice — Wireshark Packet Analysis Lab",
+          "path": "labs/networking/wireshark/README.md#activity-f-tls-and-https-visibility-3-minutes"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "An application operation identifier is needed, and the capture point sees only encrypted traffic.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-072",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "4.0",
+      "objectives": [
+        "4.9"
+      ],
+      "concepts": [
+        "Network logs",
+        "Endpoint logs",
+        "DHCP",
+        "Timestamp correlation"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "A firewall recorded a connection to a suspicious destination at 10:14. The address now belongs to a different workstation. All logs use the same time zone and the firewall records internal addresses before translation. Which conclusion is BEST supported by the evidence?",
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Network and endpoint records",
+          "headers": [
+            "Time",
+            "Source",
+            "Event"
+          ],
+          "rows": [
+            [
+              "09:00–10:18",
+              "DHCP",
+              "10.4.8.23 assigned to WS-18"
+            ],
+            [
+              "10:14:06",
+              "Firewall",
+              "10.4.8.23 to 203.0.113.42 TCP 443 allowed"
+            ],
+            [
+              "10:14:06",
+              "WS-18",
+              "Outbound connection to 203.0.113.42 TCP 443"
+            ],
+            [
+              "10:20–12:00",
+              "DHCP",
+              "10.4.8.23 assigned to WS-31"
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "WS-31 initiated the connection because it holds the address now.",
+          "explanation": "The latest lease identifies the device currently using the address. WS-31 received it at 10:20, six minutes after the event under investigation."
+        },
+        {
+          "id": "b",
+          "text": "Both workstations used the address at the same time.",
+          "explanation": "Overlapping assignments could make attribution uncertain. The records show one lease ending before the next begins, and the connection falls within only the earlier lease."
+        },
+        {
+          "id": "c",
+          "text": "WS-18 initiated the connection during its lease.",
+          "explanation": "WS-18 held the source address at 10:14. Its endpoint log also shows a connection to the same destination at the same second, corroborating the network record independently of the later assignment."
+        },
+        {
+          "id": "d",
+          "text": "The records confirm that WS-18 uploaded company files.",
+          "explanation": "The firewall and endpoint record the connection and its destination. Establishing that company files left the workstation would require additional evidence, such as a file transfer audit log."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "Match the timestamp to the lease interval before consulting the current inventory. The endpoint event strengthens device attribution, while identifying the person behind the process would require additional evidence.",
+      "resources": [
+        {
+          "title": "Exam objective 4.9 — Given a scenario, use data sources to support an investigation.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#49-logs-and-evidence-in-investigations"
+        },
+        {
+          "title": "Flashcard — Identity-to-device correlation",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-11/cards/identity-device-link"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Lease boundaries and matching endpoint telemetry identify the device at event time independently of today’s assignment.",
         "sources": [
           {
             "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",

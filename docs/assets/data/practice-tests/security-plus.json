@@ -118,47 +118,47 @@
     {
       "id": "4.1",
       "domain": "4.0",
-      "name": "Securing computing resources"
+      "name": "Given a scenario, apply common security techniques to computing resources."
     },
     {
       "id": "4.2",
       "domain": "4.0",
-      "name": "Asset ownership and life cycle"
+      "name": "Explain the security implications of proper hardware, software, and data asset management."
     },
     {
       "id": "4.3",
       "domain": "4.0",
-      "name": "Vulnerability management and remediation"
+      "name": "Explain various activities associated with vulnerability management."
     },
     {
       "id": "4.4",
       "domain": "4.0",
-      "name": "Monitoring, alerting, and response"
+      "name": "Explain security alerting and monitoring concepts and tools."
     },
     {
       "id": "4.5",
       "domain": "4.0",
-      "name": "Adjusting enterprise defensive controls"
+      "name": "Given a scenario, modify enterprise capabilities to enhance security."
     },
     {
       "id": "4.6",
       "domain": "4.0",
-      "name": "Identity and access management"
+      "name": "Given a scenario, implement and maintain identity and access management."
     },
     {
       "id": "4.7",
       "domain": "4.0",
-      "name": "Automation and orchestration"
+      "name": "Explain the importance of automation and orchestration related to secure operations."
     },
     {
       "id": "4.8",
       "domain": "4.0",
-      "name": "Incident response and digital forensics"
+      "name": "Explain appropriate incident response activities."
     },
     {
       "id": "4.9",
       "domain": "4.0",
-      "name": "Logs and evidence in investigations"
+      "name": "Given a scenario, use data sources to support an investigation."
     },
     {
       "id": "5.1",

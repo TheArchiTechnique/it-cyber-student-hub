@@ -8,7 +8,8 @@ const question = id => questions.find(q => q.id === id);
 const coverage = {
   '1.1': 2, '1.2': 3, '1.3': 2, '1.4': 4,
   '2.1': 2, '2.2': 3, '2.3': 5, '2.4': 6, '2.5': 4,
-  '3.1': 4, '3.2': 5, '3.3': 3, '3.4': 4
+  '3.1': 4, '3.2': 5, '3.3': 3, '3.4': 4,
+  '4.1': 3, '4.2': 2, '4.3': 3, '4.4': 3, '4.5': 4, '4.6': 4, '4.7': 1, '4.8': 3, '4.9': 2
 };
 const domains = exam.domains.filter(d => questions.some(q => q.domain === d.id));
 const objectives = exam.objectives.filter(o => Object.hasOwn(coverage, o.id));
@@ -22,15 +23,15 @@ function validateCoverage(E) {
   assert.ok(exam.domains.every(d => !d.pbqTarget));
   assert.deepEqual(E.allocateDomains(exam.domains, 90).map(d => d.count), exam.domains.map(d => d.bankTarget));
   assert.deepEqual(exam.objectives.map(o => o.id), Object.keys(plan.objectives));
-  assert.equal(questions.length, 47);
-  assert.deepEqual(questions.map(q => q.id), Array.from({ length: 47 }, (_, i) => 'sec-' + String(i + 1).padStart(3, '0')));
+  assert.equal(questions.length, 72);
+  assert.deepEqual(questions.map(q => q.id), Array.from({ length: 72 }, (_, i) => 'sec-' + String(i + 1).padStart(3, '0')));
   assert.equal(new Set(questions.map(q => q.stem.trim().toLowerCase())).size, questions.length);
   assert.equal(new Set(questions.map(q => JSON.stringify(q.choices.map(c => c.text).sort()))).size, questions.length);
-  assert.equal(questions.flatMap(q => q.choices).length, 198);
+  assert.equal(questions.flatMap(q => q.choices).length, 303);
   assert.deepEqual(exam.domains.map(d => {
     const items = questions.filter(q => q.domain === d.id);
     return [items.length, items.filter(q => q.type === 'multiple').length, items.filter(q => q.exhibits).length];
-  }), [[11, 2, 2], [20, 4, 7], [16, 4, 6], [0, 0, 0], [0, 0, 0]]);
+  }), [[11, 2, 2], [20, 4, 7], [16, 4, 6], [25, 5, 8], [0, 0, 0]]);
   for (const [id, count] of Object.entries(coverage)) {
     assert.equal(questions.filter(q => q.objectives[0] === id).length, count, id);
   }
@@ -81,7 +82,7 @@ async function loadDraft(page, timed) {
   });
   if (!timed) return;
   const scoped = {
-    ...exam, title: exam.title + ' · Domains 1–3',
+    ...exam, title: exam.title + ' · Domains 1–4',
     domains: domains.map(d => ({ ...d, weight: 100 * d.bankTarget / questions.length })),
     objectives,
     certificationMode: { ...exam.certificationMode, implemented: true, questionCount: questions.length }
@@ -137,24 +138,24 @@ module.exports = async function securityPlusBrowser(browser, base) {
     await page.goto(root.slice(0, -1) + route);
     await el('#setup').waitFor();
     await fits();
-    assert.match(await el('#practice-description').innerText(), /47-question bank to practice across 3 domains/);
-    assert.match(await el('#available').innerText(), /^47 validated questions available across 13/);
+    assert.match(await el('#practice-description').innerText(), /72-question bank to practice across 4 domains/);
+    assert.match(await el('#available').innerText(), /^72 validated questions available across 22/);
     if (timed) {
       await click('mode-certification');
-      assert.match(await el('#certification-facts').innerText(), /47 MCQs/);
+      assert.match(await el('#certification-facts').innerText(), /72 MCQs/);
       await click('start-exam');
     } else {
       assert.ok(await el('#mode-certification').isDisabled());
-      assert.equal(await el('#domain-options .domain-block > label input:disabled').count(), 2);
+      assert.equal(await el('#domain-options .domain-block > label input:disabled').count(), 1);
       await el('#count-preset').selectOption('all');
       await el('#feedback-timing').selectOption('immediate');
       await click('start-test');
     }
     const start = await state();
-    assert.equal(start.questionIds.length, 47);
+    assert.equal(start.questionIds.length, 72);
     if (timed) assert.equal(start.deadline - start.startedAt, 5400000);
-    const wrong = start.questionIds.find(id => question(id).type === 'multiple');
-    const skip = start.questionIds.find(id => question(id).type === 'single');
+    const wrong = start.questionIds.find(id => question(id).domain === '4.0' && question(id).type === 'multiple');
+    const skip = start.questionIds.find(id => question(id).domain === '4.0' && question(id).type === 'single');
     for (const [i, id] of start.questionIds.entries()) {
       const q = question(id);
       assert.equal(await el('#question-body p').textContent(), q.stem);
@@ -218,7 +219,7 @@ module.exports = async function securityPlusBrowser(browser, base) {
       }
       if (i + 1 < start.questionIds.length) await click('next');
     }
-    assert.equal(await el('#progress-text').innerText(), (timed ? '46' : '47') + ' of 47 answered · 1 flagged');
+    assert.equal(await el('#progress-text').innerText(), (timed ? '71' : '72') + ' of 72 answered · 1 flagged');
     await click('submit-test');
     if (timed) {
       const filter = el('#confirmation select');
@@ -232,17 +233,23 @@ module.exports = async function securityPlusBrowser(browser, base) {
     assert.equal((await state()).status, 'active');
     await click('submit-test');
     await click('confirm-action');
-    assert.equal(await el('#results .score').innerText(), timed ? '96%' : '100%');
-    assert.equal(await el('#results tbody tr').count(), 16);
+    assert.equal(await el('#results .score').innerText(), timed ? '97%' : '100%');
+    assert.equal(await el('#results tbody tr').count(), 26);
     const results = E.grade(await state(), exam, bank);
     const rows = el('#results tbody tr');
     for (const [index, area] of [...results.domains, ...results.objectives].entries()) {
       const values = await rows.nth(index).locator('td').allTextContents();
-      assert.deepEqual(values.map(Number), [area.correct, area.incorrect, area.unanswered, area.total]);
+      const total = coverage[area.id] ?? area.bankTarget;
+      const belongs = id => question(id).domain === area.id || question(id).objectives.includes(area.id);
+      const incorrect = Number(timed && belongs(wrong));
+      const unanswered = Number(timed && belongs(skip));
+      const expected = [total - incorrect - unanswered, incorrect, unanswered, total];
+      assert.deepEqual([area.correct, area.incorrect, area.unanswered, area.total], expected, area.id);
+      assert.deepEqual(values.map(Number), expected, area.id);
     }
     await fits();
     if (timed) {
-      assert.match(await el('#results').innerText(), /45 correct · 1 incorrect · 1 unanswered · 47 total/);
+      assert.match(await el('#results').innerText(), /70 correct · 1 incorrect · 1 unanswered · 72 total/);
       for (const [status, id] of [['Incorrect', wrong], ['Unanswered', skip]]) {
         await el('#results select').selectOption(status);
         await el('#results .review-navigation button').click();
@@ -261,10 +268,10 @@ module.exports = async function securityPlusBrowser(browser, base) {
       await el('#results').waitFor();
       assert.equal((await state()).submissionReason, 'expired');
       assert.equal(await el('dialog[open]').count(), 0);
-      assert.match(await el('#results').innerText(), /47 unanswered · 47 total/);
+      assert.match(await el('#results').innerText(), /72 unanswered · 72 total/);
     }
     assert.deepEqual(errors, []);
     await context.close();
   }
-  console.log('PASS Security+ draft guard, blueprint, Domains 1–3 bank, shuffles, both modes, review, deep links, persistence, scoring and expiry.');
+  console.log('PASS Security+ draft guard, blueprint, Domains 1–4 bank, shuffles, both modes, review, deep links, persistence, scoring and expiry.');
 };
