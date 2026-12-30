@@ -1,7 +1,7 @@
 {
   "certification": "security-plus",
   "examVersion": "SY0-701",
-  "version": "2026-12-30.3",
+  "version": "2026-12-30.4",
   "questions": [
     {
       "id": "sec-001",
@@ -5641,6 +5641,1394 @@
       "validation": {
         "checkedOn": "2026-12-30",
         "review": "Lease boundaries and matching endpoint telemetry identify the device at event time independently of today’s assignment.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-073",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "5.0",
+      "objectives": [
+        "5.1"
+      ],
+      "concepts": [
+        "Physical security standards",
+        "Policies",
+        "Guidelines"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A company’s physical security policy restricts access to its warehouses. Each site uses different badge readers. Auditors need a common basis for checking which doors require badge access and how long access records must be kept. Which document should specify these requirements?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Physical security policy",
+          "explanation": "The policy establishes management’s expectation that warehouse access be restricted. A supporting document can give auditors consistent criteria while the policy continues to apply across different facilities."
+        },
+        {
+          "id": "b",
+          "text": "Physical security standard",
+          "explanation": "A standard translates the policy into mandatory, measurable requirements. Auditors can check the listed doors and the retention period at every site, even when the badge systems differ."
+        },
+        {
+          "id": "c",
+          "text": "Badge administration procedure",
+          "explanation": "A procedure could explain how an administrator assigns a door to an access group or configures log retention. Those steps may vary by reader model even though every site must meet the same requirements."
+        },
+        {
+          "id": "d",
+          "text": "Facility security guideline",
+          "explanation": "Guidelines help site managers choose suitable practices when they have discretion. A recommendation would leave room for a site to choose a shorter retention period than the auditors expect."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "An auditor needs to know what each site must achieve. Site administrators can then document how their own equipment meets that standard.",
+      "resources": [
+        {
+          "title": "Exam objective 5.1 — Summarize elements of effective security governance.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#51-security-governance-and-accountability"
+        },
+        {
+          "title": "Flashcard — Policy vs. standard",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-12/cards/governance-policy-standard"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Sites share a mandatory control specification but may use different equipment and implementation steps.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-074",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "5.0",
+      "objectives": [
+        "5.1"
+      ],
+      "concepts": [
+        "Change management procedures",
+        "Monitoring and revision"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "After a company changes ticketing systems, approved firewall changes keep reaching the wrong team. Management has confirmed that the approval rules and technical requirements are still valid. Which document should identify the queue to use, who assigns the work and how the assigned administrator confirms completion?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The change management policy",
+          "explanation": "The policy establishes when a change needs authorization and who is accountable for it. Management has confirmed that the approval rules remain valid. The breakdown occurs after approval."
+        },
+        {
+          "id": "b",
+          "text": "The firewall configuration standard",
+          "explanation": "The standard specifies mandatory settings that administrators must implement and reviewers can verify. It would help resolve inconsistent configurations, while the current problem is how work reaches an administrator."
+        },
+        {
+          "id": "c",
+          "text": "The ticket writing guidelines",
+          "explanation": "Recommendations for clear descriptions and useful attachments can reduce follow-up questions. Staff also need a consistent sequence of assignments and confirmations that every approved change follows."
+        },
+        {
+          "id": "d",
+          "text": "The change management procedure",
+          "explanation": "A procedure describes the sequence of actions and responsibilities for a recurring task. Updating the queue, assignment and verification steps gives staff a repeatable way to complete a change in the new system."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "A new ticketing system can change how staff carry out a control while the policy stays in effect. Walk through an approved request to verify each handoff in the revised procedure.",
+      "resources": [
+        {
+          "title": "Exam objective 5.1 — Summarize elements of effective security governance.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#51-security-governance-and-accountability"
+        },
+        {
+          "title": "Flashcard — Change management procedure",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-12/cards/governance-change-route"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The approval rules and control requirements are unchanged. Ticket routing and confirmation steps need revision.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-075",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "5.0",
+      "objectives": [
+        "5.1"
+      ],
+      "concepts": [
+        "Data ownership",
+        "Data custodianship",
+        "Separation of duties"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "applied",
+      "stem": "A research group wants access to restricted product forecasts. The company separates authority over business use from administration of the repository. Which TWO assignments follow this governance model?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Have the data owner approve the proposed research use.",
+          "explanation": "The owner is accountable for how the forecasts are used. Reviewing the research purpose and deciding which records may be shared gives the custodian an authorized scope to implement."
+        },
+        {
+          "id": "b",
+          "text": "Have the data custodian decide which research purposes qualify.",
+          "explanation": "A custodian understands the repository and can advise on access restrictions. Letting that administrator determine acceptable business uses would combine decision authority with enforcement."
+        },
+        {
+          "id": "c",
+          "text": "Have the data custodian apply the approved permissions.",
+          "explanation": "The custodian operates the repository’s safeguards. Granting the approved group access to the specified records implements the owner’s decision while preserving separate responsibilities."
+        },
+        {
+          "id": "d",
+          "text": "Have the data owner configure the research group’s permissions.",
+          "explanation": "The owner can review the resulting access list for accuracy. Configuring those permissions directly would also give the approving party control over implementation."
+        },
+        {
+          "id": "e",
+          "text": "Have the internal auditor authorize the research request.",
+          "explanation": "An auditor can compare the approved request with actual permissions to evaluate the control. Authorizing the request would involve the auditor in the business decision subject to review."
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "explanation": "The owner decides whether the proposed use is appropriate. The custodian translates that decision into access settings that an independent reviewer can verify.",
+      "resources": [
+        {
+          "title": "Exam objective 5.1 — Summarize elements of effective security governance.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#51-security-governance-and-accountability"
+        },
+        {
+          "title": "Flashcard — Data owner vs. data custodian",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-12/cards/governance-owner-custodian"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The scenario separates business approval from technical administration. Data quality and assurance remain separate functions.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-076",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "5.0",
+      "objectives": [
+        "5.1"
+      ],
+      "concepts": [
+        "Decentralized governance",
+        "Committees",
+        "Monitoring and revision"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A corporation is reviewing how its subsidiaries handle security exceptions. Which finding provides the STRONGEST evidence that the corporation uses decentralized governance?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Local committees approve exceptions within delegated limits.",
+          "explanation": "Delegated authority allows a subsidiary to decide a matter within its assigned limits without obtaining another approval from headquarters. A shared minimum can coexist with local decision making."
+        },
+        {
+          "id": "b",
+          "text": "Subsidiaries use the same minimum security requirements.",
+          "explanation": "A common baseline supports consistent protection across the company. It can exist whether local committees make decisions or submit every proposal to headquarters for approval."
+        },
+        {
+          "id": "c",
+          "text": "Local administrators implement the approved security controls.",
+          "explanation": "A central office can make every policy decision and still rely on local staff to apply the settings. Implementation location alone tells the reviewer little about who holds approval authority."
+        },
+        {
+          "id": "d",
+          "text": "Local committees send quarterly risk reports to headquarters.",
+          "explanation": "Consolidated reporting gives leadership oversight of trends and exceptions. Receiving reports is compatible with several governance structures and does not determine who can approve a request."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Trace a request to the person or group that can give the final approval. That authority distinguishes local governance from local execution of a central decision.",
+      "resources": [
+        {
+          "title": "Exam objective 5.1 — Summarize elements of effective security governance.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#51-security-governance-and-accountability"
+        },
+        {
+          "title": "Flashcard — Decentralized governance",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-12/cards/governance-central-local"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The decisive fact is where final approval resides, even with a corporate minimum.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-077",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "5.0",
+      "objectives": [
+        "5.2"
+      ],
+      "concepts": [
+        "Asset value",
+        "Exposure factor",
+        "Single loss expectancy",
+        "Annualized rate of occurrence",
+        "Annualized loss expectancy"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "A distribution center values its sorting equipment at $180,000. A power surge is expected to damage 40% of that value. Historical records show one damaging surge every three years on average. What is the annualized loss expectancy for this risk?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "$24,000 per year",
+          "explanation": "Single loss expectancy (SLE) = asset value × exposure factor = $180,000 × 0.40 = $72,000 per event. The annualized rate of occurrence (ARO) is 1 event ÷ 3 years. Annualized loss expectancy (ALE) = SLE × ARO = $72,000 × ⅓ = $24,000 per year."
+        },
+        {
+          "id": "b",
+          "text": "$72,000 per year",
+          "explanation": "Multiplying $180,000 by 0.40 gives the single loss expectancy of $72,000 per surge. Using that amount as the annual estimate would assume one damaging surge every year."
+        },
+        {
+          "id": "c",
+          "text": "$60,000 per year",
+          "explanation": "Dividing $180,000 by 3 years gives $60,000 per year. That calculation assumes each surge destroys the entire asset. The estimate calls for a loss of only 40% per occurrence."
+        },
+        {
+          "id": "d",
+          "text": "$216,000 per year",
+          "explanation": "Multiplying the $72,000 loss by 3 gives $216,000 per year if three surges occur each year. The history gives years per event, so the frequency must be inverted before multiplication."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "The annual estimate spreads the expected cost of occasional damage over time. A year with a single surge could still produce a loss of $72,000.",
+      "resources": [
+        {
+          "title": "Exam objective 5.2 — Explain elements of the risk management process.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#52-risk-assessment-treatment-and-business-impact"
+        },
+        {
+          "title": "Flashcard — Annualized rate of occurrence (ARO)",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-12/cards/loss-aro-meaning"
+        },
+        {
+          "title": "Flashcard — A $60,000 asset is expected to lose 20% of its value in one event. What is SLE?",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-12/cards/loss-factor-example"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The exposure applies once per event. The three-year recurrence interval represents one-third of an event per year.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          },
+          {
+            "title": "University of Texas at Austin, Metrics for Information Assurance",
+            "url": "https://www.cs.utexas.edu/~byoung/cs361c/slides5-metrics.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-078",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "5.0",
+      "objectives": [
+        "5.2"
+      ],
+      "concepts": [
+        "Quantitative risk analysis",
+        "Exposure factor",
+        "Risk mitigation",
+        "Annualized loss expectancy"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "A food distributor is considering an automatic shutdown system to limit spoilage during refrigeration failures. The risk analyst prepared the estimates below. Before considering the cost of the system, how much would the expected annual loss decrease?",
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Refrigeration risk estimates",
+          "headers": [
+            "Measure",
+            "Current",
+            "With shutdown"
+          ],
+          "rows": [
+            [
+              "Stock value per incident",
+              "$50,000",
+              "$50,000"
+            ],
+            [
+              "Exposure factor",
+              "40%",
+              "10%"
+            ],
+            [
+              "Expected failures per year",
+              "2",
+              "2"
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "$10,000",
+          "explanation": "The remaining loss with the system is $50,000 × 0.10 × 2 = $10,000 per year. That amount belongs in the revised risk estimate. The savings depend on how much higher the original estimate was."
+        },
+        {
+          "id": "b",
+          "text": "$30,000",
+          "explanation": "Single loss expectancy = asset value × exposure factor. The expected loss falls from $50,000 × 0.40 = $20,000 to $50,000 × 0.10 = $5,000 per failure. Annual loss reduction = ($20,000 − $5,000) × 2 failures per year = $30,000 per year."
+        },
+        {
+          "id": "c",
+          "text": "$15,000",
+          "explanation": "The change in exposure is 0.40 − 0.10 = 0.30. Multiplying $50,000 by 0.30 gives $15,000 saved per failure. The distributor expects two failures in an average year."
+        },
+        {
+          "id": "d",
+          "text": "$40,000",
+          "explanation": "The original annualized loss expectancy is $50,000 × 0.40 × 2 = $40,000 per year. Counting the entire amount as savings assumes the shutdown prevents all spoilage, even though 10% of the stock value remains exposed."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Annualized loss expectancy = single loss expectancy × annualized rate of occurrence. Comparing the two annual estimates gives $40,000 − $10,000 = $30,000 per year. The shutdown reduces the impact of each failure while the frequency stays the same.",
+      "resources": [
+        {
+          "title": "Exam objective 5.2 — Explain elements of the risk management process.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#52-risk-assessment-treatment-and-business-impact"
+        },
+        {
+          "title": "Flashcard — Single loss expectancy is $9,000 and the annualized rate of occurrence is 0.5. What does this imply?",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-12/cards/loss-annual-example"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Both estimates use the same asset value and event frequency. The question asks for the reduction before control costs.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          },
+          {
+            "title": "University of Texas at Austin, Metrics for Information Assurance",
+            "url": "https://www.cs.utexas.edu/~byoung/cs361c/slides5-metrics.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-079",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "5.0",
+      "objectives": [
+        "5.2"
+      ],
+      "concepts": [
+        "Risk transfer",
+        "Risk mitigation",
+        "Risk acceptance"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A retailer adds monitoring to its checkout service and negotiates a contract requiring the provider to reimburse specified outage expenses above a deductible. The retailer continues to operate the service. Which risk response does the reimbursement provision represent?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Avoidance",
+          "explanation": "Avoidance would remove the activity creating the exposure, such as discontinuing the checkout service. The retailer still relies on that service and remains exposed to downtime."
+        },
+        {
+          "id": "b",
+          "text": "Acceptance",
+          "explanation": "The retailer retains the portion below the deductible and may choose to accept that cost. The question concerns the covered expenses above the deductible, which another party has agreed to pay."
+        },
+        {
+          "id": "c",
+          "text": "Transfer",
+          "explanation": "The agreement shifts a defined portion of the financial consequences to the provider. The retailer still manages the interruption and bears the deductible and any losses outside the agreement."
+        },
+        {
+          "id": "d",
+          "text": "Mitigation",
+          "explanation": "Monitoring can reduce the duration of an outage by helping the team detect trouble sooner. The reimbursement provision takes effect after a loss and assigns responsibility for specified costs."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "One risk can have several responses. The monitoring addresses operational impact, the contract allocates covered expenses and the deductible remains with the retailer.",
+      "resources": [
+        {
+          "title": "Exam objective 5.2 — Explain elements of the risk management process.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#52-risk-assessment-treatment-and-business-impact"
+        },
+        {
+          "title": "Flashcard — Risk mitigation vs. risk transfer",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-12/cards/risk-mitigation-transfer"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Classify the reimbursement provision separately from the safeguards and retained exposure.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-080",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "5.0",
+      "objectives": [
+        "5.2"
+      ],
+      "concepts": [
+        "Business impact analysis",
+        "Recovery time objective",
+        "Recovery point objective"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "A dispatch service fails at 13:30. Its business impact analysis specifies an RTO of 90 minutes and an RPO of 20 minutes. Each recovery site would restore a consistent set of records. Which site meets both objectives?",
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Same-day recovery options",
+          "headers": [
+            "Option",
+            "Latest recovered record",
+            "Service available"
+          ],
+          "rows": [
+            [
+              "North",
+              "13:15",
+              "14:55"
+            ],
+            [
+              "East",
+              "13:05",
+              "14:30"
+            ],
+            [
+              "South",
+              "13:25",
+              "15:10"
+            ],
+            [
+              "West",
+              "13:00",
+              "15:05"
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "North recovery site",
+          "explanation": "Service downtime is 14:55 − 13:30 = 85 minutes. The gap in recovered data is 13:30 − 13:15 = 15 minutes. Both intervals fall within the dispatch service’s limits."
+        },
+        {
+          "id": "b",
+          "text": "East recovery site",
+          "explanation": "Restoration takes 14:30 − 13:30 = 60 minutes, well within the recovery time objective. The records stop at 13:05, leaving 13:30 − 13:05 = 25 minutes of lost updates, five minutes beyond the recovery point objective."
+        },
+        {
+          "id": "c",
+          "text": "South recovery site",
+          "explanation": "The latest record is only 13:30 − 13:25 = 5 minutes before the outage. Service returns after 15:10 − 13:30 = 100 minutes, exceeding the permitted downtime by 10 minutes."
+        },
+        {
+          "id": "d",
+          "text": "West recovery site",
+          "explanation": "The 13:00 records leave a 30-minute gap before the 13:30 outage. Service returns at 15:05, or 95 minutes after the failure. This option exceeds both the 20-minute data loss limit and the 90-minute restoration target."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "The recovery time objective (RTO) sets the restoration deadline at 13:30 + 90 minutes = 15:00. The recovery point objective (RPO) sets the earliest acceptable data point at 13:30 − 20 minutes = 13:10. Measure both from the disruption.",
+      "resources": [
+        {
+          "title": "Exam objective 5.2 — Explain elements of the risk management process.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#52-risk-assessment-treatment-and-business-impact"
+        },
+        {
+          "title": "Flashcard — RTO vs. RPO",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-7/cards/rto-rpo-focus"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The last permissible restoration time is 15:00 and the earliest acceptable data point is 13:10 on the same day.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          },
+          {
+            "title": "NIST Glossary, Recovery Point Objective",
+            "url": "https://csrc.nist.gov/glossary/term/recovery_point_objective"
+          },
+          {
+            "title": "NIST Glossary, Recovery Time Objective",
+            "url": "https://csrc.nist.gov/glossary/term/recovery_time_objective"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-081",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "5.0",
+      "objectives": [
+        "5.3"
+      ],
+      "concepts": [
+        "Service-level agreement",
+        "Master service agreement",
+        "Statement of work"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A company has a master service agreement with its email provider. Following several outages, the company wants a monthly availability target, a method for measuring downtime and credits when the provider misses the target. Which document would BEST capture these commitments?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Statement of work",
+          "explanation": "A statement of work defines project scope, deliverables and acceptance criteria. It could describe the installation of monitoring equipment, while the customer needs recurring commitments for the live email service."
+        },
+        {
+          "id": "b",
+          "text": "Memorandum of understanding",
+          "explanation": "A memorandum of understanding can document how the parties intend to cooperate during an outage. The customer also needs a performance measurement and a defined remedy tied to that measurement."
+        },
+        {
+          "id": "c",
+          "text": "Service-level agreement",
+          "explanation": "A service-level agreement specifies measurable operating targets and how performance will be calculated and reported. Defining the downtime calculation and the credit schedule lets both parties determine the remedy for a missed month."
+        },
+        {
+          "id": "d",
+          "text": "Non-disclosure agreement",
+          "explanation": "A non-disclosure agreement could restrict who may see the incident records shared during an outage investigation. Those restrictions leave the availability target and the amount of any credit undefined."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "An availability commitment is useful when the parties agree on the measurement period, exclusions and consequences of a shortfall. Those details can be included in a service schedule under the existing master agreement.",
+      "resources": [
+        {
+          "title": "Exam objective 5.3 — Explain the processes associated with third-party risk assessment and management.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#53-third-party-and-supply-chain-risk"
+        },
+        {
+          "title": "Flashcard — Service-level agreement (SLA)",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-13/cards/sla-target"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "An existing master agreement covers general terms. The missing commitment is measurable ongoing service performance.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-082",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "5.0",
+      "objectives": [
+        "5.3"
+      ],
+      "concepts": [
+        "Vendor assessment",
+        "Independent assessments",
+        "Right-to-audit clause"
+      ],
+      "secondaryObjectives": [
+        "5.5"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "applied",
+      "stem": "A payroll vendor completed a security questionnaire. Procurement requires evidence from an independent outside party that the vendor’s payroll controls operated during the past year. The customer also needs the contractual ability to inspect supporting records after an incident. Which TWO actions meet these requirements?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Obtain the vendor’s internal audit findings for the past year.",
+          "explanation": "Internal audit findings can reveal gaps that management is tracking. Even a team independent of payroll operations is still part of the vendor, and procurement requires verification by an outside party."
+        },
+        {
+          "id": "b",
+          "text": "Request a signed copy of the vendor’s questionnaire responses.",
+          "explanation": "A signature makes a representative accountable for the answers. The claims still come from the vendor and provide no independent testing of control operation over the year."
+        },
+        {
+          "id": "c",
+          "text": "Include an incident notification deadline in the contract.",
+          "explanation": "A notification deadline helps the customer respond promptly to an incident. Receiving a notice creates no agreement about which underlying records the customer may examine."
+        },
+        {
+          "id": "d",
+          "text": "Review a third-party audit covering the payroll service and period.",
+          "explanation": "An independent auditor’s tests can corroborate the vendor’s claims. Procurement should check the period, systems tested and exceptions to confirm the conclusions apply to the service it intends to purchase."
+        },
+        {
+          "id": "e",
+          "text": "Negotiate a right-to-audit clause covering incident records.",
+          "explanation": "The clause can specify which records the customer may inspect, what triggers a review and how access will be arranged. It preserves a means of verification after the contract is signed."
+        }
+      ],
+      "correct": [
+        "d",
+        "e"
+      ],
+      "explanation": "Evidence from a prior audit informs the decision to select a vendor. The right to review future incident records depends on the terms the parties agree to now.",
+      "resources": [
+        {
+          "title": "Exam objective 5.3 — Explain the processes associated with third-party risk assessment and management.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#53-third-party-and-supply-chain-risk"
+        },
+        {
+          "title": "Flashcard — Right-to-audit clause",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-13/cards/audit-right-clause"
+        },
+        {
+          "title": "Flashcard — Vendor questionnaire vs. independent assessment",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-13/cards/vendor-questionnaire-evidence"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Independent evidence is required before selection and the customer must retain its own contractual review rights afterward.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-083",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "5.0",
+      "objectives": [
+        "5.3"
+      ],
+      "concepts": [
+        "Supply chain analysis",
+        "Vendor monitoring",
+        "Subcontractors"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "A bank can switch between two payment vendors when either one is unavailable. Each vendor must obtain an approval for every transaction. Based on the latest supplier review, which outage would prevent the bank from authorizing payments through either vendor?",
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Payment vendor dependencies",
+          "headers": [
+            "Function",
+            "Vendor 1",
+            "Vendor 2"
+          ],
+          "rows": [
+            [
+              "Transaction authorization",
+              "Meridian",
+              "Meridian"
+            ],
+            [
+              "Customer support",
+              "Aspen",
+              "Harbor"
+            ],
+            [
+              "Monthly reporting",
+              "Summit",
+              "Summit"
+            ],
+            [
+              "Hosting",
+              "Aspen",
+              "Summit"
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Aspen",
+          "explanation": "Aspen hosts the first vendor and provides support for the second. An outage could disrupt the first payment path and slow support for the second, but the second vendor still has hosting and authorization available."
+        },
+        {
+          "id": "b",
+          "text": "Meridian",
+          "explanation": "Meridian approves transactions for both vendors. Switching to the second vendor would send the request to the same unavailable supplier, leaving neither path able to complete the required approval."
+        },
+        {
+          "id": "c",
+          "text": "Harbor",
+          "explanation": "Harbor handles customer support for the second vendor. Its outage could delay assistance, but neither vendor depends on Harbor to authorize or host payment transactions."
+        },
+        {
+          "id": "d",
+          "text": "Summit",
+          "explanation": "Both vendors use Summit for monthly reporting, and the second uses it for hosting. The first vendor can still process payments through Aspen and Meridian while reporting is interrupted."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Follow each critical function through the subcontractors that perform it. Two contracts can leave the business dependent on a single supplier for a required step.",
+      "resources": [
+        {
+          "title": "Exam objective 5.3 — Explain the processes associated with third-party risk assessment and management.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#53-third-party-and-supply-chain-risk"
+        },
+        {
+          "title": "Flashcard — Third-party supply-chain risk",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-13/cards/vendor-dependency-chain"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Different prime vendors share an essential subcontractor for transaction authorization.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-084",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "5.0",
+      "objectives": [
+        "5.4"
+      ],
+      "concepts": [
+        "Privacy",
+        "Controller vs. processor",
+        "Data subject"
+      ],
+      "secondaryObjectives": [
+        "5.1"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A transit authority decides which travel records to analyze, why the analysis is needed and how long to keep the records. A contractor runs the reports on the authority’s instructions and cannot reuse the data. Under a privacy framework that distinguishes controllers and processors, what is the contractor’s role for this activity?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Data subject",
+          "explanation": "The data subjects are the people whose journeys the records describe. The contractor handles those records for the authority and is separate from the individuals represented in them."
+        },
+        {
+          "id": "b",
+          "text": "Data processor",
+          "explanation": "A processor handles personal data on the controller’s behalf under its instructions. The contractor performs the analysis the authority specifies and has no separate purpose for the records."
+        },
+        {
+          "id": "c",
+          "text": "Data owner",
+          "explanation": "An organization assigns an owner to make business decisions about an information asset, such as approving new uses. The contractor has no authority to approve a different use for these records."
+        },
+        {
+          "id": "d",
+          "text": "Data controller",
+          "explanation": "The controller decides the purpose and essential means of the processing. The transit authority retains those decisions, including what information to use and how long to retain it."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Classify the organization for the activity described. The same contractor might determine the purpose of processing its own employee records while carrying out a customer’s instructions for travel reports.",
+      "resources": [
+        {
+          "title": "Exam objective 5.4 — Summarize elements of effective security compliance.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#54-compliance-monitoring-and-privacy"
+        },
+        {
+          "title": "Flashcard — Data controller vs. data processor",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-12/cards/controller-processor"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The question concerns one processing activity and specifies who determines its purpose and essential means.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          },
+          {
+            "title": "European Data Protection Board, Data controller or data processor",
+            "url": "https://www.edpb.europa.eu/sme/learn-the-basics/data-controller-or-data-processor_en"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-085",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "5.0",
+      "objectives": [
+        "5.4"
+      ],
+      "concepts": [
+        "Data inventory and retention",
+        "Right to be forgotten",
+        "Privacy"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "analysis",
+      "stem": "A retailer has verified a former customer’s erasure request. Its privacy team confirmed that the request covers all eligible records, including copies held by service providers. Based on the inventory, which TWO actions should the retailer take?",
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Privacy team findings",
+          "headers": [
+            "Record",
+            "Location",
+            "Applicable requirement"
+          ],
+          "rows": [
+            [
+              "Marketing profile",
+              "Retailer",
+              "Erase within 30 days"
+            ],
+            [
+              "Marketing profile copy",
+              "Mail provider",
+              "Erase within 30 days"
+            ],
+            [
+              "Identifiable invoice",
+              "Finance archive",
+              "Retain intact for two more years"
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Keep all three records until the invoice retention period ends.",
+          "explanation": "A common disposal date can simplify administration, but the invoice obligation covers only the invoice. Extending that period to marketing data would leave eligible records in place beyond the approved deadline."
+        },
+        {
+          "id": "b",
+          "text": "Erase the local profile and instruct the provider to erase its copy.",
+          "explanation": "Both marketing records fall within the approved request. Sending instructions to the provider and confirming completion accounts for the second copy that closing the local account would leave behind."
+        },
+        {
+          "id": "c",
+          "text": "Keep the invoice intact and restrict it to the required use.",
+          "explanation": "The privacy team identified a continuing obligation for the invoice. Restricting its use preserves the required record while preventing the retained information from being reused for marketing."
+        },
+        {
+          "id": "d",
+          "text": "Remove the customer identifier from the invoice immediately.",
+          "explanation": "De-identification can be suitable when records may be retained without a link to a person. The inventory specifies that the invoice must remain identifiable for the rest of its term."
+        },
+        {
+          "id": "e",
+          "text": "Suppress future mailings and leave both marketing profiles intact.",
+          "explanation": "A suppression setting can stop delivery after someone opts out of email. The verified request also requires erasure of the eligible profiles, which a delivery setting alone would leave stored."
+        }
+      ],
+      "correct": [
+        "b",
+        "c"
+      ],
+      "explanation": "Apply the approved disposition to each inventory entry. The retailer should record what it removed, what it retained and when the remaining obligation ends.",
+      "resources": [
+        {
+          "title": "Exam objective 5.4 — Summarize elements of effective security compliance.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#54-compliance-monitoring-and-privacy"
+        },
+        {
+          "title": "Flashcard — A person requests erasure, but some records might have a legal retention obligation. What should happen?",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-12/cards/erasure-request"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The request is verified, scope and disposition are established, and only invoices have a continuing retention requirement.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          },
+          {
+            "title": "ICO, Data protection principles, definitions, and key terms",
+            "url": "https://ico.org.uk/for-organisations/advice-for-small-organisations/getting-started-with-gdpr/data-protection-principles-definitions-and-key-terms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-086",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "5.0",
+      "objectives": [
+        "5.4"
+      ],
+      "concepts": [
+        "Compliance reporting",
+        "Attestation and acknowledgement",
+        "External reporting"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A customer requires a quarterly statement from a service provider’s management confirming that all privileged accounts were reviewed and identifying any exceptions. The provider has completed the reviews and retained the evidence. What should it submit?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A management attestation covering the quarter",
+          "explanation": "An attestation is a formal assertion about a defined claim. Management can use the completed reviews to state which accounts were covered, identify exceptions and take responsibility for the accuracy of the statement."
+        },
+        {
+          "id": "b",
+          "text": "Signed acknowledgements of the access policy",
+          "explanation": "Acknowledgements establish that administrators received or accepted the policy. They offer no evidence about whether reviewers examined each privileged account during the quarter."
+        },
+        {
+          "id": "c",
+          "text": "An export of the current privileged account list",
+          "explanation": "An account inventory helps reviewers establish the population to examine. A snapshot taken today can omit accounts removed earlier in the quarter and does not communicate management’s conclusion."
+        },
+        {
+          "id": "d",
+          "text": "An automated report of accounts with overdue reviews",
+          "explanation": "An exception report can help management investigate outstanding work. Even an empty report depends on the tool’s coverage and lacks the formal assertion the customer requested."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "The account list and monitoring results support the review. The customer wants management to make a specific claim about that work and disclose any exceptions for the period.",
+      "resources": [
+        {
+          "title": "Exam objective 5.4 — Summarize elements of effective security compliance.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#54-compliance-monitoring-and-privacy"
+        },
+        {
+          "title": "Flashcard — Acknowledgement vs. attestation",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-12/cards/attest-v-acknowledge"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The customer requests an accountable management statement based on operating evidence, without independent examination.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-087",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "5.0",
+      "objectives": [
+        "5.5"
+      ],
+      "concepts": [
+        "Independent third-party audit",
+        "Internal audit",
+        "Self-assessment"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "A customer contract requires an evaluator outside the company to sample six months of termination records, compare them with the agreed access removal deadline and issue a conclusion on compliance. Which engagement should the company arrange?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "An internal audit reporting to the board",
+          "explanation": "An internal audit function can test samples objectively and report to the board independently of the access team. It remains part of the company, whereas this contract requires an outside evaluator."
+        },
+        {
+          "id": "b",
+          "text": "An external assessment of access management maturity",
+          "explanation": "An outside consultant can evaluate the design and maturity of the access program. A maturity rating alone would leave the customer without a conclusion on whether sampled removals met the contractual deadline."
+        },
+        {
+          "id": "c",
+          "text": "A self-assessment by the identity management team",
+          "explanation": "A self-assessment can help the team find late removals and prepare supporting records. The same group that operates the control would evaluate its own work, leaving the independence requirement unmet."
+        },
+        {
+          "id": "d",
+          "text": "An independent third-party audit",
+          "explanation": "An independent auditor can compare termination dates with access removal evidence for the specified period, document exceptions and report a conclusion against the contract’s criteria."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Identify who must perform the work and what the report must establish. This customer requires an external evaluator and a conclusion based on evidence tested against a specific criterion.",
+      "resources": [
+        {
+          "title": "Exam objective 5.5 — Explain types and purposes of audits and assessments.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#55-audits-attestation-and-security-assessments"
+        },
+        {
+          "title": "Flashcard — Audit vs. assessment vs. attestation",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-13/cards/audit-assess-attest"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The engagement calls for an outside opinion against contract criteria over a defined period.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-088",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "5.0",
+      "objectives": [
+        "5.5"
+      ],
+      "concepts": [
+        "Partially known environment",
+        "Integrated testing",
+        "Defensive testing"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "applied",
+      "stem": "For an authorized exercise, evaluators receive a standard employee account and a diagram of one department. The rest of the internal design is withheld. Evaluators and defenders jointly review each simulated event and repeat it after adjusting detection rules. How should the exercise be classified?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Partially known environment with integrated testing",
+          "explanation": "The evaluators start with selected access and limited design information. Their joint review and repeated exercises with defenders allow both groups to verify whether the detection changes improved the result."
+        },
+        {
+          "id": "b",
+          "text": "Partially known environment with defensive testing only",
+          "explanation": "The limited account and diagram fit a partially known environment. A defensive exercise alone would concentrate on the response team’s actions, while the evaluators here also coordinate and repeat events with the defenders."
+        },
+        {
+          "id": "c",
+          "text": "Known environment with integrated testing",
+          "explanation": "The two groups do work together, which supports the integrated classification. A known environment would give the evaluators extensive internal information about the systems in scope, well beyond the single department described here."
+        },
+        {
+          "id": "d",
+          "text": "Unknown environment with integrated testing",
+          "explanation": "The coordinated testing is consistent with an integrated exercise. An unknown environment generally provides little internal knowledge beyond the approved scope, while these evaluators have an employee account and an internal diagram."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "The information supplied at the outset determines the environment classification. The way the teams work together determines whether the exercise is integrated.",
+      "resources": [
+        {
+          "title": "Exam objective 5.5 — Explain types and purposes of audits and assessments.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#55-audits-attestation-and-security-assessments"
+        },
+        {
+          "title": "Flashcard — Known vs. partially known vs. unknown testing environment",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-13/cards/known-access-engagement"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "Selected background information determines the knowledge level. Joint work by testers and defenders determines the exercise type.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-089",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "5.0",
+      "objectives": [
+        "5.6"
+      ],
+      "concepts": [
+        "Phishing campaigns",
+        "Recurring reporting and monitoring",
+        "Awareness program development"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "analysis",
+      "stem": "An awareness coordinator ran two phishing simulations of comparable difficulty with the same employees. All employees completed the training before each exercise. Based on the results, which follow-up would BEST address the behavior that showed the least improvement?",
+      "exhibits": [
+        {
+          "type": "table",
+          "title": "Awareness results",
+          "headers": [
+            "Measure",
+            "First exercise",
+            "Second exercise"
+          ],
+          "rows": [
+            [
+              "Clicked the link",
+              "18%",
+              "6%"
+            ],
+            [
+              "Reported the message",
+              "35%",
+              "70%"
+            ],
+            [
+              "Median time to report",
+              "58 minutes",
+              "56 minutes"
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Add examples of misleading links and compare click rates.",
+          "explanation": "Link recognition training targets the behavior measured by clicks. The click rate has already fallen, while the response team still waits almost an hour for the typical report."
+        },
+        {
+          "id": "b",
+          "text": "Require all employees to repeat the course and track completion.",
+          "explanation": "Completion data establishes participation. Both campaigns already reached the full group, so another attendance measure would provide little insight into why users delay reporting."
+        },
+        {
+          "id": "c",
+          "text": "Practice the reporting process and measure time to report.",
+          "explanation": "Employees are clicking less often and more are reporting, but the median delay has barely changed. Rehearsing the approved reporting steps and timing the next response directly tests whether the team receives earlier warning."
+        },
+        {
+          "id": "d",
+          "text": "Increase the number of simulations and track total reports.",
+          "explanation": "Additional campaigns create more opportunities to report. A larger raw count could reflect the increased number of messages even if employees continue to take just as long to alert the team."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "Participation, recognition and speed measure different behaviors. The median time from delivery to reporting is the measure most closely tied to the response team’s goal.",
+      "resources": [
+        {
+          "title": "Exam objective 5.6 — Given a scenario, implement security awareness practices.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#56-security-awareness-and-behavior"
+        },
+        {
+          "title": "Flashcard — Phishing exercise metrics",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-13/cards/campaign-metric"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The same population and comparable difficulty support a targeted intervention for the reporting delay.",
+        "sources": [
+          {
+            "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
+            "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-090",
+      "certification": "security-plus",
+      "examVersion": "SY0-701",
+      "domain": "5.0",
+      "objectives": [
+        "5.6"
+      ],
+      "concepts": [
+        "Hybrid and remote work",
+        "Operational security",
+        "Situational awareness"
+      ],
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "applied",
+      "stem": "Remote support staff sometimes discuss customer cases where other people can hear them. A recent team photo also showed a whiteboard listing client sites and maintenance windows. Which TWO activities would BEST address these incidents during recurring awareness training?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Practice moving sensitive conversations to a private setting.",
+          "explanation": "Employees can rehearse pausing a call when someone enters the area and resuming it in private. This protects the customer details spoken by the employee as well as information coming from the caller."
+        },
+        {
+          "id": "b",
+          "text": "Demonstrate how to verify the identity of a support caller.",
+          "explanation": "Caller verification helps prevent disclosure to an impersonator. Even a correctly verified customer can have a conversation overheard by someone nearby."
+        },
+        {
+          "id": "c",
+          "text": "Rehearse connecting through the approved remote access service.",
+          "explanation": "A protected connection safeguards traffic between the employee and the company. It cannot keep nearby people from hearing the employee or reading a photographed whiteboard."
+        },
+        {
+          "id": "d",
+          "text": "Practice locking a workstation before leaving a shared desk.",
+          "explanation": "Screen locking limits access to an unattended device. The reported disclosures occurred during conversations and in the background of a photograph, where a locked screen would offer little protection."
+        },
+        {
+          "id": "e",
+          "text": "Review sample photos for sensitive details before sharing.",
+          "explanation": "An exercise that asks staff to identify client names and maintenance schedules in the background teaches them to spot operational details. They can remove the information or retake the photo before posting it."
+        }
+      ],
+      "correct": [
+        "a",
+        "e"
+      ],
+      "explanation": "Both incidents involve information visible or audible in the employee’s surroundings. Training can give staff a chance to recognize those exposures while they can still prevent disclosure.",
+      "resources": [
+        {
+          "title": "Exam objective 5.6 — Given a scenario, implement security awareness practices.",
+          "path": "certifications/comptia/security-plus/objective-breakdown.md#56-security-awareness-and-behavior"
+        },
+        {
+          "title": "Flashcard — Remote-work security awareness",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-13/cards/hybrid-training"
+        },
+        {
+          "title": "Flashcard — Operational security (OPSEC)",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-13/cards/opsec-disclosure"
+        }
+      ],
+      "status": "validated",
+      "validation": {
+        "checkedOn": "2026-12-30",
+        "review": "The reported exposures involve speech and photographs. The training must address each disclosure path.",
         "sources": [
           {
             "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",

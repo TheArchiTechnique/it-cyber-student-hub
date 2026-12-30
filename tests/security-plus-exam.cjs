@@ -9,29 +9,53 @@ const coverage = {
   '1.1': 2, '1.2': 3, '1.3': 2, '1.4': 4,
   '2.1': 2, '2.2': 3, '2.3': 5, '2.4': 6, '2.5': 4,
   '3.1': 4, '3.2': 5, '3.3': 3, '3.4': 4,
-  '4.1': 3, '4.2': 2, '4.3': 3, '4.4': 3, '4.5': 4, '4.6': 4, '4.7': 1, '4.8': 3, '4.9': 2
+  '4.1': 3, '4.2': 2, '4.3': 3, '4.4': 3, '4.5': 4, '4.6': 4, '4.7': 1, '4.8': 3, '4.9': 2,
+  '5.1': 4, '5.2': 4, '5.3': 3, '5.4': 3, '5.5': 2, '5.6': 2
 };
-const domains = exam.domains.filter(d => questions.some(q => q.domain === d.id));
-const objectives = exam.objectives.filter(o => Object.hasOwn(coverage, o.id));
+const { domains, objectives } = exam;
+
+function validateRiskCalculations() {
+  const keyedText = q => q.choices.find(c => c.id === q.correct[0]).text;
+  const amount = text => Number(text.replace(/[^0-9]/g, ''));
+  assert.equal(amount(keyedText(question('sec-077'))), 180000 * 0.40 / 3);
+
+  const loss = question('sec-078');
+  const [values, factors, rates] = loss.exhibits[0].rows;
+  const annualLoss = col => amount(values[col]) * amount(factors[col]) / 100 * Number(rates[col]);
+  assert.equal(amount(keyedText(loss)), annualLoss(1) - annualLoss(2));
+
+  const recovery = question('sec-080');
+  const minutes = time => {
+    const [hour, minute] = time.split(':').map(Number);
+    return hour * 60 + minute;
+  };
+  const outage = minutes('13:30');
+  const eligible = recovery.exhibits[0].rows.filter(([, record, restored]) =>
+    minutes(record) >= outage - 20 && minutes(restored) <= outage + 90);
+  assert.deepEqual(eligible.map(([site]) => site + ' recovery site'), [keyedText(recovery)]);
+}
 
 function validateCoverage(E) {
+  validateRiskCalculations();
   assert.deepEqual(E.validateBank(exam, bank), []);
-  assert.equal(E.certificationAvailability(exam, bank).available, false);
+  assert.equal(E.certificationAvailability(exam, bank).available, true);
+  assert.deepEqual(Object.keys(coverage), objectives.map(o => o.id));
+  assert.equal(exam.certificationMode.maximumQuestions, 90);
   assert.deepEqual([exam.certificationMode.questionCount, exam.certificationMode.minutes, exam.questionBankTarget], [90, 90, 90]);
   assert.deepEqual(exam.domains.map(d => d.weight), [12, 22, 18, 28, 20]);
   assert.deepEqual(exam.domains.map(d => d.bankTarget), [11, 20, 16, 25, 18]);
   assert.ok(exam.domains.every(d => !d.pbqTarget));
   assert.deepEqual(E.allocateDomains(exam.domains, 90).map(d => d.count), exam.domains.map(d => d.bankTarget));
   assert.deepEqual(exam.objectives.map(o => o.id), Object.keys(plan.objectives));
-  assert.equal(questions.length, 72);
-  assert.deepEqual(questions.map(q => q.id), Array.from({ length: 72 }, (_, i) => 'sec-' + String(i + 1).padStart(3, '0')));
+  assert.equal(questions.length, 90);
+  assert.deepEqual(questions.map(q => q.id), Array.from({ length: 90 }, (_, i) => 'sec-' + String(i + 1).padStart(3, '0')));
   assert.equal(new Set(questions.map(q => q.stem.trim().toLowerCase())).size, questions.length);
   assert.equal(new Set(questions.map(q => JSON.stringify(q.choices.map(c => c.text).sort()))).size, questions.length);
-  assert.equal(questions.flatMap(q => q.choices).length, 303);
+  assert.equal(questions.flatMap(q => q.choices).length, 379);
   assert.deepEqual(exam.domains.map(d => {
     const items = questions.filter(q => q.domain === d.id);
     return [items.length, items.filter(q => q.type === 'multiple').length, items.filter(q => q.exhibits).length];
-  }), [[11, 2, 2], [20, 4, 7], [16, 4, 6], [25, 5, 8], [0, 0, 0]]);
+  }), [[11, 2, 2], [20, 4, 7], [16, 4, 6], [25, 5, 8], [18, 4, 5]]);
   for (const [id, count] of Object.entries(coverage)) {
     assert.equal(questions.filter(q => q.objectives[0] === id).length, count, id);
   }
@@ -58,10 +82,13 @@ function validateCoverage(E) {
   let seed = 701;
   const random = () => ((seed = (1664525 * seed + 1013904223) >>> 0) / 2 ** 32);
   for (let i = 0; i < 100; i++) {
-    const s = E.createSession(exam, bank, config, random);
+    const timed = i % 2 === 1;
+    const s = E.createSession(exam, bank, timed ? E.certificationConfig(exam) : config, random);
+    assert.deepEqual(new Set(s.questionIds), new Set(questions.map(q => q.id)));
+    if (timed) assert.equal(E.grade(s, exam, bank), null);
     for (const q of questions) {
       const keys = s.choiceOrder[q.id].filter(id => q.correct.includes(id));
-      if (keys.length > 1) {
+      if (!timed && keys.length > 1) {
         assert.ok(E.answer(s, bank, q.id, keys.slice(0, 1)));
         assert.equal(E.grade(s, exam, bank).rows.find(r => r.id === q.id).correct, false);
       }
@@ -72,25 +99,13 @@ function validateCoverage(E) {
   }
 }
 
-// Enable the draft only in Playwright. Normalize the current counts for the
-// timed run without changing the real blueprint or adding synthetic questions.
-async function loadDraft(page, timed) {
+// Exercise the real 90-question configuration. Only the test browser can launch it.
+async function enableUnpublishedExam(page) {
   await page.route('**/practice-tests/registry.mjs', async route => {
     const response = await route.fetch();
     const body = await response.text();
     await route.fulfill({ response, body: body + "\ncertifications.find(c => c.id === 'security-plus').published = true;" });
   });
-  if (!timed) return;
-  const scoped = {
-    ...exam, title: exam.title + ' · Domains 1–4',
-    domains: domains.map(d => ({ ...d, weight: 100 * d.bankTarget / questions.length })),
-    objectives,
-    certificationMode: { ...exam.certificationMode, implemented: true, questionCount: questions.length }
-  };
-  await page.route('**/security-plus.json', r => r.fulfill({ json: scoped }));
-  await page.route('**/security-plus-questions.json', r => r.fulfill({ json: {
-    ...bank, questions: questions.map(q => ({ ...q, secondaryObjectives: q.secondaryObjectives?.filter(id => Object.hasOwn(coverage, id)) }))
-  } }));
 }
 
 async function checkLinks(context, urls) {
@@ -117,9 +132,14 @@ module.exports = async function securityPlusBrowser(browser, base) {
   const key = E.sessionStorageKey(exam.id, exam.examVersion);
   const route = '/practice/tests/app/?certification=security-plus';
   const guard = await browser.newPage();
+  const requests = [];
+  guard.on('request', r => {
+    if (r.url().includes('/practice-tests/security-plus')) requests.push(r.url());
+  });
   await guard.goto(base + route);
   await guard.getByText('does not have a published question bank', { exact: false }).waitFor();
   assert.equal(await guard.locator('#setup').isVisible(), false);
+  assert.deepEqual(requests, []);
   await guard.close();
 
   for (const timed of [false, true]) {
@@ -134,28 +154,28 @@ module.exports = async function securityPlusBrowser(browser, base) {
     const click = id => el('#' + id).click();
     const fits = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Horizontal overflow');
     await page.clock.install();
-    await loadDraft(page, timed);
+    await enableUnpublishedExam(page);
     await page.goto(root.slice(0, -1) + route);
     await el('#setup').waitFor();
     await fits();
-    assert.match(await el('#practice-description').innerText(), /72-question bank to practice across 4 domains/);
-    assert.match(await el('#available').innerText(), /^72 validated questions available across 22/);
+    assert.match(await el('#practice-description').innerText(), /90-question bank to practice across 5 domains/);
+    assert.match(await el('#available').innerText(), /^90 validated questions available across 28/);
     if (timed) {
       await click('mode-certification');
-      assert.match(await el('#certification-facts').innerText(), /72 MCQs/);
+      assert.match(await el('#certification-facts').innerText(), /90 MCQs/);
       await click('start-exam');
     } else {
-      assert.ok(await el('#mode-certification').isDisabled());
-      assert.equal(await el('#domain-options .domain-block > label input:disabled').count(), 1);
+      assert.ok(await el('#mode-certification').isEnabled());
+      assert.equal(await el('#domain-options .domain-block > label input:disabled').count(), 0);
       await el('#count-preset').selectOption('all');
       await el('#feedback-timing').selectOption('immediate');
       await click('start-test');
     }
     const start = await state();
-    assert.equal(start.questionIds.length, 72);
+    assert.equal(start.questionIds.length, 90);
     if (timed) assert.equal(start.deadline - start.startedAt, 5400000);
-    const wrong = start.questionIds.find(id => question(id).domain === '4.0' && question(id).type === 'multiple');
-    const skip = start.questionIds.find(id => question(id).domain === '4.0' && question(id).type === 'single');
+    const wrong = start.questionIds.find(id => question(id).domain === '5.0' && question(id).type === 'multiple');
+    const skip = start.questionIds.find(id => question(id).domain === '5.0' && question(id).type === 'single');
     for (const [i, id] of start.questionIds.entries()) {
       const q = question(id);
       assert.equal(await el('#question-body p').textContent(), q.stem);
@@ -219,7 +239,7 @@ module.exports = async function securityPlusBrowser(browser, base) {
       }
       if (i + 1 < start.questionIds.length) await click('next');
     }
-    assert.equal(await el('#progress-text').innerText(), (timed ? '71' : '72') + ' of 72 answered · 1 flagged');
+    assert.equal(await el('#progress-text').innerText(), (timed ? '89' : '90') + ' of 90 answered · 1 flagged');
     await click('submit-test');
     if (timed) {
       const filter = el('#confirmation select');
@@ -233,8 +253,8 @@ module.exports = async function securityPlusBrowser(browser, base) {
     assert.equal((await state()).status, 'active');
     await click('submit-test');
     await click('confirm-action');
-    assert.equal(await el('#results .score').innerText(), timed ? '97%' : '100%');
-    assert.equal(await el('#results tbody tr').count(), 26);
+    assert.equal(await el('#results .score').innerText(), timed ? '98%' : '100%');
+    assert.equal(await el('#results tbody tr').count(), 33);
     const results = E.grade(await state(), exam, bank);
     const rows = el('#results tbody tr');
     for (const [index, area] of [...results.domains, ...results.objectives].entries()) {
@@ -249,7 +269,7 @@ module.exports = async function securityPlusBrowser(browser, base) {
     }
     await fits();
     if (timed) {
-      assert.match(await el('#results').innerText(), /70 correct · 1 incorrect · 1 unanswered · 72 total/);
+      assert.match(await el('#results').innerText(), /88 correct · 1 incorrect · 1 unanswered · 90 total/);
       for (const [status, id] of [['Incorrect', wrong], ['Unanswered', skip]]) {
         await el('#results select').selectOption(status);
         await el('#results .review-navigation button').click();
@@ -268,10 +288,10 @@ module.exports = async function securityPlusBrowser(browser, base) {
       await el('#results').waitFor();
       assert.equal((await state()).submissionReason, 'expired');
       assert.equal(await el('dialog[open]').count(), 0);
-      assert.match(await el('#results').innerText(), /72 unanswered · 72 total/);
+      assert.match(await el('#results').innerText(), /90 unanswered · 90 total/);
     }
     assert.deepEqual(errors, []);
     await context.close();
   }
-  console.log('PASS Security+ draft guard, blueprint, Domains 1–4 bank, shuffles, both modes, review, deep links, persistence, scoring and expiry.');
+  console.log('PASS Security+ draft guard, blueprint, 90 questions across all 28 objectives, shuffles, both modes, review, deep links, persistence, scoring and expiry.');
 };

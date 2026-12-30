@@ -10,7 +10,7 @@
   "questionSchema": "primary-secondary",
   "reviewNavigation": true,
   "certificationMode": {
-    "implemented": false,
+    "implemented": true,
     "questionCount": 90,
     "maximumQuestions": 90,
     "minutes": 90,
@@ -163,32 +163,32 @@
     {
       "id": "5.1",
       "domain": "5.0",
-      "name": "Security governance and accountability"
+      "name": "Summarize elements of effective security governance."
     },
     {
       "id": "5.2",
       "domain": "5.0",
-      "name": "Risk assessment, treatment, and business impact"
+      "name": "Explain elements of the risk management process."
     },
     {
       "id": "5.3",
       "domain": "5.0",
-      "name": "Third-party and supply chain risk"
+      "name": "Explain the processes associated with third-party risk assessment and management."
     },
     {
       "id": "5.4",
       "domain": "5.0",
-      "name": "Compliance monitoring and privacy"
+      "name": "Summarize elements of effective security compliance."
     },
     {
       "id": "5.5",
       "domain": "5.0",
-      "name": "Audits, attestation, and security assessments"
+      "name": "Explain types and purposes of audits and assessments."
     },
     {
       "id": "5.6",
       "domain": "5.0",
-      "name": "Security awareness and behavior"
+      "name": "Given a scenario, implement security awareness practices."
     }
   ]
 }

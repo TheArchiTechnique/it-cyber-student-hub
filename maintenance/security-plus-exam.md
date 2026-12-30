@@ -1,6 +1,6 @@
 # Security+ practice exam · SY0-701 (V7)
 
-The [exam metadata](../docs/assets/data/practice-tests/security-plus.json) records all 28 objectives and the weights from the [CompTIA objectives, version 5.0](https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf). The Hub blueprint uses 90 single-answer and multiple-response questions in 90 minutes. The first four domains contribute 57 single-answer and 15 select-two questions to the [bank](../docs/assets/data/practice-tests/security-plus-questions.json). Existing PBQs are optional study links after feedback. The registry entry is unpublished and the full timed policy is disabled.
+The [exam metadata](../docs/assets/data/practice-tests/security-plus.json) records all 28 objectives and the weights from the [CompTIA objectives, version 5.0](https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf). The Hub blueprint uses 90 single-answer and multiple-response questions in 90 minutes. The [bank](../docs/assets/data/practice-tests/security-plus-questions.json) contains 71 single-answer and 19 select-two questions across all 28 objectives. Existing PBQs are optional study links after feedback. Practice Mode and Certification Mode use the same bank. The registry entry remains unpublished pending Student Hub integration.
 
 ## Coverage matrix
 
@@ -12,8 +12,8 @@ Count an item once under its primary objective. Secondary objectives support rev
 | 2.0 | 22% | 20 | 20 | 2.1–2.5 |
 | 3.0 | 18% | 16 | 16 | 3.1–3.4 |
 | 4.0 | 28% | 25 | 25 | 4.1–4.9 |
-| 5.0 | 20% | 0 | 18 | 5.1–5.6 pending |
-| Total | 100% | 72 | 90 | 22 of 28 objectives |
+| 5.0 | 20% | 18 | 18 | 5.1–5.6 |
+| Total | 100% | 90 | 90 | 28 of 28 objectives |
 
 | Objective | Single | Select two | Items and tested decisions |
 | --- | ---: | ---: | --- |
@@ -39,9 +39,15 @@ Count an item once under its primary objective. Secondary objectives support rev
 | 4.7 | 1 | 0 | sec-067 automate ticket routing with owner approval for account changes |
 | 4.8 | 2 | 1 | sec-068 eradicate persistence, sec-069 recognize threat hunting, sec-070 document custody and verify image integrity |
 | 4.9 | 2 | 0 | sec-071 verify a transaction in application logs, sec-072 correlate leases with firewall and endpoint records |
+| 5.1 | 3 | 1 | sec-073 define physical security requirements, sec-074 revise the change management procedure, sec-075 separate access approval and administration, sec-076 identify delegated authority |
+| 5.2 | 4 | 0 | sec-077 calculate annualized loss, sec-078 compare expected losses before and after mitigation, sec-079 classify risk transfer, sec-080 select a recovery site using RTO and RPO |
+| 5.3 | 2 | 1 | sec-081 select a service-level agreement, sec-082 verify vendor claims and secure audit rights, sec-083 identify a shared supplier dependency |
+| 5.4 | 2 | 1 | sec-084 distinguish a processor from a controller, sec-085 apply retention requirements to an erasure request, sec-086 report control operation through attestation |
+| 5.5 | 2 | 0 | sec-087 select an independent audit, sec-088 classify an exercise by information provided and team participation |
+| 5.6 | 1 | 1 | sec-089 interpret phishing exercise results, sec-090 address remote work disclosures |
 
 ## Validation and continuation
 
-Run `mkdocs build --strict`, then `npm run test:practice-tests`. For just the Security+ checks, run `node tests/certification-mode-browser.cjs --local --security-only`. Playwright enables the unpublished entry inside its test context. Practice uses the full metadata. The timed test uses the 11/20/16/25 distribution from Domains 1–4 and omits out-of-scope secondary references while retaining the same questions, keys, explanations and 90-minute clock.
+Run `mkdocs build --strict`, then `npm run test:practice-tests`. For just the Security+ checks, run `node tests/certification-mode-browser.cjs --local --security-only`. Playwright changes only the registry publication flag in its browser context. Both modes use the actual metadata and all 90 questions. The timed run includes all five domains in the 11/20/16/25/18 distribution and uses the 90-minute clock.
 
-Keep item and choice IDs stable. Update the bank version, matrix and test counts together. The shared engine awards one point for an exact response set. Multiple-response items require both correct choices. Keep the full timed policy disabled until all five domains meet their targets and the complete exam has been validated.
+Keep item and choice IDs stable. Update the bank version, matrix and test counts together. The shared engine awards one point for an exact response set. Multiple-response items require both correct choices.
