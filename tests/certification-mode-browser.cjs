@@ -392,7 +392,7 @@ async function networkPlusStudentWorkflow(browser, hub, key, viewport) {
     assert.equal(p.url(), hub + '/practice/tests/network-plus/');
     await contentLink('Launch Network+ Practice Tests').press('Enter');
     await p.getByRole('heading', { name: 'CompTIA Network+ Practice Tests' }).waitFor();
-    assert.deepEqual(await p.locator('#certification option').evaluateAll(items => items.map(item => item.value)), ['a-plus-core-2', 'network-plus']);
+    assert.deepEqual(await p.locator('#certification option').evaluateAll(items => items.map(item => item.value)), ['a-plus-core-2', 'network-plus', 'security-plus']);
     await p.getByRole('link', { name: 'Practice Tests overview' }).press('Enter');
     assert.equal(p.url(), hub + '/practice/tests/');
     await contentLink('Network+ Practice Tests').click();
@@ -592,7 +592,7 @@ async function networkPlusBrowser(browser, base) {
   });
   await draftPage.goto(base + route);
   await draftPage.locator('#setup').waitFor({ state: 'visible' });
-  assert.deepEqual(await draftPage.locator('#certification option').evaluateAll(options => options.map(option => option.value)), ['a-plus-core-2']);
+  assert.deepEqual(await draftPage.locator('#certification option').evaluateAll(options => options.map(option => option.value)), ['a-plus-core-2', 'security-plus']);
   await draftPage.goto(base + route + query);
   await draftPage.getByText('This certification does not have a published question bank.', { exact: false }).waitFor();
   assert.equal(await draftPage.locator('#setup, #exam').evaluateAll(sections => sections.every(section => section.hidden)), true);

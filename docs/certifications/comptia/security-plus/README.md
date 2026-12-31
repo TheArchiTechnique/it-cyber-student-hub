@@ -30,6 +30,10 @@ Build your security foundation.
 
     Review all 28 SY0-701 objectives with definitions, comparisons, scenarios, and worked risk calculations.
 
+- [Security+ Practice Tests](../../../practice/tests/security-plus.md)
+
+    Practice by objective or take a 90-question, 90-minute exam. Review explanations for each choice and follow study links for missed questions.
+
 - [Course Topics](#course-topics)
 
     Browse shared topic hubs.

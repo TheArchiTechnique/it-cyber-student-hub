@@ -294,7 +294,11 @@ function renderFeedback(q) {
   $('feedback').append(node('h3', {}, 'Why this answer fits'), node('p', {}, q.explanation));
   for (const [index, id] of session.choiceOrder[q.id].entries()) {
     const choice = q.choices.find(c => c.id === id);
-    $('feedback').append(node('div', { class: 'rationale' }, node('strong', {}, `${String.fromCharCode(65 + index)}. ${choice.text}${q.correct.includes(id) ? ' (Correct)' : ''}`), node('p', {}, choice.explanation)));
+    const selected = session.answers[q.id].includes(id);
+    const result = q.correct.includes(id) ? 'Correct' : 'Incorrect';
+    const label = selected ? `Your choice · ${result}` : result;
+    $('feedback').append(node('div', { class: 'rationale' },
+      node('strong', {}, `${String.fromCharCode(65 + index)}. ${choice.text} (${label})`), node('p', {}, choice.explanation)));
   }
   if (q.resources.length) $('feedback').append(node('h3', {}, 'Continue learning'), node('ul', {}, ...q.resources.map(resource => node('li', {}, node('a', { href: resourceURL(resource.path, docsBase), target: '_blank', rel: 'noopener' }, resource.title)))));
 }
@@ -317,7 +321,8 @@ function reviewNavigation(score) {
   });
   const filter = node('select', { 'aria-label': 'Review questions' });
   const links = node('div', { class: 'inline-controls' });
-  const groups = ['All', 'Flagged', 'Unanswered', ...(score && session.config.showAnswers ? ['Incorrect'] : ['Answered'])];
+  const graded = score && session.config.showAnswers;
+  const groups = ['All', 'Flagged', 'Unanswered', ...(graded ? ['Incorrect'] : ['Answered'])];
   const matches = (row, group) => group === 'All' || (group === 'Flagged' ? row.flagged : row.status === group);
   for (const group of groups) {
     const count = rows.filter(row => matches(row, group)).length;
@@ -327,7 +332,7 @@ function reviewNavigation(score) {
     links.replaceChildren(...rows.filter(row => matches(row, filter.value)).map(({ index, status, flagged }) => {
       const label = `Question ${index + 1}, ${status}${flagged ? ', flagged' : ''}`;
       const button = node('button', { type: 'button', 'aria-label': label, title: label },
-        `${index + 1}${status === 'Unanswered' ? ' –' : ' ✓'}${flagged ? ' F' : ''}`);
+        `${index + 1}${status === 'Unanswered' ? ' –' : status === 'Incorrect' ? ' ×' : ' ✓'}${flagged ? ' F' : ''}`);
       button.addEventListener('click', () => {
         if (!score) { pendingAction = null; $('confirmation').close(); }
         navigate(index);
@@ -338,7 +343,9 @@ function reviewNavigation(score) {
   filter.addEventListener('change', showGroup);
   showGroup();
   return node('section', { class: 'review-navigation', 'aria-label': 'Question review' },
-    node('h3', {}, 'Review questions'), node('p', { class: 'muted' }, 'Select a question to revisit it. ✓ indicates a response, – an unanswered question, and F a flag.'), filter, links);
+    node('h3', {}, 'Review questions'), node('p', { class: 'muted' }, graded
+      ? 'Select a question to review. ✓ Correct · × Incorrect · – Unanswered · F Flagged'
+      : 'Select a question to revisit it. ✓ Answered · – Unanswered · F Flagged'), filter, links);
 }
 
 function renderResults() {

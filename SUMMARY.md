@@ -51,6 +51,7 @@
       - [Threat Intelligence & Remediation](docs/practice/pbqs/security-plus/threat-intelligence-remediation/README.md)
   - [Practice Tests](docs/practice/tests/README.md)
     - [Network+ Practice Tests](docs/practice/tests/network-plus.md)
+    - [Security+ Practice Tests](docs/practice/tests/security-plus.md)
 - [Labs](docs/labs/README.md)
   - [IT Support](docs/labs/it-support/README.md)
     - [VirtualBox: Installing Linux Mint](docs/labs/it-support/virtualbox-linux-mint/README.md)

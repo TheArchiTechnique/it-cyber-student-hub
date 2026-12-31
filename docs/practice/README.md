@@ -8,7 +8,7 @@ Practice commands, check your decisions, and develop problem-solving skills.
 
 - [Practice Tests](tests/README.md)
 
-    Take a focused A+ Core 2 or Network+ practice test, or start a timed certification simulation.
+    Take a focused A+ Core 2, Network+, or Security+ practice test, or start a timed certification simulation.
 
 - [Practice Questions](questions/README.md)
 

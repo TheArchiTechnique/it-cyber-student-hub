@@ -99,13 +99,82 @@ function validateCoverage(E) {
   }
 }
 
-// Exercise the real 90-question configuration. Only the test browser can launch it.
-async function enableUnpublishedExam(page) {
-  await page.route('**/practice-tests/registry.mjs', async route => {
-    const response = await route.fetch();
-    const body = await response.text();
-    await route.fulfill({ response, body: body + "\ncertifications.find(c => c.id === 'security-plus').published = true;" });
-  });
+function validateScoring(E) {
+  const start = 1800000000000;
+  const config = E.certificationConfig(exam);
+  // Assign outcomes in bank order, independently of the shuffled exam order.
+  for (const [correct, byDomain] of [[90, [11, 20, 16, 25, 18]], [0, [0, 0, 0, 0, 0]], [45, [11, 20, 14, 0, 0]]]) {
+    const s = E.createSession(exam, bank, config, () => 0.43, start);
+    assert.equal(E.restoreSession({ ...s, bankVersion: 'obsolete' }, exam, bank, start), null);
+    const expected = new Set(questions.slice(0, correct).map(q => q.id));
+    for (const q of questions) {
+      const wrong = q.choices.map(c => c.id).filter(id => !q.correct.includes(id)).slice(0, q.selectCount);
+      assert.ok(E.answer(s, bank, q.id, expected.has(q.id) ? [...q.correct].reverse() : wrong, start + 1000));
+    }
+    assert.ok(E.submit(s, start + 1234000));
+    assert.equal(E.timeUsed(s), 1234000);
+    const score = E.grade(s, exam, bank);
+    assert.deepEqual([score.correct, score.incorrect, score.unanswered, score.total, score.percentage],
+      [correct, 90 - correct, 0, 90, correct / 90 * 100]);
+    assert.deepEqual(new Set(score.rows.filter(r => r.correct).map(r => r.id)), expected);
+    assert.deepEqual(score.domains.map(d => d.correct), byDomain);
+    assert.equal(score.objectives.length, 28);
+    assert.equal(score.objectives.reduce((sum, o) => sum + o.total, 0), 90);
+    for (const o of score.objectives) {
+      const hits = questions.filter(q => q.objectives[0] === o.id && expected.has(q.id)).length;
+      assert.deepEqual([o.correct, o.incorrect, o.unanswered, o.total], [hits, coverage[o.id] - hits, 0, coverage[o.id]]);
+    }
+  }
+  const s = E.createSession(exam, bank, config, () => 0.7, start);
+  const [partial, mixed] = questions.filter(q => q.type === 'multiple');
+  assert.ok(E.answer(s, bank, partial.id, partial.correct.slice(0, 1), start));
+  assert.ok(E.answer(s, bank, mixed.id, [mixed.correct[0], mixed.choices.find(c => !mixed.correct.includes(c.id)).id], start));
+  E.submit(s, start + 2000);
+  const score = E.grade(s, exam, bank);
+  assert.deepEqual([score.correct, score.incorrect, score.unanswered], [0, 2, 88]);
+}
+
+async function mixedPractice(page, state) {
+  await page.locator('#count-preset').selectOption('all');
+  await page.locator('#feedback-timing').selectOption('immediate');
+  await page.locator('#start-test').press('Enter');
+  const s = await state();
+  const [right, wrong] = questions.filter(q => q.type === 'single');
+  const multi = questions.find(q => q.type === 'multiple');
+  const go = async q => {
+    const index = s.questionIds.indexOf(q.id);
+    await page.locator('#question-navigator button').nth(index).press('Enter');
+    assert.equal(await page.locator('#question-title:focus').innerText(), 'Question ' + (index + 1));
+    assert.equal(await page.locator('#feedback').innerText(), '');
+  };
+  const select = async id => {
+    const input = page.locator('#choice-' + id);
+    assert.ok(await input.evaluate(e => e.labels[0].textContent.trim().length > 3));
+    await input.press('Space');
+    assert.ok(await input.evaluate(e => e.matches(':focus-visible') && getComputedStyle(e).outlineStyle !== 'none'));
+  };
+  await go(multi);
+  await select(multi.correct[0]);
+  await select(multi.correct[0]);
+  assert.deepEqual((await state()).answers[multi.id], []);
+  for (const id of multi.correct) await select(id);
+  await page.locator('#check-answer').press('Enter');
+  await go(right);
+  await select(right.correct[0]);
+  await go(wrong);
+  await select(wrong.choices.find(c => !wrong.correct.includes(c.id)).id);
+  await page.locator('#flag').press('Enter');
+  await page.locator('#check-answer').press('Enter');
+  assert.equal(await page.locator('#feedback h3').first().innerText(), 'Incorrect');
+  assert.equal(await page.locator('#answer-options input:enabled').count(), 0);
+  assert.equal(await page.locator('#progress-text').innerText(), '3 of 90 answered · 1 flagged');
+  await page.locator('#submit-test').click();
+  await page.locator('#confirm-action').click();
+  assert.match(await page.locator('#results').innerText(), /2 correct · 1 incorrect · 87 unanswered · 90 total/);
+  await page.locator('#results select').selectOption('Incorrect');
+  await page.locator('#results .review-navigation button').click();
+  assert.equal((await state()).current, s.questionIds.indexOf(wrong.id));
+  assert.match(await page.locator('#feedback').innerText(), /Your choice · Incorrect/);
 }
 
 async function checkLinks(context, urls) {
@@ -129,14 +198,15 @@ async function checkLinks(context, urls) {
 module.exports = async function securityPlusBrowser(browser, base) {
   const E = await import('../docs/assets/javascripts/practice-tests/engine.mjs');
   validateCoverage(E);
+  validateScoring(E);
   const key = E.sessionStorageKey(exam.id, exam.examVersion);
   const route = '/practice/tests/app/?certification=security-plus';
   const guard = await browser.newPage();
   const requests = [];
   guard.on('request', r => {
-    if (r.url().includes('/practice-tests/security-plus')) requests.push(r.url());
+    if (r.url().includes('/data/practice-tests/')) requests.push(r.url());
   });
-  await guard.goto(base + route);
+  await guard.goto(base + '/practice/tests/app/?certification=a-plus-core-1');
   await guard.getByText('does not have a published question bank', { exact: false }).waitFor();
   assert.equal(await guard.locator('#setup').isVisible(), false);
   assert.deepEqual(requests, []);
@@ -154,8 +224,16 @@ module.exports = async function securityPlusBrowser(browser, base) {
     const click = id => el('#' + id).click();
     const fits = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Horizontal overflow');
     await page.clock.install();
-    await enableUnpublishedExam(page);
-    await page.goto(root.slice(0, -1) + route);
+    const link = name => page.locator('article').getByRole('link', { name, exact: true });
+    await page.goto(timed ? root + 'practice/tests/' : root);
+    if (!timed) await link('Security+').click();
+    await link('Security+ Practice Tests').click();
+    assert.equal(page.url(), root + 'practice/tests/security-plus/');
+    await link('Launch Security+ Practice Tests').press('Enter');
+    await page.getByRole('heading', { name: 'CompTIA Security+ Practice Tests' }).waitFor();
+    assert.equal(page.url(), root.slice(0, -1) + route);
+    assert.equal(await el('#certification').inputValue(), exam.id);
+    assert.equal(await el('#certification-link').getAttribute('href'), root + 'certifications/comptia/security-plus/');
     await el('#setup').waitFor();
     await fits();
     assert.match(await el('#practice-description').innerText(), /90-question bank to practice across 5 domains/);
@@ -173,7 +251,14 @@ module.exports = async function securityPlusBrowser(browser, base) {
     }
     const start = await state();
     assert.equal(start.questionIds.length, 90);
-    if (timed) assert.equal(start.deadline - start.startedAt, 5400000);
+    if (timed) {
+      assert.equal(start.deadline - start.startedAt, 5400000);
+      const seconds = async () => (await el('#time-remaining').innerText()).split(':').reduce((m, n) => m * 60 + Number(n), 0);
+      const initial = await seconds();
+      assert.ok(initial >= 5398 && initial <= 5400);
+      await page.clock.fastForward(60000);
+      assert.ok(Math.abs(initial - await seconds() - 60) <= 1);
+    }
     const wrong = start.questionIds.find(id => question(id).domain === '5.0' && question(id).type === 'multiple');
     const skip = start.questionIds.find(id => question(id).domain === '5.0' && question(id).type === 'single');
     for (const [i, id] of start.questionIds.entries()) {
@@ -187,7 +272,14 @@ module.exports = async function securityPlusBrowser(browser, base) {
       }
       assert.equal(await el('#feedback').textContent(), '');
       assert.equal(await el('#answer-options input').count(), q.choices.length);
-      if (i === 0) await click('flag');
+      if (i === 0) {
+        assert.ok(await el('#previous').isDisabled());
+        await click('flag');
+        await click('flag');
+        assert.deepEqual((await state()).flags, []);
+        await click('flag');
+      }
+      if (i === 89) assert.ok(await el('#next').isDisabled());
       if (!timed || id !== skip) {
         const bad = q.choices.find(c => !q.correct.includes(c.id)).id;
         const choose = choice => el('#choice-' + choice).check();
@@ -217,7 +309,8 @@ module.exports = async function securityPlusBrowser(browser, base) {
           const c = q.choices.find(choice => choice.id === cid);
           const item = rationales.nth(pos);
           assert.equal(await item.locator('p').innerText(), c.explanation);
-          assert.equal(await item.locator('strong').innerText(), String.fromCharCode(65 + pos) + '. ' + c.text + (q.correct.includes(cid) ? ' (Correct)' : ''));
+          const label = q.correct.includes(cid) ? ' (Your choice · Correct)' : ' (Incorrect)';
+          assert.equal(await item.locator('strong').innerText(), String.fromCharCode(65 + pos) + '. ' + c.text + label);
         }
         for (const [pos, resource] of q.resources.entries()) {
           const link = el('#feedback a').nth(pos);
@@ -230,6 +323,7 @@ module.exports = async function securityPlusBrowser(browser, base) {
       await fits();
       if (i === 2) {
         const saved = await state();
+        if (timed) assert.equal(saved.deadline, start.deadline);
         await page.reload();
         await el('#exam').waitFor();
         assert.deepEqual(await state(), saved);
@@ -244,6 +338,12 @@ module.exports = async function securityPlusBrowser(browser, base) {
     if (timed) {
       const filter = el('#confirmation select');
       assert.doesNotMatch(await el('#confirmation').innerText(), /Incorrect|Correct answer|objective/i);
+      assert.equal(await el('#confirmation .review-navigation button').count(), 90);
+      await filter.selectOption('Unanswered');
+      await el('#confirmation .review-navigation button').click();
+      assert.equal((await state()).current, start.questionIds.indexOf(skip));
+      assert.equal(await el('#feedback').textContent(), '');
+      await click('submit-test');
       await filter.selectOption('Flagged');
       await el('#confirmation .review-navigation button').click();
       assert.equal((await state()).current, 0);
@@ -270,13 +370,25 @@ module.exports = async function securityPlusBrowser(browser, base) {
     await fits();
     if (timed) {
       assert.match(await el('#results').innerText(), /88 correct · 1 incorrect · 1 unanswered · 90 total/);
+      const submitted = await state();
+      assert.equal(submitted.deadline, start.deadline);
+      assert.ok(submitted.submittedAt - submitted.startedAt >= 60000);
+      assert.equal(await el('#results .review-navigation button').count(), 90);
+      await el('#results select').selectOption('Flagged');
+      await el('#results .review-navigation button').click();
+      assert.equal((await state()).current, 0);
       for (const [status, id] of [['Incorrect', wrong], ['Unanswered', skip]]) {
         await el('#results select').selectOption(status);
+        assert.ok((await el('#results .review-navigation button').innerText()).endsWith(status === 'Incorrect' ? '×' : '–')
+          || (await el('#results .review-navigation button').innerText()).endsWith(status === 'Incorrect' ? '× F' : '– F'));
         await el('#results .review-navigation button').click();
         assert.equal((await state()).current, start.questionIds.indexOf(id));
         assert.equal(await el('#feedback h3').first().innerText(), status);
         assert.equal(await el('#feedback .rationale').count(), question(id).choices.length);
       }
+      await el('#results select').selectOption('All');
+      assert.equal(await el('#results .review-navigation button').count(), 90);
+      assert.deepEqual(E.grade(await state(), exam, bank), results);
     } else await checkLinks(context, links);
     await click('new-test');
     await click('confirm-action');
@@ -289,9 +401,10 @@ module.exports = async function securityPlusBrowser(browser, base) {
       assert.equal((await state()).submissionReason, 'expired');
       assert.equal(await el('dialog[open]').count(), 0);
       assert.match(await el('#results').innerText(), /90 unanswered · 90 total/);
-    }
+      assert.match(await el('#exam-outcome').innerText(), /Time used: 90:00 of 90:00/);
+    } else await mixedPractice(page, state);
     assert.deepEqual(errors, []);
     await context.close();
   }
-  console.log('PASS Security+ draft guard, blueprint, 90 questions across all 28 objectives, shuffles, both modes, review, deep links, persistence, scoring and expiry.');
+  console.log('PASS Security+ published Hub navigation, unavailable bank guard, blueprint, 90 questions across all 28 objectives, shuffles, both modes, review, deep links, persistence, scoring and expiry.');
 };

@@ -14,9 +14,13 @@ Choose **Practice Mode** for a focused review or **Certification Mode** for a ti
 
     Use the 120-question bank for focused practice or a 90-question, 90-minute MCQ-only certification simulation for CompTIA Network+ (N10-009).
 
+- [Security+ Practice Tests](security-plus.md)
+
+    Choose specific Security+ (SY0-701) objectives for practice or take the full 90-question, 90-minute certification simulation.
+
 ## Practice Mode
 
-Select domains, individual objectives, and a question count from your certification's question bank. The Core 2 bank covers four domains and 36 objectives. The Network+ bank covers five domains and 25 objectives.
+Select domains, individual objectives, and a question count from your certification's question bank. The Core 2 bank covers four domains and 36 objectives. The Network+ bank covers five domains and 25 objectives. The Security+ bank covers five domains and 28 objectives.
 
 Choose whether to see correct answers and detailed explanations. Explanations identify the correct answer, so they require correct-answer feedback. You can receive feedback after completing the test or after explicitly checking each answer. Once feedback is revealed, that response is locked.
 

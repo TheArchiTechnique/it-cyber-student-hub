@@ -1,6 +1,6 @@
 # Security+ practice exam · SY0-701 (V7)
 
-The [exam metadata](../docs/assets/data/practice-tests/security-plus.json) records all 28 objectives and the weights from the [CompTIA objectives, version 5.0](https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf). The Hub blueprint uses 90 single-answer and multiple-response questions in 90 minutes. The [bank](../docs/assets/data/practice-tests/security-plus-questions.json) contains 71 single-answer and 19 select-two questions across all 28 objectives. Existing PBQs are optional study links after feedback. Practice Mode and Certification Mode use the same bank. The registry entry remains unpublished pending Student Hub integration.
+The [exam metadata](../docs/assets/data/practice-tests/security-plus.json) records all 28 objectives and the weights from the [CompTIA objectives, version 5.0](https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf). The Hub blueprint uses 90 single-answer and multiple-response questions in 90 minutes. The [bank](../docs/assets/data/practice-tests/security-plus-questions.json) contains 71 single-answer and 19 select-two questions across all 28 objectives. Existing PBQs are optional study links after feedback. Practice Mode and Certification Mode use the same bank. The published registry entry is available through the [Security+ hub](../docs/certifications/comptia/security-plus/README.md) and the [Practice Tests index](../docs/practice/tests/README.md).
 
 ## Coverage matrix
 
@@ -70,6 +70,6 @@ The table lists every reviewed question. Revisions include 22 stems, 15 distract
 
 ## Validation and continuation
 
-Run `mkdocs build --strict`, then `npm run test:practice-tests`. For just the Security+ checks, run `node tests/certification-mode-browser.cjs --local --security-only`. Playwright changes only the registry publication flag in its browser context. Both modes use the actual metadata and all 90 questions. The timed run includes all five domains in the 11/20/16/25/18 distribution and uses the 90-minute clock.
+Run `mkdocs build --strict`, then `npm run test:practice-tests`. For just the Security+ checks, run `node tests/certification-mode-browser.cjs --local --security-only`. Playwright launches the published exam through both Student Hub entry points at the site root and project base path. Both modes use the actual metadata and all 90 questions. The timed run includes all five domains in the 11/20/16/25/18 distribution and uses the 90-minute clock.
 
 Keep item and choice IDs stable. Update the bank version, matrix and test counts together. The shared engine awards one point for an exact response set. Multiple-response items require both correct choices.

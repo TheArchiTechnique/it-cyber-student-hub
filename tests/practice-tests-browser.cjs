@@ -182,7 +182,7 @@ async function browser(base) {
       };
       await p.goto(base + prefix + route);
       await p.locator('#setup').waitFor({ state: 'visible' });
-      assert.deepEqual(await p.locator('#certification option').evaluateAll(options => options.map(option => option.value)), ['a-plus-core-2', 'network-plus']);
+      assert.deepEqual(await p.locator('#certification option').evaluateAll(options => options.map(option => option.value)), ['a-plus-core-2', 'network-plus', 'security-plus']);
       assert.equal(await p.getByRole('button', { name: 'Whiteboard', exact: true }).count(), 0);
       assert.equal(await p.getByRole('button', { name: 'Certification Mode', exact: true }).count(), 1);
       assert.equal(await p.getByRole('button', { name: 'Practice Mode', exact: true }).getAttribute('aria-pressed'), 'true');
