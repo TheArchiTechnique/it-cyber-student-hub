@@ -1,7 +1,7 @@
 {
   "certification": "security-plus",
   "examVersion": "SY0-701",
-  "version": "2026-12-30.4",
+  "version": "2026-12-30.5",
   "questions": [
     {
       "id": "sec-001",
@@ -53,6 +53,10 @@
         {
           "title": "Flashcard — Operational control",
           "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-1/cards/operational"
+        },
+        {
+          "title": "Flashcard — Preventive vs. detective control",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-1/cards/preventive-detective"
         }
       ],
       "status": "validated",
@@ -82,17 +86,17 @@
       "type": "single",
       "selectCount": 1,
       "difficulty": "applied",
-      "stem": "Company policy requires individual badge readers on server racks. The owner of a leased facility prohibits rack modifications. An auditor approves an exception allowing a locked cage around each rack and a checkout log for individual keys. Which control type BEST describes the approved alternative?",
+      "stem": "A facility lease prohibits installing the individual badge readers on server racks required by company policy. The risk owner approves locked cages and individual key checkout records to provide equivalent protection. Which control type describes the role of this arrangement in the policy exception?",
       "choices": [
         {
           "id": "a",
           "text": "Compensating",
-          "explanation": "The lease rules out the prescribed equipment. The cage restricts access and the checkout record ties each key to a person, giving the auditor an alternative way to meet the original control objectives."
+          "explanation": "A compensating control provides alternative protection when the prescribed safeguard is impractical. The cage restricts access to each rack, and the checkout record identifies the person responsible for each key."
         },
         {
           "id": "b",
           "text": "Preventive",
-          "explanation": "The locked cage can stop a person without a key. That describes the barrier’s immediate effect, but leaves out why the auditor accepted this arrangement in place of the required equipment."
+          "explanation": "The cage can prevent unauthorized entry. Prevention describes what the lock does, while the exception concerns why the company accepted the combination of a lock and a key log."
         },
         {
           "id": "c",
@@ -122,7 +126,7 @@
       "status": "validated",
       "validation": {
         "checkedOn": "2026-12-30",
-        "review": "The audit decision explicitly concerns substitution. The barrier also prevents entry, so the stem asks about its role in the exception.",
+        "review": "The risk owner approves the exception. The question asks about the role of the substitute controls, distinct from the preventive function of the lock.",
         "sources": [
           {
             "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
@@ -150,7 +154,7 @@
       "type": "single",
       "selectCount": 1,
       "difficulty": "analysis",
-      "stem": "An auditor needs to determine which employee exported a customer list. Each employee signs in with an individual account. The application checks export permissions on every request. The following entries are the only records for the export. Which change would BEST address the gap in the audit trail?",
+      "stem": "Two employees have permission to export customer lists. Both were signed in when an export occurred, and each uses an individual account. An auditor finds only the entries shown. Which change would BEST help the auditor attribute future exports to a specific account?",
       "exhibits": [
         {
           "type": "table",
@@ -202,7 +206,7 @@
         {
           "id": "d",
           "text": "Record the account ID with each export",
-          "explanation": "Accounting ties an action to an identity and a time. Recording the authenticated account on the export event lets the auditor connect that specific operation to an employee even when sessions overlap."
+          "explanation": "Accounting records which account performed an action and when. Adding the authenticated account ID to the export event distinguishes the two users even when sessions overlap. Identifying who controlled the account may require additional evidence."
         }
       ],
       "correct": [
@@ -217,6 +221,10 @@
         {
           "title": "Flashcard — Accounting (AAA)",
           "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-1/cards/accounting"
+        },
+        {
+          "title": "Flashcard — Application audit logs",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-11/cards/application-operation"
         }
       ],
       "status": "validated",
@@ -467,7 +475,7 @@
       "type": "single",
       "selectCount": 1,
       "difficulty": "analysis",
-      "stem": "At 22:20, a login test still fails after an approved authentication service update. The team must restore and verify access by the end of the maintenance window. Based on the change record, which action should the administrator take NEXT?",
+      "stem": "At 22:20, a login test still fails after an approved authentication service update. The team must leave enough time for a full backout and verification within the maintenance window. Based on the change record, which action should the administrator take NEXT?",
       "exhibits": [
         {
           "type": "table",
@@ -580,7 +588,7 @@
         },
         {
           "id": "b",
-          "text": "Verify package signatures using a preinstalled publisher key",
+          "text": "Verify the signature with the publisher’s trusted public key",
           "explanation": "The publisher signs the package with its private key. Customers verify the signature using an independently authenticated public key. Changing the package invalidates the original signature, and the mirror cannot substitute its own verification key."
         },
         {
@@ -610,6 +618,10 @@
         {
           "title": "Cryptography and Honeytoken Detection Lab — Hashing and integrity",
           "path": "labs/cybersecurity/cryptography-and-honeytokens/README.md#part-2-hashing-and-integrity"
+        },
+        {
+          "title": "Flashcard — Digital signatures vs. encryption",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-2/cards/signature-v-encryption"
         }
       ],
       "status": "validated",
@@ -735,7 +747,7 @@
         {
           "id": "b",
           "text": "Query an OCSP responder at each entry",
-          "explanation": "An OCSP responder returns status for a specific certificate. The gate would have to contact that responder at the very time it is offline."
+          "explanation": "OCSP provides a signed status response for a particular certificate. Querying the responder during each badge check requires connectivity the gates lack. A design that supplies a fresh response in advance would have different connectivity requirements."
         },
         {
           "id": "c",
@@ -821,7 +833,7 @@
         {
           "id": "d",
           "text": "Hashing",
-          "explanation": "A hash produces a digest that can help compare two values. A digest alone supplies no way to retrieve the original card number. The refund workflow depends on the processor maintaining a separate mapping."
+          "explanation": "A hash produces a digest that can be used for comparison. A direct hash of the same card number produces the same digest, whereas this processor assigns a random value and maintains the lookup needed for refunds."
         }
       ],
       "correct": [
@@ -1002,7 +1014,7 @@
       "type": "single",
       "selectCount": 1,
       "difficulty": "analysis",
-      "stem": "Accounts payable receives this message in an existing invoice thread. The supplier traces it to an unauthorized session in its billing mailbox. Which technique BEST describes the incident?",
+      "stem": "Accounts payable receives this message in an existing invoice thread. The supplier traces it to an unauthorized session in its billing mailbox. Which technique BEST describes the attempt to redirect this payment?",
       "exhibits": [
         {
           "type": "table",
@@ -1021,12 +1033,16 @@
               "Re: Invoice 4187"
             ],
             [
-              "Attachments",
-              "None"
+              "Original amount",
+              "$18,450 due Friday"
             ],
             [
-              "Message",
-              "Please send today’s payment to the new account below. The amount and due date are unchanged."
+              "Reply",
+              "Our bank has changed. Please use the attached payment instructions for Friday’s transfer."
+            ],
+            [
+              "Attachment review",
+              "Bank transfer form with new account details, no links or active content"
             ]
           ]
         }
@@ -1049,8 +1065,8 @@
         },
         {
           "id": "d",
-          "text": "Malicious attachment",
-          "explanation": "An attachment can deliver harmful software when a recipient opens it. The message asks for a change to payment instructions in the body of the email and includes no file to open."
+          "text": "Malware delivery by email",
+          "explanation": "Attachment malware relies on harmful code delivered in a file. The supplier traced the changed payment instructions to an unauthorized mailbox session. The instructions themselves can redirect the payment without running any code."
         }
       ],
       "correct": [
@@ -1287,7 +1303,7 @@
       "correct": [
         "a"
       ],
-      "explanation": "The approval should remain tied to the document that was checked. Holding a reference to the approved version or verifying the document again at print time addresses this timing problem.",
+      "explanation": "Bind the approval to the exact document version that the service prints. If the service checks a filename again and then opens it in a separate step, the file could still change between those operations.",
       "resources": [
         {
           "title": "Exam objective 2.3 — Explain various types of vulnerabilities.",
@@ -1306,6 +1322,10 @@
           {
             "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
             "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          },
+          {
+            "title": "MITRE CWE-367, Time-of-check Time-of-use Race Condition",
+            "url": "https://cwe.mitre.org/data/definitions/367"
           }
         ]
       }
@@ -1391,7 +1411,7 @@
       "type": "single",
       "selectCount": 1,
       "difficulty": "applied",
-      "stem": "A cloud customer attaches a newly allocated blank volume to a virtual machine. The volume contains fragments of another customer’s retired database. The provider confirms the volume was reassigned and the new customer accessed only its own storage. Which weakness BEST explains the finding?",
+      "stem": "A cloud customer attaches a volume advertised as empty to a virtual machine. The volume contains fragments of another customer’s retired database. The provider confirms the volume was reassigned without restoring a snapshot and the new customer accessed only its own storage. Which weakness BEST explains the finding?",
       "choices": [
         {
           "id": "a",
@@ -1406,7 +1426,7 @@
         {
           "id": "c",
           "text": "Exposed snapshots",
-          "explanation": "Sharing a saved disk image with the wrong tenant could disclose a database. The customer received a newly assigned blank volume rather than a restored image."
+          "explanation": "A shared snapshot could expose another customer’s data when someone restores that image. The provider traced these reads to reassigned storage, and the customer requested an empty volume."
         },
         {
           "id": "d",
@@ -1464,7 +1484,7 @@
       "choices": [
         {
           "id": "a",
-          "text": "Software supply chain compromise",
+          "text": "Supply chain compromise",
           "explanation": "The intruder changed code at a supplier whose output many organizations trust. That position explains how independent customers received the same unwanted component."
         },
         {
@@ -1492,7 +1512,7 @@
         "a",
         "c"
       ],
-      "explanation": "A valid signature can confirm who signed those exact bytes. Reviewing what entered the build before signing is essential when a trusted release itself contains the unexpected behavior.",
+      "explanation": "A valid signature links the downloaded bytes to the signing key. If the build already contains unauthorized code when the vendor signs it, that code passes the same signature check as the rest of the release.",
       "resources": [
         {
           "title": "Exam objective 2.3 — Explain various types of vulnerabilities.",
@@ -1554,7 +1574,7 @@
         {
           "id": "d",
           "text": "All appliances use the same private identity key",
-          "explanation": "The private key proves possession of a device identity. If every unit holds the same secret, a suspected disclosure on one unit affects confidence in the entire fleet and complicates individual revocation."
+          "explanation": "A device authenticates by demonstrating possession of its private key. If every appliance uses the same key, the manufacturer cannot retire that secret for one lost appliance while continuing to trust it on the rest of the fleet."
         }
       ],
       "correct": [
@@ -1567,8 +1587,8 @@
           "path": "certifications/comptia/security-plus/objective-breakdown.md#23-vulnerabilities-across-systems-and-applications"
         },
         {
-          "title": "Flashcard — Public key infrastructure (PKI)",
-          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-2/cards/pki"
+          "title": "Flashcard — An issuing service reports a stolen private server key. After assessing scope, which certificate actions restore trust?",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-2/cards/compromise"
         }
       ],
       "status": "validated",
@@ -1692,35 +1712,46 @@
       "type": "single",
       "selectCount": 1,
       "difficulty": "analysis",
-      "stem": "An employee reports repeated account lockouts. The identity provider indicates that the password submitted on each attempt was different. Which activity MOST likely explains these events?",
+      "stem": "An employee reports repeated lockouts. The failures continue while the employee’s devices are offline. The identity team confirms that the source has never signed in successfully and that the account has no scheduled jobs. Which activity MOST likely explains the pattern?",
       "exhibits": [
         {
           "type": "table",
-          "title": "Identity provider summary, 08:00–12:00",
+          "title": "Sign-in activity from one unfamiliar external device",
           "headers": [
-            "Metric",
-            "Result"
+            "Interval",
+            "Accounts attempted",
+            "Failed password checks",
+            "Successful sign-ins",
+            "Lockouts"
           ],
           "rows": [
             [
-              "User accounts targeted",
-              "1"
+              "08:00–09:00",
+              "jlee",
+              "20",
+              "0",
+              "2"
             ],
             [
-              "Failed password checks",
-              "64"
+              "09:00–10:00",
+              "jlee",
+              "20",
+              "0",
+              "2"
             ],
             [
-              "Successful sign-ins",
+              "10:00–11:00",
+              "jlee",
+              "20",
+              "0",
+              "2"
+            ],
+            [
+              "11:00–12:00",
+              "jlee",
+              "4",
+              "0",
               "0"
-            ],
-            [
-              "Source",
-              "Unrecognized external device"
-            ],
-            [
-              "Lockout events",
-              "6"
             ]
           ]
         }
@@ -1729,28 +1760,28 @@
         {
           "id": "a",
           "text": "Password spraying",
-          "explanation": "Spraying distributes a few common guesses across many identities. The report shows only one targeted identity even though the submitted values keep changing."
+          "explanation": "A password spray distributes a small number of guesses across many accounts. All 64 failures from this device concern the same account, with repeated lockouts for that user."
         },
         {
           "id": "b",
           "text": "Brute-force password guessing",
-          "explanation": "Repeatedly trying different candidate passwords against one identity is a concentrated guessing attack. The repeated lockouts and renewed failures against that same user support this interpretation."
+          "explanation": "Concentrated brute-force guessing targets one account with repeated password attempts. The external device keeps returning to the same identity after lockouts. That pattern makes focused guessing the strongest explanation, although the logs cannot establish the exact values submitted."
         },
         {
           "id": "c",
           "text": "Stale service credentials",
-          "explanation": "An old saved credential can repeatedly lock an account, often on a predictable schedule. A job retrying the same stored value would produce repeated identical submissions."
+          "explanation": "A scheduled task using an outdated password can cause recurring lockouts. The account has no such jobs, and the attempts come from an unfamiliar external device while the employee’s own devices are offline."
         },
         {
           "id": "d",
           "text": "Credential replay",
-          "explanation": "Replay reuses captured authentication material. The many different password submissions and absence of a successful session fit a search for a valid password much better."
+          "explanation": "Credential replay involves reusing previously captured authentication material. A session reused from another device would support that finding. These events show repeated failed password checks with no corresponding session."
         }
       ],
       "correct": [
         "b"
       ],
-      "explanation": "An account lockout has several possible causes. Comparing the number of identities with the variety of the attempted credentials separates a repeated configuration error from a focused guessing pattern.",
+      "explanation": "Compare the number of affected accounts with the volume of failures from each source. Then check for legitimate retries, such as an application using a saved password. Authentication logs can support this analysis without recording submitted passwords.",
       "resources": [
         {
           "title": "Exam objective 2.4 — Given a scenario, analyze indicators of malicious activity.",
@@ -1764,11 +1795,19 @@
       "status": "validated",
       "validation": {
         "checkedOn": "2026-12-30",
-        "review": "Concentrated guesses at a single account and no accepted session distinguish the alternatives.",
+        "review": "Repeated failures target one identity. Source history and the lack of associated jobs make ordinary retries less likely. No password contents are assumed.",
         "sources": [
           {
             "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
             "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          },
+          {
+            "title": "OWASP Logging Cheat Sheet, Data to exclude",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+          },
+          {
+            "title": "OWASP Credential Stuffing Prevention Cheat Sheet, Attack definitions",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html"
           }
         ]
       }
@@ -2065,8 +2104,8 @@
         },
         {
           "id": "d",
-          "text": "Request forgery",
-          "explanation": "A forged request can trick a signed-in browser into submitting an action the user never approved. The repeated signed content and matching request identifier point to reuse of the original instruction."
+          "text": "Cross-site request forgery",
+          "explanation": "Cross-site request forgery induces a signed-in browser to submit an unintended action. Here another device submitted a second copy of an instruction the customer had already authorized."
         }
       ],
       "correct": [
@@ -2114,7 +2153,7 @@
       "type": "single",
       "selectCount": 1,
       "difficulty": "applied",
-      "stem": "An endpoint agent confirms that a wired workstation is sending unauthorized traffic to multiple destinations. Responders need to stop all ordinary network communication immediately and continue collecting evidence through the agent. Which action BEST meets both requirements?",
+      "stem": "An endpoint agent confirms that a workstation with a single wired connection is sending unauthorized traffic to multiple destinations. Responders need to stop all ordinary network communication immediately and maintain the agent’s live connection to the response console. Which action BEST meets both requirements?",
       "choices": [
         {
           "id": "a",
@@ -2158,7 +2197,7 @@
       "status": "validated",
       "validation": {
         "checkedOn": "2026-12-30",
-        "review": "Retaining response access while blocking ordinary communication rules out complete removal and partial blocking.",
+        "review": "A single network path carries both ordinary traffic and live evidence collection. Managed isolation must preserve the response channel.",
         "sources": [
           {
             "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
@@ -2403,7 +2442,7 @@
         "3.1"
       ],
       "concepts": [
-        "Hybrid cloud",
+        "Hybrid considerations",
         "Serverless",
         "Responsibility matrix"
       ],
@@ -2464,6 +2503,10 @@
           {
             "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
             "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+          },
+          {
+            "title": "AWS Lambda, Managed runtimes and shared responsibility",
+            "url": "https://docs.aws.amazon.com/us_en/lambda/latest/dg/runtime-support-policy.html"
           }
         ]
       }
@@ -2484,26 +2527,26 @@
       "type": "single",
       "selectCount": 1,
       "difficulty": "foundation",
-      "stem": "Two teams share a physical host. Each team must be able to install and restart its own operating system kernel without restarting the other team’s kernel. Which design meets the requirement?",
+      "stem": "Two development teams share a physical server. Each must be able to install kernel updates and restart its operating system without interrupting the other team’s workload. Which design meets this requirement?",
       "choices": [
         {
           "id": "a",
-          "text": "Separate application containers on one operating system",
+          "text": "Run each application in a separate container.",
           "explanation": "Ordinary containers can bundle different libraries and applications while sharing the host kernel. Replacing that kernel affects both teams."
         },
         {
           "id": "b",
-          "text": "Separate service accounts on one operating system",
+          "text": "Give each team a separate administrative account.",
           "explanation": "Distinct accounts support file and process permissions. Both teams still rely on the same operating system and its kernel maintenance schedule."
         },
         {
           "id": "c",
-          "text": "Separate virtual machines on one hypervisor",
+          "text": "Assign each team a separate virtual machine.",
           "explanation": "Each virtual machine runs a guest operating system with its own kernel. A team can update and reboot its guest independently while the other guest continues running."
         },
         {
           "id": "d",
-          "text": "Separate virtual networks on one operating system",
+          "text": "Connect the applications to separate virtual networks.",
           "explanation": "Network separation can limit traffic between workloads. It leaves the processes on the same kernel, so it cannot provide independent kernel restarts."
         }
       ],
@@ -2753,7 +2796,7 @@
       "type": "single",
       "selectCount": 1,
       "difficulty": "analysis",
-      "stem": "A hospital needs to block malicious form submissions before they reach a patient portal. The existing proxy must retain the TLS keys. Based on the traffic path, where should an administrator place a WAF that needs to inspect the form fields?",
+      "stem": "A hospital needs to block malicious form submissions before they reach a patient portal. Only the existing reverse proxy may terminate the incoming TLS sessions. Based on the traffic path, where should an administrator place a WAF that needs to inspect the form fields?",
       "exhibits": [
         {
           "type": "table",
@@ -2796,7 +2839,7 @@
         {
           "id": "b",
           "text": "Between the perimeter firewall and the reverse proxy",
-          "explanation": "The firewall permits HTTPS to the proxy, but the request is still encrypted here. The WAF has no access to the proxy’s private keys or decrypted request at this point."
+          "explanation": "At the firewall’s inside interface the form is still inside the browser’s encrypted TLS session. An appliance on this link could see connection details but would need access to decrypted content to inspect the form fields."
         },
         {
           "id": "c",
@@ -2926,7 +2969,7 @@
       "type": "single",
       "selectCount": 1,
       "difficulty": "applied",
-      "stem": "A branch office needs to exchange private IP traffic with headquarters over the Internet. Several devices use legacy protocols and cannot run VPN clients. Both sites have managed gateways. Which solution BEST meets the requirement?",
+      "stem": "A branch office needs to protect private IP traffic exchanged with headquarters over the Internet. Several devices use legacy protocols and cannot run VPN clients. Both sites have managed gateways. Which solution BEST meets the requirement?",
       "choices": [
         {
           "id": "a",
@@ -2936,7 +2979,7 @@
         {
           "id": "b",
           "text": "A remote access VPN on each employee laptop",
-          "explanation": "A remote access client protects the participating laptop’s traffic. Printers and other devices that cannot run the client would remain outside those sessions."
+          "explanation": "A remote access VPN protects traffic from each participating laptop. Devices unable to run the client would still need a protected path between the two office networks."
         },
         {
           "id": "c",
@@ -3068,18 +3111,18 @@
       "choices": [
         {
           "id": "a",
-          "text": "A VLAN assigned to each classroom",
-          "explanation": "Classroom VLANs can separate traffic by location. A device connected to a port could still join its assigned segment without proving that the university manages it."
+          "text": "A separate VLAN for managed devices",
+          "explanation": "A dedicated VLAN separates managed devices from other traffic after assignment. A static VLAN assignment alone gives the switch no way to verify that a newly connected laptop has a trusted certificate."
         },
         {
           "id": "b",
-          "text": "Port security with a learned MAC address",
+          "text": "Port security with learned MAC addresses",
           "explanation": "The switch can limit which hardware addresses appear on a port. A learned address provides no certificate validation and can complicate routine moves between rooms."
         },
         {
           "id": "c",
-          "text": "802.1X with certificate-based EAP",
-          "explanation": "The switch controls admission while an authentication service validates the laptop’s certificate and proof of key possession. A managed device can authenticate at any port using the same policy."
+          "text": "802.1X using EAP-TLS",
+          "explanation": "With 802.1X, the switch controls port admission and relays authentication messages. EAP-TLS lets the authentication server validate the laptop’s certificate and proof of key possession at any classroom port enforcing that policy."
         },
         {
           "id": "d",
@@ -3206,7 +3249,7 @@
         },
         {
           "id": "b",
-          "text": "Restrict which processes can inspect application memory.",
+          "text": "Limit process debugging permissions.",
           "explanation": "The records are in use while the application processes them. Limiting debugging and process inspection rights prevents unnecessary utilities from reading the plaintext in that address space."
         },
         {
@@ -3216,8 +3259,8 @@
         },
         {
           "id": "d",
-          "text": "Use a separate key for each backup set.",
-          "explanation": "Independent backup keys limit the scope of a storage key exposure. They have no effect on a diagnostic utility’s permission to read a running process."
+          "text": "Encrypt the diagnostic utility’s reports.",
+          "explanation": "Encrypting saved reports protects them from unauthorized readers later. The utility would already have obtained the patient information from memory before creating the report."
         }
       ],
       "correct": [
@@ -3256,7 +3299,7 @@
       ],
       "concepts": [
         "Geographic restrictions",
-        "Data sovereignty",
+        "Data at rest",
         "Backups"
       ],
       "secondaryObjectives": [
@@ -3265,7 +3308,7 @@
       "type": "multiple",
       "selectCount": 2,
       "difficulty": "analysis",
-      "stem": "A customer contract requires all copies of its records to stay in Region A, including encrypted copies. The storage review shows the following locations. Which TWO changes will bring the environment into compliance while preserving disaster recovery and analytics?",
+      "stem": "A customer contract requires all copies of its records to stay in Region A, including encrypted copies. The inventory includes current and archived copies. Which TWO changes will bring the environment into compliance while preserving disaster recovery and analytics?",
       "exhibits": [
         {
           "type": "table",
@@ -3284,7 +3327,7 @@
               "Region A, site 2"
             ],
             [
-              "Encrypted backup vault",
+              "Encrypted backups",
               "Region B"
             ],
             [
@@ -3297,7 +3340,7 @@
       "choices": [
         {
           "id": "a",
-          "text": "Relocate the backup vault to a second site in Region A.",
+          "text": "Move all backups to a separate recovery site in Region A.",
           "explanation": "A separate site inside the permitted region maintains a recovery copy without storing records in Region B. The team must verify the new copies and retire the old ones under the approved process."
         },
         {
@@ -3317,7 +3360,7 @@
         },
         {
           "id": "e",
-          "text": "Move analytics files and redirect the export job to Region A.",
+          "text": "Move past and future analytics exports to Region A.",
           "explanation": "The exports contain customer records and fall under the same storage restriction. Moving existing files and changing the scheduled job handles both current and future copies."
         }
       ],
@@ -3383,7 +3426,7 @@
         },
         {
           "id": "d",
-          "text": "An active-passive cluster with exclusive write ownership",
+          "text": "An active-passive failover cluster",
           "explanation": "The cluster monitors service health and coordinates takeover. It can prevent the failed node from writing before the standby assumes ownership, keeping one writer active at a time."
         }
       ],
@@ -3399,10 +3442,6 @@
         {
           "title": "Flashcard — Clustering vs. load balancing",
           "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-7/cards/cluster-v-balance"
-        },
-        {
-          "title": "Related practice — Secure Architecture Placement",
-          "path": "practice/pbqs/security-plus/secure-architecture-placement/README.md#what-you-will-practice"
         }
       ],
       "status": "validated",
@@ -3471,7 +3510,7 @@
         {
           "id": "a",
           "text": "Restore the backup and stop journal recovery just before deletion.",
-          "explanation": "The backup supplies a consistent starting point. Stopping journal processing immediately before the deletion preserves the valid orders entered after the backup without repeating the damaging operation."
+          "explanation": "A full backup provides the starting state. Applying the journal through the last committed transaction before 10:12 restores the valid changes made after midnight while leaving the deletion unapplied."
         },
         {
           "id": "b",
@@ -3481,7 +3520,7 @@
         {
           "id": "c",
           "text": "Restore the full backup without applying the journal.",
-          "explanation": "The full backup contains the deleted records as they existed at midnight. It omits all valid transactions accepted later that morning."
+          "explanation": "The full backup restores the database to midnight. Restoring it alone would discard all valid changes made between midnight and the deletion, including records created that morning."
         },
         {
           "id": "d",
@@ -3492,7 +3531,7 @@
       "correct": [
         "a"
       ],
-      "explanation": "Place each recovery source on the timeline. The last clean full copy is too old by itself, but the ordered journal bridges the gap between that copy and the last good transaction.",
+      "explanation": "Place each recovery source on the timeline. Use the full backup as the starting point and the ordered journal to recover subsequent transactions through the last valid change.",
       "resources": [
         {
           "title": "Exam objective 3.4 — Explain the importance of resilience and recovery in security architecture.",
@@ -3501,6 +3540,10 @@
         {
           "title": "Flashcard — Transaction journal",
           "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-7/cards/journal-point"
+        },
+        {
+          "title": "Flashcard — Replication vs. backup",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-7/cards/replica-corruption"
         }
       ],
       "status": "validated",
@@ -3766,11 +3809,11 @@
       "type": "multiple",
       "selectCount": 2,
       "difficulty": "applied",
-      "stem": "A company permits personal phones to access corporate email. Its mobile management platform supports work profiles. Access must be denied when a phone lacks a screen lock, and offboarding must remove downloaded company mail while preserving personal files. Which TWO measures should the administrator implement?",
+      "stem": "Employees use personal phones for company email. The mobile management platform supports work profiles. Only phones protected by a screen lock may connect, and IT must remove downloaded mail at departure while preserving personal files. Which TWO controls should the administrator implement?",
       "choices": [
         {
           "id": "a",
-          "text": "Enforce a screen lock through the email access policy.",
+          "text": "Make a device passcode a condition of email access.",
           "explanation": "The management platform can report whether a screen lock is enabled. Making that setting a condition of access prevents a noncompliant phone from downloading corporate mail."
         },
         {
@@ -3790,7 +3833,7 @@
         },
         {
           "id": "e",
-          "text": "Keep mail in a work profile that supports selective wipe.",
+          "text": "Store email in a work profile with selective wipe.",
           "explanation": "The managed profile separates the mail application and its local data from personal content. Removing the profile at departure clears the corporate copy without resetting the phone."
         }
       ],
@@ -3798,7 +3841,7 @@
         "a",
         "e"
       ],
-      "explanation": "Enforce the screen-lock requirement when granting access and keep the resulting downloads inside a boundary the company can remove later. Each measure addresses a different point in the device’s life cycle.",
+      "explanation": "A device compliance policy checks for a screen lock before allowing email access. Storing corporate mail in the managed profile lets IT remove those messages when the employee leaves.",
       "resources": [
         {
           "title": "Exam objective 4.1 — Given a scenario, apply common security techniques to computing resources.",
@@ -3850,8 +3893,8 @@
         },
         {
           "id": "c",
-          "text": "In the session cookie settings",
-          "explanation": "Secure cookie settings help protect the session identifier during transport or restrict how a browser uses it. Even an authenticated customer can submit a refund amount that exceeds the purchase price."
+          "text": "In the shared sign-in service",
+          "explanation": "The sign-in service verifies who is making a request. Even an authenticated customer can submit an excessive amount, so the refund service still needs to compare it with the original purchase."
         },
         {
           "id": "d",
@@ -4069,7 +4112,7 @@
       "type": "single",
       "selectCount": 1,
       "difficulty": "analysis",
-      "stem": "A security team can patch one system during an emergency window. It prioritizes credible threats to services that the business cannot interrupt. All four findings are confirmed and have tested fixes. Based on the assessment, which system should the team patch FIRST?",
+      "stem": "A security team can patch one system during an emergency window. Its policy gives priority to active threats that could stop business operations. All four findings are confirmed and have tested fixes. Based on the assessment, which system should the team patch FIRST?",
       "exhibits": [
         {
           "type": "table",
@@ -4090,7 +4133,7 @@
             [
               "Employee directory",
               "8.8",
-              "Privileged admin network",
+              "Admin network, privileged login",
               "Internal staff lookup"
             ],
             [
@@ -4112,7 +4155,7 @@
         {
           "id": "a",
           "text": "Training lab",
-          "explanation": "The highest base score reflects severe potential consequences on an affected system. Limited network exposure and disposable training data sharply reduce both current exposure and the operational cost of losing this lab."
+          "explanation": "The 9.8 base score indicates a technically severe vulnerability. Isolation limits who can reach the lab, and losing its disposable data would have a smaller effect on operations than losing the only order gateway."
         },
         {
           "id": "b",
@@ -4176,12 +4219,12 @@
       "type": "single",
       "selectCount": 1,
       "difficulty": "applied",
-      "stem": "A scanner flags a server because its service banner lists a version associated with a CVE. The vendor issued a corrected package without changing that banner. An authenticated check confirms the corrected build is running and includes the fix for this CVE. How should the analyst classify the finding?",
+      "stem": "A scanner reports a CVE based on a server’s version banner. The vendor lists build 12 as the first build containing the fix. An authenticated inventory shows build 14 running, and the vendor confirms that builds 10 through 14 display the same banner. How should the analyst classify the result?",
       "choices": [
         {
           "id": "a",
           "text": "False positive",
-          "explanation": "The scanner inferred exposure from the banner. The vendor’s build record and the running package establish that this specific defect is absent, so the analyst can document why the alert was inaccurate."
+          "explanation": "A false positive reports a vulnerability that is absent. The scanner cannot distinguish the affected builds from the corrected ones by banner alone. The running build is 14, which includes the fix introduced in build 12."
         },
         {
           "id": "b",
@@ -4216,7 +4259,7 @@
       "status": "validated",
       "validation": {
         "checkedOn": "2026-12-30",
-        "review": "The installed build and vendor advisory resolve a finding based only on a version banner.",
+        "review": "The scanner relies on a banner shared by affected and patched builds. The authenticated inventory establishes the running build.",
         "sources": [
           {
             "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
@@ -4241,7 +4284,7 @@
       "type": "multiple",
       "selectCount": 2,
       "difficulty": "applied",
-      "stem": "A patch job reports success on six application servers. In the past, the installer updated files on disk while services continued using an older library. Which TWO records would BEST demonstrate that the scan finding is resolved and the fix is active on all six servers?",
+      "stem": "A library update completed on six servers. The analyst knows the corrected build numbers. Previous updates left some services running an older build until restart. Which TWO records would BEST demonstrate that the scan finding is resolved and the fix is active across all six servers?",
       "choices": [
         {
           "id": "a",
@@ -4250,18 +4293,18 @@
         },
         {
           "id": "b",
-          "text": "A credentialed rescan showing the check passed on all six hosts",
+          "text": "A passing authenticated rescan of each server",
           "explanation": "Repeating the relevant check with successful authentication verifies that the scanner examined each server and no longer reports the original finding. The per-host results also establish coverage."
         },
         {
           "id": "c",
-          "text": "A per-process report of the library builds currently in use",
+          "text": "A report of library builds loaded by each service",
           "explanation": "The loaded library version shows what each service is actually using. This catches a server that received the patch on disk but still needs its application restarted."
         },
         {
           "id": "d",
-          "text": "The vendor bulletin listing corrected package versions",
-          "explanation": "The bulletin supplies the reference version for the analyst’s comparison. It cannot establish which version a particular server has loaded or whether the scanner could inspect it."
+          "text": "A list of the library packages installed on disk",
+          "explanation": "An inventory can establish that the corrected library is on disk. A service started before the upgrade may still have the older version in memory, so installation evidence alone cannot confirm the running state."
         },
         {
           "id": "e",
@@ -4312,33 +4355,29 @@
       "type": "single",
       "selectCount": 1,
       "difficulty": "analysis",
-      "stem": "A SIEM should alert within two minutes of a successful administrative sign-in followed by a privilege change. The rule runs every 30 seconds and uses a 20-minute lookback. All clocks are synchronized. Based on the timestamps, what should the analyst investigate FIRST?",
+      "stem": "A SIEM must alert within two minutes when a privilege change follows an administrative sign-in by the same account. The rule runs every 30 seconds and searches the preceding 20 minutes. All clocks are synchronized. What should the analyst investigate FIRST?",
       "exhibits": [
         {
           "type": "table",
-          "title": "Event delivery timeline",
+          "title": "Event timeline for account ops17",
           "headers": [
-            "Source",
             "Event",
             "Recorded",
             "Received"
           ],
           "rows": [
             [
-              "Identity server",
-              "Admin sign-in",
+              "Identity server sign-in",
               "09:00:20",
               "09:00:23 by SIEM"
             ],
             [
-              "Directory server",
-              "Privilege change",
+              "Directory server privilege change",
               "09:01:05",
               "09:09:12 by SIEM"
             ],
             [
-              "SIEM",
-              "Alert generated",
+              "SIEM alert generated",
               "09:09:30",
               "09:09:33 by analyst"
             ]
@@ -4353,13 +4392,13 @@
         },
         {
           "id": "b",
-          "text": "Clock drift on the identity server",
-          "explanation": "Incorrect clocks can put related events in the wrong order. The systems share a verified time source, and the sign-in record reached the SIEM within seconds."
+          "text": "The frequency of rule execution",
+          "explanation": "A correlation rule can run too infrequently to meet a notification target. This rule runs every 30 seconds and generated the alert 18 seconds after the second record arrived, within one interval."
         },
         {
           "id": "c",
           "text": "Log forwarding from the directory server",
-          "explanation": "The directory server recorded the privilege change at 09:01:05, but the SIEM received it more than eight minutes later. A forwarding queue or batch schedule on that path could explain the delay."
+          "explanation": "The directory event took 8 minutes and 7 seconds to reach the SIEM. The two-minute deadline had already passed before the rule could see both events. Check for queuing or batch delivery on the directory server’s forwarding path."
         },
         {
           "id": "d",
@@ -4509,12 +4548,12 @@
       "type": "single",
       "selectCount": 1,
       "difficulty": "foundation",
-      "stem": "A network analyst needs to rank source and destination pairs by the number of bytes exchanged over the last week. Policy prohibits retaining packet payloads. Which data should the routers export?",
+      "stem": "A network analyst is configuring routers for weekly reports that rank source and destination pairs by the number of bytes exchanged. Policy prohibits retaining packet payloads. Which data should the routers export?",
       "choices": [
         {
           "id": "a",
           "text": "NetFlow records",
-          "explanation": "Flow records summarize conversations using fields such as addresses, ports, timestamps and byte counts. The analyst can group those records by address pair and total their bytes without storing application content."
+          "explanation": "NetFlow records can identify the source, destination, ports, timestamps and byte count of a traffic flow. The collector can group records by address pair for the week and add their byte counts without retaining the application data."
         },
         {
           "id": "b",
@@ -4535,7 +4574,7 @@
       "correct": [
         "a"
       ],
-      "explanation": "The required unit of measurement is a conversation. Interface totals lose that detail, while full packet payloads would exceed the collection policy.",
+      "explanation": "The report needs addresses and byte counts for each flow. Interface totals combine many hosts, while storing complete packets would retain payloads the policy excludes.",
       "resources": [
         {
           "title": "Exam objective 4.4 — Explain security alerting and monitoring concepts and tools.",
@@ -4648,6 +4687,10 @@
         {
           "title": "Flashcard — Firewall rule validation",
           "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-10/cards/rules-verification"
+        },
+        {
+          "title": "Flashcard — Access control list vs. permission",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-5/cards/acl-permissions"
         }
       ],
       "status": "validated",
@@ -4720,7 +4763,7 @@
         {
           "id": "b",
           "text": "Neither authenticated domain aligns with the visible From domain.",
-          "explanation": "SPF authenticates the provider’s envelope domain and DKIM verifies the provider’s signature. Neither identity matches the company domain in the visible From address, so neither passing result satisfies DMARC."
+          "explanation": "SPF passes for mailer.example and the verified DKIM signature also uses mailer.example. Neither aligns with cedar.example in the visible From field. DMARC requires at least one passing mechanism with an aligned domain."
         },
         {
           "id": "c",
@@ -4736,7 +4779,7 @@
       "correct": [
         "b"
       ],
-      "explanation": "One aligned pass is sufficient. For example, the provider could sign with an authorized key for the company’s From domain while continuing to use its own envelope sender.",
+      "explanation": "Alignment compares a passing domain with the visible From domain. Strict alignment requires an exact match. Relaxed alignment can also accept the same organizational domain. Here the provider could sign with an authorized key for cedar.example.",
       "resources": [
         {
           "title": "Exam objective 4.5 — Given a scenario, modify enterprise capabilities to enhance security.",
@@ -4846,7 +4889,7 @@
       "type": "multiple",
       "selectCount": 2,
       "difficulty": "applied",
-      "stem": "A payroll team may upload documents to personal storage sites unless the files contain employee tax identifiers. Security must enforce this restriction and alert on changes to the payroll service’s configuration file. Which TWO capabilities should the team implement?",
+      "stem": "A payroll team must continue using an approved file exchange for routine forms. Company policy prohibits uploading files containing employee tax identifiers to that site. Security must enforce this restriction and alert on changes to the payroll service’s configuration file. Which TWO capabilities should the team implement?",
       "choices": [
         {
           "id": "a",
@@ -4856,7 +4899,7 @@
         {
           "id": "b",
           "text": "DNS filtering by domain reputation",
-          "explanation": "A DNS filter can restrict access to a storage domain. It cannot distinguish a permitted document from a salary report sent to the same site by examining a name lookup."
+          "explanation": "A DNS filter could block the entire file exchange. It sees the domain being requested but cannot tell an approved form from a restricted file being sent to the same destination."
         },
         {
           "id": "c",
@@ -4892,7 +4935,7 @@
       "status": "validated",
       "validation": {
         "checkedOn": "2026-12-30",
-        "review": "The file must remain readable, but external transfer and a change to an unrelated configuration require different controls.",
+        "review": "The destination must remain usable for routine forms. The policy requires inspection of the uploaded content and separate monitoring of the service configuration.",
         "sources": [
           {
             "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
@@ -4952,6 +4995,10 @@
         {
           "title": "Flashcard — Federation vs. single sign-on",
           "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-8/cards/federation-v-sso"
+        },
+        {
+          "title": "Flashcard — SAML",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-8/cards/assertion-trust"
         }
       ],
       "status": "validated",
@@ -5006,6 +5053,12 @@
               "Deny"
             ],
             [
+              "East",
+              "East",
+              "Compliant",
+              "Allow"
+            ],
+            [
               "West",
               "West",
               "Noncompliant",
@@ -5033,13 +5086,13 @@
         {
           "id": "d",
           "text": "Attribute-based access control",
-          "explanation": "The system evaluates properties of the requester, the individual claim and the device together. A regional match is necessary, and a device that falls out of compliance can change the decision immediately."
+          "explanation": "Attribute-based access control evaluates properties of the requester, resource and environment. The log is consistent with a rule requiring matching regions and a compliant device for each request."
         }
       ],
       "correct": [
         "d"
       ],
-      "explanation": "Compare the first request with each denial. Changing the claim’s region is enough to deny one request, while changing device compliance explains the other denial.",
+      "explanation": "An East claim is available to an East adjuster and denied to a West adjuster on a compliant device. The two West-to-West requests show that the same regional match can produce different results when the device’s compliance changes.",
       "resources": [
         {
           "title": "Exam objective 4.6 — Given a scenario, implement and maintain identity and access management.",
@@ -5085,8 +5138,8 @@
       "choices": [
         {
           "id": "a",
-          "text": "Enter a separate memorized transaction PIN.",
-          "explanation": "A PIN can protect a sensitive operation with a second secret. Entering it directly into the portal still tests knowledge, the same factor as the password."
+          "text": "Enter a separate memorized numeric code.",
+          "explanation": "A second memorized code can protect a sensitive transaction. Entering it directly into the portal still tests something the user knows, the same factor as the password."
         },
         {
           "id": "b",
@@ -5191,6 +5244,10 @@
         {
           "title": "Flashcard — Just-in-time access",
           "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-8/cards/jit-admin"
+        },
+        {
+          "title": "Flashcard — Credential vaulting vs. ephemeral credentials",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-8/cards/vault-v-ephemeral"
         }
       ],
       "status": "validated",
@@ -5230,7 +5287,7 @@
         {
           "id": "a",
           "text": "Disable the account on a high-severity alert and ask the owner to confirm.",
-          "explanation": "Severity can help prioritize the response, but this sequence interrupts the service before the owner has authorized that action. Later confirmation cannot prevent the initial outage."
+          "explanation": "A high severity rating can move the ticket to the front of the queue. Disabling the account before the owner responds risks an outage and bypasses the required approval."
         },
         {
           "id": "b",
@@ -5251,7 +5308,7 @@
       "correct": [
         "d"
       ],
-      "explanation": "Separate the steps by their effect on production. Gathering evidence can proceed as soon as the alert arrives. A delayed approval should trigger escalation while the disruptive action remains on hold.",
+      "explanation": "The workflow can collect evidence and route the ticket immediately. If the owner is unavailable, it can escalate the request while keeping the account active until an authorized decision arrives.",
       "resources": [
         {
           "title": "Exam objective 4.7 — Explain the importance of automation and orchestration related to secure operations.",
@@ -5290,17 +5347,17 @@
       "type": "single",
       "selectCount": 1,
       "difficulty": "applied",
-      "stem": "Responders isolated a compromised server, preserved the required evidence and confirmed that a malicious scheduled task recreates a removed executable. The incident plan requires the team to eliminate persistence before returning the server to service. Which action should the team take NEXT?",
+      "stem": "Responders isolated a compromised server, preserved the required evidence and confirmed that a malicious scheduled task keeps restoring an executable that contacts an external server. Which action should the team take NEXT on the isolated server?",
       "choices": [
         {
           "id": "a",
-          "text": "Extend the network block to the server’s external destination.",
+          "text": "Block the external destination in the host firewall.",
           "explanation": "An additional block could restrict communication if the host reconnects. The scheduled task can still recreate the file locally while the server remains isolated."
         },
         {
           "id": "b",
-          "text": "Remove the malicious task and its payload, then verify that neither returns.",
-          "explanation": "The scheduled task explains why deleting the executable failed. Removing both components and checking for recurrence addresses the identified persistence mechanism during eradication."
+          "text": "Remove the task and its payload, then verify the cleanup.",
+          "explanation": "Eradication addresses the cause of the recurring infection. Deleting the executable alone leaves the task that restores it. Removing both and checking for recurrence lets the team verify the cleanup while the server remains isolated."
         },
         {
           "id": "c",
@@ -5309,8 +5366,8 @@
         },
         {
           "id": "d",
-          "text": "Hold a lessons learned meeting to revise the response procedure.",
-          "explanation": "A review can identify why the initial cleanup missed the scheduled task. The team already has enough evidence to act on the confirmed persistence before completing that review."
+          "text": "Collect another copy of the executable for analysis.",
+          "explanation": "Collecting a sample supports analysis and evidence preservation. The team has already secured the evidence it needs and confirmed the source of recurrence. Another copy would leave the scheduled task active."
         }
       ],
       "correct": [
@@ -5536,6 +5593,10 @@
         {
           "title": "Related practice — Wireshark Packet Analysis Lab",
           "path": "labs/networking/wireshark/README.md#activity-f-tls-and-https-visibility-3-minutes"
+        },
+        {
+          "title": "Flashcard — Application audit logs",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-11/cards/application-operation"
         }
       ],
       "status": "validated",
@@ -5567,7 +5628,7 @@
       "type": "single",
       "selectCount": 1,
       "difficulty": "analysis",
-      "stem": "A firewall recorded a connection to a suspicious destination at 10:14. The address now belongs to a different workstation. All logs use the same time zone and the firewall records internal addresses before translation. Which conclusion is BEST supported by the evidence?",
+      "stem": "At 10:45 an analyst investigates a connection logged at 10:14. The firewall records source addresses before translation, and all clocks are synchronized. Which conclusion is BEST supported by the records?",
       "exhibits": [
         {
           "type": "table",
@@ -5586,7 +5647,7 @@
             [
               "10:14:06",
               "Firewall",
-              "10.4.8.23 to 203.0.113.42 TCP 443 allowed"
+              "Allow 10.4.8.23 to 203.0.113.42 TCP 443"
             ],
             [
               "10:14:06",
@@ -5605,7 +5666,7 @@
         {
           "id": "a",
           "text": "WS-31 initiated the connection because it holds the address now.",
-          "explanation": "The latest lease identifies the device currently using the address. WS-31 received it at 10:20, six minutes after the event under investigation."
+          "explanation": "The 10:45 lookup identifies WS-31 as the current holder of the address. Its lease began at 10:20, after the connection was logged. A current assignment can misidentify the source of an earlier event."
         },
         {
           "id": "b",
@@ -5640,7 +5701,7 @@
       "status": "validated",
       "validation": {
         "checkedOn": "2026-12-30",
-        "review": "Lease boundaries and matching endpoint telemetry identify the device at event time independently of today’s assignment.",
+        "review": "The 10:14 event falls within the first lease. Matching endpoint telemetry corroborates attribution before reassignment.",
         "sources": [
           {
             "title": "CompTIA Security+ SY0-701 exam objectives, version 5.0",
@@ -6006,7 +6067,7 @@
       "type": "single",
       "selectCount": 1,
       "difficulty": "analysis",
-      "stem": "A food distributor is considering an automatic shutdown system to limit spoilage during refrigeration failures. The risk analyst prepared the estimates below. Before considering the cost of the system, how much would the expected annual loss decrease?",
+      "stem": "A food distributor is considering a backup cooling system to limit spoilage during refrigeration failures. The risk analyst prepared the estimates below. Before considering the cost of the system, how much would the expected annual loss decrease?",
       "exhibits": [
         {
           "type": "table",
@@ -6014,7 +6075,7 @@
           "headers": [
             "Measure",
             "Current",
-            "With shutdown"
+            "With backup cooling"
           ],
           "rows": [
             [
@@ -6054,13 +6115,13 @@
         {
           "id": "d",
           "text": "$40,000",
-          "explanation": "The original annualized loss expectancy is $50,000 × 0.40 × 2 = $40,000 per year. Counting the entire amount as savings assumes the shutdown prevents all spoilage, even though 10% of the stock value remains exposed."
+          "explanation": "The original annualized loss expectancy is $50,000 × 0.40 × 2 = $40,000 per year. Counting this entire amount as savings assumes that backup cooling prevents all spoilage. The revised exposure factor still allows for a 10% loss per event."
         }
       ],
       "correct": [
         "b"
       ],
-      "explanation": "Annualized loss expectancy = single loss expectancy × annualized rate of occurrence. Comparing the two annual estimates gives $40,000 − $10,000 = $30,000 per year. The shutdown reduces the impact of each failure while the frequency stays the same.",
+      "explanation": "Annualized loss expectancy = single loss expectancy × annualized rate of occurrence. Comparing the two annual estimates gives $40,000 − $10,000 = $30,000 per year. Backup cooling reduces spoilage per failure while the failure rate stays the same.",
       "resources": [
         {
           "title": "Exam objective 5.2 — Explain elements of the risk management process.",
@@ -6587,31 +6648,31 @@
       "type": "multiple",
       "selectCount": 2,
       "difficulty": "analysis",
-      "stem": "A retailer has verified a former customer’s erasure request. Its privacy team confirmed that the request covers all eligible records, including copies held by service providers. Based on the inventory, which TWO actions should the retailer take?",
+      "stem": "A retailer has verified a former customer’s erasure request. The applicable rules require deletion of personal data no longer needed for an authorized purpose, including copies at service providers. Records still subject to a retention obligation must remain intact. Which TWO actions should the retailer take?",
       "exhibits": [
         {
           "type": "table",
-          "title": "Privacy team findings",
+          "title": "Customer data inventory",
           "headers": [
             "Record",
             "Location",
-            "Applicable requirement"
+            "Purpose or obligation"
           ],
           "rows": [
             [
               "Marketing profile",
               "Retailer",
-              "Erase within 30 days"
+              "Consent withdrawn, no other use"
             ],
             [
               "Marketing profile copy",
               "Mail provider",
-              "Erase within 30 days"
+              "Same campaign, no other use"
             ],
             [
               "Identifiable invoice",
               "Finance archive",
-              "Retain intact for two more years"
+              "Two years left in required retention period"
             ]
           ]
         }
@@ -6620,12 +6681,12 @@
         {
           "id": "a",
           "text": "Keep all three records until the invoice retention period ends.",
-          "explanation": "A common disposal date can simplify administration, but the invoice obligation covers only the invoice. Extending that period to marketing data would leave eligible records in place beyond the approved deadline."
+          "explanation": "Retention periods apply to the records covered by the obligation. The remaining two years apply to the invoice. The retailer has no continuing purpose for either marketing copy."
         },
         {
           "id": "b",
           "text": "Erase the local profile and instruct the provider to erase its copy.",
-          "explanation": "Both marketing records fall within the approved request. Sending instructions to the provider and confirming completion accounts for the second copy that closing the local account would leave behind."
+          "explanation": "The withdrawn consent leaves neither marketing profile with an authorized purpose. The retailer must address both copies under the stated rules, including directing the mail provider to erase its copy and confirming completion."
         },
         {
           "id": "c",
@@ -6635,7 +6696,7 @@
         {
           "id": "d",
           "text": "Remove the customer identifier from the invoice immediately.",
-          "explanation": "De-identification can be suitable when records may be retained without a link to a person. The inventory specifies that the invoice must remain identifiable for the rest of its term."
+          "explanation": "De-identification can be appropriate when a record may be kept without linking it to a person. Here the identifiable invoice is still subject to the requirement to preserve the record intact."
         },
         {
           "id": "e",
@@ -6647,7 +6708,7 @@
         "b",
         "c"
       ],
-      "explanation": "Apply the approved disposition to each inventory entry. The retailer should record what it removed, what it retained and when the remaining obligation ends.",
+      "explanation": "The inventory connects each record to its purpose and storage location. Document the deletion of the two marketing copies and schedule a review of the invoice when its retention period ends.",
       "resources": [
         {
           "title": "Exam objective 5.4 — Summarize elements of effective security compliance.",
@@ -6839,8 +6900,8 @@
         },
         {
           "id": "d",
-          "text": "Unknown environment with integrated testing",
-          "explanation": "The coordinated testing is consistent with an integrated exercise. An unknown environment generally provides little internal knowledge beyond the approved scope, while these evaluators have an employee account and an internal diagram."
+          "text": "Known environment with defensive testing only",
+          "explanation": "A known environment would supply extensive system details. A defensive exercise alone would focus on the response team’s performance. The evaluators here receive limited information and participate in testing the revised rules with defenders."
         }
       ],
       "correct": [
@@ -6855,6 +6916,10 @@
         {
           "title": "Flashcard — Known vs. partially known vs. unknown testing environment",
           "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-13/cards/known-access-engagement"
+        },
+        {
+          "title": "Flashcard — Defensive vs. integrated security testing",
+          "path": "certifications/comptia/security-plus/study-plan/app/index.html#day-13/cards/defensive-integrated-test"
         }
       ],
       "status": "validated",
@@ -6939,7 +7004,7 @@
       "correct": [
         "c"
       ],
-      "explanation": "Participation, recognition and speed measure different behaviors. The median time from delivery to reporting is the measure most closely tied to the response team’s goal.",
+      "explanation": "The click rate fell from 18% to 6%, and the reporting rate doubled from 35% to 70%. Median reporting time fell by just two minutes, from 58 to 56. Practicing the reporting steps targets the delay that remains.",
       "resources": [
         {
           "title": "Exam objective 5.6 — Given a scenario, implement security awareness practices.",
