@@ -1,0 +1,194 @@
+{
+  "id": "security-plus",
+  "title": "CompTIA Security+",
+  "examVersion": "SY0-701",
+  "examGeneration": "V7",
+  "objectivesVersion": "5.0",
+  "source": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf",
+  "verifiedOn": "2026-12-30",
+  "questionBankTarget": 90,
+  "questionSchema": "primary-secondary",
+  "reviewNavigation": true,
+  "certificationMode": {
+    "implemented": true,
+    "questionCount": 90,
+    "maximumQuestions": 90,
+    "minutes": 90,
+    "reserveOnePerObjective": true,
+    "source": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+  },
+  "domains": [
+    {
+      "id": "1.0",
+      "name": "General Security Concepts",
+      "weight": 12,
+      "bankTarget": 11
+    },
+    {
+      "id": "2.0",
+      "name": "Threats, Vulnerabilities, and Mitigations",
+      "weight": 22,
+      "bankTarget": 20
+    },
+    {
+      "id": "3.0",
+      "name": "Security Architecture",
+      "weight": 18,
+      "bankTarget": 16
+    },
+    {
+      "id": "4.0",
+      "name": "Security Operations",
+      "weight": 28,
+      "bankTarget": 25
+    },
+    {
+      "id": "5.0",
+      "name": "Security Program Management and Oversight",
+      "weight": 20,
+      "bankTarget": 18
+    }
+  ],
+  "objectives": [
+    {
+      "id": "1.1",
+      "domain": "1.0",
+      "name": "Compare and contrast various types of security controls."
+    },
+    {
+      "id": "1.2",
+      "domain": "1.0",
+      "name": "Summarize fundamental security concepts."
+    },
+    {
+      "id": "1.3",
+      "domain": "1.0",
+      "name": "Explain the importance of change management processes and the impact to security."
+    },
+    {
+      "id": "1.4",
+      "domain": "1.0",
+      "name": "Explain the importance of using appropriate cryptographic solutions."
+    },
+    {
+      "id": "2.1",
+      "domain": "2.0",
+      "name": "Compare and contrast common threat actors and motivations."
+    },
+    {
+      "id": "2.2",
+      "domain": "2.0",
+      "name": "Explain common threat vectors and attack surfaces."
+    },
+    {
+      "id": "2.3",
+      "domain": "2.0",
+      "name": "Explain various types of vulnerabilities."
+    },
+    {
+      "id": "2.4",
+      "domain": "2.0",
+      "name": "Given a scenario, analyze indicators of malicious activity."
+    },
+    {
+      "id": "2.5",
+      "domain": "2.0",
+      "name": "Explain the purpose of mitigation techniques used to secure the enterprise."
+    },
+    {
+      "id": "3.1",
+      "domain": "3.0",
+      "name": "Compare and contrast security implications of different architecture models."
+    },
+    {
+      "id": "3.2",
+      "domain": "3.0",
+      "name": "Given a scenario, apply security principles to secure enterprise infrastructure."
+    },
+    {
+      "id": "3.3",
+      "domain": "3.0",
+      "name": "Compare and contrast concepts and strategies to protect data."
+    },
+    {
+      "id": "3.4",
+      "domain": "3.0",
+      "name": "Explain the importance of resilience and recovery in security architecture."
+    },
+    {
+      "id": "4.1",
+      "domain": "4.0",
+      "name": "Given a scenario, apply common security techniques to computing resources."
+    },
+    {
+      "id": "4.2",
+      "domain": "4.0",
+      "name": "Explain the security implications of proper hardware, software, and data asset management."
+    },
+    {
+      "id": "4.3",
+      "domain": "4.0",
+      "name": "Explain various activities associated with vulnerability management."
+    },
+    {
+      "id": "4.4",
+      "domain": "4.0",
+      "name": "Explain security alerting and monitoring concepts and tools."
+    },
+    {
+      "id": "4.5",
+      "domain": "4.0",
+      "name": "Given a scenario, modify enterprise capabilities to enhance security."
+    },
+    {
+      "id": "4.6",
+      "domain": "4.0",
+      "name": "Given a scenario, implement and maintain identity and access management."
+    },
+    {
+      "id": "4.7",
+      "domain": "4.0",
+      "name": "Explain the importance of automation and orchestration related to secure operations."
+    },
+    {
+      "id": "4.8",
+      "domain": "4.0",
+      "name": "Explain appropriate incident response activities."
+    },
+    {
+      "id": "4.9",
+      "domain": "4.0",
+      "name": "Given a scenario, use data sources to support an investigation."
+    },
+    {
+      "id": "5.1",
+      "domain": "5.0",
+      "name": "Summarize elements of effective security governance."
+    },
+    {
+      "id": "5.2",
+      "domain": "5.0",
+      "name": "Explain elements of the risk management process."
+    },
+    {
+      "id": "5.3",
+      "domain": "5.0",
+      "name": "Explain the processes associated with third-party risk assessment and management."
+    },
+    {
+      "id": "5.4",
+      "domain": "5.0",
+      "name": "Summarize elements of effective security compliance."
+    },
+    {
+      "id": "5.5",
+      "domain": "5.0",
+      "name": "Explain types and purposes of audits and assessments."
+    },
+    {
+      "id": "5.6",
+      "domain": "5.0",
+      "name": "Given a scenario, implement security awareness practices."
+    }
+  ]
+}
